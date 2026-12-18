@@ -1,20 +1,65 @@
-import type { IdentifyResult, Observations } from './types';
+import { normalizeIdentifyResult } from './normalize';
+import { EMPTY_OBSERVATIONS } from './observations';
+import type {
+  Candidate,
+  Confidence,
+  IdentifyResult,
+  Observations,
+  TestAnswer,
+  UserVerdict,
+} from './types';
 
-/** 기록 저장소의 순수 로직. 실제 저장 백엔드(KV)는 주입받는다 → 테스트 가능. */
+/**
+ * Field notebook (history) — pure logic. The storage backend (KV) is injected so it can be tested.
+ *
+ * Storage layout: `history:index` (array of summaries), `history:rec:<id>` (full record),
+ * `history:schema` ("2"). Records written by v1 of the app (Korean, no tests/verdict) are migrated
+ * in place the first time the notebook is opened; see migrateRecord().
+ */
 
-export type HistoryRecord = {
-  id: string;
-  createdAt: number; // epoch ms
-  thumbnails: string[]; // file:// 또는 data: URI
-  observations: Observations;
-  result: IdentifyResult;
+export const SCHEMA_VERSION = 2;
+
+export type TopSnapshot = { id: string | null; name: string; probability: number };
+
+export type VerdictRecord = {
+  verdict: UserVerdict;
+  /** Encyclopedia id of the user's answer (confirmed top, or a matched correction). */
+  labelId: string | null;
+  /** Display name of the user's answer. Stays on the device; never sent. */
+  labelName: string | null;
+  at: number;
 };
 
-export type HistorySummary = Pick<HistoryRecord, 'id' | 'createdAt'> & {
+export type HistoryRecord = {
+  v: 2;
+  id: string;
+  createdAt: number; // epoch ms
+  updatedAt: number;
+  thumbnails: string[]; // file:// or data: URIs
+  observations: Observations;
+  /** Answers from the next-best-test loop. */
+  tests: TestAnswer[];
+  /** Top candidate of the first (photos-only) result. */
+  photosOnlyTop: TopSnapshot | null;
+  /** Latest result (after all tests). */
+  result: IdentifyResult;
+  verdict: VerdictRecord | null;
+  feedbackSent: boolean;
+};
+
+export type HistorySummary = {
+  id: string;
+  createdAt: number;
   thumbnail: string | null;
   title: string;
   probability: number | null;
   isMineral: boolean;
+  confidence: Confidence;
+  testsUsed: number;
+  photosOnlyTop: string | null;
+  finalTop: string | null;
+  verdict: UserVerdict | null;
+  verdictLabel: string | null;
 };
 
 export interface KV {
@@ -25,22 +70,117 @@ export interface KV {
 
 export const MAX_RECORDS = 200;
 const INDEX_KEY = 'history:index';
+const SCHEMA_KEY = 'history:schema';
 const recordKey = (id: string) => `history:rec:${id}`;
 
+export function snapshot(c: Candidate | null | undefined): TopSnapshot | null {
+  return c ? { id: c.id, name: c.name, probability: c.probability } : null;
+}
+
+export function resultTitle(r: IdentifyResult): string {
+  if (!r.is_mineral) return 'Not a rock or mineral?';
+  return r.candidates[0]?.name ?? 'No match';
+}
+
 export function summarize(r: HistoryRecord): HistorySummary {
-  const top = r.result.candidates[0];
+  const top = r.result.is_mineral ? r.result.candidates[0] : undefined;
   return {
     id: r.id,
     createdAt: r.createdAt,
     thumbnail: r.thumbnails[0] ?? null,
-    title: !r.result.is_mineral ? '광물이 아닌 것 같아요' : top ? top.name_ko : '판별 불가',
+    title: resultTitle(r.result),
     probability: top ? top.probability : null,
     isMineral: r.result.is_mineral,
+    confidence: r.result.confidence,
+    testsUsed: r.tests.length,
+    photosOnlyTop: r.photosOnlyTop?.name ?? null,
+    finalTop: top?.name ?? null,
+    verdict: r.verdict?.verdict ?? null,
+    verdictLabel: r.verdict?.labelName ?? null,
   };
 }
 
 export function newId(now = Date.now(), rand = Math.random()): string {
   return `${now.toString(36)}-${Math.floor(rand * 1e8).toString(36)}`;
+}
+
+/**
+ * Accepts a stored record of any known version and returns a v2 record, or null if unusable.
+ * v1 → v2: candidates' name_en (or name_ko) becomes `name`, confidence is derived from the top
+ * probability, tests = [], the photos-only top is the stored top, no verdict.
+ */
+export function migrateRecord(raw: unknown): HistoryRecord | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  if (typeof r.id !== 'string' || !r.id) return null;
+  let result: IdentifyResult;
+  try {
+    result = normalizeIdentifyResult(r.result);
+  } catch {
+    return null;
+  }
+  const createdAt = typeof r.createdAt === 'number' ? r.createdAt : 0;
+  const thumbnails = Array.isArray(r.thumbnails)
+    ? r.thumbnails.filter((t): t is string => typeof t === 'string')
+    : [];
+  const observations = { ...EMPTY_OBSERVATIONS, ...(r.observations as object | undefined) };
+
+  if (r.v === 2) {
+    const tests = Array.isArray(r.tests)
+      ? (r.tests as TestAnswer[]).filter((t) => t && typeof t.test === 'string' && typeof t.answer === 'string')
+      : [];
+    return {
+      v: 2,
+      id: r.id,
+      createdAt,
+      updatedAt: typeof r.updatedAt === 'number' ? r.updatedAt : createdAt,
+      thumbnails,
+      observations,
+      tests,
+      photosOnlyTop: (r.photosOnlyTop as TopSnapshot | null) ?? snapshot(result.candidates[0]),
+      result,
+      verdict: (r.verdict as VerdictRecord | null) ?? null,
+      feedbackSent: r.feedbackSent === true,
+    };
+  }
+
+  // v1 (no `v` field)
+  return {
+    v: 2,
+    id: r.id,
+    createdAt,
+    updatedAt: createdAt,
+    thumbnails,
+    observations: migrateObservations(observations),
+    tests: [],
+    photosOnlyTop: snapshot(result.candidates[0]),
+    result,
+    verdict: null,
+    feedbackSent: false,
+  };
+}
+
+/** v1 stored the Korean option strings; map them to the v2 (English) contract strings. */
+const V1_OPTION_MAP: Record<string, string> = {
+  '흰색': 'white/colorless', '회색': 'gray', '검은색': 'black', '적갈색': 'reddish-brown',
+  '황갈색': 'yellowish-brown', '노란색': 'yellow', '초록색': 'green', '파란색': 'blue',
+  '손톱에 긁힘 (≤2.5)': 'Scratched by fingernail (≤2.5)',
+  '동전에 긁힘 (2.5~3.5)': 'Scratched by copper coin (2.5–3.5)',
+  '칼·못에 긁힘 (3.5~5.5)': 'Scratched by steel knife (3.5–5.5)',
+  '유리를 긁음 (5.5~6.5)': 'Scratches glass (5.5–6.5)',
+  '줄로도 안 긁힘 (≥6.5)': 'Not scratched by steel file (≥6.5)',
+  '강하게 붙음': 'Strongly attracted', '약하게 반응': 'Weakly attracted', '반응 없음': 'No reaction',
+  '크기에 비해 가벼움': 'Light for its size', '보통': 'Average', '크기에 비해 무거움': 'Heavy for its size',
+  '거품이 활발히 남': 'Fizzes strongly', '가루로 만들면 약하게 거품': 'Fizzes only when powdered',
+};
+
+function migrateObservations(o: Observations): Observations {
+  const out = { ...o };
+  for (const k of ['streak', 'hardness', 'magnetic', 'weight', 'acid'] as const) {
+    const v = out[k];
+    if (v && V1_OPTION_MAP[v]) out[k] = V1_OPTION_MAP[v];
+  }
+  return out;
 }
 
 function parseIndex(raw: string | null): HistorySummary[] {
@@ -54,18 +194,53 @@ function parseIndex(raw: string | null): HistorySummary[] {
 }
 
 export function createHistoryStore(kv: KV, onRemove?: (r: HistoryRecord) => Promise<void> | void) {
+  let migration: Promise<void> | null = null;
+
+  async function readRecord(id: string): Promise<HistoryRecord | null> {
+    const raw = await kv.getItem(recordKey(id));
+    if (!raw) return null;
+    try {
+      return migrateRecord(JSON.parse(raw));
+    } catch {
+      return null;
+    }
+  }
+
+  async function migrate(): Promise<void> {
+    if ((await kv.getItem(SCHEMA_KEY)) === String(SCHEMA_VERSION)) return;
+    const old = parseIndex(await kv.getItem(INDEX_KEY));
+    const summaries: HistorySummary[] = [];
+    for (const s of old) {
+      const rec = await readRecord(s.id);
+      if (rec) {
+        await kv.setItem(recordKey(rec.id), JSON.stringify(rec));
+        summaries.push(summarize(rec));
+      } else {
+        await kv.removeItem(recordKey(s.id));
+      }
+    }
+    await kv.setItem(INDEX_KEY, JSON.stringify(summaries));
+    await kv.setItem(SCHEMA_KEY, String(SCHEMA_VERSION));
+  }
+
+  function ready(): Promise<void> {
+    if (!migration) {
+      migration = migrate().catch((e) => {
+        migration = null;
+        throw e;
+      });
+    }
+    return migration;
+  }
+
   async function list(): Promise<HistorySummary[]> {
+    await ready();
     return parseIndex(await kv.getItem(INDEX_KEY)).sort((a, b) => b.createdAt - a.createdAt);
   }
 
   async function get(id: string): Promise<HistoryRecord | null> {
-    const raw = await kv.getItem(recordKey(id));
-    if (!raw) return null;
-    try {
-      return JSON.parse(raw) as HistoryRecord;
-    } catch {
-      return null;
-    }
+    await ready();
+    return readRecord(id);
   }
 
   async function remove(id: string): Promise<void> {
@@ -76,17 +251,33 @@ export function createHistoryStore(kv: KV, onRemove?: (r: HistoryRecord) => Prom
     if (rec && onRemove) await onRemove(rec);
   }
 
-  async function add(rec: HistoryRecord): Promise<void> {
+  /** Insert or replace a record (same id = same specimen, updated after each test). */
+  async function put(rec: HistoryRecord): Promise<void> {
+    await ready();
     await kv.setItem(recordKey(rec.id), JSON.stringify(rec));
-    const idx = [summarize(rec), ...(await list()).filter((s) => s.id !== rec.id)];
+    const idx = [summarize(rec), ...(await list()).filter((s) => s.id !== rec.id)].sort(
+      (a, b) => b.createdAt - a.createdAt
+    );
     const keep = idx.slice(0, MAX_RECORDS);
     const drop = idx.slice(MAX_RECORDS);
     await kv.setItem(INDEX_KEY, JSON.stringify(keep));
     for (const d of drop) {
-      const old = await get(d.id);
+      const old = await readRecord(d.id);
       await kv.removeItem(recordKey(d.id));
       if (old && onRemove) await onRemove(old);
     }
+  }
+
+  /** Read-modify-write. Returns the updated record, or null if it no longer exists. */
+  async function update(
+    id: string,
+    fn: (r: HistoryRecord) => HistoryRecord
+  ): Promise<HistoryRecord | null> {
+    const rec = await get(id);
+    if (!rec) return null;
+    const next = { ...fn(rec), id: rec.id, updatedAt: Date.now() };
+    await put(next);
+    return next;
   }
 
   async function clear(): Promise<void> {
@@ -94,7 +285,7 @@ export function createHistoryStore(kv: KV, onRemove?: (r: HistoryRecord) => Prom
     await kv.removeItem(INDEX_KEY);
   }
 
-  return { list, get, add, remove, clear };
+  return { list, get, put, add: put, update, remove, clear };
 }
 
 export function memoryKV(): KV & { data: Map<string, string> } {

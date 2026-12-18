@@ -4,14 +4,18 @@ import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { ResultView } from '@/components/result-view';
 import { Button, T } from '@/components/ui';
+import { VerdictPanel } from '@/components/verdict-panel';
 import { Spacing } from '@/constants/theme';
 import { formatDate } from '@/lib/format';
 import { history, type HistoryRecord } from '@/lib/history';
+import { useSettings } from '@/lib/use-settings';
 import { useTheme } from '@/lib/use-theme';
+import { saveVerdict } from '@/lib/verdict';
 
 export default function RecordScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { colors } = useTheme();
+  const [settingsValue] = useSettings();
   const [rec, setRec] = useState<HistoryRecord | null | undefined>(undefined);
 
   useEffect(() => {
@@ -31,21 +35,47 @@ export default function RecordScreen() {
       doDelete();
       return;
     }
-    Alert.alert('기록 삭제', '이 기록을 삭제할까요?', [
-      { text: '취소', style: 'cancel' },
-      { text: '삭제', style: 'destructive', onPress: doDelete },
+    Alert.alert('Delete entry', 'Delete this specimen from your field notebook?', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Delete', style: 'destructive', onPress: doDelete },
     ]);
   };
 
+  const top = rec?.result.is_mineral ? rec.result.candidates[0] : undefined;
+
   return (
-    <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container}>
-      <Stack.Screen options={{ title: rec ? formatDate(rec.createdAt) : '기록' }} />
-      {rec === null && <T>기록을 찾을 수 없어요.</T>}
+    <ScrollView
+      style={{ backgroundColor: colors.background }}
+      contentContainerStyle={styles.container}
+      keyboardShouldPersistTaps="handled">
+      <Stack.Screen options={{ title: rec ? formatDate(rec.createdAt) : 'Field notebook' }} />
+      {rec === null && <T>This entry could not be found.</T>}
       {rec && (
         <>
-          <ResultView result={rec.result} images={rec.thumbnails} observations={rec.observations} />
+          <ResultView
+            result={rec.result}
+            images={rec.thumbnails}
+            observations={rec.observations}
+            tests={rec.tests}
+            photosOnlyTop={rec.photosOnlyTop}
+            footer={
+              top ? (
+                <VerdictPanel
+                  verdict={rec.verdict}
+                  topName={top.name}
+                  topId={top.id}
+                  sharing={settingsValue?.shareAccuracy === true}
+                  onSubmit={(v) => {
+                    saveVerdict(rec.id, v)
+                      .then((r) => r && setRec(r))
+                      .catch(() => undefined);
+                  }}
+                />
+              ) : null
+            }
+          />
           <View>
-            <Button title="이 기록 삭제" variant="ghost" onPress={confirmDelete} />
+            <Button title="Delete this entry" variant="ghost" onPress={confirmDelete} />
           </View>
         </>
       )}

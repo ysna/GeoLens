@@ -20,6 +20,7 @@ export function T({
   variant = 'body',
   numberOfLines,
   selectable,
+  accessibilityLiveRegion,
 }: {
   children: ReactNode;
   style?: StyleProp<TextStyle>;
@@ -27,10 +28,12 @@ export function T({
   variant?: 'title' | 'h2' | 'body' | 'small' | 'label' | 'mono';
   numberOfLines?: number;
   selectable?: boolean;
+  accessibilityLiveRegion?: 'none' | 'polite' | 'assertive';
 }) {
   const { colors } = useTheme();
   return (
     <Text
+      accessibilityLiveRegion={accessibilityLiveRegion}
       numberOfLines={numberOfLines}
       selectable={selectable}
       style={[
@@ -157,7 +160,7 @@ export function ProbabilityBar({ value }: { value: number }) {
   return (
     <View
       accessibilityRole="progressbar"
-      accessibilityLabel={`가능성 ${v}%`}
+      accessibilityLabel={`Likelihood ${v}%`}
       accessibilityValue={{ min: 0, max: 100, now: v }}
       style={[styles.barTrack, { backgroundColor: colors.surfaceAlt }]}>
       <View style={[styles.barFill, { width: `${v}%`, backgroundColor: colors.accent }]} />
@@ -215,7 +218,7 @@ export function SafetyBanner({ text }: { text: string }) {
     <View
       accessibilityRole="alert"
       style={[styles.safety, { backgroundColor: colors.dangerBg, borderColor: colors.danger }]}>
-      <Text style={{ color: colors.danger, fontWeight: '800', fontSize: 16 }}>⚠ 안전 주의</Text>
+      <Text style={{ color: colors.danger, fontWeight: '800', fontSize: 16 }}>⚠ Safety</Text>
       <Text style={{ color: colors.text, fontSize: 16, lineHeight: 24 }}>{text}</Text>
     </View>
   );
@@ -224,8 +227,8 @@ export function SafetyBanner({ text }: { text: string }) {
 export function Disclaimer() {
   return (
     <T variant="small" muted style={{ textAlign: 'center' }}>
-      사진만으로는 광물을 확정할 수 없어요. 결과는 참고용이며, 정확한 감정은 확인 시험이나 전문 기관을
-      이용해 주세요.
+      AI suggestions from photos can be wrong. Treat results as a starting point and confirm with tests,
+      a field guide or a local geology club or museum.
     </T>
   );
 }
@@ -243,7 +246,7 @@ const styles = StyleSheet.create({
   },
   buttonText: { fontSize: 17, fontWeight: '700' },
   chip: {
-    minHeight: 44,
+    minHeight: TapTarget,
     paddingHorizontal: Spacing.md,
     borderRadius: 999,
     borderWidth: 1,
@@ -261,4 +264,41 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   safety: { borderWidth: 2, borderRadius: Radius.md, padding: Spacing.lg, gap: Spacing.xs },
+});
+
+/** Small rounded status tag (confidence, photo agreement, verdict). */
+export function Tag({
+  label,
+  color,
+  icon,
+  accessibilityLabel,
+}: {
+  label: string;
+  color: string;
+  icon?: ReactNode;
+  accessibilityLabel?: string;
+}) {
+  return (
+    <View
+      accessible
+      accessibilityLabel={accessibilityLabel ?? label}
+      style={[tagStyles.tag, { borderColor: color, backgroundColor: `${color}22` }]}>
+      {icon}
+      <Text style={[tagStyles.text, { color }]}>{label}</Text>
+    </View>
+  );
+}
+
+const tagStyles = StyleSheet.create({
+  tag: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1.5,
+    borderRadius: 999,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 6,
+    alignSelf: 'flex-start',
+  },
+  text: { fontSize: 14, fontWeight: '800', letterSpacing: 0.2 },
 });

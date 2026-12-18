@@ -17,7 +17,7 @@ type Session = {
 
 const Ctx = createContext<Session | null>(null);
 
-/** 현재 감별 중인 표본(사진 최대 3장 + 관찰값) */
+/** The specimen being identified (up to 3 photos + observations). */
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [observations, setObservations] = useState<Observations>(EMPTY_OBSERVATIONS);
@@ -42,6 +42,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
 export function useSession(): Session {
   const s = useContext(Ctx);
-  if (!s) throw new Error('SessionProvider 가 필요합니다');
+  if (!s) throw new Error('SessionProvider is required');
   return s;
 }

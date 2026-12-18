@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "광물 감별 앱 백엔드 (Cloudflare Workers): POST /identify",
+  "description": "Mineral identification app backend (Cloudflare Workers): POST /identify, POST /feedback, GET /stats",
   "scripts": {
     "build:index": "node scripts/build-mineral-index.mjs",
     "dev": "wrangler dev",

@@ -2,26 +2,37 @@ name = "mineral-identify"
 main = "src/index.ts"
 compatibility_date = "2025-09-01"
 
-# dev/deploy 직전에 ../data/minerals.json → src/mineral-index.json 생성 (없으면 [])
+# Before dev/deploy: ../data/minerals.json -> src/mineral-index.json ([] if missing)
 [build]
 command = "node scripts/build-mineral-index.mjs"
 
-# 기본값. 비밀값(ANTHROPIC_API_KEY, APP_KEY)은 여기 쓰지 말고 `wrangler secret put` 으로 넣으세요.
+# Defaults. Never put secrets (ANTHROPIC_API_KEY, APP_KEY) here; use `wrangler secret put`.
 [vars]
 MODEL = "claude-sonnet-5-5"
-EFFORT = "medium"          # low | medium | high (모델 사고 깊이 / 비용·지연)
-TIMEOUT_MS = "55000"       # Anthropic 호출 제한 시간(ms)
-ALLOWED_ORIGINS = "*"      # 쉼표 구분. 네이티브 앱은 CORS 무관, 웹 빌드용
-RATE_LIMIT_PER_MIN = "10"  # 바인딩이 없을 때 쓰는 메모리 기반 제한(IP당 분당)
-FALLBACKS = "on"           # on 이면 거절(refusal) 시 서버측 대체 모델 사용
+EFFORT = "medium"          # low | medium | high (model reasoning depth vs. cost / latency)
+TIMEOUT_MS = "55000"       # overall Anthropic call budget in ms (including one retry)
+ALLOWED_ORIGINS = "*"      # comma-separated. Native apps ignore CORS; only matters for a web build
+RATE_LIMIT_PER_MIN = "10"  # in-memory per-IP limit used only when the binding below is unavailable
+FALLBACKS = "on"           # "on": on a refusal, use the server-side fallback model (supported models only)
 
-# Cloudflare Rate Limiting 바인딩 (IP당 60초에 10회). 위치(colo)별 최선노력 제한입니다.
+# Cloudflare Rate Limiting binding (10 requests per IP per 60 s, counted separately for
+# /identify, /feedback and /stats). Best effort, counted per Cloudflare location.
 [[ratelimits]]
 name = "RATE_LIMITER"
 namespace_id = "1001"
   [ratelimits.simple]
   limit = 10
   period = 60
+
+# Opt-in accuracy feedback (POST /feedback, GET /stats). Create it once with
+#   npx wrangler d1 create mineral-feedback
+# then paste the printed database_id below and run
+#   npx wrangler d1 migrations apply mineral-feedback --remote
+[[d1_databases]]
+binding = "DB"
+database_name = "mineral-feedback"
+database_id = "00000000-0000-0000-0000-000000000000"   # <- replace with your own id
+migrations_dir = "migrations"
 
 [observability]
 enabled = true

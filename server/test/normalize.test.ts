@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { buildLookup } from "../src/mineralIndex";
-import { capSum, clampProbability, normalizeResponse } from "../src/normalize";
+import { capSum, clampProbability, normNextTest, normalizeResponse } from "../src/normalize";
+import { canonicalTest, usedTests } from "../src/tests";
 import { sampleToolInput } from "./helpers";
 
-const cand = (name_ko: string, probability: unknown, extra: Record<string, unknown> = {}) => ({
-  id: null, name_ko, name_en: "", formula: "", probability, mohs: "", streak: "", luster: "",
-  crystal_system: "", density: "", why: "", confirm_tests: [], look_alikes: [], ...extra,
+const cand = (name: string, probability: unknown, extra: Record<string, unknown> = {}) => ({
+  id: null, name, formula: "", probability, mohs: "", streak: "", luster: "",
+  crystal_system: "", density: "", why: "", look_alikes: [], ...extra,
 });
+const base = { is_mineral: true, summary: "s", observed: [], safety: "", retake_tips: [], agreement_note: "" };
+const nt = (test: string, options: unknown[] = ["A", "B"]) => ({ test, question: "Q?", how: "How.", options });
 
 describe("clampProbability", () => {
   it("clamps, rounds and handles junk", () => {
@@ -22,21 +25,15 @@ describe("clampProbability", () => {
 
 describe("normalizeResponse", () => {
   it("passes a well-formed response through", () => {
-    const r = normalizeResponse(sampleToolInput);
-    expect(r).toEqual(sampleToolInput);
+    expect(normalizeResponse(sampleToolInput, { imageCount: 1 })).toEqual(sampleToolInput);
   });
 
   it("sorts desc, keeps max 3, caps sum at 100", () => {
-    const r = normalizeResponse({
-      is_mineral: true, summary: "s", observed: [], safety: "", retake_tips: [],
-      candidates: [cand("A", 20), cand("B", 90), cand("C", 60), cand("D", 50)],
-    });
-    expect(r.candidates.map((c) => c.name_ko)).toEqual(["B", "C", "D"]);
-    const sum = r.candidates.reduce((a, c) => a + c.probability, 0);
-    expect(sum).toBeLessThanOrEqual(100);
+    const r = normalizeResponse({ ...base, candidates: [cand("A", 20), cand("B", 90), cand("C", 60), cand("D", 50)] });
+    expect(r.candidates.map((c) => c.name)).toEqual(["B", "C", "D"]);
+    expect(r.candidates.reduce((a, c) => a + c.probability, 0)).toBeLessThanOrEqual(100);
     const probs = r.candidates.map((c) => c.probability);
     expect([...probs].sort((a, b) => b - a)).toEqual(probs);
-    expect(r.candidates.every((c) => c.probability >= 0 && c.probability <= 100)).toBe(true);
   });
 
   it("capSum leaves sums <= 100 untouched", () => {
@@ -44,57 +41,145 @@ describe("normalizeResponse", () => {
     expect(capSum(cs).map((c) => c.probability)).toEqual([50, 30]);
   });
 
-  it("drops invalid candidates and duplicates, coerces field types", () => {
+  it("drops invalid candidates and duplicates, coerces field types, accepts v1 name_en", () => {
     const r = normalizeResponse({
       is_mineral: true,
-      candidates: [null, "x", { probability: 10 }, cand("석영", 40, { mohs: 7, confirm_tests: "유리 긁기" }), cand("석영", 30)],
+      candidates: [null, "x", { probability: 10 }, cand("Quartz", 40, { mohs: 7, look_alikes: "Calcite" }), cand("Quartz", 30), { ...cand("", 5), name_en: "Pyrite" }],
     });
-    expect(r.candidates).toHaveLength(1);
+    expect(r.candidates.map((c) => c.name)).toEqual(["Quartz", "Pyrite"]);
     expect(r.candidates[0]!.mohs).toBe("7");
-    expect(r.candidates[0]!.confirm_tests).toEqual(["유리 긁기"]);
-    expect(r.summary).toContain("석영");
+    expect(r.candidates[0]!.look_alikes).toEqual(["Calcite"]);
+    expect(r.candidates[0]).not.toHaveProperty("name_ko");
+    expect(r.summary).toContain("Quartz");
   });
 
   it("fills defaults for garbage input", () => {
-    const r = normalizeResponse("garbage");
+    const r = normalizeResponse("garbage", { imageCount: 2 });
     expect(r.is_mineral).toBe(false);
     expect(r.candidates).toEqual([]);
-    expect(r.retake_tips.length).toBeGreaterThan(0);
+    expect(r.retake_tips.length).toBe(3);
     expect(r.summary).toBeTruthy();
     expect(r.safety).toBe("");
+    expect(r.confidence).toBe("low");
+    expect(r.photo_agreement).toBe("consistent");
+    expect(r.next_test).toBeNull();
   });
 
-  it("is_mineral=false with no tips gets default retake tips", () => {
-    const r = normalizeResponse({ is_mineral: false, summary: "흐림", candidates: [], retake_tips: [] });
-    expect(r.retake_tips.length).toBe(3);
-  });
-
-  it("maps ids against the mineral index and adds safety from flags", () => {
+  it("maps ids against the index by id / name / alias and adds safety notes", () => {
     const lookup = buildLookup([
-      { id: "quartz", ko: "석영", en: "Quartz", aka: ["수정"] },
-      { id: "cinnabar", ko: "진사", en: "Cinnabar", toxic: true },
-      { id: "uraninite", ko: "우라니나이트", en: "Uraninite", radioactive: true, safety: "방사성: 밀폐 보관" },
+      { id: "quartz", name: "Quartz", aliases: ["rock crystal", "amethyst"] },
+      { id: "cinnabar", name: "Cinnabar", toxic: true },
+      { id: "uraninite", name: "Uraninite", radioactive: true, safety: "Store sealed, away from living spaces." },
     ]);
     const r = normalizeResponse(
-      {
-        is_mineral: true, summary: "s", observed: [], safety: "", retake_tips: [],
-        candidates: [
-          cand("진사", 50, { id: "Cinnabar-xx", name_en: "Cinnabar" }),
-          cand("수정", 30, { id: "rock-crystal" }),
-          cand("우라니나이트", 5, { id: "uraninite" }),
-        ],
-      },
-      lookup,
+      { ...base, candidates: [cand("Cinnabar", 50, { id: "Cinnabar-xx" }), cand("Amethyst", 30, { id: "rock-crystal" }), cand("Uraninite", 5, { id: "uraninite" })] },
+      { lookup },
     );
     expect(r.candidates.map((c) => c.id)).toEqual(["cinnabar", "quartz", "uraninite"]);
-    expect(r.safety).toContain("진사");
-    expect(r.safety).toContain("밀폐 보관");
+    expect(r.safety).toContain("Cinnabar:");
+    expect(r.safety).toContain("Store sealed");
   });
 
-  it("unknown ids become null when an index exists; model safety text is kept", () => {
-    const lookup = buildLookup([{ id: "quartz", ko: "석영", en: "Quartz" }]);
-    const r = normalizeResponse({ is_mineral: false, safety: "주의", candidates: [cand("슬래그", 60, { id: "slag" })] }, lookup);
+  it("keeps model safety text, appends index notes for minerals it does not mention", () => {
+    const lookup = buildLookup([{ id: "quartz", name: "Quartz" }, { id: "galena", name: "Galena", toxic: true }]);
+    const r = normalizeResponse({ ...base, safety: "Careful", candidates: [cand("Slag", 60, { id: "slag" })] }, { lookup });
     expect(r.candidates[0]!.id).toBeNull();
-    expect(r.safety).toBe("주의");
+    expect(r.safety).toBe("Careful");
+    const g = normalizeResponse({ ...base, safety: "Galena contains lead; wash hands.", candidates: [cand("Galena", 60)] }, { lookup });
+    expect(g.safety).toBe("Galena contains lead; wash hands.");
+    const g2 = normalizeResponse({ ...base, safety: "Careful.", candidates: [cand("Galena", 60)] }, { lookup });
+    expect(g2.safety).toMatch(/^Careful\. Galena: /);
+  });
+
+  it("surfaces an index safety note even without toxic/radioactive flags (e.g. asbestos)", () => {
+    const lookup = buildLookup([{ id: "serpentine", name: "Serpentine", safety: "Fibrous varieties are asbestos." }]);
+    const r = normalizeResponse({ ...base, candidates: [cand("Serpentine", 60)] }, { lookup });
+    expect(r.safety).toBe("Serpentine: Fibrous varieties are asbestos.");
+  });
+
+  it("dedupes candidates that resolve to the same index id", () => {
+    const lookup = buildLookup([{ id: "quartz", name: "Quartz", aliases: ["amethyst"] }]);
+    const r = normalizeResponse({ ...base, candidates: [cand("Amethyst", 40), cand("Quartz", 30)] }, { lookup });
+    expect(r.candidates).toHaveLength(1);
+    expect(r.candidates[0]!.probability).toBe(40);
+  });
+
+  it("strips healing / metaphysical sentences", () => {
+    const r = normalizeResponse({
+      ...base,
+      summary: "Likely amethyst quartz. It is known for its healing properties and calms the crown chakra.",
+      candidates: [cand("Quartz", 60, { why: "Purple hexagonal crystals. Metaphysical lore links it to sobriety." })],
+    });
+    expect(r.summary).toBe("Likely amethyst quartz.");
+    expect(r.candidates[0]!.why).toBe("Purple hexagonal crystals.");
+  });
+});
+
+describe("confidence", () => {
+  it("enforces the enum and derives from top probability when missing", () => {
+    expect(normalizeResponse({ ...base, confidence: "very", candidates: [cand("A", 85)] }).confidence).toBe("high");
+    expect(normalizeResponse({ ...base, candidates: [cand("A", 55)] }).confidence).toBe("medium");
+    expect(normalizeResponse({ ...base, candidates: [cand("A", 20)] }).confidence).toBe("low");
+  });
+  it("downgrades unjustified high confidence and is low with no candidates", () => {
+    expect(normalizeResponse({ ...base, confidence: "high", candidates: [cand("A", 50)] }).confidence).toBe("medium");
+    expect(normalizeResponse({ ...base, confidence: "high", candidates: [] }).confidence).toBe("low");
+    expect(normalizeResponse({ ...base, confidence: "low", candidates: [cand("A", 90)] }).confidence).toBe("low");
+  });
+});
+
+describe("photo_agreement", () => {
+  it("is always single (with empty note) for one photo", () => {
+    const r = normalizeResponse({ ...base, photo_agreement: "mixed", agreement_note: "x", candidates: [cand("A", 50)] }, { imageCount: 1 });
+    expect(r.photo_agreement).toBe("single");
+    expect(r.agreement_note).toBe("");
+  });
+  it("never single for several photos; note kept only when mixed", () => {
+    const mk = (pa: unknown, note: string) =>
+      normalizeResponse({ ...base, photo_agreement: pa, agreement_note: note, candidates: [cand("A", 50)] }, { imageCount: 3 });
+    expect(mk("single", "")).toMatchObject({ photo_agreement: "consistent", agreement_note: "" });
+    expect(mk("bogus", "Photo 2 looks like a different rock")).toMatchObject({ photo_agreement: "mixed", agreement_note: "Photo 2 looks like a different rock" });
+    expect(mk("consistent", "leftover")).toMatchObject({ photo_agreement: "consistent", agreement_note: "" });
+    expect(mk("mixed", "differs")).toMatchObject({ photo_agreement: "mixed", agreement_note: "differs" });
+  });
+});
+
+describe("next_test", () => {
+  const withNext = (next: unknown, extra: Record<string, unknown> = {}, used = new Set<string>()) =>
+    normalizeResponse({ ...base, confidence: "medium", candidates: [cand("A", 50), cand("B", 30)], next_test: next, ...extra }, { usedTests: used }).next_test;
+
+  it("keeps a valid next test, canonicalises aliases, dedupes and caps options", () => {
+    expect(withNext(nt("Magnet", ["Strongly attracted", "strongly attracted", "Weakly attracted", "No reaction", "x", "y", "z"]))).toEqual({
+      test: "magnetic", question: "Q?", how: "How.", options: ["Strongly attracted", "Weakly attracted", "No reaction", "x", "y"],
+    });
+  });
+  it("is null when confidence is high, there are no candidates, or the test is unknown", () => {
+    expect(normalizeResponse({ ...base, confidence: "high", candidates: [cand("A", 90)], next_test: nt("streak") }).next_test).toBeNull();
+    expect(normalizeResponse({ ...base, confidence: "low", candidates: [], next_test: nt("streak") }).next_test).toBeNull();
+    expect(withNext(nt("taste"))).toBeNull();
+    expect(withNext(null)).toBeNull();
+    expect(withNext("streak")).toBeNull();
+  });
+  it("is null with fewer than 2 usable options or no question", () => {
+    expect(withNext(nt("streak", ["white"]))).toBeNull();
+    expect(withNext(nt("streak", ["white", " WHITE ", ""]))).toBeNull();
+    expect(withNext({ ...nt("streak"), question: "" })).toBeNull();
+  });
+  it("is null when it repeats a test already done (observation or loop answer)", () => {
+    const used = usedTests(
+      { streak: null, hardness: null, magnetic: "No reaction", weight: null, acid: null, memo: null },
+      [{ test: "vinegar", question: "", answer: "No reaction" }],
+    );
+    expect([...used].sort()).toEqual(["acid", "magnetic"]);
+    expect(withNext(nt("magnetic"), {}, used)).toBeNull();
+    expect(withNext(nt("acid"), {}, used)).toBeNull();
+    expect(withNext(nt("streak"), {}, used)).not.toBeNull();
+  });
+  it("normNextTest + canonicalTest helpers", () => {
+    expect(canonicalTest("UV light")).toBe("uv");
+    expect(canonicalTest("heft")).toBe("weight");
+    expect(canonicalTest("scratch-test")).toBe("hardness");
+    expect(canonicalTest("lick")).toBeNull();
+    expect(normNextTest(nt("cleavage"), new Set())?.test).toBe("cleavage");
   });
 });

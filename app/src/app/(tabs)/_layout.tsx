@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router/js-tabs';
 
+import { APP_NAME } from '@/constants/app-info';
 import { useTheme } from '@/lib/use-theme';
 
 export default function TabsLayout() {
@@ -20,8 +21,8 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: '촬영',
-          headerTitle: '광물 감별기',
+          title: 'Identify',
+          headerTitle: APP_NAME,
           tabBarIcon: ({ focused, size }) => (
             <Ionicons name="camera-outline" color={focused ? colors.accent : colors.textMuted} size={size} />
           ),
@@ -30,7 +31,8 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="history"
         options={{
-          title: '기록',
+          title: 'Notebook',
+          headerTitle: 'Field notebook',
           tabBarIcon: ({ focused, size }) => (
             <Ionicons name="time-outline" color={focused ? colors.accent : colors.textMuted} size={size} />
           ),
@@ -39,9 +41,19 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="encyclopedia"
         options={{
-          title: '도감',
+          title: 'Encyclopedia',
           tabBarIcon: ({ focused, size }) => (
             <Ionicons name="book-outline" color={focused ? colors.accent : colors.textMuted} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: 'About',
+          headerTitle: 'Settings & About',
+          tabBarIcon: ({ focused, size }) => (
+            <Ionicons name="settings-outline" color={focused ? colors.accent : colors.textMuted} size={size} />
           ),
         }}
       />

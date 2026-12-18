@@ -4,10 +4,12 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
+import { ConfidenceTag } from '@/components/result-view';
 import { T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
-import { formatDate } from '@/lib/format';
+import { formatDate, plural } from '@/lib/format';
 import { history, type HistorySummary } from '@/lib/history';
+import { VERDICT_LABEL } from '@/lib/labels';
 import { useTheme } from '@/lib/use-theme';
 
 export default function HistoryScreen() {
@@ -31,9 +33,10 @@ export default function HistoryScreen() {
     return (
       <View style={[styles.empty, { backgroundColor: colors.background }]}>
         <Ionicons name="journal-outline" size={48} color={colors.textMuted} />
-        <T variant="h2">아직 기록이 없어요</T>
+        <T variant="h2">Your field notebook is empty</T>
         <T muted style={{ textAlign: 'center' }}>
-          감별 결과는 이 기기에 자동으로 저장돼요.
+          Every specimen you identify is saved here — on this device only — with the tests you did and
+          your final answer.
         </T>
       </View>
     );
@@ -45,33 +48,59 @@ export default function HistoryScreen() {
       contentContainerStyle={{ padding: Spacing.lg, gap: Spacing.md }}
       data={items ?? []}
       keyExtractor={(i) => i.id}
-      renderItem={({ item }) => (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`${item.title}, ${formatDate(item.createdAt)}`}
-          onPress={() => router.push({ pathname: '/record/[id]', params: { id: item.id } })}
-          style={({ pressed }) => [
-            styles.row,
-            { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.8 : 1 },
-          ]}>
-          {item.thumbnail ? (
-            <Image source={{ uri: item.thumbnail }} style={styles.thumb} contentFit="cover" />
-          ) : (
-            <View style={[styles.thumb, { backgroundColor: colors.surfaceAlt }]} />
-          )}
-          <View style={{ flex: 1, gap: 2 }}>
-            <T variant="h2" numberOfLines={1}>
-              {item.title}
-            </T>
-            <T variant="small" muted>
-              {formatDate(item.createdAt)}
-              {item.probability != null ? ` · 가능성 ${item.probability}%` : ''}
-            </T>
-          </View>
-          <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
-        </Pressable>
-      )}
+      renderItem={({ item }) => <Row item={item} />}
     />
+  );
+}
+
+function Row({ item }: { item: HistorySummary }) {
+  const { colors } = useTheme();
+  const changed =
+    item.testsUsed > 0 && item.photosOnlyTop && item.finalTop && item.photosOnlyTop !== item.finalTop;
+  const meta = [
+    formatDate(item.createdAt),
+    item.testsUsed > 0 ? plural(item.testsUsed, 'test') : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${item.title}, ${meta}${item.verdict ? `, ${VERDICT_LABEL[item.verdict]}` : ''}`}
+      onPress={() => router.push({ pathname: '/record/[id]', params: { id: item.id } })}
+      style={({ pressed }) => [
+        styles.row,
+        { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.8 : 1 },
+      ]}>
+      {item.thumbnail ? (
+        <Image source={{ uri: item.thumbnail }} style={styles.thumb} contentFit="cover" />
+      ) : (
+        <View style={[styles.thumb, { backgroundColor: colors.surfaceAlt }]} />
+      )}
+      <View style={{ flex: 1, gap: 4 }}>
+        <T variant="h2" numberOfLines={1}>
+          {item.title}
+        </T>
+        <T variant="small" muted numberOfLines={1}>
+          {meta}
+        </T>
+        {changed && (
+          <T variant="small" muted numberOfLines={1}>
+            Photos only: {item.photosOnlyTop}
+          </T>
+        )}
+        <View style={styles.tags}>
+          {item.isMineral && item.finalTop && <ConfidenceTag confidence={item.confidence} />}
+          {item.verdict && (
+            <T variant="small" style={{ color: colors.accent, fontWeight: '700' }} numberOfLines={1}>
+              {VERDICT_LABEL[item.verdict]}
+              {item.verdict === 'corrected' && item.verdictLabel ? `: ${item.verdictLabel}` : ''}
+            </T>
+          )}
+        </View>
+      </View>
+      <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+    </Pressable>
   );
 }
 
@@ -84,7 +113,8 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
     borderRadius: Radius.lg,
     borderWidth: 1,
-    minHeight: 84,
+    minHeight: 96,
   },
-  thumb: { width: 60, height: 60, borderRadius: Radius.sm },
+  thumb: { width: 72, height: 72, borderRadius: Radius.sm },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.sm },
 });

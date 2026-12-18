@@ -17,27 +17,28 @@ function expectBad(fn: () => unknown, re?: RegExp) {
 }
 
 describe("validateBody", () => {
-  it("accepts 1-3 jpeg images and fills observations with null", () => {
+  it("accepts 1-3 jpeg images and fills observations with null, tests with []", () => {
     const r = validateBody({ images: [fakeJpegB64(), fakeJpegB64()] });
     expect(r.images).toHaveLength(2);
     expect(r.images[0]!.mediaType).toBe("image/jpeg");
     expect(r.observations).toEqual({ streak: null, hardness: null, magnetic: null, weight: null, acid: null, memo: null });
+    expect(r.tests).toEqual([]);
   });
   it("rejects 0 or 4 images, and missing images", () => {
-    expectBad(() => validateBody({ images: [] }), /1~3장/);
-    expectBad(() => validateBody({ images: [1, 2, 3, 4].map(() => fakeJpegB64()) }), /1~3장/);
-    expectBad(() => validateBody({}), /사진/);
+    expectBad(() => validateBody({ images: [] }), /1-3 photos/);
+    expectBad(() => validateBody({ images: [1, 2, 3, 4].map(() => fakeJpegB64()) }), /1-3 photos/);
+    expectBad(() => validateBody({}), /photos/);
     expectBad(() => validateBody(null));
     expectBad(() => validateBody([fakeJpegB64()]));
   });
   it("rejects invalid base64 and unknown formats", () => {
     expectBad(() => validateBody({ images: ["not base64!!"] }), /base64/);
-    expectBad(() => validateBody({ images: [Buffer.alloc(500, 65).toString("base64")] }), /형식/);
+    expectBad(() => validateBody({ images: [Buffer.alloc(500, 65).toString("base64")] }), /format/);
     expectBad(() => validateBody({ images: [""] }));
     expectBad(() => validateBody({ images: [123] }));
   });
   it("rejects oversize images", () => {
-    expectBad(() => validateBody({ images: [fakeJpegB64(MAX_IMAGE_BYTES + 10)] }), /너무 큽니다/);
+    expectBad(() => validateBody({ images: [fakeJpegB64(MAX_IMAGE_BYTES + 10)] }), /too large/);
   });
   it("strips data: prefix and whitespace, detects png", () => {
     const b64 = fakePngB64();
@@ -46,13 +47,37 @@ describe("validateBody", () => {
     expect(r.images[0]!.data).toBe(b64);
   });
   it("cleans observations and rejects bad types / too long", () => {
-    const r = validateBody({ images: [fakeJpegB64()], observations: { streak: " 적갈색 ", magnetic: "", memo: null, extra: "x" } });
-    expect(r.observations.streak).toBe("적갈색");
+    const r = validateBody({ images: [fakeJpegB64()], observations: { streak: " reddish-brown ", magnetic: "", memo: null, extra: "x" } });
+    expect(r.observations.streak).toBe("reddish-brown");
     expect(r.observations.magnetic).toBeNull();
     expect(r.observations).not.toHaveProperty("extra");
     expectBad(() => validateBody({ images: [fakeJpegB64()], observations: { streak: 5 } }), /streak/);
-    expectBad(() => validateBody({ images: [fakeJpegB64()], observations: { memo: "가".repeat(501) } }), /memo/);
+    expectBad(() => validateBody({ images: [fakeJpegB64()], observations: { memo: "a".repeat(501) } }), /memo/);
     expectBad(() => validateBody({ images: [fakeJpegB64()], observations: "x" }));
+  });
+});
+
+describe("tests (next-test answers)", () => {
+  const img = [fakeJpegB64()];
+  it("accepts and cleans up to 10 tests", () => {
+    const r = validateBody({
+      images: img,
+      tests: [{ test: " Streak ", question: "What color is the powder?\n", answer: " reddish-brown ", extra: 1 }, { test: "uv", answer: "Glows blue" }],
+    });
+    expect(r.tests).toEqual([
+      { test: "streak", question: "What color is the powder?", answer: "reddish-brown" },
+      { test: "uv", question: "", answer: "Glows blue" },
+    ]);
+  });
+  it("rejects bad shapes, too many, too long, missing answers", () => {
+    expectBad(() => validateBody({ images: img, tests: "streak" }), /array/);
+    expectBad(() => validateBody({ images: img, tests: Array.from({ length: 11 }, () => ({ test: "streak", answer: "x" })) }), /max 10/);
+    expectBad(() => validateBody({ images: img, tests: [null] }), /object/);
+    expectBad(() => validateBody({ images: img, tests: [{ test: "streak" }] }), /no answer/);
+    expectBad(() => validateBody({ images: img, tests: [{ test: "<script>", answer: "x" }] }), /test name/);
+    expectBad(() => validateBody({ images: img, tests: [{ test: "x".repeat(33), answer: "x" }] }), /too long/);
+    expectBad(() => validateBody({ images: img, tests: [{ test: "streak", question: "q".repeat(201), answer: "x" }] }), /too long/);
+    expectBad(() => validateBody({ images: img, tests: [{ test: "streak", answer: "a".repeat(101) }] }), /too long/);
   });
 });
 
@@ -76,7 +101,7 @@ describe("parseRequest", () => {
     await expect(parseRequest(mk("{oops"))).rejects.toMatchObject({ code: "bad_request" });
   });
   it("parses a valid request", async () => {
-    const r = await parseRequest(mk(JSON.stringify({ images: [fakeJpegB64()], observations: { acid: "반응 없음" } })));
-    expect(r.observations.acid).toBe("반응 없음");
+    const r = await parseRequest(mk(JSON.stringify({ images: [fakeJpegB64()], observations: { acid: "No reaction" }, tests: [] })));
+    expect(r.observations.acid).toBe("No reaction");
   });
 });

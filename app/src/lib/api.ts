@@ -1,5 +1,6 @@
 import { errorCodeFrom, errorMessageFrom, normalizeIdentifyResult, ERROR_MESSAGES } from './normalize';
-import type { ApiErrorCode, IdentifyResult, Observations } from './types';
+import { buildIdentifyBody } from './specimen';
+import type { ApiErrorCode, FeedbackPayload, IdentifyResult, Observations, TestAnswer } from './types';
 
 export class ApiError extends Error {
   code: ApiErrorCode;
@@ -12,10 +13,18 @@ export class ApiError extends Error {
 const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
 const APP_KEY = process.env.EXPO_PUBLIC_APP_KEY ?? '';
 const TIMEOUT_MS = 90_000;
+const FEEDBACK_TIMEOUT_MS = 10_000;
+
+const headers = () => ({
+  'content-type': 'application/json',
+  accept: 'application/json',
+  'x-app-key': APP_KEY,
+});
 
 export async function identify(
   imagesBase64: string[],
   observations: Observations,
+  tests: TestAnswer[],
   signal?: AbortSignal
 ): Promise<IdentifyResult> {
   if (!API_URL) throw new ApiError('config');
@@ -29,16 +38,12 @@ export async function identify(
   try {
     res = await fetch(`${API_URL}/identify`, {
       method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        accept: 'application/json',
-        'x-app-key': APP_KEY,
-      },
-      body: JSON.stringify({ images: imagesBase64, observations }),
+      headers: headers(),
+      body: JSON.stringify(buildIdentifyBody(imagesBase64, observations, tests)),
       signal: controller.signal,
     });
   } catch {
-    if (signal?.aborted) throw new ApiError('unknown', '요청을 취소했어요.');
+    if (signal?.aborted) throw new ApiError('unknown', 'Request cancelled.');
     throw new ApiError(controller.signal.aborted ? 'timeout' : 'network');
   } finally {
     clearTimeout(timer);
@@ -57,8 +62,23 @@ export async function identify(
     throw new ApiError(code, errorMessageFrom(code, body));
   }
   try {
-    return normalizeIdentifyResult(body);
+    return normalizeIdentifyResult(body, { usedTests: tests.map((t) => t.test) });
   } catch {
     throw new ApiError('invalid_response');
   }
+}
+
+/** Opt-in accuracy feedback. Fire-and-forget: never throws, never retries. */
+export function sendFeedback(payload: FeedbackPayload): void {
+  if (!API_URL) return;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FEEDBACK_TIMEOUT_MS);
+  fetch(`${API_URL}/feedback`, {
+    method: 'POST',
+    headers: headers(),
+    body: JSON.stringify(payload),
+    signal: controller.signal,
+  })
+    .catch(() => undefined)
+    .finally(() => clearTimeout(timer));
 }

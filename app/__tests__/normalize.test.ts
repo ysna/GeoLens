@@ -1,116 +1,158 @@
 import { describe, expect, it } from '@jest/globals';
 import {
+  cleanId,
+  deriveConfidence,
   errorCodeFrom,
   errorMessageFrom,
   fitLongEdge,
   normalizeIdentifyResult,
+  normalizeNextTest,
   ERROR_MESSAGES,
 } from '../src/lib/normalize';
 
-describe('normalizeIdentifyResult', () => {
-  it('정상 응답을 그대로 통과시킨다', () => {
-    const r = normalizeIdentifyResult({
-      is_mineral: true,
-      summary: '석영으로 보여요',
-      observed: ['유리광택'],
-      candidates: [
-        {
-          id: 'quartz',
-          name_ko: '석영',
-          name_en: 'Quartz',
-          formula: 'SiO2',
-          probability: 72,
-          mohs: '7',
-          streak: '흰색',
-          luster: '유리광택',
-          crystal_system: '삼방정계',
-          density: '2.65',
-          why: '육각 기둥',
-          confirm_tests: ['유리 긁기'],
-          look_alikes: ['방해석'],
-        },
-      ],
-      safety: '',
-      retake_tips: [],
+const V2 = {
+  is_mineral: true,
+  summary: 'Looks like quartz.',
+  confidence: 'medium',
+  photo_agreement: 'mixed',
+  agreement_note: 'Photo 3 looks glassier than photos 1–2.',
+  observed: ['glassy luster'],
+  candidates: [
+    {
+      id: 'quartz', name: 'Quartz', formula: 'SiO2', probability: 72, mohs: '7', streak: 'white',
+      luster: 'vitreous', crystal_system: 'trigonal', density: '2.65', why: 'hexagonal prism',
+      look_alikes: ['calcite — softer, fizzes in acid'],
+    },
+    { id: 'calcite', name: 'Calcite', probability: 20 },
+  ],
+  next_test: {
+    test: 'hardness', question: 'Does it scratch glass?', how: 'Press a corner firmly against a glass bottle.',
+    options: ['Yes, it scratches glass', 'No scratch'],
+  },
+  safety: '',
+  retake_tips: [],
+};
+
+describe('normalizeIdentifyResult (v2)', () => {
+  it('passes a valid v2 response through', () => {
+    const r = normalizeIdentifyResult(V2);
+    expect(r.confidence).toBe('medium');
+    expect(r.photo_agreement).toBe('mixed');
+    expect(r.agreement_note).toMatch(/Photo 3/);
+    expect(r.candidates.map((c) => c.name)).toEqual(['Quartz', 'Calcite']);
+    expect(r.candidates[0].look_alikes).toHaveLength(1);
+    expect(r.next_test).toEqual({
+      test: 'hardness',
+      question: 'Does it scratch glass?',
+      how: 'Press a corner firmly against a glass bottle.',
+      options: ['Yes, it scratches glass', 'No scratch'],
     });
-    expect(r.candidates).toHaveLength(1);
-    expect(r.candidates[0].id).toBe('quartz');
-    expect(r.candidates[0].probability).toBe(72);
-    expect(r.safety).toBe('');
   });
 
-  it('후보를 확률순 정렬, 최대 3개, 합이 100 초과면 축소', () => {
+  it('sorts candidates, keeps max 3, scales sums over 100', () => {
     const r = normalizeIdentifyResult({
-      is_mineral: true,
       candidates: [
-        { name_ko: 'A', probability: 10 },
-        { name_ko: 'B', probability: 80 },
-        { name_ko: 'C', probability: 50 },
-        { name_ko: 'D', probability: 5 },
+        { name: 'A', probability: 10 },
+        { name: 'B', probability: 80 },
+        { name: 'C', probability: 50 },
+        { name: 'D', probability: 5 },
       ],
     });
-    expect(r.candidates.map((c) => c.name_ko)).toEqual(['B', 'C', 'A']);
-    const sum = r.candidates.reduce((s, c) => s + c.probability, 0);
-    expect(sum).toBeLessThanOrEqual(100);
+    expect(r.candidates.map((c) => c.name)).toEqual(['B', 'C', 'A']);
+    expect(r.candidates.reduce((s, c) => s + c.probability, 0)).toBeLessThanOrEqual(100);
   });
 
-  it('누락/이상한 필드를 안전하게 처리', () => {
+  it('handles missing / odd fields and v1 candidate names', () => {
     const r = normalizeIdentifyResult({
       candidates: [
-        { name_en: 'Pyrite', probability: '0.6', id: 'Pyrite', confirm_tests: 'x', mohs: 6 },
-        { probability: 30 }, // 이름 없음 → 제거
+        { name_en: 'Pyrite', name_ko: '황철석', probability: '0.6', id: 'Pyrite', mohs: 6 },
+        { probability: 30 }, // no name → dropped
         null,
       ],
       observed: ['', 3, 'ok'],
     });
     expect(r.is_mineral).toBe(true);
     expect(r.candidates).toHaveLength(1);
-    expect(r.candidates[0]).toMatchObject({
-      id: 'pyrite',
-      name_ko: 'Pyrite',
-      probability: 60,
-      mohs: '6',
-      confirm_tests: [],
-    });
+    expect(r.candidates[0]).toMatchObject({ id: 'pyrite', name: 'Pyrite', probability: 60, mohs: '6' });
     expect(r.observed).toEqual(['3', 'ok']);
     expect(r.summary).toBe('');
+    // confidence derived from the top probability; unknown agreement hidden; no next test
+    expect(r.confidence).toBe('medium');
+    expect(r.photo_agreement).toBeNull();
+    expect(r.next_test).toBeNull();
   });
 
-  it('is_mineral=false 면 후보를 비운다', () => {
-    const r = normalizeIdentifyResult({
-      is_mineral: false,
-      candidates: [{ name_ko: '석영', probability: 10 }],
-      retake_tips: ['밝은 곳에서'],
-    });
+  it('rejects invalid enum values', () => {
+    const r = normalizeIdentifyResult({ ...V2, confidence: 'very', photo_agreement: 'yes' });
+    expect(r.confidence).toBe(deriveConfidence(72));
+    expect(r.photo_agreement).toBeNull();
+  });
+
+  it('non-minerals have no candidates, no next test and low confidence', () => {
+    const r = normalizeIdentifyResult({ ...V2, is_mineral: false, retake_tips: ['Use daylight'] });
     expect(r.candidates).toEqual([]);
-    expect(r.retake_tips).toEqual(['밝은 곳에서']);
+    expect(r.next_test).toBeNull();
+    expect(r.confidence).toBe('low');
+    expect(r.retake_tips).toEqual(['Use daylight']);
   });
 
-  it('객체가 아니면 예외', () => {
+  it('candidate ids that are not slugs become null', () => {
+    const r = normalizeIdentifyResult({ candidates: [{ id: 'not an id!', name: 'Slag', probability: 40 }] });
+    expect(r.candidates[0].id).toBeNull();
+  });
+
+  it('throws on non-objects', () => {
     expect(() => normalizeIdentifyResult(null)).toThrow();
     expect(() => normalizeIdentifyResult('x')).toThrow();
   });
 });
 
+describe('normalizeNextTest', () => {
+  it('needs a question and 2–5 distinct options', () => {
+    expect(normalizeNextTest({ test: 'streak', question: 'Q?', options: ['a'] })).toBeNull();
+    expect(normalizeNextTest({ test: 'streak', options: ['a', 'b'] })).toBeNull();
+    expect(normalizeNextTest({ test: 'streak', question: 'Q?', options: ['a', 'a', 'b'] })?.options).toEqual(['a', 'b']);
+    expect(
+      normalizeNextTest({ test: 'x', question: 'Q?', options: ['1', '2', '3', '4', '5', '6'] })?.options
+    ).toHaveLength(5);
+    expect(normalizeNextTest(null)).toBeNull();
+  });
+  it('drops a test that was already done', () => {
+    expect(normalizeNextTest({ test: 'Streak', question: 'Q?', options: ['a', 'b'] }, ['streak'])).toBeNull();
+    const r = normalizeIdentifyResult(V2, { usedTests: ['hardness'] });
+    expect(r.next_test).toBeNull();
+  });
+});
+
+describe('cleanId', () => {
+  it('accepts slugs only', () => {
+    expect(cleanId('Quartz')).toBe('quartz');
+    expect(cleanId('native_copper')).toBe('native_copper');
+    expect(cleanId('my rock from grandma')).toBeNull();
+    expect(cleanId('a'.repeat(80))).toBeNull();
+    expect(cleanId(null)).toBeNull();
+  });
+});
+
 describe('error mapping', () => {
-  it('본문의 코드를 우선', () => {
+  it('prefers the body code', () => {
     expect(errorCodeFrom(400, { error: { code: 'rate_limited', message: 'x' } })).toBe('rate_limited');
   });
-  it('상태 코드로 추정', () => {
+  it('falls back to the status', () => {
     expect(errorCodeFrom(401, null)).toBe('unauthorized');
     expect(errorCodeFrom(429, {})).toBe('rate_limited');
     expect(errorCodeFrom(502, 'oops')).toBe('upstream');
     expect(errorCodeFrom(413, null)).toBe('bad_request');
     expect(errorCodeFrom(418, null)).toBe('unknown');
   });
-  it('서버 메시지 우선, 없으면 기본 문구', () => {
-    expect(errorMessageFrom('upstream', { error: { code: 'upstream', message: '잠시 후' } })).toBe('잠시 후');
+  it('prefers the server message, else the default', () => {
+    expect(errorMessageFrom('upstream', { error: { code: 'upstream', message: 'Later' } })).toBe('Later');
     expect(errorMessageFrom('network')).toBe(ERROR_MESSAGES.network);
   });
 });
 
 describe('fitLongEdge', () => {
-  it('작으면 null', () => expect(fitLongEdge(1000, 800, 1568)).toBeNull());
-  it('가로 사진', () => expect(fitLongEdge(4032, 3024, 1568)).toEqual({ width: 1568, height: 1176 }));
-  it('세로 사진', () => expect(fitLongEdge(3024, 4032, 1568)).toEqual({ width: 1176, height: 1568 }));
+  it('null when small', () => expect(fitLongEdge(1000, 800, 1568)).toBeNull());
+  it('landscape', () => expect(fitLongEdge(4032, 3024, 1568)).toEqual({ width: 1568, height: 1176 }));
+  it('portrait', () => expect(fitLongEdge(3024, 4032, 1568)).toEqual({ width: 1176, height: 1568 }));
 });

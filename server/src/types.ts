@@ -9,6 +9,8 @@ export interface Env {
   FALLBACKS?: string;
   /** Cloudflare Rate Limiting binding (wrangler.toml [[ratelimits]]). Optional. */
   RATE_LIMITER?: { limit(opts: { key: string }): Promise<{ success: boolean }> };
+  /** Cloudflare D1 database for opt-in accuracy feedback (wrangler.toml [[d1_databases]]). Optional. */
+  DB?: D1Database;
 }
 
 export interface Observations {
@@ -18,6 +20,13 @@ export interface Observations {
   weight: string | null;
   acid: string | null;
   memo: string | null;
+}
+
+/** One answered step of the guided "next best test" loop. */
+export interface TestAnswer {
+  test: string;
+  question: string;
+  answer: string;
 }
 
 export type MediaType = "image/jpeg" | "image/png" | "image/webp" | "image/gif";
@@ -31,12 +40,15 @@ export interface ValidImage {
 export interface IdentifyRequest {
   images: ValidImage[];
   observations: Observations;
+  tests: TestAnswer[];
 }
+
+export type Confidence = "high" | "medium" | "low";
+export type PhotoAgreement = "consistent" | "mixed" | "single";
 
 export interface Candidate {
   id: string | null;
-  name_ko: string;
-  name_en: string;
+  name: string;
   formula: string;
   probability: number;
   mohs: string;
@@ -45,24 +57,34 @@ export interface Candidate {
   crystal_system: string;
   density: string;
   why: string;
-  confirm_tests: string[];
   look_alikes: string[];
+}
+
+export interface NextTest {
+  test: string;
+  question: string;
+  how: string;
+  options: string[];
 }
 
 export interface IdentifyResponse {
   is_mineral: boolean;
   summary: string;
+  confidence: Confidence;
+  photo_agreement: PhotoAgreement;
+  agreement_note: string;
   observed: string[];
   candidates: Candidate[];
+  next_test: NextTest | null;
   safety: string;
   retake_tips: string[];
 }
 
+/** Compact entry generated from data/minerals.json by scripts/build-mineral-index.mjs */
 export interface MineralIndexEntry {
   id: string;
-  ko: string;
-  en: string;
-  aka?: string[];
+  name: string;
+  aliases?: string[];
   toxic?: boolean;
   radioactive?: boolean;
   safety?: string;

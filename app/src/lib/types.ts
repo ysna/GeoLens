@@ -1,4 +1,4 @@
-/** docs/CONTRACT.md 의 타입 정의 */
+/** Types for docs/CONTRACT.md (v2). */
 
 export type Observations = {
   streak: string | null;
@@ -9,10 +9,15 @@ export type Observations = {
   memo: string | null;
 };
 
+/** One answered step of the guided "next best test" loop. */
+export type TestAnswer = { test: string; question: string; answer: string };
+
+export type Confidence = 'high' | 'medium' | 'low';
+export type PhotoAgreement = 'consistent' | 'mixed' | 'single';
+
 export type Candidate = {
   id: string | null;
-  name_ko: string;
-  name_en: string;
+  name: string;
   formula: string;
   probability: number;
   mohs: string;
@@ -21,15 +26,26 @@ export type Candidate = {
   crystal_system: string;
   density: string;
   why: string;
-  confirm_tests: string[];
   look_alikes: string[];
+};
+
+export type NextTest = {
+  test: string;
+  question: string;
+  how: string;
+  options: string[];
 };
 
 export type IdentifyResult = {
   is_mineral: boolean;
   summary: string;
+  confidence: Confidence;
+  /** null when the server did not say (older server) — the tag is then hidden. */
+  photo_agreement: PhotoAgreement | null;
+  agreement_note: string;
   observed: string[];
   candidates: Candidate[];
+  next_test: NextTest | null;
   safety: string;
   retake_tips: string[];
 };
@@ -45,11 +61,26 @@ export type ApiErrorCode =
   | 'invalid_response'
   | 'unknown';
 
+export type UserVerdict = 'confirmed' | 'corrected' | 'unsure';
+
+/** POST /feedback body. Deliberately has no field that can carry photos, free text or device ids. */
+export type FeedbackPayload = {
+  app_version: string;
+  photos_only_top: string | null;
+  final_top: string | null;
+  final_confidence: Confidence;
+  tests_used: string[];
+  user_label: string | null;
+  user_verdict: UserVerdict;
+};
+
+export type MagneticLevel = 'none' | 'weak' | 'strong';
+
+/** data/minerals.json entry (v2, English). */
 export type Mineral = {
   id: string;
-  name_ko: string;
-  name_en: string;
-  aliases_ko: string[];
+  name: string;
+  aliases: string[];
   formula: string;
   class: string;
   mohs_min: number;
@@ -61,12 +92,13 @@ export type Mineral = {
   density_min: number;
   density_max: number;
   cleavage: string;
-  magnetic: boolean;
+  magnetic: MagneticLevel;
   acid_reaction: string;
+  fluorescence: string;
   toxic: boolean;
   radioactive: boolean;
   safety_note: string;
-  korea_localities: string[];
+  localities: string[];
   description: string;
   tests: string[];
 };

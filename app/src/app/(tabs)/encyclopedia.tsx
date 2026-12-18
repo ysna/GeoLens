@@ -20,17 +20,19 @@ export default function EncyclopediaScreen() {
         <TextInput
           value={q}
           onChangeText={setQ}
-          placeholder="광물 이름 검색 (예: 석영, quartz)"
+          placeholder="Search minerals (e.g. quartz, lodestone)"
           placeholderTextColor={colors.textMuted}
           autoCorrect={false}
           autoCapitalize="none"
           clearButtonMode="while-editing"
-          accessibilityLabel="광물 검색"
+          accessibilityLabel="Search minerals"
           style={[styles.input, { color: colors.text }]}
         />
       </View>
       <T variant="small" muted style={{ paddingHorizontal: Spacing.lg }}>
-        {q ? `${results.length}개 결과` : `광물 ${MINERALS.length}종 · 인터넷 없이 볼 수 있어요`}
+        {q
+          ? `${results.length} ${results.length === 1 ? 'result' : 'results'}`
+          : `${MINERALS.length} minerals · works offline`}
       </T>
       <FlatList
         data={results}
@@ -39,26 +41,29 @@ export default function EncyclopediaScreen() {
         contentContainerStyle={{ padding: Spacing.lg, gap: Spacing.sm }}
         ListEmptyComponent={
           <T muted style={{ textAlign: 'center', marginTop: Spacing.xl }}>
-            찾는 광물이 없어요.
+            No minerals match that search.
           </T>
         }
         renderItem={({ item: m }) => (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`${m.name_ko} ${m.name_en}`}
+            accessibilityLabel={`${m.name}, ${m.formula}`}
             onPress={() => router.push({ pathname: '/mineral/[id]', params: { id: m.id } })}
             style={({ pressed }) => [
               styles.row,
               { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.8 : 1 },
             ]}>
             <View style={{ flex: 1 }}>
-              <T variant="h2">{m.name_ko}</T>
-              <T variant="small" muted>
-                {m.name_en} · <T variant="small" style={{ fontFamily: Fonts.mono }} muted>{m.formula}</T>
+              <T variant="h2">{m.name}</T>
+              <T variant="small" muted numberOfLines={1}>
+                <T variant="small" style={{ fontFamily: Fonts.mono }} muted>
+                  {m.formula}
+                </T>
+                {m.aliases.length ? ` · ${m.aliases.slice(0, 3).join(', ')}` : ''}
               </T>
             </View>
             <T variant="small" muted>
-              경도 {formatRange(m.mohs_min, m.mohs_max)}
+              H {formatRange(m.mohs_min, m.mohs_max)}
             </T>
             <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
           </Pressable>

@@ -1,28 +1,32 @@
 import type { Observations } from './types';
 
-/** CONTRACT.md 와 동일한 선택지 문자열. 서버 프롬프트에 그대로 전달된다. */
+/**
+ * Option strings shared with the server prompt (docs/CONTRACT.md v2). They are sent verbatim,
+ * so keep them byte-identical to the contract — change the server at the same time if you edit them.
+ */
 export const STREAK_OPTIONS = [
-  '흰색',
-  '회색',
-  '검은색',
-  '적갈색',
-  '황갈색',
-  '노란색',
-  '초록색',
-  '파란색',
+  'white/colorless',
+  'gray',
+  'black',
+  'reddish-brown',
+  'yellowish-brown',
+  'yellow',
+  'green',
+  'blue',
+  'other',
 ] as const;
 
 export const HARDNESS_OPTIONS = [
-  '손톱에 긁힘 (≤2.5)',
-  '동전에 긁힘 (2.5~3.5)',
-  '칼·못에 긁힘 (3.5~5.5)',
-  '유리를 긁음 (5.5~6.5)',
-  '줄로도 안 긁힘 (≥6.5)',
+  'Scratched by fingernail (≤2.5)',
+  'Scratched by copper coin (2.5–3.5)',
+  'Scratched by steel knife (3.5–5.5)',
+  'Scratches glass (5.5–6.5)',
+  'Not scratched by steel file (≥6.5)',
 ] as const;
 
-export const MAGNETIC_OPTIONS = ['강하게 붙음', '약하게 반응', '반응 없음'] as const;
-export const WEIGHT_OPTIONS = ['크기에 비해 가벼움', '보통', '크기에 비해 무거움'] as const;
-export const ACID_OPTIONS = ['거품이 활발히 남', '가루로 만들면 약하게 거품', '반응 없음'] as const;
+export const MAGNETIC_OPTIONS = ['Strongly attracted', 'Weakly attracted', 'No reaction'] as const;
+export const WEIGHT_OPTIONS = ['Light for its size', 'Average', 'Heavy for its size'] as const;
+export const ACID_OPTIONS = ['Fizzes strongly', 'Fizzes only when powdered', 'No reaction'] as const;
 
 export const EMPTY_OBSERVATIONS: Observations = {
   streak: null,
@@ -37,7 +41,7 @@ export function hasAnyObservation(o: Observations): boolean {
   return Object.values(o).some((v) => typeof v === 'string' && v.trim().length > 0);
 }
 
-/** 빈 메모는 null 로 정리 */
+/** Empty memo becomes null; memo capped at 500 chars. */
 export function cleanObservations(o: Observations): Observations {
   const memo = o.memo?.trim();
   return { ...o, memo: memo ? memo.slice(0, 500) : null };

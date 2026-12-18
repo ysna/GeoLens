@@ -21,22 +21,22 @@ type Field = Exclude<keyof Observations, 'memo'>;
 const GROUPS: { key: Field; label: string; hint: string; options: readonly string[] }[] = [
   {
     key: 'streak',
-    label: '조흔색',
-    hint: '유약 안 바른 타일(욕실 타일 뒷면)에 긁었을 때 남는 가루 색',
+    label: 'Streak',
+    hint: 'Rub the specimen on the unglazed back of a white tile. What color is the powder?',
     options: STREAK_OPTIONS,
   },
   {
     key: 'hardness',
-    label: '긁기 경도',
-    hint: '무엇으로 긁혔는지, 또는 무엇을 긁는지',
+    label: 'Hardness',
+    hint: 'What scratches it — or what does it scratch?',
     options: HARDNESS_OPTIONS,
   },
-  { key: 'magnetic', label: '자성', hint: '냉장고 자석을 가까이 대 보세요', options: MAGNETIC_OPTIONS },
-  { key: 'weight', label: '무게감', hint: '비슷한 크기의 돌과 비교해서', options: WEIGHT_OPTIONS },
+  { key: 'magnetic', label: 'Magnet', hint: 'Hold a fridge magnet next to it.', options: MAGNETIC_OPTIONS },
+  { key: 'weight', label: 'Weight', hint: 'Compared with an ordinary rock of the same size.', options: WEIGHT_OPTIONS },
   {
     key: 'acid',
-    label: '산 반응',
-    hint: '식초나 묽은 염산 한 방울 (보호안경·장갑 착용)',
+    label: 'Acid',
+    hint: 'A drop of vinegar (wear eye protection and gloves; ask an adult for anything stronger).',
     options: ACID_OPTIONS,
   },
 ];
@@ -58,8 +58,8 @@ export default function ObserveScreen() {
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled">
         <T muted>
-          알고 있는 것만 골라 주세요. 모두 선택 사항이며, 건너뛰어도 사진만으로 감별해요. 다시 누르면 선택이
-          해제돼요.
+          All optional — pick only what you already know. Skip this and the app will suggest the single
+          most useful test after the first result. Tap again to unselect.
         </T>
 
         {GROUPS.map((g) => (
@@ -75,15 +75,15 @@ export default function ObserveScreen() {
           </Section>
         ))}
 
-        <Section label="메모">
+        <Section label="Notes">
           <TextInput
             value={observations.memo ?? ''}
             onChangeText={(t) => set('memo', t)}
-            placeholder="예: 하천 자갈에서 주움, 손에 잘 묻어남"
+            placeholder="e.g. found in a river bed, leaves marks on fingers"
             placeholderTextColor={colors.textMuted}
             multiline
             maxLength={500}
-            accessibilityLabel="메모"
+            accessibilityLabel="Notes"
             style={[
               styles.memo,
               { color: colors.text, backgroundColor: colors.surface, borderColor: colors.border },
@@ -93,13 +93,13 @@ export default function ObserveScreen() {
 
         <View style={{ gap: Spacing.sm }}>
           <Button
-            title={hasAnyObservation(observations) ? '감별하기' : '건너뛰고 감별하기'}
+            title={hasAnyObservation(observations) ? 'Identify' : 'Skip and identify'}
             disabled={photos.length === 0}
             onPress={() => router.push('/result')}
           />
           {hasAnyObservation(observations) && (
             <Button
-              title="입력 초기화"
+              title="Clear all"
               variant="ghost"
               onPress={() => setObservations(EMPTY_OBSERVATIONS)}
             />

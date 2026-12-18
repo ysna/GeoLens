@@ -10,35 +10,38 @@ const isStr = (v) => typeof v === "string";
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 const isBool = (v) => typeof v === "boolean";
 const isStrArr = (v) => Array.isArray(v) && v.every(isStr);
+const MAGNETIC = ["none", "weak", "strong"];
+const HANGUL = /[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]/;
+const nonEmpty = (v) => isStr(v) && v.trim().length > 0;
 const schema = {
   id: (v) => isStr(v) && /^[a-z][a-z0-9_-]*$/.test(v),
-  name_ko: (v) => isStr(v) && v.length > 0,
-  name_en: (v) => isStr(v) && v.length > 0,
-  aliases_ko: isStrArr,
-  formula: (v) => isStr(v) && v.length > 0,
-  class: (v) => isStr(v) && v.length > 0,
+  name: nonEmpty,
+  aliases: isStrArr,
+  formula: nonEmpty,
+  class: (v) => nonEmpty(v) && v === v.toLowerCase(),
   mohs_min: (v) => isNum(v) && v >= 1 && v <= 10,
   mohs_max: (v) => isNum(v) && v >= 1 && v <= 10,
-  streak: (v) => isStr(v) && v.length > 0,
-  luster: (v) => isStr(v) && v.length > 0,
+  streak: nonEmpty,
+  luster: nonEmpty,
   colors: (v) => isStrArr(v) && v.length > 0,
-  crystal_system: (v) => isStr(v) && v.length > 0,
+  crystal_system: nonEmpty,
   density_min: (v) => isNum(v) && v > 0 && v < 25,
   density_max: (v) => isNum(v) && v > 0 && v < 25,
-  cleavage: (v) => isStr(v) && v.length > 0,
-  magnetic: isBool,
-  acid_reaction: (v) => isStr(v) && v.length > 0,
+  cleavage: nonEmpty,
+  magnetic: (v) => MAGNETIC.includes(v),
+  acid_reaction: nonEmpty,
+  fluorescence: isStr,
   toxic: isBool,
   radioactive: isBool,
   safety_note: isStr,
-  korea_localities: isStrArr,
-  description: (v) => isStr(v) && v.length > 0,
+  localities: isStrArr,
+  description: nonEmpty,
   tests: (v) => isStrArr(v) && v.length > 0,
 };
 
 if (!Array.isArray(data)) errors.push("root must be an array");
 const ids = new Set();
-const namesKo = new Set();
+const names = new Set();
 (Array.isArray(data) ? data : []).forEach((m, i) => {
   const tag = `#${i} (${m?.id ?? "?"})`;
   for (const [k, check] of Object.entries(schema)) {
@@ -51,8 +54,10 @@ const namesKo = new Set();
   if ((m.toxic || m.radioactive) && !m.safety_note) errors.push(`${tag}: toxic/radioactive but empty safety_note`);
   if (ids.has(m.id)) errors.push(`${tag}: duplicate id`);
   ids.add(m.id);
-  if (namesKo.has(m.name_ko)) errors.push(`${tag}: duplicate name_ko ${m.name_ko}`);
-  namesKo.add(m.name_ko);
+  const nameKey = isStr(m.name) ? m.name.toLowerCase() : m.name;
+  if (names.has(nameKey)) errors.push(`${tag}: duplicate name ${m.name}`);
+  names.add(nameKey);
+  if (HANGUL.test(JSON.stringify(m))) errors.push(`${tag}: contains Korean (Hangul) text; data must be English-only`);
 });
 
 if (errors.length) {

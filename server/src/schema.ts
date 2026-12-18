@@ -1,6 +1,8 @@
-// Tool input_schema == 응답 스키마 (docs/CONTRACT.md). strict 도구용으로 모든 객체에
-// additionalProperties:false + 전 필드 required. 숫자 범위·개수 제한은 strict 스키마가
-// 지원하지 않을 수 있어 서버의 normalize 단계에서 강제한다.
+// Tool input_schema == response schema (docs/CONTRACT.md v2). For strict tool use every object has
+// additionalProperties:false and every field is required. Numeric ranges and array lengths may not be
+// supported by strict schemas, so normalize.ts enforces them on the server.
+import { TEST_IDS } from "./tests";
+
 const str = { type: "string" } as const;
 const strArr = { type: "array", items: { type: "string" } } as const;
 
@@ -8,37 +10,58 @@ export const CANDIDATE_SCHEMA = {
   type: "object",
   additionalProperties: false,
   required: [
-    "id", "name_ko", "name_en", "formula", "probability", "mohs", "streak", "luster",
-    "crystal_system", "density", "why", "confirm_tests", "look_alikes",
+    "id", "name", "formula", "probability", "mohs", "streak", "luster",
+    "crystal_system", "density", "why", "look_alikes",
   ],
   properties: {
-    id: { anyOf: [{ type: "string" }, { type: "null" }], description: "광물 목록의 id. 목록에 없으면 null" },
-    name_ko: { type: "string", description: "한국 표준 광물명 (예: 석영, 방해석)" },
-    name_en: str,
-    formula: { type: "string", description: "화학식. 암석·유리 등은 빈 문자열" },
-    probability: { type: "integer", description: "0~100 정수. 후보 합계 100 이하" },
-    mohs: { type: "string", description: "모스 경도 (예: \"7\", \"2.5~3\")" },
-    streak: { type: "string", description: "조흔색" },
-    luster: { type: "string", description: "광택" },
-    crystal_system: { type: "string", description: "결정계. 해당 없으면 빈 문자열" },
-    density: { type: "string", description: "비중 (예: \"2.65\")" },
-    why: { type: "string", description: "이 후보로 판단한 근거 (사진 특징·사용자 관찰과 연결)" },
-    confirm_tests: { ...strArr, description: "집에서 할 수 있는 확인 시험" },
-    look_alikes: { ...strArr, description: "헷갈리기 쉬운 광물과 구별 포인트" },
+    id: { anyOf: [{ type: "string" }, { type: "null" }], description: "id from the mineral list, or null if not listed" },
+    name: { type: "string", description: "Standard English mineral (or rock / material) name, e.g. \"Quartz\"" },
+    formula: { type: "string", description: "Chemical formula; empty string for rocks, glass, slag etc." },
+    probability: { type: "integer", description: "Integer 0-100. Sum over candidates <= 100" },
+    mohs: { type: "string", description: "Mohs hardness, e.g. \"7\" or \"2.5-3\"" },
+    streak: str,
+    luster: str,
+    crystal_system: { type: "string", description: "Crystal system; empty string if not applicable" },
+    density: { type: "string", description: "Specific gravity, e.g. \"2.65\"" },
+    why: { type: "string", description: "Evidence for this candidate, tied to photo features and user tests" },
+    look_alikes: { ...strArr, description: "Confusable minerals and how to tell them apart" },
+  },
+} as const;
+
+export const NEXT_TEST_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["test", "question", "how", "options"],
+  properties: {
+    test: { type: "string", enum: [...TEST_IDS], description: "Which cheap home test to do next" },
+    question: { type: "string", description: "Short question the user answers, e.g. \"What color is the powder?\"" },
+    how: { type: "string", description: "1-2 safe, beginner-friendly sentences on how to do the test" },
+    options: { ...strArr, description: "2-5 mutually exclusive answer options" },
   },
 } as const;
 
 export const RESPONSE_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["is_mineral", "summary", "observed", "candidates", "safety", "retake_tips"],
+  required: [
+    "is_mineral", "summary", "confidence", "photo_agreement", "agreement_note", "observed",
+    "candidates", "next_test", "safety", "retake_tips",
+  ],
   properties: {
     is_mineral: { type: "boolean" },
-    summary: { type: "string", description: "한두 문장 총평" },
-    observed: { ...strArr, description: "사진에서 직접 관찰한 특징" },
-    candidates: { type: "array", items: CANDIDATE_SCHEMA, description: "최대 3개, 확률 내림차순" },
-    safety: { type: "string", description: "방사성·독성·석면 등 경고. 없으면 빈 문자열" },
-    retake_tips: { ...strArr, description: "재촬영 요령. 필요 없으면 빈 배열" },
+    summary: { type: "string", description: "One or two sentences" },
+    confidence: { type: "string", enum: ["high", "medium", "low"], description: "Honest confidence in the top candidate" },
+    photo_agreement: {
+      type: "string",
+      enum: ["consistent", "mixed", "single"],
+      description: "single if one photo; consistent if all photos show the same specimen and support one verdict; mixed otherwise",
+    },
+    agreement_note: { type: "string", description: "Why photos disagree (if mixed); otherwise empty string" },
+    observed: { ...strArr, description: "Features directly visible in the photos" },
+    candidates: { type: "array", items: CANDIDATE_SCHEMA, description: "At most 3, sorted by probability descending" },
+    next_test: { anyOf: [NEXT_TEST_SCHEMA, { type: "null" }], description: "The ONE best next home test, or null" },
+    safety: { type: "string", description: "Toxic / radioactive / asbestos warnings; empty string if none" },
+    retake_tips: { ...strArr, description: "Photo retake tips; empty array if not needed" },
   },
 } as const;
 
@@ -47,7 +70,7 @@ export const TOOL_NAME = "report_identification";
 export const IDENTIFY_TOOL = {
   name: TOOL_NAME,
   description:
-    "광물 감별 결과를 앱에 전달한다. 분석이 끝나면 반드시 이 도구를 정확히 한 번 호출해 결과를 보고한다.",
+    "Report the identification result to the app. When your analysis is done, call this tool exactly once with the result.",
   input_schema: RESPONSE_SCHEMA,
   strict: true,
 };

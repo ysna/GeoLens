@@ -1,22 +1,27 @@
 import { ApiError } from "./errors";
-import type { IdentifyRequest, MediaType, Observations, ValidImage } from "./types";
+import type { IdentifyRequest, MediaType, Observations, TestAnswer, ValidImage } from "./types";
 
 export const MAX_IMAGES = 3;
-/** 이미지 1장 디코딩 후 최대 크기 (계약: ~1.5MB, 약간 여유) */
+/** Max decoded size of one image (contract: <= 1.8 MB). */
 export const MAX_IMAGE_BYTES = 1_800_000;
-/** 요청 본문 최대 크기 (3장 base64 + 여유) */
+/** Max request body size (3 base64 images + slack). */
 export const MAX_BODY_BYTES = 8_000_000;
 export const MAX_OBS_LEN = 200;
 export const MAX_MEMO_LEN = 500;
+export const MAX_TESTS = 10;
+export const MAX_TEST_NAME_LEN = 32;
+export const MAX_QUESTION_LEN = 200;
+export const MAX_ANSWER_LEN = 100;
 
 const OBS_KEYS = ["streak", "hardness", "magnetic", "weight", "acid", "memo"] as const;
 const B64_RE = /^[A-Za-z0-9+/]+={0,2}$/;
+const TEST_NAME_RE = /^[a-z0-9][a-z0-9_-]*$/;
 
 function bad(msg: string, detail?: string): never {
   throw new ApiError("bad_request", msg, undefined, detail);
 }
 
-/** base64 앞부분만 디코딩해 매직 바이트로 형식 판별 */
+/** Detect the image format from the magic bytes of the first few base64 chars. */
 export function sniffMediaType(b64: string): MediaType | null {
   let head: string;
   try {
@@ -39,64 +44,87 @@ export function decodedSize(b64: string): number {
 
 export function validateImage(raw: unknown, idx: number): ValidImage {
   const n = idx + 1;
-  if (typeof raw !== "string" || raw.length === 0) bad(`${n}번째 사진 데이터가 비어 있습니다.`);
+  if (typeof raw !== "string" || raw.length === 0) bad(`Photo ${n} is empty.`);
   let s = raw as string;
-  // 관대하게: data: 접두사와 공백/줄바꿈은 제거
+  // Be lenient: strip a data: prefix and whitespace/newlines.
   const m = /^data:[^;,]+;base64,/.exec(s);
   if (m) s = s.slice(m[0].length);
   s = s.replace(/\s+/g, "");
-  if (s.length % 4 !== 0 || !B64_RE.test(s)) bad(`${n}번째 사진이 올바른 base64 형식이 아닙니다.`);
+  if (s.length % 4 !== 0 || !B64_RE.test(s)) bad(`Photo ${n} is not valid base64.`);
   const bytes = decodedSize(s);
-  if (bytes > MAX_IMAGE_BYTES) {
-    bad(`${n}번째 사진이 너무 큽니다(최대 약 1.5MB). 해상도를 낮춰 다시 보내 주세요.`);
-  }
-  if (bytes < 100) bad(`${n}번째 사진이 너무 작거나 손상되었습니다.`);
+  if (bytes > MAX_IMAGE_BYTES) bad(`Photo ${n} is too large (max about 1.8 MB). Please send a smaller image.`);
+  if (bytes < 100) bad(`Photo ${n} is too small or corrupted.`);
   const mediaType = sniffMediaType(s);
-  if (!mediaType) bad(`${n}번째 사진 형식을 알 수 없습니다. JPEG 사진을 보내 주세요.`);
+  if (!mediaType) bad(`Photo ${n} is in an unknown format. Please send a JPEG.`);
   return { data: s, mediaType, bytes };
 }
 
-function cleanText(v: unknown, max: number, key: string): string | null {
+/** Strip control characters, collapse whitespace; null for empty. */
+export function cleanText(v: unknown, max: number, label: string): string | null {
   if (v === null || v === undefined) return null;
-  if (typeof v !== "string") bad(`관찰 항목(${key}) 값이 올바르지 않습니다.`);
-  // 제어문자 제거, 공백 정리
-  const t = (v as string).replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
+  if (typeof v !== "string") bad(`The value for ${label} is invalid.`);
+  const t = (v as string).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s{2,}/g, " ").trim();
   if (!t) return null;
-  if (t.length > max) bad(`관찰 항목(${key})이 너무 깁니다(최대 ${max}자).`);
+  if (t.length > max) bad(`The value for ${label} is too long (max ${max} characters).`);
   return t;
 }
 
 export function validateObservations(raw: unknown): Observations {
   const out: Observations = { streak: null, hardness: null, magnetic: null, weight: null, acid: null, memo: null };
   if (raw === null || raw === undefined) return out;
-  if (typeof raw !== "object" || Array.isArray(raw)) bad("observations 형식이 올바르지 않습니다.");
+  if (typeof raw !== "object" || Array.isArray(raw)) bad("observations must be an object.");
   const o = raw as Record<string, unknown>;
   for (const k of OBS_KEYS) out[k] = cleanText(o[k], k === "memo" ? MAX_MEMO_LEN : MAX_OBS_LEN, k);
   return out;
 }
 
-export function validateBody(body: unknown): IdentifyRequest {
-  if (!body || typeof body !== "object" || Array.isArray(body)) bad("요청 본문이 JSON 객체가 아닙니다.");
-  const b = body as Record<string, unknown>;
-  if (!Array.isArray(b.images)) bad("사진(images)이 없습니다. 1~3장을 보내 주세요.");
-  const imgs = b.images as unknown[];
-  if (imgs.length < 1 || imgs.length > MAX_IMAGES) bad("사진은 1~3장까지 보낼 수 있습니다.");
-  return { images: imgs.map(validateImage), observations: validateObservations(b.observations) };
+export function validateTests(raw: unknown): TestAnswer[] {
+  if (raw === null || raw === undefined) return [];
+  if (!Array.isArray(raw)) bad("tests must be an array.");
+  const arr = raw as unknown[];
+  if (arr.length > MAX_TESTS) bad(`Too many tests (max ${MAX_TESTS}).`);
+  return arr.map((t, i) => {
+    const n = i + 1;
+    if (!t || typeof t !== "object" || Array.isArray(t)) bad(`Test ${n} must be an object.`);
+    const o = t as Record<string, unknown>;
+    const name = cleanText(o.test, MAX_TEST_NAME_LEN, `tests[${i}].test`)?.toLowerCase();
+    if (!name || !TEST_NAME_RE.test(name)) bad(`Test ${n} has an invalid test name.`);
+    const answer = cleanText(o.answer, MAX_ANSWER_LEN, `tests[${i}].answer`);
+    if (!answer) bad(`Test ${n} has no answer.`);
+    const question = cleanText(o.question, MAX_QUESTION_LEN, `tests[${i}].question`) ?? "";
+    return { test: name, question, answer };
+  });
 }
 
-/** Request → 검증된 IdentifyRequest. 크기 제한을 스트림 읽기 전에/후에 모두 확인 */
-export async function parseRequest(req: Request): Promise<IdentifyRequest> {
+export function validateBody(body: unknown): IdentifyRequest {
+  if (!body || typeof body !== "object" || Array.isArray(body)) bad("The request body must be a JSON object.");
+  const b = body as Record<string, unknown>;
+  if (!Array.isArray(b.images)) bad("No photos (images) were sent. Please send 1-3 photos.");
+  const imgs = b.images as unknown[];
+  if (imgs.length < 1 || imgs.length > MAX_IMAGES) bad("Please send 1-3 photos.");
+  return {
+    images: imgs.map(validateImage),
+    observations: validateObservations(b.observations),
+    tests: validateTests(b.tests),
+  };
+}
+
+/** Read and parse a JSON body with a size cap checked both before and after reading. */
+export async function readJson(req: Request, maxBytes: number): Promise<unknown> {
   const ct = req.headers.get("content-type") ?? "";
-  if (!ct.toLowerCase().includes("application/json")) bad("Content-Type 은 application/json 이어야 합니다.");
+  if (!ct.toLowerCase().includes("application/json")) bad("Content-Type must be application/json.");
   const len = Number(req.headers.get("content-length") ?? "0");
-  if (len > MAX_BODY_BYTES) bad("요청이 너무 큽니다. 사진 크기를 줄여 주세요.");
+  if (len > maxBytes) bad("The request is too large.");
   const text = await req.text();
-  if (text.length > MAX_BODY_BYTES) bad("요청이 너무 큽니다. 사진 크기를 줄여 주세요.");
-  let body: unknown;
+  if (text.length > maxBytes) bad("The request is too large.");
   try {
-    body = JSON.parse(text);
+    return JSON.parse(text);
   } catch {
-    bad("요청 본문을 JSON 으로 읽을 수 없습니다.");
+    bad("The request body is not valid JSON.");
   }
-  return validateBody(body);
+}
+
+/** Request -> validated IdentifyRequest. */
+export async function parseRequest(req: Request): Promise<IdentifyRequest> {
+  return validateBody(await readJson(req, MAX_BODY_BYTES));
 }

@@ -4,9 +4,8 @@ import { Platform } from 'react-native';
 import { createHistoryStore, type HistoryRecord } from './history-core';
 import { kv } from './history-kv';
 
-export type { HistoryRecord, HistorySummary } from './history-core';
-export { newId } from './history-core';
-
+export type { HistoryRecord, HistorySummary, VerdictRecord } from './history-core';
+export { newId, snapshot } from './history-core';
 
 function thumbDir(): Directory {
   const dir = new Directory(Paths.document, 'history');
@@ -14,7 +13,7 @@ function thumbDir(): Directory {
   return dir;
 }
 
-/** 썸네일(base64 JPEG)을 앱 문서 폴더에 저장하고 URI를 돌려준다. 웹은 data URI. */
+/** Save a thumbnail (base64 JPEG) in the app's document folder and return its URI. Web: data URI. */
 export function saveThumbnail(id: string, index: number, base64: string): string {
   if (Platform.OS === 'web') return `data:image/jpeg;base64,${base64}`;
   const file = new File(thumbDir(), `${id}_${index}.jpg`);
@@ -31,7 +30,7 @@ async function deleteThumbnails(rec: HistoryRecord) {
       const f = new File(uri);
       if (f.exists) f.delete();
     } catch {
-      // 무시
+      // ignore
     }
   }
 }

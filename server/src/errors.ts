@@ -13,7 +13,7 @@ export class ApiError extends Error {
     readonly code: ErrorCode,
     message: string,
     status?: number,
-    readonly detail?: string, // 로그용 (클라이언트에 노출 안 함)
+    readonly detail?: string, // for logs only (never sent to the client)
   ) {
     super(message);
     this.status = status ?? STATUS[code];

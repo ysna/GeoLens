@@ -1,147 +1,229 @@
-# 광물 감별기 (모바일 앱)
+# Mineral ID — mobile app
 
-카메라로 광물 표본을 찍으면 서버(`POST /identify`)가 후보 광물을 알려 주는 Expo(React Native) 앱입니다.
-서버·데이터와의 약속은 [`../docs/CONTRACT.md`](../docs/CONTRACT.md)에 있습니다.
+> **TODO(Yesung):** "Mineral ID" is a placeholder name. Change it in `app.config.ts` (`APP_NAME`) and
+> `src/constants/app-info.ts` (`APP_NAME`) before the first store upload.
+
+Point the camera at a rock or mineral and get an honest answer — then narrow it down with **one cheap home
+test at a time**. Free, open source (MIT), no ads, no account, no subscription.
+
+The app talks to the identification server (`POST /identify`, opt-in `POST /feedback`). The shared contract
+between app, server and data is [`../docs/CONTRACT.md`](../docs/CONTRACT.md) (v2).
 
 - Expo SDK 58 · React Native 0.88 · TypeScript · expo-router
-- 화면: 촬영 → 관찰값(선택) → 결과 / 기록 / 도감(오프라인)
-- 기록은 기기 안(SQLite + 앱 문서 폴더 썸네일)에만 저장됩니다.
+- English-only UI
 
-## 폴더 구조
+## What makes it different
+
+| | Typical rock-ID apps | Mineral ID |
+| --- | --- | --- |
+| After the photo | One answer, take it or leave it | **Guided "Next best test"**: the single cheap test (streak, scratch, magnet, vinegar…) that best separates the top candidates. Tap the answer → it re-identifies with the same photos. |
+| Confidence | A big percentage | **Honest tags**: Confident / Likely / Not sure yet. Slag, glass and man-made look-alikes are valid answers. |
+| Several photos | Each judged separately | **One verdict per specimen** from 1–3 photos, with a "Photos agree / disagree" tag and note. |
+| Content | Often crystal-healing claims | **Geology only**, with safety warnings (toxic, radioactive, asbestos). |
+| Business model | Subscriptions, ads, accounts | **Free for good**, MIT licensed. |
+| History | Cloud account | **Field notebook** on the device: thumbnail, final answer, confidence, tests used, photos-only guess, your verdict. |
+| Accuracy | Marketing claims | **Open accuracy (opt-in, off by default)**: anonymous "photos-only vs after-tests vs confirmed" records so the project can publish real numbers. |
+
+## Screens
 
 ```
-src/app/(tabs)/index.tsx         촬영 (카메라 + 갤러리, 최대 3장)
-src/app/(tabs)/history.tsx       기록 목록
-src/app/(tabs)/encyclopedia.tsx  도감 검색
-src/app/observe.tsx              관찰값 입력 (조흔색·경도·자성·무게감·산 반응·메모)
-src/app/result.tsx               이미지 압축 → 서버 요청 → 결과 표시 → 기록 저장
-src/app/record/[id].tsx          기록 상세
-src/app/mineral/[id].tsx         도감 상세
-src/lib/                         API, 응답 정리(normalize), 이미지 처리, 기록 저장소, 도감 검색
-assets/minerals.json             번들된 도감 데이터 (npm run sync-data 로 갱신)
-app.config.ts                    앱 이름·번들 ID·권한 문구 등 스토어 설정
-eas.json                         EAS 빌드/제출 프로필
+src/app/(tabs)/index.tsx         Identify: camera + photo library, up to 3 photos of one specimen
+src/app/observe.tsx              Optional observations (streak, hardness, magnet, weight, acid, notes)
+src/app/result.tsx               Result: verdict + confidence, candidates, Next best test loop, "mark the answer"
+src/app/(tabs)/history.tsx       Field notebook (list)
+src/app/record/[id].tsx          Field notebook entry (you can mark/change the answer here too)
+src/app/(tabs)/encyclopedia.tsx  Offline encyclopedia search
+src/app/mineral/[id].tsx         Encyclopedia entry
+src/app/(tabs)/settings.tsx      "Help improve accuracy" toggle, privacy, about, MIT license
 ```
 
-## 1. 로컬에서 실행 (Expo Go)
+```
+src/lib/normalize.ts     Cleans up /identify responses (v2 fields, enums, next_test validation)
+src/lib/specimen.ts      Next-best-test loop state (pure, unit-tested)
+src/lib/history-core.ts  Field notebook storage + v1→v2 migration (pure, unit-tested)
+src/lib/feedback.ts      /feedback payload builder (whitelisted keys, slug-only values)
+src/lib/observations.ts  Observation option strings — must match the contract byte-for-byte
+src/lib/minerals.ts      Encyclopedia loader/search (reads v2, tolerates a v1 asset)
+assets/minerals.json     Bundled encyclopedia (refresh with `npm run sync-data`)
+app.config.ts            App name, bundle id, permission strings
+eas.json                 EAS build/submit profiles
+```
 
-준비물: Node.js 22 이상, 휴대폰에 **Expo Go** 앱 (App Store / Google Play).
+## 1. Run it locally (Expo Go)
+
+You need Node.js 22+ and the **Expo Go** app on your phone.
 
 ```bash
 cd app
 npm install
-cp .env.example .env      # 값 채우기 (아래 참고)
-npm run sync-data         # ../data/minerals.json 이 있으면 도감 데이터 갱신
-npx expo start            # QR 코드를 Expo Go(안드로이드) 또는 카메라 앱(iOS)으로 스캔
+cp .env.example .env      # fill in the values (see below)
+npm run sync-data         # copy ../data/minerals.json into the app (see "Encyclopedia data")
+npx expo start            # scan the QR code with Expo Go (Android) or the Camera app (iOS)
 ```
 
-- PC와 휴대폰이 같은 Wi‑Fi에 있어야 합니다. 안 되면 `npx expo start --tunnel`.
-- 이 앱이 쓰는 모듈(expo-camera, expo-image-picker, expo-image-manipulator, expo-sqlite, expo-file-system)은
-  모두 Expo Go에 들어 있어 개발 빌드 없이 실행됩니다.
-- 웹(`npm run web`)도 확인용으로 동작합니다(기록은 localStorage에 저장).
+- Your computer and phone must be on the same Wi-Fi. If that fails: `npx expo start --tunnel`.
+- Every native module used (expo-camera, expo-image-picker, expo-image-manipulator, expo-sqlite,
+  expo-file-system) ships inside Expo Go, so no development build is needed.
+- The web build (`npm run web`) works for quick checks; the field notebook then uses localStorage.
 
-### 환경 변수
+### Environment variables
 
-| 이름 | 설명 |
+| Name | Meaning |
 | --- | --- |
-| `EXPO_PUBLIC_API_URL` | 감별 서버 주소, 끝에 `/` 없이. 예: `https://mineral-api.example.com`. 폰에서 PC의 로컬 서버를 쓸 땐 `http://<PC의 LAN IP>:<포트>` |
-| `EXPO_PUBLIC_APP_KEY` | 서버의 `APP_KEY`와 같은 값. `x-app-key` 헤더로 보냅니다. |
+| `EXPO_PUBLIC_API_URL` | Server URL, no trailing `/`, e.g. `https://mineral-api.example.com`. For a local server from a phone use `http://<your computer's LAN IP>:<port>`. |
+| `EXPO_PUBLIC_APP_KEY` | Same value as the server's `APP_KEY`; sent as the `x-app-key` header. |
 
-`EXPO_PUBLIC_` 로 시작하는 값은 **앱 번들 안에 그대로 들어가므로 비밀이 아닙니다.** 남용을 줄이는 간단한 장치일 뿐이니,
-진짜 비밀(Claude/OpenAI API 키 등)은 절대 앱에 넣지 말고 서버에만 두세요.
+Anything starting with `EXPO_PUBLIC_` is **bundled into the app and is not secret**. It only discourages
+casual abuse. Never put real secrets (e.g. the Anthropic API key) in the app — they live on the server only.
 
-### 자주 쓰는 명령
+### Commands
 
 ```bash
 npm run typecheck   # tsc --noEmit
-npm test            # jest (응답 정리·기록 저장소·도감 검색 테스트)
+npm test            # jest: normalization, next-test loop, notebook migration, feedback has no PII, encyclopedia
 npm run doctor      # expo-doctor
-npm run sync-data   # ../data/minerals.json → assets/minerals.json
+npm run sync-data   # ../data/minerals.json → assets/minerals.json (validates the v2 format)
+npx expo export --platform android   # production bundle smoke test
 ```
 
-## 2. 스토어 배포 준비 (예성 님 계정으로)
+### Encyclopedia data
 
-배포는 **EAS**(Expo Application Services)로 클라우드에서 빌드·제출합니다. Mac이나 Android Studio 없이도 됩니다.
-이 저장소에는 어떤 인증 정보도 들어 있지 않습니다. 모든 인증서·키는 예성 님의 계정에서 EAS가 만들어 보관합니다.
+`assets/minerals.json` currently holds a **3-mineral v2 placeholder** (quartz, calcite, magnetite).
+The full English v2 dataset lives in `../data/minerals.json`; run `npm run sync-data` once it has been
+converted to v2. The script refuses a v1 (Korean `name_ko`) file. The loader also reads a v1 asset without
+crashing, so the app never breaks mid-conversion.
 
-### 2-1. 필요한 계정
+### Field notebook storage and migration
 
-- **Expo 계정** (무료): https://expo.dev/signup
-- **Apple Developer Program** (연 USD 99): https://developer.apple.com/programs/ — iOS 배포용
-- **Google Play Console** (1회 USD 25): https://play.google.com/console — Android 배포용
+Entries are stored on the device only (SQLite key-value store; thumbnails in the app's document folder).
+Notebooks written by the earlier Korean build (v1) are migrated in place the first time the notebook
+opens: candidate names switch to the English name, confidence is derived from the top probability, known
+observation strings are translated, and tests/verdict start empty. Unreadable entries are dropped.
 
-### 2-2. 반드시 바꿔야 할 값 (`TODO` 표시)
+## 2. Privacy (what leaves the phone)
+
+- **Identify:** 1–3 resized JPEG photos + the observations/notes you entered + your answers in the test loop
+  go to the server, which asks an AI model. The project does not keep photos.
+- **Help improve accuracy (OFF by default):** when ON, marking an answer sends exactly this — no photos,
+  no notes or typed text, no device/user ids:
+  ```json
+  { "app_version": "1.0.0", "photos_only_top": "quartz", "final_top": "calcite", "final_confidence": "medium",
+    "tests_used": ["acid"], "user_label": "calcite", "user_verdict": "corrected" }
+  ```
+  Mineral ids and test names are forced to short lower-case slugs, so a typed correction can never be sent
+  (it maps to an id only on an exact encyclopedia match; otherwise `user_label` is `null`). Sent once per
+  specimen, fire-and-forget. This is covered by `__tests__/feedback.test.ts`.
+- Store questionnaires: declare "Photos" collected for app functionality, not linked to identity, not used
+  for tracking; and (if the toggle exists) "Other usage data", optional, not linked to identity.
+
+## 3. Publishing (Yesung's personal accounts)
+
+Builds and submissions run in the cloud with **EAS** (Expo Application Services) — no Mac or Android Studio
+needed. This repository contains no credentials; EAS creates and stores certificates and keys in Yesung's
+accounts.
+
+### 3.1 Accounts
+
+- **Expo account** (free): https://expo.dev/signup
+- **Apple Developer Program**, individual enrollment (USD 99/year): https://developer.apple.com/programs/
+  The App Store will list Yesung's legal name as the seller.
+- **Google Play Console**, personal account (USD 25 once): https://play.google.com/console
+  Requires identity verification; new personal accounts must pass **closed testing** before production (3.6).
+
+### 3.2 Values you must change (marked `TODO`)
 
 `app.config.ts`:
 
-- `BUNDLE_ID = 'com.example.mineralid'` → 본인 소유의 고유 ID로 변경 (예: `kr.yeseong.mineralid`).
-  iOS `bundleIdentifier`와 Android `package`에 같이 쓰입니다. **스토어에 한 번 올리면 바꿀 수 없습니다.**
-- `EAS_PROJECT_ID` → 아래 `eas init` 후 생성된 ID (또는 환경변수 `EAS_PROJECT_ID`)
-- `OWNER` → (선택) Expo 계정/조직 이름
-- 아이콘(`assets/images/icon.png`, `android-icon-*.png`)과 스플래시(`splash-icon.png`)는 템플릿 기본 이미지입니다. 실제 이미지로 교체하세요.
-- 버전: `VERSION`(사용자에게 보이는 버전, 예 `1.0.1`)은 직접 올리고, 빌드 번호는 `eas.json`의
-  `appVersionSource: "remote"` + `autoIncrement` 설정으로 EAS가 자동으로 올립니다.
+- `APP_NAME = 'Mineral ID'` — final name (also in `src/constants/app-info.ts`).
+- `BUNDLE_ID = 'com.example.mineralid'` → a unique id you own, e.g. `io.github.yesung.mineralid`.
+  Used for both iOS `bundleIdentifier` and Android `package`. **It can never change after the first upload.**
+- `EAS_PROJECT_ID` → the id created by `eas init` (or set the `EAS_PROJECT_ID` env var).
+- `OWNER` → (optional) your Expo account name.
+- Icons (`assets/images/icon.png`, `android-icon-*.png`) and splash (`splash-icon.png`) are template images.
+- `VERSION` is the user-visible version (bump it, e.g. `1.0.1`); build numbers are auto-incremented by EAS.
 
-`eas.json`의 `submit.production.ios`에는 나중에 App Store Connect 앱 ID(`ascAppId`)를 넣을 수 있습니다(없으면 `eas submit`이 물어봅니다).
+`src/constants/app-info.ts`: `REPO_URL` (public GitHub repo) and `PRIVACY_URL` (hosted privacy policy —
+both stores require one). Both are hidden in the app while empty.
 
-### 2-3. 처음 한 번
-
-```bash
-npm install -g eas-cli          # 또는 npx eas-cli@latest <명령>
-eas login                       # 예성 님의 Expo 계정
-eas init                        # 프로젝트 생성 → projectId 를 app.config.ts 에 반영
-```
-
-서버 주소/키는 EAS 환경 변수로 넣습니다(eas.json 의 각 프로필은 `environment` 로 연결됨):
+### 3.3 One-time setup
 
 ```bash
-eas env:create --environment production --name EXPO_PUBLIC_API_URL --value https://<서버주소> --visibility plaintext
+npm install -g eas-cli          # or: npx eas-cli@latest <command>
+eas login                       # Yesung's Expo account
+eas init                        # creates the project → put the projectId in app.config.ts
+eas env:create --environment production --name EXPO_PUBLIC_API_URL --value https://<server> --visibility plaintext
 eas env:create --environment production --name EXPO_PUBLIC_APP_KEY --value <APP_KEY> --visibility plaintext
-# preview / development 환경에도 같은 방식으로 추가
+# repeat for the preview / development environments
 ```
 
-### 2-4. 빌드
+### 3.4 Build
 
 ```bash
-eas build -p ios --profile production       # App Store 용 (.ipa)
-eas build -p android --profile production   # Google Play 용 (.aab)
+eas build -p ios --profile production       # App Store (.ipa)
+eas build -p android --profile production   # Google Play (.aab)
+eas build -p android --profile preview      # installable .apk for friends / quick testing
 ```
 
-- `preview` 프로필: 내부 테스트용 (Android는 바로 설치 가능한 `.apk`)
-- `development` 프로필: 개발 빌드(expo-dev-client) — Expo Go에 없는 네이티브 모듈을 추가했을 때만 필요
-- iOS 첫 빌드 때 EAS가 Apple 계정 로그인을 요청하고 인증서·프로비저닝 프로파일을 자동으로 만듭니다.
+On the first iOS build EAS asks for the Apple ID login and creates certificates and provisioning profiles.
 
-### 2-5. 제출
+### 3.5 Submit
 
 ```bash
 eas submit -p ios --profile production       # App Store Connect → TestFlight
-eas submit -p android --profile production   # Google Play (internal 트랙, draft)
+eas submit -p android --profile production   # Google Play (internal track, draft)
 ```
 
-- **iOS**: App Store Connect에서 앱을 먼저 만들고(번들 ID 일치), TestFlight로 확인 후 심사 제출.
-  개인정보 처리방침 URL과 "앱 개인정보(데이터 수집)" 항목이 필요합니다. 사진이 서버(및 AI API)로 전송되므로 그 내용을 적어야 합니다.
-- **Android**: Google Play 정책상 **첫 번째 AAB는 Play Console에서 직접 업로드**해야 할 수 있습니다.
-  이후부터는 `eas submit`이 Google 서비스 계정 키(Play Console에서 발급, EAS에 업로드)로 자동 제출합니다.
-  키 파일은 이 저장소에 커밋하지 마세요.
+- **iOS:** create the app in App Store Connect first (same bundle id), test via TestFlight, then submit for
+  review with a privacy policy URL and the App Privacy answers from section 2.
+- **Android:** Google Play usually requires the **first AAB to be uploaded manually** in Play Console. After
+  that, `eas submit` can upload automatically with a Google service-account key (created in Play Console,
+  uploaded to EAS). Never commit that key file.
 
-### 2-6. ⚠️ Google Play 신규 개인 계정: 비공개 테스트 12명 · 14일
+### 3.6 ⚠️ Google Play personal account: 12 testers × 14 consecutive days
 
-2023년 11월 이후 만든 **개인(Personal) 개발자 계정**은 프로덕션(전체 공개) 출시 전에
+Personal developer accounts created after November 2023 must, before they can apply for production access:
 
-1. **비공개 테스트(Closed testing)** 트랙에 앱을 올리고,
-2. **테스터 12명 이상**이 옵트인한 상태를
-3. **14일 연속** 유지해야
+1. publish the app to a **Closed testing** track,
+2. have **at least 12 testers opted in**,
+3. keep them opted in for **14 consecutive days**.
 
-프로덕션 출시 신청을 할 수 있습니다. (조직 계정은 해당 없음. 기준은 바뀔 수 있으니 Play Console 안내를 확인하세요.)
+(Organization accounts are exempt. Google changes these rules from time to time — check the Play Console
+dashboard for the current numbers.)
 
-준비 팁:
-- 테스터 12명 이상의 Google 계정(Gmail)을 미리 모으세요. 이메일 목록 또는 Google 그룹으로 추가합니다.
-- 테스터는 옵트인 링크로 참여 → Play 스토어에서 설치 → 14일 동안 참여 상태 유지(중간에 나가면 다시 계산될 수 있음).
-- `eas.json`의 `submit.production.android.track`을 `"alpha"`(비공개 테스트)로 바꾸거나, Play Console에서 internal → closed로 승격하세요.
-- 14일이 지나면 Play Console에서 "프로덕션 액세스 신청" 설문(테스트 내용, 피드백 반영 등)을 작성합니다.
+**Step by step: recruiting and keeping 12+ testers**
 
-## 3. 알려진 제약 / TODO
+1. **Plan for 15–20 people**, not 12 — someone always drops out, and falling below 12 can cost you days on
+   the 14-day clock.
+2. **Who to ask:** classmates, science/geology/robotics club members, family, teachers. Every tester needs a
+   Google account (Gmail) and an **Android phone** (iPhones cannot join).
+3. **Create a Google Group** (groups.google.com), e.g. `mineral-id-testers`, set to "anyone can ask to join" or
+   add emails directly. A group is easier than pasting emails, and people can join themselves.
+4. In Play Console → **Testing → Closed testing → Create track** (or use the default "Alpha"), add the Google
+   Group as the tester list, upload the AAB (or promote the internal release), fill the store listing basics
+   and send for review (closed-testing review is usually quick).
+5. Copy the **opt-in link** from the track page. Send it with a short message:
+   *"Please (1) open this link on your Android phone, (2) tap 'Become a tester', (3) install from the Play
+   Store link, (4) keep it installed and stay opted in for at least 2 weeks. Try it on a few rocks and tell me
+   what was confusing."*
+6. **Track it:** keep a simple sheet (name, joined date, installed yes/no). Play Console shows the opted-in
+   count on the track page. Do not remove testers or the group during the 14 days.
+7. **Collect feedback** during the 14 days (a Google Form or a group chat) and ship at least one update to the
+   closed track — the production application asks what you learned and changed.
+8. After 14 days with 12+ testers: Play Console → **Dashboard → Apply for production**, answer the
+   questionnaire (how you recruited testers, what feedback you got, what changed), then wait for review.
 
-- 사진만으로는 광물을 확정할 수 없습니다. 앱은 모든 결과 화면에 이 안내를 표시합니다.
-- `assets/minerals.json`은 3종짜리 임시 데이터입니다. 실제 데이터가 `../data/minerals.json`에 생기면 `npm run sync-data`.
-- 관찰값 선택지 문자열(`src/lib/observations.ts`)은 서버 프롬프트와 같아야 합니다. 바꿀 때는 서버도 같이 바꾸세요.
+To use EAS for the closed track, set `submit.production.android.track` in `eas.json` to `"alpha"`, or promote
+the internal release to closed testing in Play Console.
+
+## 4. Known limits / TODO
+
+- Photos alone can't prove what a mineral is. Every result shows this disclaimer.
+- The next-test loop runs on the live result screen only (it needs the full-size photos); field notebook
+  entries keep only thumbnails, so you can mark the answer there but not run more tests.
+- Accuracy feedback is sent once per specimen; changing the answer later is saved locally but not re-sent.
+- Observation option strings (`src/lib/observations.ts`) must stay identical to the server prompt.
+- TODO: final app name, bundle id, icons/splash, `REPO_URL`, `PRIVACY_URL`, full `minerals.json` sync.
+
+## License
+
+MIT © 2026 Yesung. See the license text in the repository root (TODO: add `LICENSE` file when publishing).

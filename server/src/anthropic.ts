@@ -6,7 +6,7 @@ import type { Env, IdentifyRequest, MineralIndexEntry } from "./types";
 export const API_URL = "https://api.anthropic.com/v1/messages";
 export const DEFAULT_MODEL = "claude-sonnet-5-5";
 const MAX_TOKENS = 8000;
-// 서버측 refusal fallback 을 받는 모델 (그 외 모델에는 fallbacks 를 보내지 않음)
+// Models that accept server-side refusal fallbacks (fallbacks is not sent for other models)
 const FALLBACK_MODELS = /^claude-(sonnet-5-5|opus-5|opus-5-5|fable-5(-\d+)?|mythos-5(-\d+)?)$/;
 
 type FetchLike = (input: string, init: RequestInit) => Promise<Response>;
@@ -36,11 +36,11 @@ export function buildRequestBody(env: Env, req: IdentifyRequest, index: MineralI
   const body: Record<string, unknown> = {
     model,
     max_tokens: MAX_TOKENS,
-    // 시스템 프롬프트(+도감 목록)는 요청마다 동일 → 프롬프트 캐시
+    // The system prompt (+ mineral list) is identical for every request -> prompt caching
     system: [{ type: "text", text: buildSystemPrompt(index), cache_control: { type: "ephemeral" } }],
     tools: [IDENTIFY_TOOL],
-    // Sonnet 5.5 / Opus 5.5 등은 강제 tool_choice(type "tool"/"any")를 400 으로 거부한다.
-    // 그래서 auto + strict 도구 + 프롬프트 지시로 호출을 유도하고, 미호출 시 1회 재시도한다.
+    // Sonnet 5.5 / Opus 5.5 reject forced tool_choice (type "tool"/"any") with a 400.
+    // So we use auto + a strict tool + prompt instructions, and retry once if the tool was not called.
     tool_choice: { type: "auto", disable_parallel_tool_use: true },
     messages: [
       {
@@ -50,7 +50,7 @@ export function buildRequestBody(env: Env, req: IdentifyRequest, index: MineralI
             type: "image",
             source: { type: "base64", media_type: img.mediaType, data: img.data },
           })),
-          { type: "text", text: buildUserText(req.observations, req.images.length) },
+          { type: "text", text: buildUserText(req.observations, req.tests, req.images.length) },
         ],
       },
     ],
@@ -63,7 +63,7 @@ export function buildRequestBody(env: Env, req: IdentifyRequest, index: MineralI
   return { body, useFallbacks };
 }
 
-/** 응답에서 도구 입력을 꺼낸다. 도구 호출이 없으면 텍스트 속 JSON 을 시도. 실패 시 null */
+/** Extract the tool input from a response. Falls back to JSON inside text blocks. null on failure. */
 export function extractToolInput(msg: MessagesResponse): unknown | null {
   const blocks = msg.content ?? [];
   const tool = blocks.find((b) => b.type === "tool_use" && b.name === TOOL_NAME);
@@ -82,15 +82,16 @@ export function extractToolInput(msg: MessagesResponse): unknown | null {
   return null;
 }
 
-const UPSTREAM_MSG = "감별 서버(AI)와 통신 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+const UPSTREAM_MSG = "There was a problem reaching the identification service. Please try again in a moment.";
+const TIMEOUT_MSG = "The analysis took too long. Try fewer photos or try again in a moment.";
 
 /**
- * Anthropic Messages API 호출 → 도구 입력(정규화 전).
- * 전체 제한 시간(TIMEOUT_MS) 안에서 일시 오류(429/5xx/529, 도구 미호출)는 1회 재시도.
+ * Call the Anthropic Messages API -> raw tool input (before normalization).
+ * Transient errors (429/5xx/529, no tool call) are retried once within the overall TIMEOUT_MS budget.
  */
 export async function identifyWithClaude(env: Env, req: IdentifyRequest, opts: CallOptions = {}): Promise<unknown> {
   const apiKey = env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new ApiError("upstream", "서버 설정 오류입니다(API 키 없음). 관리자에게 알려 주세요.", 502, "missing ANTHROPIC_API_KEY");
+  if (!apiKey) throw new ApiError("upstream", "Server configuration error (missing API key). Please contact the app maintainer.", 502, "missing ANTHROPIC_API_KEY");
 
   const doFetch: FetchLike = opts.fetchImpl ?? ((u, i) => fetch(u, i));
   const now = opts.now ?? Date.now;
@@ -121,7 +122,7 @@ export async function identifyWithClaude(env: Env, req: IdentifyRequest, opts: C
       const aborted = ctrl.signal.aborted || (e instanceof Error && e.name === "AbortError");
       throw new ApiError(
         "upstream",
-        aborted ? "분석 시간이 너무 오래 걸렸습니다. 사진 수를 줄이거나 잠시 후 다시 시도해 주세요." : UPSTREAM_MSG,
+        aborted ? TIMEOUT_MSG : UPSTREAM_MSG,
         502,
         aborted ? "timeout" : `fetch failed: ${String(e)}`,
       );
@@ -131,11 +132,11 @@ export async function identifyWithClaude(env: Env, req: IdentifyRequest, opts: C
     if (!res.ok) {
       const detail = `anthropic ${res.status}: ${(await res.text().catch(() => "")).slice(0, 500)}`;
       if (res.status === 429) {
-        lastErr = new ApiError("rate_limited", "지금 요청이 많아 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.", 429, detail);
+        lastErr = new ApiError("rate_limited", "The service is busy right now. Please try again in a moment.", 429, detail);
       } else if (res.status >= 500) {
         lastErr = new ApiError("upstream", UPSTREAM_MSG, 502, detail);
       } else {
-        // 400/401/403/404/413 등: 재시도해도 같음 (설정 문제 또는 이미지 문제)
+        // 400/401/403/404/413 etc.: retrying will not help (configuration or image problem)
         throw new ApiError("upstream", UPSTREAM_MSG, 502, detail);
       }
       if (attempt === 0) await sleep(Math.min(1_500, Math.max(0, deadline - now() - 3_000)));
@@ -151,11 +152,11 @@ export async function identifyWithClaude(env: Env, req: IdentifyRequest, opts: C
     console.log(JSON.stringify({ evt: "anthropic_usage", stop: msg.stop_reason, usage: msg.usage }));
 
     if (msg.stop_reason === "refusal") {
-      throw new ApiError("upstream", "이 사진은 분석할 수 없습니다. 광물 표본이 잘 보이게 다시 찍어 주세요.", 502, "refusal");
+      throw new ApiError("upstream", "This photo could not be analyzed. Please retake it so the specimen is clearly visible.", 502, "refusal");
     }
     const input = msg.stop_reason === "max_tokens" ? null : extractToolInput(msg);
     if (input) return input;
     lastErr = new ApiError("upstream", UPSTREAM_MSG, 502, `no tool call (stop_reason=${msg.stop_reason})`);
   }
-  throw lastErr ?? new ApiError("upstream", "분석 시간이 너무 오래 걸렸습니다. 잠시 후 다시 시도해 주세요.", 502, "timeout");
+  throw lastErr ?? new ApiError("upstream", TIMEOUT_MSG, 502, "timeout");
 }

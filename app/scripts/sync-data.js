@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * ../data/minerals.json (모노레포의 data 폴더) 을 app/assets/minerals.json 으로 복사한다.
- * Metro 는 프로젝트 루트 밖의 파일을 번들하지 않으므로 복사본을 앱 안에 둔다.
- * 사용: npm run sync-data
+ * Copy ../data/minerals.json (monorepo data folder) to app/assets/minerals.json.
+ * Metro does not bundle files outside the project root, so the app keeps its own copy.
+ * Usage: npm run sync-data
  */
 const fs = require('fs');
 const path = require('path');
@@ -10,32 +10,41 @@ const path = require('path');
 const src = path.resolve(__dirname, '..', '..', 'data', 'minerals.json');
 const dst = path.resolve(__dirname, '..', 'assets', 'minerals.json');
 
-if (!fs.existsSync(src)) {
-  console.error(`원본이 없습니다: ${src}`);
+function fail(msg) {
+  console.error(msg);
   process.exit(1);
 }
-const text = fs.readFileSync(src, 'utf8');
+
+if (!fs.existsSync(src)) fail(`Source not found: ${src}`);
 let data;
 try {
-  data = JSON.parse(text);
+  data = JSON.parse(fs.readFileSync(src, 'utf8'));
 } catch (e) {
-  console.error('minerals.json 파싱 실패:', e.message);
-  process.exit(1);
+  fail(`Could not parse minerals.json: ${e.message}`);
 }
-if (!Array.isArray(data)) {
-  console.error('minerals.json 은 배열이어야 합니다.');
-  process.exit(1);
+if (!Array.isArray(data)) fail('minerals.json must be an array.');
+
+const v1 = data.filter((m) => m && typeof m.name_ko === 'string' && typeof m.name !== 'string');
+if (v1.length) {
+  fail(
+    `${v1.length} entries are still in the v1 (Korean) format (name_ko, no name). ` +
+      'Convert data/minerals.json to the v2 contract first, then re-run npm run sync-data.'
+  );
 }
-const required = ['id', 'name_ko', 'name_en'];
-const bad = data.filter((m) => !m || required.some((k) => typeof m[k] !== 'string'));
-if (bad.length) {
-  console.error(`필수 필드(id, name_ko, name_en)가 없는 항목 ${bad.length}개`);
-  process.exit(1);
-}
+
+const MAGNETIC = new Set(['none', 'weak', 'strong']);
+const problems = [];
 const ids = new Set();
-for (const m of data) {
-  if (ids.has(m.id)) console.warn(`경고: 중복 id ${m.id}`);
-  ids.add(m.id);
+for (const [i, m] of data.entries()) {
+  const where = `#${i} (${m && m.id})`;
+  if (!m || typeof m.id !== 'string' || !/^[a-z0-9][a-z0-9_-]*$/.test(m.id)) problems.push(`${where}: bad id`);
+  if (!m || typeof m.name !== 'string' || !m.name) problems.push(`${where}: missing name`);
+  if (m && m.magnetic !== undefined && !MAGNETIC.has(m.magnetic)) problems.push(`${where}: magnetic must be none|weak|strong`);
+  if (m && m.aliases !== undefined && !Array.isArray(m.aliases)) problems.push(`${where}: aliases must be an array`);
+  if (m && ids.has(m.id)) problems.push(`${where}: duplicate id`);
+  if (m) ids.add(m.id);
 }
+if (problems.length) fail(`minerals.json has ${problems.length} problem(s):\n  ${problems.slice(0, 20).join('\n  ')}`);
+
 fs.writeFileSync(dst, JSON.stringify(data, null, 2) + '\n');
-console.log(`광물 ${data.length}종을 ${path.relative(process.cwd(), dst)} 로 복사했습니다.`);
+console.log(`Copied ${data.length} minerals to ${path.relative(process.cwd(), dst)}.`);

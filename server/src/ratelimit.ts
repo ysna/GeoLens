@@ -1,10 +1,13 @@
 import type { Env } from "./types";
 
 /**
- * IP당 요청 제한.
- * 1) wrangler.toml 의 [[ratelimits]] 바인딩(RATE_LIMITER)이 있으면 그것을 사용 — Cloudflare 위치(colo)별 카운트, 최선노력.
- * 2) 없으면 isolate 메모리의 고정 창(1분) 카운터 — isolate 가 여러 개/재시작되면 느슨해지는 최선노력 제한.
- * 정확한 전역 제한이 필요하면 Durable Object 나 Cloudflare WAF Rate Limiting 규칙을 쓰세요.
+ * Per-IP request limiting, per endpoint scope ("identify", "feedback", "stats").
+ * 1) If the wrangler.toml [[ratelimits]] binding (RATE_LIMITER) exists, use it: counted per Cloudflare
+ *    location (colo), best effort.
+ * 2) Otherwise a fixed 1-minute window counter in isolate memory: best effort, looser when several isolates
+ *    run or restart.
+ * For an exact global limit use a Durable Object or a Cloudflare WAF rate limiting rule.
+ * IPs are only used as in-memory / rate-limiter keys; they are never stored.
  */
 const WINDOW_MS = 60_000;
 const memory = new Map<string, { start: number; count: number }>();
@@ -26,15 +29,16 @@ export function _resetMemoryLimiter() {
   memory.clear();
 }
 
-export async function checkRateLimit(env: Env, ip: string): Promise<boolean> {
+export async function checkRateLimit(env: Env, ip: string, scope = "identify"): Promise<boolean> {
+  const key = `${scope}:${ip}`;
   if (env.RATE_LIMITER) {
     try {
-      const { success } = await env.RATE_LIMITER.limit({ key: `identify:${ip}` });
+      const { success } = await env.RATE_LIMITER.limit({ key });
       return success;
     } catch {
-      /* 바인딩 오류 시 메모리 방식으로 */
+      /* binding error: fall back to the in-memory limiter */
     }
   }
   const limit = Math.max(1, Number(env.RATE_LIMIT_PER_MIN) || 10);
-  return memoryLimit(ip, limit);
+  return memoryLimit(key, limit);
 }

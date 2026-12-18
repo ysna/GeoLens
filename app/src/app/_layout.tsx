@@ -1,6 +1,7 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { APP_NAME } from '@/constants/app-info';
 import { SessionProvider } from '@/lib/session';
 import { useTheme } from '@/lib/use-theme';
 
@@ -30,11 +31,11 @@ export default function RootLayout() {
             contentStyle: { backgroundColor: colors.background },
             headerBackButtonDisplayMode: 'minimal',
           }}>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false, title: '광물 감별기' }} />
-          <Stack.Screen name="observe" options={{ title: '관찰값 입력' }} />
-          <Stack.Screen name="result" options={{ title: '감별 결과', gestureEnabled: true }} />
-          <Stack.Screen name="record/[id]" options={{ title: '기록' }} />
-          <Stack.Screen name="mineral/[id]" options={{ title: '도감' }} />
+          <Stack.Screen name="(tabs)" options={{ headerShown: false, title: APP_NAME }} />
+          <Stack.Screen name="observe" options={{ title: 'Observations' }} />
+          <Stack.Screen name="result" options={{ title: 'Result', gestureEnabled: true }} />
+          <Stack.Screen name="record/[id]" options={{ title: 'Field notebook' }} />
+          <Stack.Screen name="mineral/[id]" options={{ title: 'Encyclopedia' }} />
         </Stack>
       </SessionProvider>
     </ThemeProvider>

@@ -1,23 +1,28 @@
 import { router, Stack } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
+import { NextTestCard } from '@/components/next-test-card';
 import { ResultView } from '@/components/result-view';
 import { Button, Card, Disclaimer, T } from '@/components/ui';
+import { VerdictPanel } from '@/components/verdict-panel';
 import { Spacing } from '@/constants/theme';
 import { ApiError, identify } from '@/lib/api';
-import { history, newId, saveThumbnail } from '@/lib/history';
+import { history, newId, saveThumbnail, snapshot, type HistoryRecord } from '@/lib/history';
 import { makeThumbnail, prepareImage } from '@/lib/images';
 import { ERROR_MESSAGES } from '@/lib/normalize';
 import { cleanObservations } from '@/lib/observations';
 import { useSession } from '@/lib/session';
-import type { ApiErrorCode, IdentifyResult } from '@/lib/types';
+import { answerTest, applyResult, EMPTY_SPECIMEN, topCandidate, type SpecimenState } from '@/lib/specimen';
+import type { ApiErrorCode } from '@/lib/types';
+import { useSettings } from '@/lib/use-settings';
+import { saveVerdict } from '@/lib/verdict';
 import { useTheme } from '@/lib/use-theme';
 
-type State =
+type Phase =
   | { kind: 'preparing' }
   | { kind: 'uploading' }
-  | { kind: 'done'; result: IdentifyResult; savedId: string | null }
+  | { kind: 'done' }
   | { kind: 'error'; code: ApiErrorCode; message: string };
 
 const RETRYABLE: ApiErrorCode[] = ['network', 'timeout', 'upstream', 'rate_limited', 'invalid_response', 'unknown'];
@@ -25,53 +30,121 @@ const RETRYABLE: ApiErrorCode[] = ['network', 'timeout', 'upstream', 'rate_limit
 export default function ResultScreen() {
   const { colors } = useTheme();
   const { photos, observations, reset } = useSession();
-  const [state, setState] = useState<State>({ kind: 'preparing' });
+  const [settingsValue] = useSettings();
+  const obs = useMemo(() => cleanObservations(observations), [observations]);
+
+  const [phase, setPhase] = useState<Phase>({ kind: 'preparing' });
+  const [spec, setSpec] = useState<SpecimenState>(EMPTY_SPECIMEN);
+  const [record, setRecord] = useState<HistoryRecord | null>(null);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const [pendingAnswer, setPendingAnswer] = useState<string | null>(null);
+  const [rerunError, setRerunError] = useState<string | null>(null);
+
   const abortRef = useRef<AbortController | null>(null);
+  const imagesRef = useRef<string[] | null>(null);
+  const thumbsRef = useRef<string[] | null>(null);
+  const idRef = useRef(newId());
+  const scrollRef = useRef<ScrollViewInstance>(null);
+
+  /** Save/update this specimen in the field notebook. Failure never hides the result. */
+  const persist = useCallback(
+    async (s: SpecimenState) => {
+      if (!s.current) return;
+      const id = idRef.current;
+      try {
+        if (!thumbsRef.current) {
+          const thumbs = await Promise.all(photos.map(makeThumbnail));
+          thumbsRef.current = thumbs.map((t, i) => saveThumbnail(id, i, t.base64));
+        }
+        const existing = await history.get(id);
+        const now = Date.now();
+        const rec: HistoryRecord = {
+          v: 2,
+          id,
+          createdAt: existing?.createdAt ?? now,
+          updatedAt: now,
+          thumbnails: thumbsRef.current,
+          observations: obs,
+          tests: s.tests,
+          photosOnlyTop: snapshot(topCandidate(s.photosOnly)),
+          result: s.current,
+          verdict: existing?.verdict ?? null,
+          feedbackSent: existing?.feedbackSent ?? false,
+        };
+        await history.put(rec);
+        setRecord(rec);
+        setSaveFailed(false);
+      } catch (e) {
+        console.warn('Could not save to the field notebook', e);
+        setSaveFailed(true);
+      }
+    },
+    [photos, obs]
+  );
+
+  const newController = () => {
+    abortRef.current?.abort();
+    const c = new AbortController();
+    abortRef.current = c;
+    return c;
+  };
 
   const run = useCallback(async () => {
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    const obs = cleanObservations(observations);
+    const controller = newController();
     try {
-      setState({ kind: 'preparing' });
-      if (photos.length === 0) throw new ApiError('bad_request', '사진이 없어요. 먼저 사진을 찍어 주세요.');
-      const images = await Promise.all(photos.map(prepareImage));
+      setPhase({ kind: 'preparing' });
+      if (photos.length === 0) throw new ApiError('bad_request', 'No photos yet. Take a photo first.');
+      if (!imagesRef.current) imagesRef.current = await Promise.all(photos.map(prepareImage));
       if (controller.signal.aborted) return;
-      setState({ kind: 'uploading' });
-      const result = await identify(images, obs, controller.signal);
+      setPhase({ kind: 'uploading' });
+      const result = await identify(imagesRef.current, obs, [], controller.signal);
       if (controller.signal.aborted) return;
-
-      // 기록 저장 (실패해도 결과는 보여준다)
-      let savedId: string | null = null;
-      try {
-        const id = newId();
-        const thumbs = await Promise.all(photos.map(makeThumbnail));
-        const thumbnails = thumbs.map((t, i) => saveThumbnail(id, i, t.base64));
-        await history.add({ id, createdAt: Date.now(), thumbnails, observations: obs, result });
-        savedId = id;
-      } catch (e) {
-        console.warn('기록 저장 실패', e);
-      }
-      setState({ kind: 'done', result, savedId });
+      const s = applyResult(EMPTY_SPECIMEN, result);
+      setSpec(s);
+      setPhase({ kind: 'done' });
+      await persist(s);
     } catch (e) {
       if (controller.signal.aborted) return;
       if (e instanceof ApiError) {
-        setState({ kind: 'error', code: e.code, message: e.message });
+        setPhase({ kind: 'error', code: e.code, message: e.message });
       } else {
-        setState({
+        setPhase({
           kind: 'error',
           code: 'bad_request',
-          message: '사진을 준비하지 못했어요. 다른 사진으로 다시 시도해 주세요.',
+          message: "We couldn't prepare these photos. Please try different ones.",
         });
       }
     }
-  }, [photos, observations]);
+  }, [photos, obs, persist]);
+
+  /** Next-best-test loop: append the answer and re-run with the same images + observations. */
+  const onAnswer = async (answer: string) => {
+    const next = spec.current?.next_test;
+    if (!next || pendingAnswer || !imagesRef.current) return;
+    const withAnswer = answerTest(spec, next, answer);
+    if (withAnswer === spec) return;
+    const controller = newController();
+    setPendingAnswer(answer);
+    setRerunError(null);
+    try {
+      const result = await identify(imagesRef.current, obs, withAnswer.tests, controller.signal);
+      if (controller.signal.aborted) return;
+      const s = applyResult(withAnswer, result);
+      setSpec(s);
+      scrollRef.current?.scrollTo({ y: 0, animated: true });
+      await persist(s);
+    } catch (e) {
+      if (controller.signal.aborted) return;
+      setRerunError(e instanceof ApiError ? e.message : ERROR_MESSAGES.unknown);
+    } finally {
+      if (!controller.signal.aborted) setPendingAnswer(null);
+    }
+  };
 
   useEffect(() => {
     run();
     return () => abortRef.current?.abort();
-    // 화면 진입 시 한 번만 실행
+    // Run once when the screen opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -80,57 +153,95 @@ export default function ResultScreen() {
     router.dismissAll();
   };
 
+  const result = spec.current;
+  const top = topCandidate(result);
+
   return (
     <>
-      <Stack.Screen options={{ title: '감별 결과' }} />
-      <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container}>
-        {(state.kind === 'preparing' || state.kind === 'uploading') && (
+      <Stack.Screen options={{ title: 'Result' }} />
+      <ScrollView
+        ref={scrollRef}
+        style={{ backgroundColor: colors.background }}
+        contentContainerStyle={styles.container}
+        keyboardShouldPersistTaps="handled">
+        {(phase.kind === 'preparing' || phase.kind === 'uploading') && (
           <View style={styles.loading} accessibilityLiveRegion="polite">
             <ActivityIndicator size="large" color={colors.accent} />
-            <T variant="h2">{state.kind === 'preparing' ? '사진을 준비하는 중…' : '광물을 살펴보는 중…'}</T>
+            <T variant="h2">{phase.kind === 'preparing' ? 'Preparing photos…' : 'Examining your specimen…'}</T>
             <T muted style={{ textAlign: 'center' }}>
-              {state.kind === 'uploading'
-                ? '보통 10~30초 걸려요. 화면을 닫지 말고 기다려 주세요.'
-                : '사진 크기를 줄이고 있어요.'}
+              {phase.kind === 'uploading'
+                ? 'This usually takes 10–30 seconds. Keep this screen open.'
+                : 'Resizing the photos.'}
             </T>
-            <Button title="취소" variant="ghost" onPress={() => router.back()} />
+            <Button title="Cancel" variant="ghost" onPress={() => router.back()} />
           </View>
         )}
 
-        {state.kind === 'error' && (
+        {phase.kind === 'error' && (
           <Card style={{ borderColor: colors.danger }}>
-            <T variant="h2">감별하지 못했어요</T>
-            <T>{state.message || ERROR_MESSAGES[state.code]}</T>
-            {RETRYABLE.includes(state.code) && <Button title="다시 시도" onPress={run} />}
-            {state.code === 'bad_request' && (
-              <Button title="사진 다시 고르기" variant="secondary" onPress={() => router.dismissAll()} />
+            <T variant="h2">Couldn&apos;t identify this one</T>
+            <T>{phase.message || ERROR_MESSAGES[phase.code]}</T>
+            {RETRYABLE.includes(phase.code) && <Button title="Try again" onPress={run} />}
+            {phase.code === 'bad_request' && (
+              <Button title="Choose other photos" variant="secondary" onPress={() => router.dismissAll()} />
             )}
-            <Button title="처음으로" variant="ghost" onPress={startOver} />
+            <Button title="Start over" variant="ghost" onPress={startOver} />
           </Card>
         )}
 
-        {state.kind === 'done' && (
+        {phase.kind === 'done' && result && (
           <>
-            <ResultView result={state.result} images={photos.map((p) => p.uri)} observations={cleanObservations(observations)} />
+            <ResultView
+              result={result}
+              images={photos.map((p) => p.uri)}
+              observations={obs}
+              tests={spec.tests}
+              photosOnlyTop={snapshot(topCandidate(spec.photosOnly))}
+              nextTest={
+                top ? (
+                  <NextTestCard
+                    next={result.next_test}
+                    confidence={result.confidence}
+                    busy={pendingAnswer !== null}
+                    pendingAnswer={pendingAnswer}
+                    error={rerunError}
+                    onAnswer={onAnswer}
+                  />
+                ) : null
+              }
+              footer={
+                top && record ? (
+                  <VerdictPanel
+                    verdict={record.verdict}
+                    topName={top.name}
+                    topId={top.id}
+                    sharing={settingsValue?.shareAccuracy === true}
+                    onSubmit={(v) => {
+                      saveVerdict(record.id, v)
+                        .then((r) => r && setRecord(r))
+                        .catch(() => undefined);
+                    }}
+                  />
+                ) : null
+              }
+            />
             <View style={{ gap: Spacing.sm }}>
-              <Button title="새 표본 감별하기" onPress={startOver} />
-              {!state.result.is_mineral && (
-                <Button title="사진 다시 찍기" variant="secondary" onPress={() => router.dismissAll()} />
+              <Button title="Identify another specimen" onPress={startOver} />
+              {!result.is_mineral && (
+                <Button title="Retake photos" variant="secondary" onPress={() => router.dismissAll()} />
               )}
-              {state.savedId ? (
-                <T variant="small" muted style={{ textAlign: 'center' }}>
-                  기록 탭에 저장했어요.
-                </T>
-              ) : (
-                <T variant="small" muted style={{ textAlign: 'center' }}>
-                  기록 저장에 실패했어요.
-                </T>
-              )}
+              <T variant="small" muted style={{ textAlign: 'center' }}>
+                {saveFailed
+                  ? "Couldn't save to your field notebook."
+                  : record
+                    ? 'Saved to your field notebook.'
+                    : ''}
+              </T>
             </View>
           </>
         )}
 
-        {state.kind !== 'done' && <Disclaimer />}
+        {phase.kind !== 'done' && <Disclaimer />}
       </ScrollView>
     </>
   );

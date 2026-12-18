@@ -1,14 +1,21 @@
-// data/minerals.json 이 있으면 src/mineral-index.json 을 만든다. 없거나 깨졌으면 [] 를 쓴다.
-// 프롬프트에는 id/한글명/영문명만, 서버측 안전 경고용으로 toxic/radioactive/safety_note 도 담는다.
+// Builds src/mineral-index.json from data/minerals.json. Writes [] if the file is missing or broken.
+// Keeps only what the server needs: id, name, aliases (for the prompt and id matching) and the
+// toxic / radioactive / safety_note flags (for server-side safety warnings).
+// Reads the v2 English fields (name, aliases); falls back to v1 (name_en) while the data is being converted.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = process.env.MINERALS_JSON ? resolve(process.env.MINERALS_JSON) : resolve(here, "../../data/minerals.json");
-const out = resolve(here, "../src/mineral-index.json");
+const out = process.env.MINERAL_INDEX_OUT ? resolve(process.env.MINERAL_INDEX_OUT) : resolve(here, "../src/mineral-index.json");
+
+const str = (v) => (typeof v === "string" ? v.trim() : "");
+// Skip Korean / CJK text so v1 values never leak into the English prompt or safety notes.
+const isEnglish = (s) => !/[\u1100-\u11ff\u3040-\u30ff\u3130-\u318f\u4e00-\u9fff\uac00-\ud7af]/.test(s);
 
 let list = [];
+let v1 = 0;
 try {
   const raw = JSON.parse(readFileSync(src, "utf8"));
   if (!Array.isArray(raw)) throw new Error("minerals.json is not an array");
@@ -16,16 +23,25 @@ try {
   for (const m of raw) {
     if (!m || typeof m.id !== "string" || !m.id || seen.has(m.id)) continue;
     seen.add(m.id);
-    const e = { id: m.id, ko: String(m.name_ko ?? ""), en: String(m.name_en ?? "") };
-    const aliases = Array.isArray(m.aliases_ko) ? m.aliases_ko.filter((a) => typeof a === "string" && a) : [];
-    if (aliases.length) e.aka = aliases;
+    let name = str(m.name);
+    if (!name || !isEnglish(name)) {
+      name = str(m.name_en);
+      if (name) v1++;
+    }
+    if (!name) name = m.id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    const e = { id: m.id, name };
+    const aliases = (Array.isArray(m.aliases) ? m.aliases : [])
+      .map(str)
+      .filter((a) => a && isEnglish(a) && a.toLowerCase() !== name.toLowerCase());
+    if (aliases.length) e.aliases = [...new Set(aliases)].slice(0, 8);
     if (m.toxic === true) e.toxic = true;
     if (m.radioactive === true) e.radioactive = true;
-    if (typeof m.safety_note === "string" && m.safety_note.trim()) e.safety = m.safety_note.trim();
+    const note = str(m.safety_note);
+    if (note && isEnglish(note)) e.safety = note;
     list.push(e);
   }
-  console.log(`[mineral-index] ${list.length} minerals from ${src}`);
+  console.log(`[mineral-index] ${list.length} minerals from ${src}${v1 ? ` (${v1} still in v1 format, used name_en)` : ""}`);
 } catch (err) {
-  console.warn(`[mineral-index] ${src} 사용 불가 (${err.code ?? err.message}) → 빈 목록으로 진행`);
+  console.warn(`[mineral-index] ${src} unavailable (${err.code ?? err.message}); continuing with an empty list`);
 }
 writeFileSync(out, JSON.stringify(list) + "\n");

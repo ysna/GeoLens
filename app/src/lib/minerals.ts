@@ -1,40 +1,106 @@
 import raw from '../../assets/minerals.json';
-import type { Mineral } from './types';
+import type { MagneticLevel, Mineral } from './types';
 
-/** 번들된 오프라인 도감 데이터. `npm run sync-data` 로 ../data/minerals.json 에서 갱신. */
-export const MINERALS: Mineral[] = (raw as unknown as Mineral[]).filter(
-  (m) => m && typeof m.id === 'string'
-);
+/**
+ * Bundled offline encyclopedia. Refresh from ../data/minerals.json with `npm run sync-data`.
+ * toMineral() reads the v2 (English) format and also tolerates a v1 asset (name_en/name_ko,
+ * aliases_ko, boolean magnetic, korea_localities) so the app keeps working until data is re-synced.
+ */
+const s = (v: unknown): string => (typeof v === 'string' ? v : '');
+const n = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) ? v : NaN);
+const list = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
 
-const BY_ID = new Map(MINERALS.map((m) => [m.id.toLowerCase(), m]));
+function magneticLevel(v: unknown): MagneticLevel {
+  if (v === 'strong' || v === 'weak' || v === 'none') return v;
+  if (v === true) return 'strong'; // v1 boolean
+  return 'none';
+}
+
+export function toMineral(input: unknown): Mineral | null {
+  if (!input || typeof input !== 'object') return null;
+  const m = input as Record<string, unknown>;
+  const id = s(m.id).trim().toLowerCase();
+  const name = s(m.name) || s(m.name_en) || s(m.name_ko);
+  if (!id || !name) return null;
+  return {
+    id,
+    name,
+    aliases: list(m.aliases),
+    formula: s(m.formula),
+    class: s(m.class),
+    mohs_min: n(m.mohs_min),
+    mohs_max: n(m.mohs_max),
+    streak: s(m.streak),
+    luster: s(m.luster),
+    colors: list(m.colors),
+    crystal_system: s(m.crystal_system),
+    density_min: n(m.density_min),
+    density_max: n(m.density_max),
+    cleavage: s(m.cleavage),
+    magnetic: magneticLevel(m.magnetic),
+    acid_reaction: s(m.acid_reaction),
+    fluorescence: s(m.fluorescence),
+    toxic: m.toxic === true,
+    radioactive: m.radioactive === true,
+    safety_note: s(m.safety_note),
+    localities: list(m.localities),
+    description: s(m.description),
+    tests: list(m.tests),
+  };
+}
+
+export function loadMinerals(data: unknown): Mineral[] {
+  return (Array.isArray(data) ? data : []).map(toMineral).filter((m): m is Mineral => m !== null);
+}
+
+export const MINERALS: Mineral[] = loadMinerals(raw);
+
+const BY_ID = new Map(MINERALS.map((m) => [m.id, m]));
 
 export function getMineral(id: string | null | undefined): Mineral | undefined {
   return id ? BY_ID.get(id.toLowerCase()) : undefined;
 }
 
-/** 한글/영문 이름·별칭으로 검색 (공백·대소문자 무시) */
-export function searchMinerals(query: string, list: Mineral[] = MINERALS): Mineral[] {
+function norm(v: string | undefined): string {
+  return (v ?? '').toLowerCase().replace(/[\s\-_·']/g, '');
+}
+
+/** Search by name, alias, id or formula (case/space-insensitive), best matches first. */
+export function searchMinerals(query: string, minerals: Mineral[] = MINERALS): Mineral[] {
   const q = norm(query);
-  const sorted = [...list].sort((a, b) => a.name_ko.localeCompare(b.name_ko, 'ko'));
+  const sorted = [...minerals].sort((a, b) => a.name.localeCompare(b.name, 'en'));
   if (!q) return sorted;
   const scored: { m: Mineral; s: number }[] = [];
   for (const m of sorted) {
-    const names = [m.name_ko, m.name_en, ...(m.aliases_ko ?? []), m.id].map(norm);
-    let s = 0;
-    if (names.some((n) => n === q)) s = 3;
-    else if (names.some((n) => n.startsWith(q))) s = 2;
-    else if (names.some((n) => n.includes(q)) || norm(m.formula).includes(q)) s = 1;
-    if (s) scored.push({ m, s });
+    const names = [m.name, ...m.aliases, m.id].map(norm);
+    let score = 0;
+    if (names.some((x) => x === q)) score = 3;
+    else if (names.some((x) => x.startsWith(q))) score = 2;
+    else if (names.some((x) => x.includes(q)) || norm(m.formula).includes(q)) score = 1;
+    if (score) scored.push({ m, s: score });
   }
   return scored.sort((a, b) => b.s - a.s).map((x) => x.m);
 }
 
-function norm(s: string | undefined): string {
-  return (s ?? '').toLowerCase().replace(/[\s\-_·]/g, '');
+/** Map free text ("Rock crystal", "calcite") to an encyclopedia id only on an exact name/alias/id match. */
+export function matchMineralId(text: string, minerals: Mineral[] = MINERALS): string | null {
+  const q = norm(text);
+  if (!q) return null;
+  const hit = minerals.find((m) => [m.name, ...m.aliases, m.id].some((x) => norm(x) === q));
+  return hit?.id ?? null;
 }
 
 export function formatRange(min: number, max: number): string {
-  if (min == null && max == null) return '';
-  if (min === max || max == null) return String(min);
-  return `${min}~${max}`;
+  const hasMin = Number.isFinite(min);
+  const hasMax = Number.isFinite(max);
+  if (!hasMin && !hasMax) return '';
+  if (!hasMax || min === max) return String(min);
+  if (!hasMin) return String(max);
+  return `${min}–${max}`;
 }
+
+export const MAGNETIC_LABEL: Record<MagneticLevel, string> = {
+  none: 'None',
+  weak: 'Weak',
+  strong: 'Strong',
+};

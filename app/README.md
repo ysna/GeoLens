@@ -221,7 +221,7 @@ the internal release to closed testing in Play Console.
   entries keep only thumbnails, so you can mark the answer there but not run more tests.
 - Accuracy feedback is sent once per specimen; changing the answer later is saved locally but not re-sent.
 - Observation option strings (`src/lib/observations.ts`) must stay identical to the server prompt.
-- TODO: final app name, bundle id, icons/splash, `REPO_URL`, `PRIVACY_URL`, full `minerals.json` sync.
+- TODO: bundle id (suggested `com.yeseong.geolens`), `REPO_URL`, `PRIVACY_URL`. Icon and splash are done (sources in `assets/icon-src/`).
 
 ## License
 

@@ -29,7 +29,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   owner: OWNER,
   version: VERSION,
   orientation: 'portrait',
-  icon: './assets/images/icon.png', // TODO: replace with the real app icon (1024x1024 PNG)
+  icon: './assets/images/icon.png', // GeoLens icon; SVG sources in assets/icon-src/
   scheme: 'geolens',
   userInterfaceStyle: 'automatic',
   backgroundColor: '#15171a',
@@ -48,7 +48,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     package: BUNDLE_ID,
     versionCode: BUILD_NUMBER,
     adaptiveIcon: {
-      backgroundColor: '#15171a',
+      backgroundColor: '#ff7c84',
       foregroundImage: './assets/images/android-icon-foreground.png',
       backgroundImage: './assets/images/android-icon-background.png',
       monochromeImage: './assets/images/android-icon-monochrome.png',
@@ -83,9 +83,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     [
       'expo-splash-screen',
       {
-        backgroundColor: '#15171a',
-        image: './assets/images/splash-icon.png', // TODO: replace with the real splash image
-        imageWidth: 96,
+        backgroundColor: '#ff7c84',
+        image: './assets/images/splash-icon.png',
+        imageWidth: 200,
       },
     ],
   ],

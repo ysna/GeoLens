@@ -1,7 +1,6 @@
-# Mineral ID — mobile app
+# GeoLens — mobile app
 
-> **TODO(Yesung):** "Mineral ID" is a placeholder name. Change it in `app.config.ts` (`APP_NAME`) and
-> `src/constants/app-info.ts` (`APP_NAME`) before the first store upload.
+> **TODO(Yeseong):** confirm the bundle id (suggested `com.yeseong.geolens`) in `app.config.ts` before the first build; it cannot be changed after release.
 
 Point the camera at a rock or mineral and get an honest answer — then narrow it down with **one cheap home
 test at a time**. Free, open source (MIT), no ads, no account, no subscription.
@@ -14,7 +13,7 @@ between app, server and data is [`../docs/CONTRACT.md`](../docs/CONTRACT.md) (v2
 
 ## What makes it different
 
-| | Typical rock-ID apps | Mineral ID |
+| | Typical rock-ID apps | GeoLens |
 | --- | --- | --- |
 | After the photo | One answer, take it or leave it | **Guided "Next best test"**: the single cheap test (streak, scratch, magnet, vinegar…) that best separates the top candidates. Tap the answer → it re-identifies with the same photos. |
 | Confidence | A big percentage | **Honest tags**: Confident / Likely / Not sure yet. Slag, glass and man-made look-alikes are valid answers. |
@@ -116,17 +115,17 @@ observation strings are translated, and tests/verdict start empty. Unreadable en
 - Store questionnaires: declare "Photos" collected for app functionality, not linked to identity, not used
   for tracking; and (if the toggle exists) "Other usage data", optional, not linked to identity.
 
-## 3. Publishing (Yesung's personal accounts)
+## 3. Publishing (Yeseong's personal accounts)
 
 Builds and submissions run in the cloud with **EAS** (Expo Application Services) — no Mac or Android Studio
-needed. This repository contains no credentials; EAS creates and stores certificates and keys in Yesung's
+needed. This repository contains no credentials; EAS creates and stores certificates and keys in Yeseong's
 accounts.
 
 ### 3.1 Accounts
 
 - **Expo account** (free): https://expo.dev/signup
 - **Apple Developer Program**, individual enrollment (USD 99/year): https://developer.apple.com/programs/
-  The App Store will list Yesung's legal name as the seller.
+  The App Store will list Yeseong's legal name as the seller.
 - **Google Play Console**, personal account (USD 25 once): https://play.google.com/console
   Requires identity verification; new personal accounts must pass **closed testing** before production (3.6).
 
@@ -134,8 +133,8 @@ accounts.
 
 `app.config.ts`:
 
-- `APP_NAME = 'Mineral ID'` — final name (also in `src/constants/app-info.ts`).
-- `BUNDLE_ID = 'com.example.mineralid'` → a unique id you own, e.g. `io.github.yesung.mineralid`.
+- `APP_NAME = 'GeoLens'` — final name (also in `src/constants/app-info.ts`).
+- `BUNDLE_ID = 'com.example.geolens'` → a unique id you own, e.g. `com.yeseong.geolens`.
   Used for both iOS `bundleIdentifier` and Android `package`. **It can never change after the first upload.**
 - `EAS_PROJECT_ID` → the id created by `eas init` (or set the `EAS_PROJECT_ID` env var).
 - `OWNER` → (optional) your Expo account name.
@@ -149,7 +148,7 @@ both stores require one). Both are hidden in the app while empty.
 
 ```bash
 npm install -g eas-cli          # or: npx eas-cli@latest <command>
-eas login                       # Yesung's Expo account
+eas login                       # Yeseong's Expo account
 eas init                        # creates the project → put the projectId in app.config.ts
 eas env:create --environment production --name EXPO_PUBLIC_API_URL --value https://<server> --visibility plaintext
 eas env:create --environment production --name EXPO_PUBLIC_APP_KEY --value <APP_KEY> --visibility plaintext
@@ -196,7 +195,7 @@ dashboard for the current numbers.)
    the 14-day clock.
 2. **Who to ask:** classmates, science/geology/robotics club members, family, teachers. Every tester needs a
    Google account (Gmail) and an **Android phone** (iPhones cannot join).
-3. **Create a Google Group** (groups.google.com), e.g. `mineral-id-testers`, set to "anyone can ask to join" or
+3. **Create a Google Group** (groups.google.com), e.g. `geolens-testers`, set to "anyone can ask to join" or
    add emails directly. A group is easier than pasting emails, and people can join themselves.
 4. In Play Console → **Testing → Closed testing → Create track** (or use the default "Alpha"), add the Google
    Group as the tester list, upload the AAB (or promote the internal release), fill the store listing basics
@@ -226,4 +225,4 @@ the internal release to closed testing in Play Console.
 
 ## License
 
-MIT © 2026 Yesung. See the license text in the repository root (TODO: add `LICENSE` file when publishing).
+MIT © 2026 Yeseong. See the license text in the repository root (TODO: add `LICENSE` file when publishing).

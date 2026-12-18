@@ -1,4 +1,4 @@
-name = "mineral-identify"
+name = "geolens-api"
 main = "src/index.ts"
 compatibility_date = "2025-09-01"
 
@@ -25,12 +25,12 @@ namespace_id = "1001"
   period = 60
 
 # Opt-in accuracy feedback (POST /feedback, GET /stats). Create it once with
-#   npx wrangler d1 create mineral-feedback
+#   npx wrangler d1 create geolens-feedback
 # then paste the printed database_id below and run
-#   npx wrangler d1 migrations apply mineral-feedback --remote
+#   npx wrangler d1 migrations apply geolens-feedback --remote
 [[d1_databases]]
 binding = "DB"
-database_name = "mineral-feedback"
+database_name = "geolens-feedback"
 database_id = "00000000-0000-0000-0000-000000000000"   # <- replace with your own id
 migrations_dir = "migrations"
 

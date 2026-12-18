@@ -1,12 +1,14 @@
-# Mineral ID
+# GeoLens
 
 A free, open-source mobile app that identifies minerals from photos — and, unlike photo-only rock-ID apps, **coaches you through the hands-on tests a geologist would use** until the answer is trustworthy.
 
 > No ads. No account. No subscription. MIT licensed.
 
+GeoLens starts with minerals; the plan is to grow into broader field geology (rocks, textures, fossils, outcrops) using the same "photos + guided tests" approach.
+
 ## Why it is different
 
-| Typical rock-ID apps | Mineral ID |
+| Typical rock-ID apps | GeoLens |
 |---|---|
 | One photo, one confident-looking answer | 1–3 photos judged together, with a **photo agreement** check |
 | Always sounds sure | **Honest confidence**: Confident / Likely / *Not sure yet* |

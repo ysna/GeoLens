@@ -1,12 +1,12 @@
 import Constants from 'expo-constants';
 
-/** TODO(Yesung): final app name. Also update `name` in app.config.ts. */
-export const APP_NAME = 'Mineral ID';
+/** TODO(Yeseong): final app name. Also update `name` in app.config.ts. */
+export const APP_NAME = 'GeoLens';
 
-/** TODO(Yesung): public GitHub repository URL once the code is published. Empty = hidden in the UI. */
+/** TODO(Yeseong): public GitHub repository URL once the code is published. Empty = hidden in the UI. */
 export const REPO_URL = '';
 
-/** TODO(Yesung): hosted privacy policy URL (required by both stores). Empty = hidden in the UI. */
+/** TODO(Yeseong): hosted privacy policy URL (required by both stores). Empty = hidden in the UI. */
 export const PRIVACY_URL = '';
 
 export const LICENSE = 'MIT';

@@ -1,4 +1,4 @@
-# Mineral ID server (Cloudflare Worker)
+# GeoLens server (Cloudflare Worker)
 
 A small TypeScript backend for the mineral identification app. The app sends 1-3 photos of one specimen
 plus optional home-test results. The Worker asks Claude (Anthropic API) for an identification and returns the
@@ -15,7 +15,7 @@ The Anthropic API key lives only on the server. The app only sends a shared `APP
 
 ---
 
-## Deploying (for Yesung)
+## Deploying (for Yeseong)
 
 You deploy this under **your own** Cloudflare and Anthropic accounts. Nothing in this repo contains real keys.
 
@@ -45,11 +45,11 @@ npx wrangler secret put APP_KEY             # any long random string, e.g. the o
 ### 3. Feedback database (D1, once)
 The opt-in accuracy feature (`/feedback`, `/stats`) stores rows in Cloudflare D1.
 ```bash
-npx wrangler d1 create mineral-feedback
+npx wrangler d1 create geolens-feedback
 ```
 Copy the printed `database_id` into `wrangler.toml` (replace the `00000000-...` placeholder under `[[d1_databases]]`), then:
 ```bash
-npx wrangler d1 migrations apply mineral-feedback --remote
+npx wrangler d1 migrations apply geolens-feedback --remote
 ```
 If you skip this step `/identify` still works; `/feedback` and `/stats` answer 502 until the database exists.
 
@@ -57,7 +57,7 @@ If you skip this step `/identify` still works; `/feedback` and `/stats` answer 5
 ```bash
 npm run deploy
 ```
-Wrangler prints a URL like `https://mineral-identify.<your-subdomain>.workers.dev`. Put it in the app as the server URL.
+Wrangler prints a URL like `https://geolens-api.<your-subdomain>.workers.dev`. Put it in the app as the server URL.
 
 Right before deploying, the build step reads `../data/minerals.json` (if present) and writes
 `src/mineral-index.json` (id, name, aliases, safety flags), so Claude returns the same `id`s as the app's field guide.
@@ -73,7 +73,7 @@ curl https://<your-worker-url>/stats
 ### Run locally
 ```bash
 cp .dev.vars.example .dev.vars                      # fill in ANTHROPIC_API_KEY and APP_KEY (never commit .dev.vars)
-npx wrangler d1 migrations apply mineral-feedback --local
+npx wrangler d1 migrations apply geolens-feedback --local
 npm run dev                                         # http://localhost:8787
 ```
 

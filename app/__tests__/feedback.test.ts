@@ -75,7 +75,7 @@ describe('feedback payload', () => {
 
   it('non-slug values are dropped even if they reach the builder', () => {
     const p = buildFeedbackPayload({
-      appVersion: 'dev build on Yesung’s phone',
+      appVersion: 'dev build on Yeseong’s phone',
       photosOnlyTop: 'John Smith',
       finalTop: 'calcite',
       finalConfidence: 'low',

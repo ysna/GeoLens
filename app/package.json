@@ -1,5 +1,5 @@
 {
-  "name": "mineral-id",
+  "name": "geolens",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {

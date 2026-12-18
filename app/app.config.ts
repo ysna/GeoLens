@@ -1,16 +1,16 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
-/** TODO(Yesung): final app name (also APP_NAME in src/constants/app-info.ts). */
-const APP_NAME = 'Mineral ID';
+/** TODO(Yeseong): final app name (also APP_NAME in src/constants/app-info.ts). */
+const APP_NAME = 'GeoLens';
 
 /**
  * Store configuration.
- * TODO(Yesung): change BUNDLE_ID to a unique id you own (e.g. io.github.yesung.mineralid).
+ * TODO(Yeseong): change BUNDLE_ID to a unique id you own (e.g. com.yeseong.geolens).
  *   The iOS bundleIdentifier and Android package can never change after the first store upload.
- * TODO(Yesung): after `npx eas-cli@latest init`, put the projectId in EAS_PROJECT_ID
+ * TODO(Yeseong): after `npx eas-cli@latest init`, put the projectId in EAS_PROJECT_ID
  *   (or provide it as the EAS_PROJECT_ID environment variable).
  */
-const BUNDLE_ID = 'com.example.mineralid'; // TODO: must change before the first build
+const BUNDLE_ID = 'com.example.geolens'; // TODO: must change before the first build
 const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID ?? ''; // TODO: fill in after eas init
 const OWNER = process.env.EAS_OWNER; // TODO (optional): Expo account name
 
@@ -25,12 +25,12 @@ const PHOTOS_USAGE = `${APP_NAME} lets you choose existing photos of a specimen 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: APP_NAME,
-  slug: 'mineral-id',
+  slug: 'geolens',
   owner: OWNER,
   version: VERSION,
   orientation: 'portrait',
   icon: './assets/images/icon.png', // TODO: replace with the real app icon (1024x1024 PNG)
-  scheme: 'mineralid',
+  scheme: 'geolens',
   userInterfaceStyle: 'automatic',
   backgroundColor: '#15171a',
   ios: {

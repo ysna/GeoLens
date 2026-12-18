@@ -132,7 +132,7 @@ export default function SettingsScreen() {
             </T>
           )}
           <T variant="small" muted>
-            Copyright © 2026 Yesung. Released under the MIT License: you may use, copy, modify and share this
+            Copyright © 2026 Yeseong. Released under the MIT License: you may use, copy, modify and share this
             software freely, provided the copyright notice is kept. It is provided “as is”, without warranty.
           </T>
         </Card>

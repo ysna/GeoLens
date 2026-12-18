@@ -1,0 +1,5053 @@
+[
+  {
+    "id": "quartz",
+    "name_ko": "석영",
+    "name_en": "Quartz",
+    "aliases_ko": [
+      "수정",
+      "자수정",
+      "연수정",
+      "황수정",
+      "장미석영"
+    ],
+    "formula": "SiO2",
+    "class": "규산염",
+    "mohs_min": 7,
+    "mohs_max": 7,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "자주",
+      "분홍",
+      "연기색",
+      "노랑"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 2.65,
+    "density_max": 2.65,
+    "cleavage": "없음 (패각상 단구)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [
+      "울산 울주 언양 (자수정)"
+    ],
+    "description": "지각에서 가장 흔한 광물 중 하나로 화강암, 사암, 열수 석영맥에 널리 산출된다. 육각기둥 결정 끝이 뾰족하게 모이며, 투명한 것은 수정, 보라색은 자수정이라 부른다.",
+    "tests": [
+      "유리를 긁을 수 있음 (경도 7)",
+      "쪼개짐 없이 조개껍데기 모양 단구",
+      "염산에 반응 없음",
+      "육각기둥 결정면에 가로 줄무늬"
+    ]
+  },
+  {
+    "id": "chalcedony",
+    "name_ko": "옥수",
+    "name_en": "Chalcedony",
+    "aliases_ko": [
+      "마노",
+      "벽옥",
+      "홍옥수",
+      "부싯돌"
+    ],
+    "formula": "SiO2",
+    "class": "규산염",
+    "mohs_min": 6.5,
+    "mohs_max": 7,
+    "streak": "흰색",
+    "luster": "납광택~유리광택",
+    "colors": [
+      "흰색",
+      "회색",
+      "파랑",
+      "빨강",
+      "갈색",
+      "줄무늬"
+    ],
+    "crystal_system": "삼방정계 (미정질)",
+    "density_min": 2.58,
+    "density_max": 2.64,
+    "cleavage": "없음 (패각상 단구)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "미세한 석영 섬유가 치밀하게 모인 미정질 석영이다. 줄무늬가 있으면 마노, 불투명하고 붉거나 누런 것은 벽옥으로 부르며 화산암의 빈 공간이나 자갈로 흔히 발견된다.",
+    "tests": [
+      "칼로 긁히지 않음",
+      "반투명하며 밀랍 같은 광택",
+      "얇은 가장자리에 빛을 비추면 투과",
+      "패각상으로 깨짐"
+    ]
+  },
+  {
+    "id": "opal",
+    "name_ko": "단백석",
+    "name_en": "Opal",
+    "aliases_ko": [
+      "오팔",
+      "귀단백석"
+    ],
+    "formula": "SiO2·nH2O",
+    "class": "규산염 (준광물)",
+    "mohs_min": 5.5,
+    "mohs_max": 6.5,
+    "streak": "흰색",
+    "luster": "유리광택~수지광택",
+    "colors": [
+      "흰색",
+      "무색",
+      "주황",
+      "파랑",
+      "회색",
+      "무지개빛 유색효과"
+    ],
+    "crystal_system": "비정질",
+    "density_min": 1.9,
+    "density_max": 2.3,
+    "cleavage": "없음 (패각상 단구)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "물을 포함한 비정질 실리카로 엄밀히는 준광물이다. 귀단백석은 규칙적으로 배열된 실리카 구가 빛을 회절시켜 무지갯빛 유색효과를 낸다.",
+    "tests": [
+      "석영보다 가볍고 약간 무름",
+      "결정면이 없음",
+      "가열하면 물이 빠지며 갈라질 수 있음",
+      "유색효과(색이 각도에 따라 바뀜) 확인"
+    ]
+  },
+  {
+    "id": "orthoclase",
+    "name_ko": "정장석",
+    "name_en": "Orthoclase",
+    "aliases_ko": [
+      "칼리장석"
+    ],
+    "formula": "KAlSi3O8",
+    "class": "규산염",
+    "mohs_min": 6,
+    "mohs_max": 6,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "분홍",
+      "살색",
+      "흰색",
+      "회색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.55,
+    "density_max": 2.63,
+    "cleavage": "두 방향 완전 (약 90°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "화강암과 페그마타이트의 주요 구성 광물인 칼리장석이다. 분홍~살색을 띠는 경우가 많고, 칼스바드 쌍정이 흔하다. 모스 경도 6의 기준 광물이다.",
+    "tests": [
+      "거의 직각으로 만나는 두 방향 쪼개짐",
+      "쪼개짐면이 평평하게 반짝임",
+      "석영(7)에 긁히고 유리는 겨우 긁음",
+      "사장석과 달리 쌍정 줄무늬가 없음"
+    ]
+  },
+  {
+    "id": "microcline",
+    "name_ko": "미사장석",
+    "name_en": "Microcline",
+    "aliases_ko": [
+      "아마조나이트",
+      "천하석"
+    ],
+    "formula": "KAlSi3O8",
+    "class": "규산염",
+    "mohs_min": 6,
+    "mohs_max": 6.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "분홍",
+      "흰색",
+      "살색",
+      "청록색"
+    ],
+    "crystal_system": "삼사정계",
+    "density_min": 2.54,
+    "density_max": 2.57,
+    "cleavage": "두 방향 완전 (약 90°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "정장석과 화학조성이 같은 저온형 칼리장석으로 페그마타이트에 큰 결정으로 산출된다. 청록색 변종은 아마조나이트라 하며, 확대하면 격자상 쌍정 무늬가 보인다.",
+    "tests": [
+      "거의 직각인 두 방향 쪼개짐",
+      "확대경으로 격자(체크) 무늬 쌍정 관찰",
+      "석영에 긁힘",
+      "염산 반응 없음"
+    ]
+  },
+  {
+    "id": "sanidine",
+    "name_ko": "새니딘",
+    "name_en": "Sanidine",
+    "aliases_ko": [
+      "고온 칼리장석"
+    ],
+    "formula": "(K,Na)AlSi3O8",
+    "class": "규산염",
+    "mohs_min": 6,
+    "mohs_max": 6,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "회색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.52,
+    "density_max": 2.62,
+    "cleavage": "두 방향 완전 (약 90°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "화산암(유문암, 조면암)에서 급랭하여 만들어진 고온형 칼리장석이다. 대개 무색 투명한 판상 반정으로 나타난다.",
+    "tests": [
+      "화산암 속 투명 판상 반정",
+      "두 방향 쪼개짐",
+      "석영과 달리 쪼개짐면이 반짝임"
+    ]
+  },
+  {
+    "id": "plagioclase",
+    "name_ko": "사장석",
+    "name_en": "Plagioclase",
+    "aliases_ko": [
+      "조회장석류"
+    ],
+    "formula": "(Na,Ca)(Al,Si)4O8",
+    "class": "규산염",
+    "mohs_min": 6,
+    "mohs_max": 6.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "흰색",
+      "회색",
+      "연청색",
+      "녹회색"
+    ],
+    "crystal_system": "삼사정계",
+    "density_min": 2.62,
+    "density_max": 2.76,
+    "cleavage": "두 방향 완전 (약 86°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "조장석(Na)에서 회장석(Ca)까지 이어지는 고용체 계열로 지각에서 가장 흔한 광물군이다. 쪼개짐면에 나란한 가는 줄무늬(알바이트 쌍정)가 특징이다.",
+    "tests": [
+      "쪼개짐면에 평행한 가는 줄무늬(쌍정선)",
+      "두 방향 쪼개짐",
+      "석영에 긁힘",
+      "정장석보다 흰색~회색인 경우가 많음"
+    ]
+  },
+  {
+    "id": "albite",
+    "name_ko": "조장석",
+    "name_en": "Albite",
+    "aliases_ko": [
+      "클리브랜다이트"
+    ],
+    "formula": "NaAlSi3O8",
+    "class": "규산염",
+    "mohs_min": 6,
+    "mohs_max": 6.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "흰색",
+      "무색",
+      "회색",
+      "연청색"
+    ],
+    "crystal_system": "삼사정계",
+    "density_min": 2.6,
+    "density_max": 2.65,
+    "cleavage": "두 방향 완전 (약 86°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "사장석 계열에서 나트륨이 가장 많은 종류이다. 화강암, 페그마타이트, 변성암에 흔하며 판상으로 모인 변종은 클리브랜다이트라 부른다.",
+    "tests": [
+      "쪼개짐면의 쌍정 줄무늬",
+      "흰색 판상 결정",
+      "석영에 긁힘"
+    ]
+  },
+  {
+    "id": "labradorite",
+    "name_ko": "래브라도라이트",
+    "name_en": "Labradorite",
+    "aliases_ko": [
+      "조회장석"
+    ],
+    "formula": "(Ca,Na)(Al,Si)4O8",
+    "class": "규산염",
+    "mohs_min": 6,
+    "mohs_max": 6.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "회색",
+      "흑회색",
+      "청색 섬광",
+      "녹색 섬광"
+    ],
+    "crystal_system": "삼사정계",
+    "density_min": 2.68,
+    "density_max": 2.72,
+    "cleavage": "두 방향 완전 (약 86°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "칼슘이 비교적 많은 사장석으로 반려암, 현무암, 회장암에서 산출된다. 특정 각도에서 파랑·초록·금색 섬광(래브라도레선스)이 나타난다.",
+    "tests": [
+      "돌리면 특정 각도에서 청색·녹색 섬광",
+      "쪼개짐면의 쌍정 줄무늬",
+      "석영에 긁힘"
+    ]
+  },
+  {
+    "id": "muscovite",
+    "name_ko": "백운모",
+    "name_en": "Muscovite",
+    "aliases_ko": [
+      "흰 운모",
+      "돌비늘"
+    ],
+    "formula": "KAl2(AlSi3O10)(OH)2",
+    "class": "규산염",
+    "mohs_min": 2,
+    "mohs_max": 2.5,
+    "streak": "흰색",
+    "luster": "진주광택~유리광택",
+    "colors": [
+      "무색",
+      "은백색",
+      "연갈색",
+      "연녹색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.76,
+    "density_max": 2.88,
+    "cleavage": "한 방향 완전 (얇은 판으로 벗겨짐)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "화강암, 페그마타이트, 편암에 흔한 무색~은백색 운모이다. 얇고 투명하며 탄력 있는 판으로 벗겨지는 것이 특징이다.",
+    "tests": [
+      "손톱으로 얇게 벗겨짐",
+      "벗긴 판이 휘었다가 다시 펴짐(탄성)",
+      "흑운모보다 색이 밝고 투명"
+    ]
+  },
+  {
+    "id": "biotite",
+    "name_ko": "흑운모",
+    "name_en": "Biotite",
+    "aliases_ko": [
+      "검은 운모",
+      "돌비늘"
+    ],
+    "formula": "K(Mg,Fe)3(AlSi3O10)(OH)2",
+    "class": "규산염",
+    "mohs_min": 2.5,
+    "mohs_max": 3,
+    "streak": "흰색~회색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "검정",
+      "흑갈색",
+      "암녹색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.8,
+    "density_max": 3.2,
+    "cleavage": "한 방향 완전 (얇은 판으로 벗겨짐)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "화강암과 편마암에 흔한 검은색 운모이다. 풍화되면 금빛으로 변해 금으로 오인되기도 한다.",
+    "tests": [
+      "손톱이나 칼끝으로 얇게 벗겨짐",
+      "벗긴 판이 탄력 있게 펴짐",
+      "금과 달리 매우 가볍고 펴지지 않음"
+    ]
+  },
+  {
+    "id": "phlogopite",
+    "name_ko": "금운모",
+    "name_en": "Phlogopite",
+    "aliases_ko": [],
+    "formula": "KMg3(AlSi3O10)(F,OH)2",
+    "class": "규산염",
+    "mohs_min": 2,
+    "mohs_max": 2.5,
+    "streak": "흰색",
+    "luster": "진주광택~아금속광택",
+    "colors": [
+      "황갈색",
+      "적갈색",
+      "금갈색",
+      "녹색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.78,
+    "density_max": 2.85,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "마그네슘이 풍부한 운모로 대리암(결정질 석회암)과 초염기성암에 산출된다. 황갈색~구릿빛을 띤다.",
+    "tests": [
+      "얇게 벗겨지는 탄성 판",
+      "대리암 속에서 산출되는 갈색 운모",
+      "흑운모보다 색이 밝음"
+    ]
+  },
+  {
+    "id": "lepidolite",
+    "name_ko": "홍운모",
+    "name_en": "Lepidolite",
+    "aliases_ko": [
+      "리티아운모"
+    ],
+    "formula": "K(Li,Al)3(Al,Si)4O10(F,OH)2",
+    "class": "규산염",
+    "mohs_min": 2.5,
+    "mohs_max": 3.5,
+    "streak": "흰색",
+    "luster": "진주광택",
+    "colors": [
+      "연보라",
+      "분홍",
+      "라일락색",
+      "회색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.8,
+    "density_max": 2.9,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "리튬을 포함한 연보라색 운모로 리튬 페그마타이트에서 전기석, 리티아휘석과 함께 산출된다. 작은 비늘 모양 집합체로 나타나는 경우가 많다.",
+    "tests": [
+      "연보라색 비늘 모양 운모",
+      "얇게 벗겨짐",
+      "분홍색 전기석과 함께 산출되는 경우가 많음"
+    ]
+  },
+  {
+    "id": "chlorite",
+    "name_ko": "녹니석",
+    "name_en": "Chlorite",
+    "aliases_ko": [
+      "클리노클로어"
+    ],
+    "formula": "(Mg,Fe)5Al(AlSi3O10)(OH)8",
+    "class": "규산염",
+    "mohs_min": 2,
+    "mohs_max": 2.5,
+    "streak": "연녹색~흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "녹색",
+      "암녹색",
+      "흑녹색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.6,
+    "density_max": 3.3,
+    "cleavage": "한 방향 완전 (휘지만 탄성 없음)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "녹색편암 등 저변성암과 열수 변질대에 흔한 녹색 판상 광물이다. 운모처럼 벗겨지지만 탄성이 없어 휘면 다시 펴지지 않는다.",
+    "tests": [
+      "녹색 판상으로 벗겨짐",
+      "벗긴 판이 휘어진 채로 남음(운모와 구별)",
+      "손톱으로 긁힘"
+    ]
+  },
+  {
+    "id": "hornblende",
+    "name_ko": "각섬석",
+    "name_en": "Hornblende",
+    "aliases_ko": [
+      "보통각섬석",
+      "흑각섬석"
+    ],
+    "formula": "Ca2(Mg,Fe,Al)5(Al,Si)8O22(OH)2",
+    "class": "규산염",
+    "mohs_min": 5,
+    "mohs_max": 6,
+    "streak": "회녹색~흰색",
+    "luster": "유리광택",
+    "colors": [
+      "검정",
+      "암녹색",
+      "흑갈색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3,
+    "density_max": 3.4,
+    "cleavage": "두 방향 완전 (약 56°/124°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "섬록암, 안산암, 각섬암에 흔한 검은색~암녹색 기둥 모양 광물이다. 단면이 마름모꼴이고 두 쪼개짐이 약 56°와 124°로 만난다.",
+    "tests": [
+      "쪼개짐 각도 약 56°/124° (휘석은 약 90°)",
+      "길쭉한 기둥 모양, 마름모 단면",
+      "칼로 잘 긁히지 않음"
+    ]
+  },
+  {
+    "id": "augite",
+    "name_ko": "보통휘석",
+    "name_en": "Augite",
+    "aliases_ko": [
+      "휘석"
+    ],
+    "formula": "(Ca,Na)(Mg,Fe,Al)(Si,Al)2O6",
+    "class": "규산염",
+    "mohs_min": 5.5,
+    "mohs_max": 6,
+    "streak": "회녹색~흰색",
+    "luster": "유리광택",
+    "colors": [
+      "검정",
+      "암녹색",
+      "흑갈색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.2,
+    "density_max": 3.6,
+    "cleavage": "두 방향 양호 (약 87°/93°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "현무암과 반려암에 흔한 검은색 휘석이다. 짧고 뭉툭한 기둥 모양이며 단면이 거의 정사각형~팔각형이다.",
+    "tests": [
+      "쪼개짐이 거의 직각(약 87°)으로 만남",
+      "짧고 뭉툭한 결정",
+      "각섬석보다 덜 길쭉함"
+    ]
+  },
+  {
+    "id": "diopside",
+    "name_ko": "투휘석",
+    "name_en": "Diopside",
+    "aliases_ko": [
+      "크롬투휘석"
+    ],
+    "formula": "CaMgSi2O6",
+    "class": "규산염",
+    "mohs_min": 5.5,
+    "mohs_max": 6.5,
+    "streak": "흰색~연녹색",
+    "luster": "유리광택",
+    "colors": [
+      "연녹색",
+      "암녹색",
+      "에메랄드색",
+      "흰색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.22,
+    "density_max": 3.4,
+    "cleavage": "두 방향 양호 (약 87°/93°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "스카른(접촉변성 석회암)과 대리암에 산출되는 녹색 휘석이다. 크롬을 포함한 진한 녹색 변종은 보석으로 쓰인다.",
+    "tests": [
+      "녹색 기둥 결정, 직각에 가까운 쪼개짐",
+      "대리암·스카른에서 산출",
+      "칼로 긁히지 않음"
+    ]
+  },
+  {
+    "id": "enstatite",
+    "name_ko": "완화휘석",
+    "name_en": "Enstatite",
+    "aliases_ko": [
+      "엔스타타이트",
+      "고철휘석"
+    ],
+    "formula": "Mg2Si2O6",
+    "class": "규산염",
+    "mohs_min": 5,
+    "mohs_max": 6,
+    "streak": "흰색~회색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "갈색",
+      "녹갈색",
+      "회색",
+      "흰색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 3.2,
+    "density_max": 3.3,
+    "cleavage": "두 방향 양호 (약 88°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "마그네슘이 풍부한 사방휘석으로 감람암, 휘록암, 운석에 산출된다. 갈색~녹갈색에 쪼개짐면이 청동색으로 반짝이기도 한다.",
+    "tests": [
+      "직각에 가까운 두 방향 쪼개짐",
+      "갈색 계열의 휘석",
+      "초염기성암에서 감람석과 함께 산출"
+    ]
+  },
+  {
+    "id": "olivine",
+    "name_ko": "감람석",
+    "name_en": "Olivine",
+    "aliases_ko": [
+      "페리도트",
+      "고토감람석"
+    ],
+    "formula": "(Mg,Fe)2SiO4",
+    "class": "규산염",
+    "mohs_min": 6.5,
+    "mohs_max": 7,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "올리브녹색",
+      "황녹색",
+      "갈색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 3.27,
+    "density_max": 3.48,
+    "cleavage": "불명확 (패각상 단구)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "현무암과 감람암에 흔한 올리브색 광물로 맨틀의 주요 구성 광물이다. 보석급은 페리도트라 하며, 현무암 속 녹색 알갱이로 흔히 보인다.",
+    "tests": [
+      "현무암 속 올리브색 유리질 알갱이",
+      "쪼개짐이 거의 없고 패각상으로 깨짐",
+      "석영과 비슷한 경도이나 더 무거움"
+    ]
+  },
+  {
+    "id": "almandine",
+    "name_ko": "철반석류석",
+    "name_en": "Almandine",
+    "aliases_ko": [
+      "석류석",
+      "가넷",
+      "알만딘"
+    ],
+    "formula": "Fe3Al2(SiO4)3",
+    "class": "규산염",
+    "mohs_min": 7,
+    "mohs_max": 7.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "적갈색",
+      "암적색",
+      "보라빛 빨강"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 4.1,
+    "density_max": 4.3,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "편암과 편마암에 흔한 적갈색 석류석이다. 12면체 또는 24면체의 둥근 결정이 박혀 있는 모습이 특징이다.",
+    "tests": [
+      "둥근 12면체·24면체 결정",
+      "석영을 긁을 정도로 단단함",
+      "쪼개짐 없음",
+      "같은 크기 석영보다 무거움"
+    ]
+  },
+  {
+    "id": "pyrope",
+    "name_ko": "고토반석류석",
+    "name_en": "Pyrope",
+    "aliases_ko": [
+      "석류석",
+      "가넷"
+    ],
+    "formula": "Mg3Al2(SiO4)3",
+    "class": "규산염",
+    "mohs_min": 7,
+    "mohs_max": 7.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "진홍색",
+      "암적색",
+      "자적색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 3.6,
+    "density_max": 3.8,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "마그네슘 석류석으로 감람암과 킴벌라이트에서 산출된다. 맑은 진홍색이 특징이며 보석으로 쓰인다.",
+    "tests": [
+      "진홍색 둥근 알갱이",
+      "쪼개짐 없음",
+      "석영을 긁음"
+    ]
+  },
+  {
+    "id": "grossular",
+    "name_ko": "회반석류석",
+    "name_en": "Grossular",
+    "aliases_ko": [
+      "그로슐러",
+      "차보라이트",
+      "헤소나이트"
+    ],
+    "formula": "Ca3Al2(SiO4)3",
+    "class": "규산염",
+    "mohs_min": 6.5,
+    "mohs_max": 7.5,
+    "streak": "흰색",
+    "luster": "유리광택~수지광택",
+    "colors": [
+      "황갈색",
+      "녹색",
+      "주황",
+      "흰색",
+      "무색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 3.4,
+    "density_max": 3.7,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "칼슘 석류석으로 접촉변성된 석회암(스카른)에 주로 산출된다. 녹색, 계피색(헤소나이트) 등 다양한 색을 띤다.",
+    "tests": [
+      "스카른에서 12면체 결정",
+      "쪼개짐 없음",
+      "석영과 비슷하거나 약간 낮은 경도"
+    ]
+  },
+  {
+    "id": "spessartine",
+    "name_ko": "망간반석류석",
+    "name_en": "Spessartine",
+    "aliases_ko": [
+      "석류석",
+      "스페사타이트"
+    ],
+    "formula": "Mn3Al2(SiO4)3",
+    "class": "규산염",
+    "mohs_min": 6.5,
+    "mohs_max": 7.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "주황",
+      "적주황",
+      "갈적색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 4.1,
+    "density_max": 4.3,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "망간 석류석으로 페그마타이트와 망간이 풍부한 변성암에 산출된다. 선명한 주황색이 특징이다.",
+    "tests": [
+      "주황~적갈색 12면체 결정",
+      "쪼개짐 없음",
+      "석영을 긁음"
+    ]
+  },
+  {
+    "id": "andradite",
+    "name_ko": "회철석류석",
+    "name_en": "Andradite",
+    "aliases_ko": [
+      "석류석",
+      "데만토이드",
+      "멜라나이트"
+    ],
+    "formula": "Ca3Fe2(SiO4)3",
+    "class": "규산염",
+    "mohs_min": 6.5,
+    "mohs_max": 7,
+    "streak": "흰색",
+    "luster": "유리광택~금강광택",
+    "colors": [
+      "갈색",
+      "황갈색",
+      "녹색",
+      "검정"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 3.7,
+    "density_max": 4.1,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "칼슘·철 석류석으로 스카른 광상에 흔하다. 녹색 변종은 데만토이드, 검은 변종은 멜라나이트라 부른다.",
+    "tests": [
+      "스카른에서 갈색 12면체 결정",
+      "광택이 강함",
+      "쪼개짐 없음"
+    ]
+  },
+  {
+    "id": "schorl",
+    "name_ko": "흑전기석",
+    "name_en": "Schorl",
+    "aliases_ko": [
+      "전기석",
+      "토르말린"
+    ],
+    "formula": "NaFe3Al6(BO3)3Si6O18(OH)4",
+    "class": "규산염",
+    "mohs_min": 7,
+    "mohs_max": 7.5,
+    "streak": "흰색~연회색",
+    "luster": "유리광택",
+    "colors": [
+      "검정"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 3.1,
+    "density_max": 3.25,
+    "cleavage": "없음 (패각상 단구)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "가장 흔한 전기석으로 화강암과 페그마타이트에 검은 기둥 모양 결정으로 산출된다. 결정면에 세로 줄무늬가 깊게 나 있고 단면은 둥근 삼각형이다.",
+    "tests": [
+      "기둥 방향의 세로 줄무늬",
+      "둥근 삼각형 단면",
+      "쪼개짐 없음, 석영을 긁음",
+      "각섬석과 달리 쪼개짐이 없음"
+    ]
+  },
+  {
+    "id": "elbaite",
+    "name_ko": "리티아전기석",
+    "name_en": "Elbaite",
+    "aliases_ko": [
+      "전기석",
+      "토르말린",
+      "수박전기석"
+    ],
+    "formula": "Na(Li,Al)3Al6(BO3)3Si6O18(OH)4",
+    "class": "규산염",
+    "mohs_min": 7.5,
+    "mohs_max": 7.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "분홍",
+      "녹색",
+      "파랑",
+      "다색"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 2.9,
+    "density_max": 3.1,
+    "cleavage": "없음 (패각상 단구)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "리튬 페그마타이트에 산출되는 컬러 전기석이다. 한 결정 안에 분홍과 녹색이 함께 나타나는 수박전기석이 유명하다.",
+    "tests": [
+      "세로 줄무늬가 있는 기둥 결정",
+      "삼각형 단면",
+      "색 구역(분홍·녹색)"
+    ]
+  },
+  {
+    "id": "beryl",
+    "name_ko": "녹주석",
+    "name_en": "Beryl",
+    "aliases_ko": [
+      "에메랄드",
+      "아콰마린",
+      "모가나이트",
+      "헬리오도르"
+    ],
+    "formula": "Be3Al2Si6O18",
+    "class": "규산염",
+    "mohs_min": 7.5,
+    "mohs_max": 8,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "녹색",
+      "청록색",
+      "노랑",
+      "분홍",
+      "무색"
+    ],
+    "crystal_system": "육방정계",
+    "density_min": 2.63,
+    "density_max": 2.9,
+    "cleavage": "불완전 (기저면)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "베릴륨 광석이자 에메랄드·아콰마린의 모광물이다. 페그마타이트에서 육각기둥 결정으로 산출되며 끝이 평평한 것이 특징이다.",
+    "tests": [
+      "끝이 평평한 육각기둥",
+      "석영을 긁음",
+      "석영과 달리 결정 끝이 뾰족하지 않음"
+    ]
+  },
+  {
+    "id": "topaz",
+    "name_ko": "황옥",
+    "name_en": "Topaz",
+    "aliases_ko": [
+      "토파즈"
+    ],
+    "formula": "Al2SiO4(F,OH)2",
+    "class": "규산염",
+    "mohs_min": 8,
+    "mohs_max": 8,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "무색",
+      "노랑",
+      "주황",
+      "파랑",
+      "분홍"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 3.49,
+    "density_max": 3.57,
+    "cleavage": "한 방향 완전 (기저면)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "모스 경도 8의 기준 광물로 페그마타이트와 고온 열수 광맥에서 산출된다. 한 방향 완전 쪼개짐과 높은 비중이 특징이다.",
+    "tests": [
+      "석영을 쉽게 긁음",
+      "결정 축에 수직인 완전 쪼개짐",
+      "석영보다 확연히 무거움"
+    ]
+  },
+  {
+    "id": "zircon",
+    "name_ko": "지르콘",
+    "name_en": "Zircon",
+    "aliases_ko": [
+      "풍신자석"
+    ],
+    "formula": "ZrSiO4",
+    "class": "규산염",
+    "mohs_min": 7.5,
+    "mohs_max": 7.5,
+    "streak": "흰색",
+    "luster": "금강광택~유리광택",
+    "colors": [
+      "갈색",
+      "적갈색",
+      "무색",
+      "노랑",
+      "녹색"
+    ],
+    "crystal_system": "정방정계",
+    "density_min": 4,
+    "density_max": 4.7,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "우라늄·토륨을 미량 포함하는 경우가 있어 아주 약한 방사능을 띨 수 있으나 일반 표본은 문제되지 않는다.",
+    "korea_localities": [],
+    "description": "화성암에 미량 들어 있는 부성분 광물로 매우 단단하고 풍화에 강해 사금·모래에 농집된다. 우라늄을 미량 포함해 암석 연대측정에 쓰인다.",
+    "tests": [
+      "작은 사각기둥+피라미드 결정",
+      "강한 광택과 높은 비중",
+      "석영을 긁음"
+    ]
+  },
+  {
+    "id": "kyanite",
+    "name_ko": "남정석",
+    "name_en": "Kyanite",
+    "aliases_ko": [
+      "디스텐"
+    ],
+    "formula": "Al2SiO5",
+    "class": "규산염",
+    "mohs_min": 4.5,
+    "mohs_max": 7,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "파랑",
+      "청회색",
+      "흰색",
+      "녹색"
+    ],
+    "crystal_system": "삼사정계",
+    "density_min": 3.53,
+    "density_max": 3.67,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "고압 변성암(편암)에 산출되는 칼날 모양의 푸른 광물이다. 결정 길이 방향으로는 칼에 긁히고(약 4.5) 직각 방향으로는 긁히지 않는(약 6.5~7) 경도 이방성이 특징이다.",
+    "tests": [
+      "길이 방향은 칼에 긁히고 가로 방향은 안 긁힘",
+      "납작한 칼날 모양 결정",
+      "푸른색 줄무늬"
+    ]
+  },
+  {
+    "id": "andalusite",
+    "name_ko": "홍주석",
+    "name_en": "Andalusite",
+    "aliases_ko": [
+      "키아스톨라이트"
+    ],
+    "formula": "Al2SiO5",
+    "class": "규산염",
+    "mohs_min": 6.5,
+    "mohs_max": 7.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "분홍빛 갈색",
+      "적갈색",
+      "회색",
+      "녹색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 3.13,
+    "density_max": 3.21,
+    "cleavage": "두 방향 양호 (약 89°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "저압 접촉변성대의 혼펠스와 편암에 산출된다. 단면에 검은 탄질물이 십자 모양으로 배열된 변종을 키아스톨라이트라 한다.",
+    "tests": [
+      "사각기둥 단면",
+      "단면의 검은 십자 무늬(키아스톨라이트)",
+      "석영과 비슷한 경도"
+    ]
+  },
+  {
+    "id": "sillimanite",
+    "name_ko": "규선석",
+    "name_en": "Sillimanite",
+    "aliases_ko": [
+      "피브롤라이트"
+    ],
+    "formula": "Al2SiO5",
+    "class": "규산염",
+    "mohs_min": 6.5,
+    "mohs_max": 7.5,
+    "streak": "흰색",
+    "luster": "유리광택~견사광택",
+    "colors": [
+      "흰색",
+      "회색",
+      "갈색",
+      "연녹색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 3.23,
+    "density_max": 3.27,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "고온 변성암(편마암)에 섬유상 또는 가는 바늘 모양으로 산출된다. 남정석·홍주석과 같은 조성의 고온형 광물이다.",
+    "tests": [
+      "가는 섬유·바늘 모양 집합체",
+      "견사광택",
+      "고변성 편마암에서 산출"
+    ]
+  },
+  {
+    "id": "staurolite",
+    "name_ko": "십자석",
+    "name_en": "Staurolite",
+    "aliases_ko": [
+      "십자석쌍정"
+    ],
+    "formula": "Fe2Al9Si4O23(OH)",
+    "class": "규산염",
+    "mohs_min": 7,
+    "mohs_max": 7.5,
+    "streak": "흰색~회색",
+    "luster": "유리광택~수지광택",
+    "colors": [
+      "적갈색",
+      "흑갈색"
+    ],
+    "crystal_system": "단사정계 (유사사방)",
+    "density_min": 3.74,
+    "density_max": 3.83,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "중변성 편암에 산출되는 갈색 기둥 결정이다. 두 결정이 직각 또는 60°로 엇갈린 십자형 쌍정이 유명하다.",
+    "tests": [
+      "십자 모양 쌍정",
+      "편암 속 갈색 기둥 결정",
+      "석영을 긁음"
+    ]
+  },
+  {
+    "id": "epidote",
+    "name_ko": "녹렴석",
+    "name_en": "Epidote",
+    "aliases_ko": [
+      "피스타사이트"
+    ],
+    "formula": "Ca2(Al,Fe)3(SiO4)3(OH)",
+    "class": "규산염",
+    "mohs_min": 6,
+    "mohs_max": 7,
+    "streak": "흰색~회색",
+    "luster": "유리광택",
+    "colors": [
+      "황록색(피스타치오색)",
+      "암녹색",
+      "흑녹색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.3,
+    "density_max": 3.5,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "변질된 화성암, 스카른, 녹색편암에 흔한 피스타치오 녹색 광물이다. 길쭉한 결정면에 세로 줄무늬가 있다.",
+    "tests": [
+      "독특한 황록색(피스타치오색)",
+      "길쭉한 결정에 줄무늬",
+      "칼로 긁히지 않음"
+    ]
+  },
+  {
+    "id": "zoisite",
+    "name_ko": "조이사이트",
+    "name_en": "Zoisite",
+    "aliases_ko": [
+      "탄자나이트",
+      "쇄렴석"
+    ],
+    "formula": "Ca2Al3(SiO4)3(OH)",
+    "class": "규산염",
+    "mohs_min": 6,
+    "mohs_max": 7,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "회색",
+      "녹색",
+      "분홍(튤라이트)",
+      "청보라(탄자나이트)"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 3.15,
+    "density_max": 3.36,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "녹렴석족 광물로 변성암과 열수 변질대에 산출된다. 청보라색 보석 변종 탄자나이트로 유명하다.",
+    "tests": [
+      "기둥 결정, 한 방향 쪼개짐",
+      "칼로 긁히지 않음",
+      "녹렴석보다 색이 연함"
+    ]
+  },
+  {
+    "id": "talc",
+    "name_ko": "활석",
+    "name_en": "Talc",
+    "aliases_ko": [
+      "곱돌",
+      "동석",
+      "소프스톤"
+    ],
+    "formula": "Mg3Si4O10(OH)2",
+    "class": "규산염",
+    "mohs_min": 1,
+    "mohs_max": 1,
+    "streak": "흰색",
+    "luster": "진주광택~지방광택",
+    "colors": [
+      "흰색",
+      "연녹색",
+      "회색",
+      "갈색"
+    ],
+    "crystal_system": "단사정계 (일부 삼사정계)",
+    "density_min": 2.58,
+    "density_max": 2.83,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "광산에 따라 석면이 섞여 있을 수 있으므로 가루를 흡입하지 않는다.",
+    "korea_localities": [],
+    "description": "모스 경도 1의 기준 광물로 손톱으로 쉽게 긁히고 비누처럼 미끈거린다. 마그네슘이 풍부한 암석이 변질되어 만들어지며 덩어리는 동석(소프스톤)이라 부른다.",
+    "tests": [
+      "손톱으로 쉽게 긁힘",
+      "만지면 비누처럼 미끈거림",
+      "납석과 구별은 어려움(산지·X선 필요)"
+    ]
+  },
+  {
+    "id": "pyrophyllite",
+    "name_ko": "납석",
+    "name_en": "Pyrophyllite",
+    "aliases_ko": [
+      "곱돌"
+    ],
+    "formula": "Al2Si4O10(OH)2",
+    "class": "규산염",
+    "mohs_min": 1,
+    "mohs_max": 2,
+    "streak": "흰색",
+    "luster": "진주광택~지방광택",
+    "colors": [
+      "흰색",
+      "연녹색",
+      "회색",
+      "연황색"
+    ],
+    "crystal_system": "단사정계 (일부 삼사정계)",
+    "density_min": 2.65,
+    "density_max": 2.9,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "활석과 매우 비슷한 알루미늄 규산염 광물로 화산암이 열수 변질되어 생긴다. 조각재(곱돌)와 내화재 원료로 쓰인다.",
+    "tests": [
+      "손톱으로 긁힘",
+      "미끈거리는 촉감",
+      "방사상 집합체가 보이기도 함"
+    ]
+  },
+  {
+    "id": "kaolinite",
+    "name_ko": "고령석",
+    "name_en": "Kaolinite",
+    "aliases_ko": [
+      "고령토",
+      "카올린",
+      "백토"
+    ],
+    "formula": "Al2Si2O5(OH)4",
+    "class": "규산염",
+    "mohs_min": 2,
+    "mohs_max": 2.5,
+    "streak": "흰색",
+    "luster": "토상광택",
+    "colors": [
+      "흰색",
+      "크림색",
+      "연황색"
+    ],
+    "crystal_system": "삼사정계",
+    "density_min": 2.6,
+    "density_max": 2.65,
+    "cleavage": "한 방향 완전 (미세결정)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [
+      "경남 하동·산청 (고령토)"
+    ],
+    "description": "장석이 풍화되거나 열수 변질되어 생긴 흰색 점토 광물로 도자기 원료(고령토)의 주성분이다. 손으로 문지르면 가루가 묻어나고 혀에 달라붙는다.",
+    "tests": [
+      "흙 냄새가 나는 흰 가루덩이",
+      "물에 개면 가소성",
+      "손에 흰 가루가 묻어남",
+      "염산 반응 없음"
+    ]
+  },
+  {
+    "id": "montmorillonite",
+    "name_ko": "몬모릴로나이트",
+    "name_en": "Montmorillonite",
+    "aliases_ko": [
+      "벤토나이트",
+      "스멕타이트"
+    ],
+    "formula": "(Na,Ca)0.33(Al,Mg)2Si4O10(OH)2·nH2O",
+    "class": "규산염",
+    "mohs_min": 1,
+    "mohs_max": 2,
+    "streak": "흰색",
+    "luster": "토상광택",
+    "colors": [
+      "흰색",
+      "회색",
+      "분홍",
+      "연녹색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2,
+    "density_max": 2.7,
+    "cleavage": "한 방향 완전 (미세결정)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [
+      "경북 포항·경주 일대 (벤토나이트)"
+    ],
+    "description": "화산재가 변질되어 생긴 팽윤성 점토 광물로 벤토나이트의 주성분이다. 물을 흡수하면 크게 부풀어 오른다.",
+    "tests": [
+      "물에 넣으면 부풀고 미끈한 겔 형성",
+      "토상 광택의 부드러운 덩어리",
+      "손톱으로 긁힘"
+    ]
+  },
+  {
+    "id": "serpentine",
+    "name_ko": "사문석",
+    "name_en": "Serpentine",
+    "aliases_ko": [
+      "안티고라이트",
+      "리자다이트",
+      "사문암"
+    ],
+    "formula": "(Mg,Fe)3Si2O5(OH)4",
+    "class": "규산염",
+    "mohs_min": 2.5,
+    "mohs_max": 4,
+    "streak": "흰색",
+    "luster": "지방광택~견사광택",
+    "colors": [
+      "녹색",
+      "황록색",
+      "흑녹색",
+      "얼룩무늬"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.5,
+    "density_max": 2.6,
+    "cleavage": "한 방향 (판상 변종), 대개 불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "섬유상 변종(온석면)은 석면이므로 섬유가 보이는 표본은 갈거나 부수지 않는다.",
+    "korea_localities": [],
+    "description": "감람석·휘석이 물과 반응해 변질된 녹색 광물군으로 뱀 껍질 같은 얼룩무늬가 특징이다. 장식석으로 쓰이며 섬유상 변종은 온석면이다.",
+    "tests": [
+      "미끈한 녹색 얼룩무늬 덩어리",
+      "칼로 긁힘",
+      "지방 같은 광택",
+      "섬유상 여부 확인(석면 주의)"
+    ]
+  },
+  {
+    "id": "chrysotile",
+    "name_ko": "온석면",
+    "name_en": "Chrysotile",
+    "aliases_ko": [
+      "백석면",
+      "사문석석면",
+      "크리소타일"
+    ],
+    "formula": "Mg3Si2O5(OH)4",
+    "class": "규산염",
+    "mohs_min": 2.5,
+    "mohs_max": 3,
+    "streak": "흰색",
+    "luster": "견사광택",
+    "colors": [
+      "흰색",
+      "연녹색",
+      "황록색",
+      "금빛"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.5,
+    "density_max": 2.6,
+    "cleavage": "없음 (섬유상)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "석면입니다. 섬유를 흡입하면 폐암·중피종·석면폐를 일으킬 수 있으니 부수거나 갈지 말고, 밀봉해 보관하며 만진 뒤 손을 씻으세요.",
+    "korea_localities": [
+      "충남 홍성·보령·청양 일대 (옛 석면광산)"
+    ],
+    "description": "사문석의 섬유상 변종으로 세계에서 가장 많이 쓰였던 백석면이다. 사문석 맥 속에 비단 같은 가는 섬유가 맥벽에 수직으로 배열되어 있다.",
+    "tests": [
+      "손으로 비비지 말 것 — 육안으로 섬유 결만 확인",
+      "사문석 속 비단광택 섬유 맥",
+      "불에 타지 않음(실험하지 말 것)"
+    ]
+  },
+  {
+    "id": "tremolite",
+    "name_ko": "투각섬석",
+    "name_en": "Tremolite",
+    "aliases_ko": [
+      "연옥",
+      "네프라이트",
+      "투섬석"
+    ],
+    "formula": "Ca2Mg5Si8O22(OH)2",
+    "class": "규산염",
+    "mohs_min": 5,
+    "mohs_max": 6,
+    "streak": "흰색",
+    "luster": "유리광택~견사광택",
+    "colors": [
+      "흰색",
+      "회색",
+      "연녹색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.9,
+    "density_max": 3.1,
+    "cleavage": "두 방향 완전 (약 56°/124°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "섬유상(석면형)으로 산출될 수 있습니다. 섬유가 보이면 부수거나 갈지 말고 흡입을 피하세요. 치밀한 연옥은 일반적으로 안전합니다.",
+    "korea_localities": [
+      "강원 춘천 (연옥)"
+    ],
+    "description": "대리암과 접촉변성 돌로마이트에 산출되는 흰색 각섬석이다. 미세 섬유가 치밀하게 엉긴 것은 연옥(네프라이트)이 되고, 섬유상 변종은 투각섬석 석면이다.",
+    "tests": [
+      "각섬석형 쪼개짐(56°/124°)",
+      "대리암 속 흰 기둥·섬유 결정",
+      "연옥은 매우 질겨 잘 깨지지 않음"
+    ]
+  },
+  {
+    "id": "actinolite",
+    "name_ko": "양기석",
+    "name_en": "Actinolite",
+    "aliases_ko": [
+      "녹섬석",
+      "연옥"
+    ],
+    "formula": "Ca2(Mg,Fe)5Si8O22(OH)2",
+    "class": "규산염",
+    "mohs_min": 5,
+    "mohs_max": 6,
+    "streak": "흰색",
+    "luster": "유리광택~견사광택",
+    "colors": [
+      "녹색",
+      "암녹색",
+      "회녹색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3,
+    "density_max": 3.25,
+    "cleavage": "두 방향 완전 (약 56°/124°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "섬유상(석면형)으로 산출될 수 있습니다. 섬유가 보이면 부수거나 갈지 말고 흡입을 피하세요.",
+    "korea_localities": [],
+    "description": "녹색편암에 흔한 녹색 각섬석으로 방사상 바늘 모양 집합체가 많다. 치밀한 것은 연옥이 되고 섬유상은 양기석 석면이다.",
+    "tests": [
+      "녹색 바늘·기둥 모양 방사상 집합체",
+      "각섬석형 쪼개짐",
+      "녹렴석보다 푸른빛 녹색"
+    ]
+  },
+  {
+    "id": "riebeckite",
+    "name_ko": "리베카이트",
+    "name_en": "Riebeckite",
+    "aliases_ko": [
+      "청석면",
+      "크로시돌라이트",
+      "호안석"
+    ],
+    "formula": "Na2Fe5Si8O22(OH)2",
+    "class": "규산염",
+    "mohs_min": 5,
+    "mohs_max": 6,
+    "streak": "청회색",
+    "luster": "유리광택~견사광택",
+    "colors": [
+      "암청색",
+      "청흑색",
+      "검정"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.28,
+    "density_max": 3.44,
+    "cleavage": "두 방향 완전 (약 56°/124°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "섬유상 변종(청석면)은 석면 중 가장 위험합니다. 부수거나 갈지 말고 흡입을 피하세요. 석영으로 치환된 호안석은 안전합니다.",
+    "korea_localities": [],
+    "description": "나트륨이 풍부한 청흑색 각섬석이다. 섬유상 변종은 청석면(크로시돌라이트)이며 이것이 석영으로 치환되면 호안석(타이거아이)이 된다.",
+    "tests": [
+      "청흑색 섬유·기둥 결정",
+      "청회색 조흔",
+      "섬유가 보이면 만지지 말 것"
+    ]
+  },
+  {
+    "id": "grunerite",
+    "name_ko": "그루너석",
+    "name_en": "Grunerite",
+    "aliases_ko": [
+      "갈석면",
+      "아모사이트"
+    ],
+    "formula": "Fe7Si8O22(OH)2",
+    "class": "규산염",
+    "mohs_min": 5,
+    "mohs_max": 6,
+    "streak": "흰색~회색",
+    "luster": "유리광택~견사광택",
+    "colors": [
+      "갈색",
+      "회갈색",
+      "녹갈색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.4,
+    "density_max": 3.6,
+    "cleavage": "두 방향 완전 (약 56°/124°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "섬유상 변종(갈석면)은 석면입니다. 부수거나 갈지 말고 흡입을 피하세요.",
+    "korea_localities": [],
+    "description": "철이 풍부한 각섬석으로 호상철광층의 변성암에 산출된다. 섬유상 변종은 갈석면(아모사이트)으로 과거 단열재로 쓰였다.",
+    "tests": [
+      "갈색 섬유·방사상 집합체",
+      "각섬석형 쪼개짐",
+      "섬유가 보이면 만지지 말 것"
+    ]
+  },
+  {
+    "id": "wollastonite",
+    "name_ko": "규회석",
+    "name_en": "Wollastonite",
+    "aliases_ko": [],
+    "formula": "CaSiO3",
+    "class": "규산염",
+    "mohs_min": 4.5,
+    "mohs_max": 5,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "흰색",
+      "회색",
+      "크림색"
+    ],
+    "crystal_system": "삼사정계",
+    "density_min": 2.86,
+    "density_max": 3.09,
+    "cleavage": "두 방향 완전 (약 84°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "석회암이 화강암과 접촉해 변성된 스카른에 흰색 침상·섬유상 결정으로 산출된다. 염산에 녹아 젤라틴 모양의 실리카를 남긴다.",
+    "tests": [
+      "흰 섬유·칼날 모양 집합체",
+      "방해석과 달리 염산에 거품이 나지 않음",
+      "칼로 겨우 긁힘"
+    ]
+  },
+  {
+    "id": "rhodonite",
+    "name_ko": "장미휘석",
+    "name_en": "Rhodonite",
+    "aliases_ko": [
+      "로도나이트"
+    ],
+    "formula": "MnSiO3",
+    "class": "규산염",
+    "mohs_min": 5.5,
+    "mohs_max": 6.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "분홍",
+      "장미색",
+      "적색 (검은 망간산화물 맥)"
+    ],
+    "crystal_system": "삼사정계",
+    "density_min": 3.57,
+    "density_max": 3.76,
+    "cleavage": "두 방향 완전 (약 92°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "망간 광상에 산출되는 장미색 규산염 광물로 표면에 검은 망간산화물 맥이 거미줄처럼 지나가는 경우가 많다. 장식석으로 쓰인다.",
+    "tests": [
+      "분홍 바탕에 검은 맥",
+      "칼로 긁히지 않음(능망간석과 구별)",
+      "염산에 거품 없음"
+    ]
+  },
+  {
+    "id": "prehnite",
+    "name_ko": "포도석",
+    "name_en": "Prehnite",
+    "aliases_ko": [
+      "프레나이트"
+    ],
+    "formula": "Ca2Al2Si3O10(OH)2",
+    "class": "규산염",
+    "mohs_min": 6,
+    "mohs_max": 6.5,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "연녹색",
+      "황록색",
+      "흰색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 2.8,
+    "density_max": 2.95,
+    "cleavage": "한 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "현무암 등 화산암의 빈 구멍과 맥에 비석과 함께 산출된다. 포도송이 모양의 연녹색 반투명 집합체가 특징이다.",
+    "tests": [
+      "포도송이 모양 연녹색 집합체",
+      "칼로 긁히지 않음",
+      "현무암 구멍 속 비석과 함께 산출"
+    ]
+  },
+  {
+    "id": "natrolite",
+    "name_ko": "소다비석",
+    "name_en": "Natrolite",
+    "aliases_ko": [
+      "비석",
+      "제올라이트"
+    ],
+    "formula": "Na2Al2Si3O10·2H2O",
+    "class": "규산염",
+    "mohs_min": 5,
+    "mohs_max": 5.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "무색",
+      "흰색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 2.2,
+    "density_max": 2.26,
+    "cleavage": "두 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "현무암 빈 구멍에 가는 바늘 모양 결정이 방사상으로 모여 산출되는 비석(제올라이트)이다. 가볍고 물을 포함한다.",
+    "tests": [
+      "흰 바늘 모양 방사상 결정",
+      "매우 가벼움",
+      "산에 녹아 젤라틴 형성"
+    ]
+  },
+  {
+    "id": "stilbite",
+    "name_ko": "속비석",
+    "name_en": "Stilbite",
+    "aliases_ko": [
+      "비석",
+      "제올라이트",
+      "스틸바이트"
+    ],
+    "formula": "NaCa4(Al9Si27O72)·28H2O",
+    "class": "규산염",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "흰색",
+      "크림색",
+      "살색",
+      "분홍"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.1,
+    "density_max": 2.2,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "현무암 빈 구멍에 산출되는 비석으로 결정이 볏단(나비넥타이) 모양으로 묶여 있는 것이 특징이다.",
+    "tests": [
+      "볏단·나비넥타이 모양 집합체",
+      "쪼개짐면의 진주광택",
+      "가볍고 칼에 긁힘"
+    ]
+  },
+  {
+    "id": "heulandite",
+    "name_ko": "휼란드비석",
+    "name_en": "Heulandite",
+    "aliases_ko": [
+      "비석",
+      "제올라이트"
+    ],
+    "formula": "(Ca,Na)2-3Al3(Al,Si)2Si13O36·12H2O",
+    "class": "규산염",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "분홍",
+      "적색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.1,
+    "density_max": 2.2,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "화산암 빈 구멍과 응회암에 산출되는 비석이다. 관 모양(관짝 모양) 판상 결정과 쪼개짐면의 진주광택이 특징이다.",
+    "tests": [
+      "관 모양 판상 결정",
+      "쪼개짐면 진주광택",
+      "가벼움"
+    ]
+  },
+  {
+    "id": "analcime",
+    "name_ko": "방비석",
+    "name_en": "Analcime",
+    "aliases_ko": [
+      "아날심",
+      "비석"
+    ],
+    "formula": "NaAlSi2O6·H2O",
+    "class": "규산염",
+    "mohs_min": 5,
+    "mohs_max": 5.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "회색",
+      "분홍"
+    ],
+    "crystal_system": "등축정계 (일부 저대칭)",
+    "density_min": 2.24,
+    "density_max": 2.29,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "현무암 빈 구멍에 24면체(편각삼팔면체) 결정으로 산출되는 비석이다. 석류석과 모양이 비슷하나 훨씬 가볍고 무르다.",
+    "tests": [
+      "24면체 결정 모양",
+      "석류석보다 훨씬 가볍고 칼로 겨우 긁힘",
+      "무색~흰색"
+    ]
+  },
+  {
+    "id": "chabazite",
+    "name_ko": "능비석",
+    "name_en": "Chabazite",
+    "aliases_ko": [
+      "비석",
+      "샤바자이트"
+    ],
+    "formula": "(Ca,Na2,K2)2Al4Si8O24·12H2O",
+    "class": "규산염",
+    "mohs_min": 4,
+    "mohs_max": 5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "분홍",
+      "연황색"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 2.05,
+    "density_max": 2.15,
+    "cleavage": "세 방향 불명확 (능면체)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "현무암 빈 구멍에 거의 정육면체처럼 보이는 능면체 결정으로 산출되는 비석이다.",
+    "tests": [
+      "정육면체에 가까운 능면체 결정",
+      "방해석과 달리 염산에 거품 없음",
+      "가벼움"
+    ]
+  },
+  {
+    "id": "apophyllite",
+    "name_ko": "어안석",
+    "name_en": "Apophyllite",
+    "aliases_ko": [
+      "아포필라이트"
+    ],
+    "formula": "KCa4Si8O20(F,OH)·8H2O",
+    "class": "규산염 (층상)",
+    "mohs_min": 4.5,
+    "mohs_max": 5,
+    "streak": "흰색",
+    "luster": "유리광택 (쪼개짐면 진주광택)",
+    "colors": [
+      "무색",
+      "흰색",
+      "연녹색"
+    ],
+    "crystal_system": "정방정계",
+    "density_min": 2.3,
+    "density_max": 2.4,
+    "cleavage": "한 방향 완전 (기저면)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "현무암 빈 구멍에 비석과 함께 산출되는 무색 투명한 사각기둥 결정이다. 기저면 쪼개짐면이 물고기 눈처럼 진주광택을 띤다.",
+    "tests": [
+      "사각기둥+피라미드 결정",
+      "기저면의 진주광택(어안 광택)",
+      "칼로 긁힘"
+    ]
+  },
+  {
+    "id": "jadeite",
+    "name_ko": "경옥",
+    "name_en": "Jadeite",
+    "aliases_ko": [
+      "비취",
+      "제이드"
+    ],
+    "formula": "NaAlSi2O6",
+    "class": "규산염",
+    "mohs_min": 6.5,
+    "mohs_max": 7,
+    "streak": "흰색",
+    "luster": "유리광택~지방광택",
+    "colors": [
+      "녹색",
+      "흰색",
+      "연보라",
+      "회색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.24,
+    "density_max": 3.43,
+    "cleavage": "두 방향 양호 (약 87°) — 치밀질은 매우 질김",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "고압 저온 변성작용으로 생긴 휘석으로 보석 비취의 주성분이다. 미세 결정이 엉켜 있어 매우 질기고 깨기 어렵다.",
+    "tests": [
+      "매우 질겨 잘 깨지지 않음",
+      "연옥보다 무거움",
+      "칼로 긁히지 않음"
+    ]
+  },
+  {
+    "id": "spodumene",
+    "name_ko": "리티아휘석",
+    "name_en": "Spodumene",
+    "aliases_ko": [
+      "쿤자이트",
+      "히데나이트"
+    ],
+    "formula": "LiAlSi2O6",
+    "class": "규산염",
+    "mohs_min": 6.5,
+    "mohs_max": 7,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "회백색",
+      "분홍(쿤자이트)",
+      "녹색(히데나이트)",
+      "무색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.1,
+    "density_max": 3.2,
+    "cleavage": "두 방향 완전 (약 87°)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "리튬 페그마타이트에 큰 납작 기둥 결정으로 산출되는 리튬 광석이다. 분홍색 보석 변종은 쿤자이트라 한다.",
+    "tests": [
+      "납작한 기둥 결정과 세로 줄무늬",
+      "직각에 가까운 쪼개짐",
+      "리튬 페그마타이트에서 홍운모·전기석과 산출"
+    ]
+  },
+  {
+    "id": "nepheline",
+    "name_ko": "하석",
+    "name_en": "Nepheline",
+    "aliases_ko": [
+      "네펠린"
+    ],
+    "formula": "(Na,K)AlSiO4",
+    "class": "규산염",
+    "mohs_min": 5.5,
+    "mohs_max": 6,
+    "streak": "흰색",
+    "luster": "유리광택~지방광택",
+    "colors": [
+      "흰색",
+      "회색",
+      "갈색"
+    ],
+    "crystal_system": "육방정계",
+    "density_min": 2.55,
+    "density_max": 2.65,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "실리카가 부족한 알칼리 화성암(섬장암)에 산출되는 준장석이다. 석영과 함께 나오지 않으며 기름 같은 광택이 특징이다.",
+    "tests": [
+      "기름 같은 광택",
+      "석영과 공존하지 않음",
+      "산에 녹아 젤라틴 형성"
+    ]
+  },
+  {
+    "id": "leucite",
+    "name_ko": "백류석",
+    "name_en": "Leucite",
+    "aliases_ko": [],
+    "formula": "KAlSi2O6",
+    "class": "규산염",
+    "mohs_min": 5.5,
+    "mohs_max": 6,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "흰색",
+      "회색"
+    ],
+    "crystal_system": "정방정계 (유사등축)",
+    "density_min": 2.45,
+    "density_max": 2.5,
+    "cleavage": "매우 불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "칼륨이 풍부한 화산암에 흰 24면체 반정으로 산출되는 준장석이다.",
+    "tests": [
+      "화산암 속 흰 24면체 반정",
+      "방비석과 비슷하나 산상이 다름",
+      "칼로 긁히지 않음"
+    ]
+  },
+  {
+    "id": "sodalite",
+    "name_ko": "방소다석",
+    "name_en": "Sodalite",
+    "aliases_ko": [
+      "소달라이트"
+    ],
+    "formula": "Na8Al6Si6O24Cl2",
+    "class": "규산염",
+    "mohs_min": 5.5,
+    "mohs_max": 6,
+    "streak": "흰색",
+    "luster": "유리광택~지방광택",
+    "colors": [
+      "진청색",
+      "보라빛 청색",
+      "흰 맥"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 2.27,
+    "density_max": 2.33,
+    "cleavage": "여섯 방향 불량",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "실리카가 부족한 알칼리 화성암에 산출되는 진한 파란색 광물이다. 청금석과 비슷하지만 황철석 반점이 없고 흰 맥이 많다.",
+    "tests": [
+      "진청색 덩어리에 흰 맥",
+      "흰색 조흔(청금석은 청색)",
+      "장파 자외선에 주황 형광인 경우가 있음"
+    ]
+  },
+  {
+    "id": "lazurite",
+    "name_ko": "청금석",
+    "name_en": "Lazurite",
+    "aliases_ko": [
+      "라피스라줄리",
+      "유리"
+    ],
+    "formula": "Na6Ca2Al6Si6O24(SO4,S,Cl)2",
+    "class": "규산염",
+    "mohs_min": 5,
+    "mohs_max": 5.5,
+    "streak": "밝은 청색",
+    "luster": "유리광택~지방광택",
+    "colors": [
+      "군청색",
+      "진청색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 2.38,
+    "density_max": 2.45,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "청금석(라피스라줄리) 암석의 주성분인 군청색 광물이다. 금빛 황철석 반점과 흰 방해석이 섞여 있는 경우가 많다.",
+    "tests": [
+      "밝은 청색 조흔",
+      "금빛 황철석 반점",
+      "염산에 넣으면 달걀 썩는 냄새(황화수소)가 날 수 있음"
+    ]
+  },
+  {
+    "id": "cordierite",
+    "name_ko": "근청석",
+    "name_en": "Cordierite",
+    "aliases_ko": [
+      "아이올라이트"
+    ],
+    "formula": "Mg2Al4Si5O18",
+    "class": "규산염",
+    "mohs_min": 7,
+    "mohs_max": 7.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "청색",
+      "보라빛 청색",
+      "회색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 2.53,
+    "density_max": 2.78,
+    "cleavage": "불량",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "알루미늄이 많은 변성암(혼펠스, 편마암)에 산출된다. 보는 방향에 따라 청색-황회색으로 색이 바뀌는 강한 다색성이 특징이며 보석명은 아이올라이트이다.",
+    "tests": [
+      "돌리면 색이 크게 바뀜(다색성)",
+      "석영과 비슷한 경도와 비중",
+      "석영과 달리 청색 기미"
+    ]
+  },
+  {
+    "id": "titanite",
+    "name_ko": "티탄석",
+    "name_en": "Titanite",
+    "aliases_ko": [
+      "스펜",
+      "스핀"
+    ],
+    "formula": "CaTiSiO5",
+    "class": "규산염",
+    "mohs_min": 5,
+    "mohs_max": 5.5,
+    "streak": "흰색",
+    "luster": "금강광택~수지광택",
+    "colors": [
+      "갈색",
+      "황색",
+      "녹색",
+      "검정"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.48,
+    "density_max": 3.6,
+    "cleavage": "두 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "화강암과 섬장암에 흔한 부성분 광물로 쐐기(편지봉투) 모양 결정이 특징이다. 광택이 강하다.",
+    "tests": [
+      "쐐기 모양 결정",
+      "강한 금강광택",
+      "칼로 겨우 긁힘"
+    ]
+  },
+  {
+    "id": "vesuvianite",
+    "name_ko": "베수비안석",
+    "name_en": "Vesuvianite",
+    "aliases_ko": [
+      "아이도크레이스"
+    ],
+    "formula": "Ca10(Mg,Fe)2Al4(SiO4)5(Si2O7)2(OH)4",
+    "class": "규산염",
+    "mohs_min": 6,
+    "mohs_max": 7,
+    "streak": "흰색",
+    "luster": "유리광택~수지광택",
+    "colors": [
+      "녹색",
+      "갈색",
+      "황색"
+    ],
+    "crystal_system": "정방정계",
+    "density_min": 3.32,
+    "density_max": 3.43,
+    "cleavage": "불량",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "스카른에 석류석, 투휘석과 함께 산출되는 기둥 결정이다. 사각기둥 단면이 특징이다.",
+    "tests": [
+      "사각기둥 단면의 결정",
+      "스카른에서 석류석과 공생",
+      "석류석과 달리 기둥 모양"
+    ]
+  },
+  {
+    "id": "hemimorphite",
+    "name_ko": "이극석",
+    "name_en": "Hemimorphite",
+    "aliases_ko": [
+      "칼라민"
+    ],
+    "formula": "Zn4Si2O7(OH)2·H2O",
+    "class": "규산염",
+    "mohs_min": 4.5,
+    "mohs_max": 5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "하늘색",
+      "연녹색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 3.4,
+    "density_max": 3.5,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "염산에 녹지만 거품 없음 (젤라틴 형성)",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "아연 광상의 산화대에 산출되는 2차 광물이다. 결정의 양 끝 모양이 다르며(이극) 하늘색 포도상 집합체로도 나온다.",
+    "tests": [
+      "능아연석과 달리 염산에 거품 없음",
+      "얇은 판 결정의 부채꼴 집합체",
+      "하늘색 포도상 덩어리"
+    ]
+  },
+  {
+    "id": "chrysocolla",
+    "name_ko": "규공작석",
+    "name_en": "Chrysocolla",
+    "aliases_ko": [
+      "크리소콜라"
+    ],
+    "formula": "(Cu,Al)2H2Si2O5(OH)4·nH2O",
+    "class": "규산염",
+    "mohs_min": 2.5,
+    "mohs_max": 3.5,
+    "streak": "연청록색~흰색",
+    "luster": "유리광택~토상광택",
+    "colors": [
+      "청록색",
+      "하늘색",
+      "녹색"
+    ],
+    "crystal_system": "사방정계 (대개 비정질에 가까움)",
+    "density_min": 1.9,
+    "density_max": 2.4,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "구리 광상의 산화대에 생기는 청록색 2차 광물로 공작석, 남동석과 함께 산출된다. 혀에 대면 달라붙는다.",
+    "tests": [
+      "공작석과 달리 염산에 거품 없음",
+      "가볍고 무름",
+      "혀에 달라붙음"
+    ]
+  },
+  {
+    "id": "allanite",
+    "name_ko": "갈렴석",
+    "name_en": "Allanite",
+    "aliases_ko": [
+      "오르타이트"
+    ],
+    "formula": "(Ca,Ce)2(Al,Fe)3(SiO4)3(OH)",
+    "class": "규산염",
+    "mohs_min": 5,
+    "mohs_max": 6.5,
+    "streak": "회갈색",
+    "luster": "수지광택~유리광택",
+    "colors": [
+      "흑갈색",
+      "검정"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.4,
+    "density_max": 4.2,
+    "cleavage": "불량",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": true,
+    "safety_note": "토륨·우라늄을 포함해 약한 방사능을 띱니다. 장시간 몸에 지니거나 침실에 두지 말고, 만진 뒤 손을 씻으세요.",
+    "korea_localities": [],
+    "description": "희토류를 포함한 녹렴석족 광물로 화강암과 페그마타이트에 검은 판상 결정으로 산출된다. 방사선 손상으로 유리질(메타믹트)이 되어 있는 경우가 많다.",
+    "tests": [
+      "역청 같은 수지광택의 검은 결정",
+      "주변 광물에 방사상 균열",
+      "가이거 계수기로 약한 방사능 확인"
+    ]
+  },
+  {
+    "id": "hematite",
+    "name_ko": "적철석",
+    "name_en": "Hematite",
+    "aliases_ko": [
+      "경철석",
+      "신장상 적철석",
+      "스페큘라라이트"
+    ],
+    "formula": "Fe2O3",
+    "class": "산화광물",
+    "mohs_min": 5,
+    "mohs_max": 6.5,
+    "streak": "적갈색",
+    "luster": "금속광택~토상광택",
+    "colors": [
+      "검회색",
+      "은회색",
+      "적갈색",
+      "빨강"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 4.9,
+    "density_max": 5.3,
+    "cleavage": "없음 (분리면 있음)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "가장 중요한 철광석으로 은회색 금속광택 결정부터 붉은 흙 모양까지 다양하다. 색이 검어도 조흔이 항상 적갈색인 것이 결정적 특징이다.",
+    "tests": [
+      "초벌 자기판에 적갈색 조흔",
+      "자석에 붙지 않음(자철석과 구별), 가열하면 약한 자성",
+      "비교적 무거움"
+    ]
+  },
+  {
+    "id": "magnetite",
+    "name_ko": "자철석",
+    "name_en": "Magnetite",
+    "aliases_ko": [
+      "로드스톤"
+    ],
+    "formula": "Fe3O4",
+    "class": "산화광물",
+    "mohs_min": 5.5,
+    "mohs_max": 6.5,
+    "streak": "검은색",
+    "luster": "금속광택",
+    "colors": [
+      "검정",
+      "흑회색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 5.15,
+    "density_max": 5.2,
+    "cleavage": "없음 (팔면체 분리면)",
+    "magnetic": true,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [
+      "강원 양양 철광산"
+    ],
+    "description": "강한 자성을 띠는 철광석으로 팔면체 결정이 흔하다. 화성암과 변성암에 널리 들어 있으며 하천의 검은 모래(사철)의 주성분이다.",
+    "tests": [
+      "자석에 강하게 붙음",
+      "검은색 조흔",
+      "팔면체 결정",
+      "칼로 긁히지 않음"
+    ]
+  },
+  {
+    "id": "ilmenite",
+    "name_ko": "티탄철석",
+    "name_en": "Ilmenite",
+    "aliases_ko": [],
+    "formula": "FeTiO3",
+    "class": "산화광물",
+    "mohs_min": 5,
+    "mohs_max": 6,
+    "streak": "검은색~갈흑색",
+    "luster": "금속광택~아금속광택",
+    "colors": [
+      "검정",
+      "철흑색"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 4.7,
+    "density_max": 4.79,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "티타늄의 주 광석으로 반려암, 섬장암, 해변 사광에 산출된다. 자철석과 비슷하지만 자성이 약하다.",
+    "tests": [
+      "자석에 약하게만 반응(자철석은 강함)",
+      "검은~갈흑색 조흔",
+      "판상 결정"
+    ]
+  },
+  {
+    "id": "rutile",
+    "name_ko": "금홍석",
+    "name_en": "Rutile",
+    "aliases_ko": [
+      "침상금홍석"
+    ],
+    "formula": "TiO2",
+    "class": "산화광물",
+    "mohs_min": 6,
+    "mohs_max": 6.5,
+    "streak": "연갈색~담황색",
+    "luster": "금강광택~아금속광택",
+    "colors": [
+      "적갈색",
+      "빨강",
+      "황금색",
+      "검정"
+    ],
+    "crystal_system": "정방정계",
+    "density_min": 4.2,
+    "density_max": 4.3,
+    "cleavage": "두 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "티타늄 산화물로 변성암, 페그마타이트, 사광에 산출된다. 수정 속에 금빛 바늘로 들어간 것을 침상금홍석 수정이라 한다.",
+    "tests": [
+      "줄무늬 있는 기둥·바늘 결정",
+      "강한 광택과 연갈색 조흔",
+      "무릎 모양 쌍정"
+    ]
+  },
+  {
+    "id": "cassiterite",
+    "name_ko": "석석",
+    "name_en": "Cassiterite",
+    "aliases_ko": [
+      "주석석"
+    ],
+    "formula": "SnO2",
+    "class": "산화광물",
+    "mohs_min": 6,
+    "mohs_max": 7,
+    "streak": "흰색~연갈색",
+    "luster": "금강광택~아금속광택",
+    "colors": [
+      "흑갈색",
+      "갈색",
+      "검정",
+      "황색"
+    ],
+    "crystal_system": "정방정계",
+    "density_min": 6.8,
+    "density_max": 7.1,
+    "cleavage": "불완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "주석의 주 광석으로 화강암 관련 열수 광맥과 사광에 산출된다. 어두운 색인데 조흔이 거의 흰색이고 매우 무겁다.",
+    "tests": [
+      "어두운 색에 비해 거의 흰 조흔",
+      "손에 들면 확연히 무거움",
+      "석영과 비슷한 경도"
+    ]
+  },
+  {
+    "id": "corundum",
+    "name_ko": "강옥",
+    "name_en": "Corundum",
+    "aliases_ko": [
+      "루비",
+      "사파이어",
+      "커런덤"
+    ],
+    "formula": "Al2O3",
+    "class": "산화광물",
+    "mohs_min": 9,
+    "mohs_max": 9,
+    "streak": "흰색",
+    "luster": "금강광택~유리광택",
+    "colors": [
+      "회색",
+      "갈색",
+      "빨강(루비)",
+      "파랑(사파이어)",
+      "노랑"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 3.95,
+    "density_max": 4.1,
+    "cleavage": "없음 (분리면 있음)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "모스 경도 9의 기준 광물로 다이아몬드 다음으로 단단하다. 붉은 것은 루비, 그 밖의 색은 사파이어로 불리며 육각 통 모양 결정이 많다.",
+    "tests": [
+      "황옥·석영을 쉽게 긁음",
+      "통 모양 육각 결정과 가로 줄무늬",
+      "석영보다 무거움"
+    ]
+  },
+  {
+    "id": "spinel",
+    "name_ko": "첨정석",
+    "name_en": "Spinel",
+    "aliases_ko": [
+      "스피넬"
+    ],
+    "formula": "MgAl2O4",
+    "class": "산화광물",
+    "mohs_min": 7.5,
+    "mohs_max": 8,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "빨강",
+      "분홍",
+      "파랑",
+      "검정",
+      "보라"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 3.58,
+    "density_max": 3.98,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "대리암과 초염기성암에 팔면체 결정으로 산출된다. 붉은 첨정석은 오랫동안 루비로 오인되었다.",
+    "tests": [
+      "팔면체 결정",
+      "석영을 긁음",
+      "쪼개짐 없음"
+    ]
+  },
+  {
+    "id": "chromite",
+    "name_ko": "크롬철석",
+    "name_en": "Chromite",
+    "aliases_ko": [],
+    "formula": "FeCr2O4",
+    "class": "산화광물",
+    "mohs_min": 5.5,
+    "mohs_max": 5.5,
+    "streak": "갈색",
+    "luster": "금속광택~아금속광택",
+    "colors": [
+      "검정",
+      "갈흑색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 4.5,
+    "density_max": 4.8,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "크롬의 유일한 주 광석으로 감람암과 사문암 속에 검은 알갱이나 덩어리로 산출된다.",
+    "tests": [
+      "사문암·감람암 속 검은 알갱이",
+      "갈색 조흔(자철석은 검정)",
+      "자석에 약하게 반응하기도 함"
+    ]
+  },
+  {
+    "id": "goethite",
+    "name_ko": "침철석",
+    "name_en": "Goethite",
+    "aliases_ko": [],
+    "formula": "FeO(OH)",
+    "class": "수산화광물",
+    "mohs_min": 5,
+    "mohs_max": 5.5,
+    "streak": "황갈색",
+    "luster": "아금속광택~금강광택~토상광택",
+    "colors": [
+      "흑갈색",
+      "황갈색",
+      "적갈색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 3.3,
+    "density_max": 4.3,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "철 광물이 풍화되어 생기는 대표적 산화철 수산화물로 갈철석의 주성분이다. 포도상, 종유상, 방사상 섬유 집합체로 흔히 나타난다.",
+    "tests": [
+      "황갈색 조흔(적철석은 적갈색)",
+      "자석에 붙지 않음",
+      "방사상 섬유 단면"
+    ]
+  },
+  {
+    "id": "limonite",
+    "name_ko": "갈철석",
+    "name_en": "Limonite",
+    "aliases_ko": [
+      "녹물돌"
+    ],
+    "formula": "FeO(OH)·nH2O",
+    "class": "수산화광물 (준광물)",
+    "mohs_min": 4,
+    "mohs_max": 5.5,
+    "streak": "황갈색",
+    "luster": "토상광택~아금속광택",
+    "colors": [
+      "황갈색",
+      "갈색",
+      "흑갈색"
+    ],
+    "crystal_system": "비정질",
+    "density_min": 2.7,
+    "density_max": 4.3,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "침철석 등 산화철 수산화물이 섞인 혼합물로 엄밀한 광물명은 아니다. 황철석이 풍화된 자리에 녹슨 듯한 덩어리나 정육면체 가정으로 흔히 나타난다.",
+    "tests": [
+      "황갈색 조흔",
+      "녹슨 쇠 같은 색과 토상 광택",
+      "황철석 모양을 유지한 가정"
+    ]
+  },
+  {
+    "id": "pyrolusite",
+    "name_ko": "연망간석",
+    "name_en": "Pyrolusite",
+    "aliases_ko": [],
+    "formula": "MnO2",
+    "class": "산화광물",
+    "mohs_min": 2,
+    "mohs_max": 6.5,
+    "streak": "검은색",
+    "luster": "금속광택~토상광택",
+    "colors": [
+      "검정",
+      "철회색"
+    ],
+    "crystal_system": "정방정계",
+    "density_min": 4.4,
+    "density_max": 5.06,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "가장 흔한 망간 광석으로 덩어리는 무르고 손에 검게 묻어난다. 바위 틈에 나뭇가지 모양으로 생긴 검은 무늬(모수석)도 흔히 망간산화물이다.",
+    "tests": [
+      "손에 검게 묻어남",
+      "검은색 조흔",
+      "나뭇가지 모양 모수석 무늬"
+    ]
+  },
+  {
+    "id": "psilomelane",
+    "name_ko": "경망간석",
+    "name_en": "Psilomelane",
+    "aliases_ko": [
+      "로마네카이트"
+    ],
+    "formula": "(Ba,H2O)2Mn5O10",
+    "class": "산화광물",
+    "mohs_min": 5,
+    "mohs_max": 6,
+    "streak": "갈흑색",
+    "luster": "아금속광택",
+    "colors": [
+      "검정",
+      "흑회색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.7,
+    "density_max": 4.7,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "바륨을 포함한 단단한 망간 산화물 혼합체를 부르는 이름이다. 포도상·종유상의 매끈한 검은 덩어리로 산출된다.",
+    "tests": [
+      "포도상 검은 덩어리",
+      "연망간석보다 단단해 손에 덜 묻음",
+      "갈흑색 조흔"
+    ]
+  },
+  {
+    "id": "cuprite",
+    "name_ko": "적동석",
+    "name_en": "Cuprite",
+    "aliases_ko": [
+      "적동광"
+    ],
+    "formula": "Cu2O",
+    "class": "산화광물",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "갈적색",
+    "luster": "금강광택~아금속광택",
+    "colors": [
+      "암적색",
+      "적흑색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 5.85,
+    "density_max": 6.15,
+    "cleavage": "불량",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "구리 광상의 산화대에 자연동, 공작석과 함께 산출되는 붉은 산화구리 광물이다. 팔면체 결정이 많다.",
+    "tests": [
+      "갈적색 조흔",
+      "공작석과 함께 산출",
+      "무겁고 진한 붉은색"
+    ]
+  },
+  {
+    "id": "uraninite",
+    "name_ko": "섬우라늄석",
+    "name_en": "Uraninite",
+    "aliases_ko": [
+      "역청우라늄석",
+      "피치블렌드",
+      "섬우라늄광"
+    ],
+    "formula": "UO2",
+    "class": "산화광물",
+    "mohs_min": 5,
+    "mohs_max": 6,
+    "streak": "갈흑색",
+    "luster": "아금속광택~수지광택(역청광택)",
+    "colors": [
+      "검정",
+      "갈흑색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 6.5,
+    "density_max": 10.9,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": true,
+    "safety_note": "강한 방사능 광물입니다. 수집·보관을 권하지 않으며, 발견하면 만지지 말고 거리를 두세요. 가루를 흡입하거나 삼키면 매우 위험합니다. 보관 시 밀폐·차폐하고 환기하세요.",
+    "korea_localities": [],
+    "description": "우라늄의 주 광석으로 화강암, 페그마타이트, 열수 광맥에 산출된다. 덩어리 변종은 역청처럼 보여 피치블렌드라 부른다. 매우 무겁다.",
+    "tests": [
+      "손에 들면 놀랄 만큼 무거움",
+      "주변에 노란색·녹색 2차 우라늄 광물",
+      "가이거 계수기 강한 반응(직접 접촉 금지)"
+    ]
+  },
+  {
+    "id": "chrysoberyl",
+    "name_ko": "금록석",
+    "name_en": "Chrysoberyl",
+    "aliases_ko": [
+      "알렉산드라이트",
+      "묘안석"
+    ],
+    "formula": "BeAl2O4",
+    "class": "산화광물",
+    "mohs_min": 8.5,
+    "mohs_max": 8.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "황록색",
+      "노랑",
+      "녹색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 3.67,
+    "density_max": 3.83,
+    "cleavage": "한 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "페그마타이트에 산출되는 매우 단단한 베릴륨 광물이다. 빛에 따라 녹색-붉은색으로 변하는 알렉산드라이트와 묘안석 변종이 유명하다.",
+    "tests": [
+      "황옥도 긁는 높은 경도",
+      "하트·바퀴 모양 쌍정",
+      "황록색"
+    ]
+  },
+  {
+    "id": "gibbsite",
+    "name_ko": "깁사이트",
+    "name_en": "Gibbsite",
+    "aliases_ko": [
+      "수반토석"
+    ],
+    "formula": "Al(OH)3",
+    "class": "수산화광물",
+    "mohs_min": 2.5,
+    "mohs_max": 3,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "흰색",
+      "회색",
+      "연녹색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.38,
+    "density_max": 2.42,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "알루미늄 광석인 보크사이트의 주성분 광물이다. 열대 풍화로 생기며 숨을 불어넣으면 진흙 냄새가 난다.",
+    "tests": [
+      "흙 같은 흰 덩어리",
+      "입김을 불면 진흙 냄새",
+      "손톱에 겨우 긁힘"
+    ]
+  },
+  {
+    "id": "wolframite",
+    "name_ko": "철망간중석",
+    "name_en": "Wolframite",
+    "aliases_ko": [
+      "볼프라마이트"
+    ],
+    "formula": "(Fe,Mn)WO4",
+    "class": "텅스텐산염",
+    "mohs_min": 4,
+    "mohs_max": 4.5,
+    "streak": "적갈색~흑갈색",
+    "luster": "아금속광택~금속광택",
+    "colors": [
+      "흑갈색",
+      "검정"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 7,
+    "density_max": 7.5,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "텅스텐의 주 광석으로 석영 광맥에 판상 결정으로 산출된다. 매우 무겁고 한 방향 완전 쪼개짐이 뚜렷하다.",
+    "tests": [
+      "매우 무거움",
+      "한 방향 완전 쪼개짐면이 반짝임",
+      "철 성분이 많으면 자석에 약하게 반응"
+    ]
+  },
+  {
+    "id": "pyrite",
+    "name_ko": "황철석",
+    "name_en": "Pyrite",
+    "aliases_ko": [
+      "바보의 금",
+      "풀스골드"
+    ],
+    "formula": "FeS2",
+    "class": "황화광물",
+    "mohs_min": 6,
+    "mohs_max": 6.5,
+    "streak": "녹흑색~갈흑색",
+    "luster": "금속광택",
+    "colors": [
+      "황동색",
+      "옅은 황금색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 4.95,
+    "density_max": 5.1,
+    "cleavage": "불명확 (패각상~울퉁불퉁한 단구)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "습한 곳에서 분해되어 황산을 만들 수 있으므로 건조하게 보관합니다.",
+    "korea_localities": [],
+    "description": "가장 흔한 황화광물로 금빛 때문에 '바보의 금'이라 불린다. 정육면체나 오각십이면체 결정이 많고 면에 줄무늬가 있다.",
+    "tests": [
+      "녹흑색 조흔(금은 금황색)",
+      "칼로 긁히지 않음(황동석·금은 긁힘)",
+      "망치로 치면 불꽃과 황 냄새",
+      "부서지기 쉬움(금은 펴짐)"
+    ]
+  },
+  {
+    "id": "marcasite",
+    "name_ko": "백철석",
+    "name_en": "Marcasite",
+    "aliases_ko": [],
+    "formula": "FeS2",
+    "class": "황화광물",
+    "mohs_min": 6,
+    "mohs_max": 6.5,
+    "streak": "회흑색~갈흑색",
+    "luster": "금속광택",
+    "colors": [
+      "연황동색",
+      "백색 기미 황동색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 4.85,
+    "density_max": 4.9,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "공기 중 습기로 쉽게 분해(황철석병)되어 하얀 가루와 산을 만듭니다. 건조 보관하세요.",
+    "korea_localities": [],
+    "description": "황철석과 화학조성이 같지만 결정 구조가 다른 광물이다. 닭볏 모양·창 모양 결정과 더 하얀 색조가 특징이며 쉽게 분해된다.",
+    "tests": [
+      "닭볏·창 모양 결정",
+      "황철석보다 흰빛",
+      "표면에 흰 가루(분해)가 잘 생김"
+    ]
+  },
+  {
+    "id": "pyrrhotite",
+    "name_ko": "자류철석",
+    "name_en": "Pyrrhotite",
+    "aliases_ko": [
+      "자황철석"
+    ],
+    "formula": "Fe(1-x)S",
+    "class": "황화광물",
+    "mohs_min": 3.5,
+    "mohs_max": 4.5,
+    "streak": "회흑색",
+    "luster": "금속광택",
+    "colors": [
+      "청동색",
+      "갈색 기미 황동색"
+    ],
+    "crystal_system": "단사정계 (육방정계 변종 포함)",
+    "density_min": 4.58,
+    "density_max": 4.65,
+    "cleavage": "없음",
+    "magnetic": true,
+    "acid_reaction": "염산에 녹으며 황화수소(달걀 썩는 냄새) 발생",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "자성을 띠는 황화철 광물로 염기성 화성암과 접촉교대 광상에 덩어리로 산출된다. 청동빛이며 쉽게 변색된다.",
+    "tests": [
+      "자석에 약~중간 정도로 붙음",
+      "청동빛, 황철석보다 어둡고 무름",
+      "칼로 긁힘"
+    ]
+  },
+  {
+    "id": "chalcopyrite",
+    "name_ko": "황동석",
+    "name_en": "Chalcopyrite",
+    "aliases_ko": [],
+    "formula": "CuFeS2",
+    "class": "황화광물",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "녹흑색",
+    "luster": "금속광택",
+    "colors": [
+      "황동색",
+      "무지갯빛 변색"
+    ],
+    "crystal_system": "정방정계",
+    "density_min": 4.1,
+    "density_max": 4.3,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "가장 중요한 구리 광석이다. 황철석보다 진한 노란색이고 표면이 무지갯빛으로 변색되기 쉽다.",
+    "tests": [
+      "칼로 긁힘(황철석은 안 긁힘)",
+      "녹흑색 조흔",
+      "금과 달리 부서지며 가벼움",
+      "무지갯빛 변색 피막"
+    ]
+  },
+  {
+    "id": "bornite",
+    "name_ko": "반동석",
+    "name_en": "Bornite",
+    "aliases_ko": [
+      "공작광",
+      "피콕광"
+    ],
+    "formula": "Cu5FeS4",
+    "class": "황화광물",
+    "mohs_min": 3,
+    "mohs_max": 3,
+    "streak": "회흑색",
+    "luster": "금속광택",
+    "colors": [
+      "구릿빛 갈색",
+      "보라·파랑 무지갯빛 변색"
+    ],
+    "crystal_system": "사방정계 (유사등축)",
+    "density_min": 5.06,
+    "density_max": 5.08,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "구리 광석으로 신선한 면은 구릿빛 갈색이지만 금세 보라·파랑 무지갯빛으로 변색해 '공작광'이라 불린다.",
+    "tests": [
+      "깨뜨린 새 면은 구릿빛 갈색",
+      "칼로 긁힘",
+      "회흑색 조흔"
+    ]
+  },
+  {
+    "id": "chalcocite",
+    "name_ko": "휘동석",
+    "name_en": "Chalcocite",
+    "aliases_ko": [
+      "휘동광"
+    ],
+    "formula": "Cu2S",
+    "class": "황화광물",
+    "mohs_min": 2.5,
+    "mohs_max": 3,
+    "streak": "흑회색 (반짝임)",
+    "luster": "금속광택",
+    "colors": [
+      "흑회색",
+      "납회색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 5.5,
+    "density_max": 5.8,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "구리 함량이 높은 구리 광석으로 구리 광상의 2차 부화대에 산출된다. 칼로 자르면 반짝이는 자국이 남는다.",
+    "tests": [
+      "칼로 쉽게 긁히고 자국이 반짝임",
+      "검회색 금속광택 덩어리",
+      "공작석이 표면에 생기기도 함"
+    ]
+  },
+  {
+    "id": "covellite",
+    "name_ko": "동람",
+    "name_en": "Covellite",
+    "aliases_ko": [
+      "코벨라이트"
+    ],
+    "formula": "CuS",
+    "class": "황화광물",
+    "mohs_min": 1.5,
+    "mohs_max": 2,
+    "streak": "납회색~흑색",
+    "luster": "아금속광택~금속광택",
+    "colors": [
+      "남색",
+      "청흑색",
+      "보랏빛 변색"
+    ],
+    "crystal_system": "육방정계",
+    "density_min": 4.6,
+    "density_max": 4.76,
+    "cleavage": "한 방향 완전 (얇은 판)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "구리 광상의 2차 부화대에 산출되는 남색 황화구리 광물이다. 얇은 판으로 벗겨지며 휘어진다.",
+    "tests": [
+      "독특한 남색 금속광택",
+      "손톱에 긁힘",
+      "얇은 판으로 벗겨짐"
+    ]
+  },
+  {
+    "id": "galena",
+    "name_ko": "방연석",
+    "name_en": "Galena",
+    "aliases_ko": [
+      "방연광"
+    ],
+    "formula": "PbS",
+    "class": "황화광물",
+    "mohs_min": 2.5,
+    "mohs_max": 2.75,
+    "streak": "납회색",
+    "luster": "금속광택",
+    "colors": [
+      "납회색",
+      "은회색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 7.4,
+    "density_max": 7.6,
+    "cleavage": "세 방향 완전 (정육면체)",
+    "magnetic": false,
+    "acid_reaction": "뜨거운 염산에서 황화수소(달걀 썩는 냄새) 발생",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "납을 포함한 유독 광물입니다. 만진 뒤 반드시 손을 씻고, 가루를 내거나 입에 대지 말며 어린이 손에 닿지 않게 보관하세요.",
+    "korea_localities": [
+      "경북 봉화 연화광산"
+    ],
+    "description": "납의 주 광석으로 정육면체 결정과 정육면체로 깨지는 쪼개짐이 특징이다. 은을 함께 포함하는 경우가 많다.",
+    "tests": [
+      "손에 들면 매우 무거움",
+      "깨면 작은 정육면체 조각",
+      "납회색 조흔, 손톱보다 약간 단단"
+    ]
+  },
+  {
+    "id": "sphalerite",
+    "name_ko": "섬아연석",
+    "name_en": "Sphalerite",
+    "aliases_ko": [
+      "섬아연광",
+      "블렌드"
+    ],
+    "formula": "(Zn,Fe)S",
+    "class": "황화광물",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "연갈색~담황색",
+    "luster": "수지광택~금강광택",
+    "colors": [
+      "갈색",
+      "흑갈색",
+      "노랑",
+      "적갈색",
+      "녹색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 3.9,
+    "density_max": 4.1,
+    "cleavage": "여섯 방향 완전 (12면체)",
+    "magnetic": false,
+    "acid_reaction": "염산에 녹으며 황화수소(달걀 썩는 냄새) 발생",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [
+      "경북 봉화 연화광산"
+    ],
+    "description": "아연의 주 광석으로 방연석과 함께 산출되는 경우가 많다. 색이 어두워도 조흔은 연갈색~담황색이며 송진 같은 광택이 특징이다.",
+    "tests": [
+      "어두운 색이어도 연한 조흔",
+      "송진 같은 수지광택",
+      "여러 방향의 반짝이는 쪼개짐면",
+      "칼로 긁힘"
+    ]
+  },
+  {
+    "id": "cinnabar",
+    "name_ko": "진사",
+    "name_en": "Cinnabar",
+    "aliases_ko": [
+      "주사",
+      "단사"
+    ],
+    "formula": "HgS",
+    "class": "황화광물",
+    "mohs_min": 2,
+    "mohs_max": 2.5,
+    "streak": "주홍색",
+    "luster": "금강광택~토상광택",
+    "colors": [
+      "주홍색",
+      "빨강",
+      "적갈색"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 8,
+    "density_max": 8.2,
+    "cleavage": "한 방향 완전 (프리즘면)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "수은을 포함한 유독 광물입니다. 절대 가열하지 마세요(수은 증기 발생). 가루를 내거나 입에 대지 말고 만진 뒤 손을 씻으세요.",
+    "korea_localities": [],
+    "description": "수은의 주 광석으로 선명한 주홍색과 높은 비중이 특징이다. 예로부터 붉은 안료(주사)로 쓰였다.",
+    "tests": [
+      "주홍색 조흔",
+      "크기에 비해 매우 무거움",
+      "손톱으로 겨우 긁힘",
+      "가열 시험 금지"
+    ]
+  },
+  {
+    "id": "stibnite",
+    "name_ko": "휘안석",
+    "name_en": "Stibnite",
+    "aliases_ko": [
+      "휘안광"
+    ],
+    "formula": "Sb2S3",
+    "class": "황화광물",
+    "mohs_min": 2,
+    "mohs_max": 2,
+    "streak": "납회색",
+    "luster": "금속광택",
+    "colors": [
+      "납회색",
+      "은회색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 4.52,
+    "density_max": 4.63,
+    "cleavage": "한 방향 완전 (길이 방향)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "안티몬을 포함합니다. 가루를 내거나 가열하지 말고 만진 뒤 손을 씻으세요.",
+    "korea_localities": [],
+    "description": "안티몬의 주 광석으로 길쭉한 칼날·바늘 모양 결정이 방사상으로 모여 산출된다. 결정이 휘어지기도 한다.",
+    "tests": [
+      "손톱으로 긁힘",
+      "길쭉한 칼날 결정과 세로 줄무늬",
+      "휘어진 결정",
+      "라이터 불에도 녹을 정도로 녹는점이 낮음(실험 비권장)"
+    ]
+  },
+  {
+    "id": "molybdenite",
+    "name_ko": "휘수연석",
+    "name_en": "Molybdenite",
+    "aliases_ko": [
+      "휘수연광"
+    ],
+    "formula": "MoS2",
+    "class": "황화광물",
+    "mohs_min": 1,
+    "mohs_max": 1.5,
+    "streak": "청회색 (유약 자기판에서 녹회색)",
+    "luster": "금속광택",
+    "colors": [
+      "청회색",
+      "납회색"
+    ],
+    "crystal_system": "육방정계",
+    "density_min": 4.62,
+    "density_max": 4.73,
+    "cleavage": "한 방향 완전 (얇은 판)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "몰리브덴의 주 광석으로 육각 판 모양의 무른 결정이다. 흑연과 매우 비슷하지만 더 무겁고 푸른빛이 돈다.",
+    "tests": [
+      "흑연보다 확연히 무거움",
+      "청회색 조흔(흑연은 흑회색)",
+      "손에 묻어나고 얇은 판으로 벗겨짐"
+    ]
+  },
+  {
+    "id": "arsenopyrite",
+    "name_ko": "유비철석",
+    "name_en": "Arsenopyrite",
+    "aliases_ko": [
+      "독사"
+    ],
+    "formula": "FeAsS",
+    "class": "황화광물",
+    "mohs_min": 5.5,
+    "mohs_max": 6,
+    "streak": "회흑색",
+    "luster": "금속광택",
+    "colors": [
+      "은백색",
+      "강회색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 5.9,
+    "density_max": 6.2,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "비소를 포함한 유독 광물입니다. 가루를 내거나 가열하지 말고, 만진 뒤 손을 씻으세요. 망치로 치면 마늘 냄새가 나며 이 연기는 유독합니다.",
+    "korea_localities": [],
+    "description": "비소의 주 광석으로 금 광맥에 흔히 수반된다. 은백색 쐐기 모양 결정이 특징이다.",
+    "tests": [
+      "은백색 금속광택 (황철석보다 흰색)",
+      "망치로 치면 마늘 냄새(유독, 실내 금지)",
+      "칼로 긁히지 않음"
+    ]
+  },
+  {
+    "id": "realgar",
+    "name_ko": "계관석",
+    "name_en": "Realgar",
+    "aliases_ko": [
+      "리알가"
+    ],
+    "formula": "As4S4",
+    "class": "황화광물",
+    "mohs_min": 1.5,
+    "mohs_max": 2,
+    "streak": "주황색~적황색",
+    "luster": "수지광택~유리광택",
+    "colors": [
+      "빨강",
+      "주황빨강"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.56,
+    "density_max": 3.56,
+    "cleavage": "한 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "비소를 포함한 유독 광물입니다. 가루를 내거나 가열하지 말고, 만진 뒤 손을 씻으세요. 빛에 오래 노출되면 노란 가루로 분해되므로 어두운 곳에 보관하세요.",
+    "korea_localities": [],
+    "description": "비소 황화물로 선명한 주황빨강을 띤다. 빛을 받으면 노란 가루(파라리알가)로 분해된다.",
+    "tests": [
+      "손톱으로 긁힘",
+      "주황색 조흔(진사는 주홍색이고 훨씬 무거움)",
+      "웅황과 함께 산출"
+    ]
+  },
+  {
+    "id": "orpiment",
+    "name_ko": "웅황",
+    "name_en": "Orpiment",
+    "aliases_ko": [
+      "석황"
+    ],
+    "formula": "As2S3",
+    "class": "황화광물",
+    "mohs_min": 1.5,
+    "mohs_max": 2,
+    "streak": "담황색",
+    "luster": "수지광택~진주광택",
+    "colors": [
+      "레몬색",
+      "황금색",
+      "주황빛 노랑"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.4,
+    "density_max": 3.5,
+    "cleavage": "한 방향 완전 (얇은 판)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "비소를 포함한 유독 광물입니다. 가루를 내거나 가열하지 말고, 만진 뒤 손을 씻으세요.",
+    "korea_localities": [],
+    "description": "비소 황화물로 선명한 노란색 안료로 쓰였다. 계관석과 함께 산출되며 얇은 판으로 벗겨진다.",
+    "tests": [
+      "손톱으로 긁힘",
+      "담황색 조흔",
+      "쪼개짐면의 진주광택",
+      "자연황보다 무겁고 판으로 벗겨짐"
+    ]
+  },
+  {
+    "id": "tetrahedrite",
+    "name_ko": "사면동석",
+    "name_en": "Tetrahedrite",
+    "aliases_ko": [
+      "사면동광"
+    ],
+    "formula": "Cu12Sb4S13",
+    "class": "황화광물",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "흑색~갈흑색",
+    "luster": "금속광택",
+    "colors": [
+      "강회색",
+      "흑회색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 4.6,
+    "density_max": 5.1,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "구리·안티몬 황염 광물로 열수 광맥에 산출된다. 이름처럼 사면체 결정이 특징이며 은을 포함하기도 한다.",
+    "tests": [
+      "사면체 결정",
+      "황동석과 달리 회흑색",
+      "칼로 겨우 긁힘"
+    ]
+  },
+  {
+    "id": "acanthite",
+    "name_ko": "휘은석",
+    "name_en": "Acanthite",
+    "aliases_ko": [
+      "휘은광",
+      "아르젠타이트"
+    ],
+    "formula": "Ag2S",
+    "class": "황화광물",
+    "mohs_min": 2,
+    "mohs_max": 2.5,
+    "streak": "흑색 (반짝임)",
+    "luster": "금속광택",
+    "colors": [
+      "납회색",
+      "흑색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 7.2,
+    "density_max": 7.4,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "가장 중요한 은 광석이다. 칼로 자를 수 있을 정도로 무르고, 정육면체 모양 결정은 고온형 휘은석(아르젠타이트)의 가정이다.",
+    "tests": [
+      "칼로 잘리듯 깎임",
+      "매우 무거움",
+      "빛에 노출되면 검게 변함"
+    ]
+  },
+  {
+    "id": "gold",
+    "name_ko": "자연금",
+    "name_en": "Native Gold",
+    "aliases_ko": [
+      "금",
+      "사금"
+    ],
+    "formula": "Au",
+    "class": "원소광물",
+    "mohs_min": 2.5,
+    "mohs_max": 3,
+    "streak": "금황색",
+    "luster": "금속광택",
+    "colors": [
+      "금황색",
+      "연황색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 15,
+    "density_max": 19.3,
+    "cleavage": "없음 (연성·전성)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [
+      "평북 운산 금광 (북한)"
+    ],
+    "description": "석영 광맥과 사금으로 산출되는 자연 원소 금이다. 극히 무겁고 칼로 누르면 찌그러지며 변색되지 않는다.",
+    "tests": [
+      "금황색 조흔(황철석·황동석은 녹흑색)",
+      "바늘로 누르면 들어가고 부서지지 않음",
+      "극히 무거움",
+      "햇빛·그늘 어디서나 같은 금색(운모는 각도에 따라 반짝임)"
+    ]
+  },
+  {
+    "id": "silver",
+    "name_ko": "자연은",
+    "name_en": "Native Silver",
+    "aliases_ko": [
+      "은"
+    ],
+    "formula": "Ag",
+    "class": "원소광물",
+    "mohs_min": 2.5,
+    "mohs_max": 3,
+    "streak": "은백색",
+    "luster": "금속광택",
+    "colors": [
+      "은백색",
+      "검게 변색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 10.1,
+    "density_max": 11.1,
+    "cleavage": "없음 (연성·전성)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "철사 모양이나 나뭇가지 모양으로 산출되는 자연 원소 은이다. 시간이 지나면 표면이 검게 변색된다.",
+    "tests": [
+      "은백색 조흔",
+      "칼로 누르면 찌그러짐",
+      "매우 무거움",
+      "철사 모양 형태"
+    ]
+  },
+  {
+    "id": "copper",
+    "name_ko": "자연동",
+    "name_en": "Native Copper",
+    "aliases_ko": [
+      "구리"
+    ],
+    "formula": "Cu",
+    "class": "원소광물",
+    "mohs_min": 2.5,
+    "mohs_max": 3,
+    "streak": "동적색 (반짝임)",
+    "luster": "금속광택",
+    "colors": [
+      "구릿빛",
+      "갈색",
+      "녹색 피막"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 8.9,
+    "density_max": 8.95,
+    "cleavage": "없음 (연성·전성)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "현무암 빈 구멍이나 구리 광상 산화대에 나뭇가지 모양으로 산출되는 자연 원소 구리이다. 표면이 갈색이나 녹색(공작석)으로 덮이기 쉽다.",
+    "tests": [
+      "긁으면 반짝이는 구릿빛",
+      "칼로 누르면 찌그러짐",
+      "무거움",
+      "녹색 피막"
+    ]
+  },
+  {
+    "id": "sulfur",
+    "name_ko": "자연황",
+    "name_en": "Native Sulfur",
+    "aliases_ko": [
+      "황",
+      "유황"
+    ],
+    "formula": "S",
+    "class": "원소광물",
+    "mohs_min": 1.5,
+    "mohs_max": 2.5,
+    "streak": "흰색~담황색",
+    "luster": "수지광택~지방광택",
+    "colors": [
+      "노랑",
+      "황갈색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 2.05,
+    "density_max": 2.09,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "불에 타면 유독한 이산화황 가스가 나오므로 가열하지 마세요.",
+    "korea_localities": [],
+    "description": "화산 분기공 주변과 퇴적 광상에 산출되는 노란 원소 광물이다. 가볍고 무르며 열에 약해 손 온도에도 금이 갈 수 있다.",
+    "tests": [
+      "매우 가볍고 무름",
+      "특유의 황 냄새",
+      "손에 쥐면 미세하게 탁탁 금이 가는 소리",
+      "웅황과 달리 판으로 벗겨지지 않음"
+    ]
+  },
+  {
+    "id": "graphite",
+    "name_ko": "흑연",
+    "name_en": "Graphite",
+    "aliases_ko": [
+      "석묵"
+    ],
+    "formula": "C",
+    "class": "원소광물",
+    "mohs_min": 1,
+    "mohs_max": 2,
+    "streak": "흑회색",
+    "luster": "금속광택~토상광택",
+    "colors": [
+      "철흑색",
+      "흑회색"
+    ],
+    "crystal_system": "육방정계",
+    "density_min": 2.09,
+    "density_max": 2.23,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "탄소로 된 매우 무른 광물로 연필심의 원료이다. 종이에 검은 줄이 그어지고 손에 묻으며 미끈거린다.",
+    "tests": [
+      "종이에 검은 선이 그어짐",
+      "휘수연석보다 가볍고 흑회색 조흔",
+      "미끈거리는 촉감"
+    ]
+  },
+  {
+    "id": "diamond",
+    "name_ko": "다이아몬드",
+    "name_en": "Diamond",
+    "aliases_ko": [
+      "금강석"
+    ],
+    "formula": "C",
+    "class": "원소광물",
+    "mohs_min": 10,
+    "mohs_max": 10,
+    "streak": "없음 (흰색)",
+    "luster": "금강광택",
+    "colors": [
+      "무색",
+      "노랑",
+      "갈색",
+      "회색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 3.5,
+    "density_max": 3.53,
+    "cleavage": "네 방향 완전 (팔면체)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "모스 경도 10의 가장 단단한 천연 광물로 킴벌라이트와 사광에서 산출된다. 국내에서는 자연 산출이 알려져 있지 않으므로 강가에서 주운 투명한 돌은 대부분 석영이다.",
+    "tests": [
+      "강옥을 긁음",
+      "강한 금강광택과 기름이 잘 묻는 표면",
+      "입김을 불면 김서림이 즉시 사라짐(열전도)"
+    ]
+  },
+  {
+    "id": "calcite",
+    "name_ko": "방해석",
+    "name_en": "Calcite",
+    "aliases_ko": [
+      "빙주석",
+      "석회석"
+    ],
+    "formula": "CaCO3",
+    "class": "탄산염",
+    "mohs_min": 3,
+    "mohs_max": 3,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "노랑",
+      "주황",
+      "분홍",
+      "회색"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 2.71,
+    "density_max": 2.71,
+    "cleavage": "세 방향 완전 (능면체)",
+    "magnetic": false,
+    "acid_reaction": "묽은 염산에 활발히 거품",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [
+      "강원 삼척·영월, 충북 단양 석회암 지대"
+    ],
+    "description": "석회암과 대리암의 주성분으로 가장 흔한 탄산염 광물이다. 능면체로 쪼개지며 투명한 것(빙주석)은 글자가 두 겹으로 보이는 복굴절을 보인다.",
+    "tests": [
+      "묽은 염산에 활발히 거품",
+      "칼로 쉽게 긁힘(경도 3)",
+      "능면체로 쪼개짐",
+      "투명한 조각 아래 글자가 두 개로 보임"
+    ]
+  },
+  {
+    "id": "aragonite",
+    "name_ko": "선석",
+    "name_en": "Aragonite",
+    "aliases_ko": [
+      "아라고나이트"
+    ],
+    "formula": "CaCO3",
+    "class": "탄산염",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "흰색",
+      "무색",
+      "노랑",
+      "청색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 2.93,
+    "density_max": 2.95,
+    "cleavage": "한 방향 불명확",
+    "magnetic": false,
+    "acid_reaction": "묽은 염산에 활발히 거품",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "방해석과 조성이 같은 탄산칼슘의 다른 형태로 조개껍데기, 진주, 동굴 생성물에 흔하다. 가는 기둥·바늘 모양이나 육각 쌍정 결정이 많다.",
+    "tests": [
+      "염산에 활발히 거품",
+      "방해석과 달리 능면체 쪼개짐이 없음",
+      "침상·방사상 결정"
+    ]
+  },
+  {
+    "id": "dolomite",
+    "name_ko": "백운석",
+    "name_en": "Dolomite",
+    "aliases_ko": [
+      "돌로마이트"
+    ],
+    "formula": "CaMg(CO3)2",
+    "class": "탄산염",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "흰색",
+      "분홍",
+      "회색",
+      "연갈색"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 2.84,
+    "density_max": 2.86,
+    "cleavage": "세 방향 완전 (능면체)",
+    "magnetic": false,
+    "acid_reaction": "가루로 만들면 약하게 거품",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "백운암의 주성분인 칼슘·마그네슘 탄산염이다. 결정면이 휘어진 안장 모양 결정이 특징이다.",
+    "tests": [
+      "덩어리는 염산에 거의 반응 없고 가루는 약하게 거품",
+      "휘어진 안장 모양 결정",
+      "방해석보다 약간 단단"
+    ]
+  },
+  {
+    "id": "magnesite",
+    "name_ko": "마그네사이트",
+    "name_en": "Magnesite",
+    "aliases_ko": [
+      "능고토석"
+    ],
+    "formula": "MgCO3",
+    "class": "탄산염",
+    "mohs_min": 3.5,
+    "mohs_max": 4.5,
+    "streak": "흰색",
+    "luster": "유리광택~토상광택",
+    "colors": [
+      "흰색",
+      "회색",
+      "황갈색"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 2.98,
+    "density_max": 3.02,
+    "cleavage": "세 방향 완전 (능면체)",
+    "magnetic": false,
+    "acid_reaction": "뜨거운 염산에서만 거품",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [
+      "함남 단천 (북한)"
+    ],
+    "description": "마그네슘의 주 광석이자 내화재 원료이다. 흔히 도자기 같은 흰색 치밀한 덩어리로 산출된다.",
+    "tests": [
+      "찬 염산에는 거의 반응 없음",
+      "흰색 도자기 같은 덩어리",
+      "방해석보다 단단"
+    ]
+  },
+  {
+    "id": "siderite",
+    "name_ko": "능철석",
+    "name_en": "Siderite",
+    "aliases_ko": [
+      "능철광"
+    ],
+    "formula": "FeCO3",
+    "class": "탄산염",
+    "mohs_min": 3.5,
+    "mohs_max": 4.5,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "황갈색",
+      "갈색",
+      "회색"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 3.7,
+    "density_max": 3.96,
+    "cleavage": "세 방향 완전 (능면체)",
+    "magnetic": false,
+    "acid_reaction": "뜨거운 염산에서 거품",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "철 탄산염으로 열수 광맥과 퇴적층에 산출된다. 갈색 능면체 결정이 특징이며 풍화되면 갈철석으로 변한다.",
+    "tests": [
+      "갈색인데 조흔은 흰색",
+      "가열하면 자성을 띰",
+      "방해석보다 무거움"
+    ]
+  },
+  {
+    "id": "rhodochrosite",
+    "name_ko": "능망간석",
+    "name_en": "Rhodochrosite",
+    "aliases_ko": [
+      "로도크로사이트",
+      "잉카로즈"
+    ],
+    "formula": "MnCO3",
+    "class": "탄산염",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "장미색",
+      "분홍",
+      "적색"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 3.5,
+    "density_max": 3.7,
+    "cleavage": "세 방향 완전 (능면체)",
+    "magnetic": false,
+    "acid_reaction": "따뜻한 염산에서 거품",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "망간 탄산염으로 장미색 결정과 줄무늬 덩어리로 산출된다. 장미휘석과 색이 비슷하지만 무르고 산에 반응한다.",
+    "tests": [
+      "칼로 긁힘(장미휘석은 안 긁힘)",
+      "따뜻한 염산에 거품",
+      "분홍 줄무늬"
+    ]
+  },
+  {
+    "id": "smithsonite",
+    "name_ko": "능아연석",
+    "name_en": "Smithsonite",
+    "aliases_ko": [
+      "스미스소나이트"
+    ],
+    "formula": "ZnCO3",
+    "class": "탄산염",
+    "mohs_min": 4,
+    "mohs_max": 4.5,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "청록색",
+      "분홍",
+      "노랑",
+      "흰색",
+      "회색"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 4.3,
+    "density_max": 4.45,
+    "cleavage": "세 방향 양호 (능면체)",
+    "magnetic": false,
+    "acid_reaction": "찬 염산에서도 거품",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "아연 광상의 산화대에 포도상 덩어리로 산출되는 아연 탄산염이다. 다양한 파스텔 색을 띠며 비교적 무겁다.",
+    "tests": [
+      "염산에 거품(이극석은 거품 없음)",
+      "포도상 반투명 덩어리",
+      "같은 크기 방해석보다 훨씬 무거움"
+    ]
+  },
+  {
+    "id": "cerussite",
+    "name_ko": "백연석",
+    "name_en": "Cerussite",
+    "aliases_ko": [
+      "백연광"
+    ],
+    "formula": "PbCO3",
+    "class": "탄산염",
+    "mohs_min": 3,
+    "mohs_max": 3.5,
+    "streak": "흰색",
+    "luster": "금강광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "회색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 6.53,
+    "density_max": 6.58,
+    "cleavage": "두 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "묽은 질산에서 거품",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "납을 포함한 유독 광물입니다. 만진 뒤 반드시 손을 씻고, 가루를 내거나 입에 대지 말며 어린이 손에 닿지 않게 보관하세요.",
+    "korea_localities": [],
+    "description": "납 광상의 산화대에 산출되는 납 탄산염이다. 무색 투명한데 다이아몬드 같은 강한 광택과 매우 높은 비중이 특징이며 격자 모양 쌍정이 많다.",
+    "tests": [
+      "무색인데 매우 무거움",
+      "강한 금강광택",
+      "눈송이·격자 모양 쌍정",
+      "방연석과 함께 산출"
+    ]
+  },
+  {
+    "id": "malachite",
+    "name_ko": "공작석",
+    "name_en": "Malachite",
+    "aliases_ko": [
+      "말라카이트"
+    ],
+    "formula": "Cu2CO3(OH)2",
+    "class": "탄산염",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "연녹색",
+    "luster": "견사광택~금강광택~토상광택",
+    "colors": [
+      "녹색",
+      "진녹색",
+      "줄무늬 녹색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.6,
+    "density_max": 4.05,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "묽은 염산에 거품",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "가루는 구리 성분이므로 연마·가공할 때 흡입하지 않도록 물을 적시거나 마스크를 씁니다.",
+    "korea_localities": [],
+    "description": "구리 광상의 산화대에 생기는 녹색 2차 광물로 동심원 줄무늬 덩어리가 유명하다. 남동석과 함께 산출된다.",
+    "tests": [
+      "연녹색 조흔",
+      "염산에 거품(규공작석은 거품 없음)",
+      "동심원 녹색 줄무늬"
+    ]
+  },
+  {
+    "id": "azurite",
+    "name_ko": "남동석",
+    "name_en": "Azurite",
+    "aliases_ko": [
+      "아주라이트"
+    ],
+    "formula": "Cu3(CO3)2(OH)2",
+    "class": "탄산염",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "연청색",
+    "luster": "유리광택~토상광택",
+    "colors": [
+      "군청색",
+      "진청색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 3.77,
+    "density_max": 3.89,
+    "cleavage": "한 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "묽은 염산에 거품",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "가루는 구리 성분이므로 연마·가공할 때 흡입하지 않도록 주의합니다.",
+    "korea_localities": [],
+    "description": "구리 광상의 산화대에 생기는 짙은 파란색 2차 광물이다. 시간이 지나면 공작석으로 변하기도 한다.",
+    "tests": [
+      "연청색 조흔(청금석은 밝은 청색, 방소다석은 흰색)",
+      "염산에 거품",
+      "공작석과 함께 산출"
+    ]
+  },
+  {
+    "id": "gypsum",
+    "name_ko": "석고",
+    "name_en": "Gypsum",
+    "aliases_ko": [
+      "투명석고",
+      "설화석고",
+      "섬유석고",
+      "사막장미"
+    ],
+    "formula": "CaSO4·2H2O",
+    "class": "황산염",
+    "mohs_min": 2,
+    "mohs_max": 2,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택~견사광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "회색",
+      "분홍",
+      "갈색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.31,
+    "density_max": 2.33,
+    "cleavage": "한 방향 완전 (얇은 판), 두 방향 보통",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "모스 경도 2의 기준 광물로 손톱으로 긁힌다. 증발암과 점토층에 투명 판상, 섬유상, 덩어리로 산출된다.",
+    "tests": [
+      "손톱으로 긁힘",
+      "염산에 거품 없음(방해석과 구별)",
+      "얇은 판으로 벗겨지나 탄성 없음",
+      "제비꼬리 쌍정"
+    ]
+  },
+  {
+    "id": "anhydrite",
+    "name_ko": "경석고",
+    "name_en": "Anhydrite",
+    "aliases_ko": [
+      "무수석고"
+    ],
+    "formula": "CaSO4",
+    "class": "황산염",
+    "mohs_min": 3.5,
+    "mohs_max": 3.5,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "흰색",
+      "회색",
+      "연청색",
+      "연보라"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 2.97,
+    "density_max": 2.98,
+    "cleavage": "세 방향 (거의 직각)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "물이 없는 황산칼슘으로 증발암에 석고와 함께 산출된다. 물을 흡수하면 석고로 변한다.",
+    "tests": [
+      "손톱으로 안 긁히고 칼에 긁힘",
+      "직각에 가까운 세 방향 쪼개짐",
+      "염산에 거품 없음"
+    ]
+  },
+  {
+    "id": "barite",
+    "name_ko": "중정석",
+    "name_en": "Barite",
+    "aliases_ko": [
+      "바라이트",
+      "중정"
+    ],
+    "formula": "BaSO4",
+    "class": "황산염",
+    "mohs_min": 3,
+    "mohs_max": 3.5,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "흰색",
+      "무색",
+      "노랑",
+      "청색",
+      "갈색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 4.3,
+    "density_max": 4.5,
+    "cleavage": "한 방향 완전, 두 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "바륨의 주 광석으로 비금속 광물인데도 손에 들면 확연히 무겁다. 판상 결정이 장미꽃 모양으로 모인 '사막장미'도 있다.",
+    "tests": [
+      "비금속인데 무거움",
+      "염산에 거품 없음",
+      "판상 결정과 직교에 가까운 쪼개짐",
+      "칼에 긁힘"
+    ]
+  },
+  {
+    "id": "celestine",
+    "name_ko": "천청석",
+    "name_en": "Celestine",
+    "aliases_ko": [
+      "셀레스타이트"
+    ],
+    "formula": "SrSO4",
+    "class": "황산염",
+    "mohs_min": 3,
+    "mohs_max": 3.5,
+    "streak": "흰색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "하늘색",
+      "무색",
+      "흰색"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 3.95,
+    "density_max": 3.97,
+    "cleavage": "한 방향 완전, 두 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "스트론튬의 주 광석으로 하늘색 결정이 정동 속에 흔히 산출된다. 중정석과 비슷하며 비중으로 구별이 어렵다.",
+    "tests": [
+      "연한 하늘색 판상 결정",
+      "불꽃 반응 진홍색(스트론튬)",
+      "중정석과 비슷한 무게감"
+    ]
+  },
+  {
+    "id": "anglesite",
+    "name_ko": "황산연석",
+    "name_en": "Anglesite",
+    "aliases_ko": [
+      "황산연광"
+    ],
+    "formula": "PbSO4",
+    "class": "황산염",
+    "mohs_min": 2.5,
+    "mohs_max": 3,
+    "streak": "흰색",
+    "luster": "금강광택~유리광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "회색",
+      "노랑"
+    ],
+    "crystal_system": "사방정계",
+    "density_min": 6.3,
+    "density_max": 6.4,
+    "cleavage": "한 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "납을 포함한 유독 광물입니다. 만진 뒤 반드시 손을 씻고, 가루를 내거나 입에 대지 말며 어린이 손에 닿지 않게 보관하세요.",
+    "korea_localities": [],
+    "description": "방연석이 산화되어 생기는 납 황산염으로 방연석 둘레에 껍질처럼 산출된다. 강한 광택과 높은 비중이 특징이다.",
+    "tests": [
+      "무색인데 매우 무거움",
+      "백연석과 달리 질산에 거품 없음",
+      "방연석 표면을 감싸는 산상"
+    ]
+  },
+  {
+    "id": "alunite",
+    "name_ko": "명반석",
+    "name_en": "Alunite",
+    "aliases_ko": [
+      "명반"
+    ],
+    "formula": "KAl3(SO4)2(OH)6",
+    "class": "황산염",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "흰색",
+    "luster": "유리광택~토상광택",
+    "colors": [
+      "흰색",
+      "회색",
+      "분홍",
+      "연황색"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 2.6,
+    "density_max": 2.9,
+    "cleavage": "한 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [
+      "전남 해남 옥매산"
+    ],
+    "description": "화산암이 황산성 열수에 변질되어 생기는 칼륨·알루미늄 황산염이다. 대개 치밀한 흰 덩어리로 산출되며 명반 원료로 쓰였다.",
+    "tests": [
+      "치밀한 흰 덩어리",
+      "석영보다 무르고 칼에 긁힘",
+      "염산에 반응 없음"
+    ]
+  },
+  {
+    "id": "chalcanthite",
+    "name_ko": "담반",
+    "name_en": "Chalcanthite",
+    "aliases_ko": [
+      "황산동"
+    ],
+    "formula": "CuSO4·5H2O",
+    "class": "황산염",
+    "mohs_min": 2.5,
+    "mohs_max": 2.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "청색",
+      "하늘색"
+    ],
+    "crystal_system": "삼사정계",
+    "density_min": 2.12,
+    "density_max": 2.3,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "물에 녹는 구리염으로 삼키면 유독합니다. 맛보기 시험을 하지 말고, 만진 뒤 손을 씻으며 건조하게 보관하세요.",
+    "korea_localities": [],
+    "description": "구리 광산의 갱도 벽 등에 생기는 선명한 파란색 수용성 광물이다. 판매되는 큰 결정은 대부분 인공 합성품이다.",
+    "tests": [
+      "물에 녹음",
+      "건조한 곳에서 흰 가루로 변함",
+      "손톱보다 약간 단단"
+    ]
+  },
+  {
+    "id": "jarosite",
+    "name_ko": "철명반석",
+    "name_en": "Jarosite",
+    "aliases_ko": [
+      "자로사이트"
+    ],
+    "formula": "KFe3(SO4)2(OH)6",
+    "class": "황산염",
+    "mohs_min": 2.5,
+    "mohs_max": 3.5,
+    "streak": "담황색",
+    "luster": "유리광택~토상광택",
+    "colors": [
+      "황갈색",
+      "노랑",
+      "갈색"
+    ],
+    "crystal_system": "삼방정계",
+    "density_min": 2.9,
+    "density_max": 3.3,
+    "cleavage": "한 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "황화광물이 산화된 산성 환경에서 노란 피막이나 가루로 생기는 철 황산염이다. 폐광 주변 노란 침전물에 흔하다.",
+    "tests": [
+      "담황색 조흔(침철석은 황갈색)",
+      "황철석 산화대의 노란 가루",
+      "무름"
+    ]
+  },
+  {
+    "id": "halite",
+    "name_ko": "암염",
+    "name_en": "Halite",
+    "aliases_ko": [
+      "돌소금"
+    ],
+    "formula": "NaCl",
+    "class": "할로젠화물",
+    "mohs_min": 2,
+    "mohs_max": 2.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "분홍",
+      "파랑"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 2.16,
+    "density_max": 2.17,
+    "cleavage": "세 방향 완전 (정육면체)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "소금의 광물로 증발암에 산출된다. 정육면체로 쪼개지고 물에 녹으며 짠맛이 난다.",
+    "tests": [
+      "물에 녹음",
+      "정육면체 쪼개짐",
+      "짠맛(다른 표본은 맛보지 말 것)"
+    ]
+  },
+  {
+    "id": "sylvite",
+    "name_ko": "칼리암염",
+    "name_en": "Sylvite",
+    "aliases_ko": [
+      "실바이트"
+    ],
+    "formula": "KCl",
+    "class": "할로젠화물",
+    "mohs_min": 2,
+    "mohs_max": 2.5,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "붉은색"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 1.99,
+    "density_max": 1.99,
+    "cleavage": "세 방향 완전 (정육면체)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "칼륨 비료의 원료가 되는 증발암 광물이다. 암염과 비슷하지만 쓴맛이 나고 더 가볍다.",
+    "tests": [
+      "물에 녹음",
+      "정육면체 쪼개짐",
+      "불꽃 반응 보라색(칼륨)"
+    ]
+  },
+  {
+    "id": "fluorite",
+    "name_ko": "형석",
+    "name_en": "Fluorite",
+    "aliases_ko": [
+      "플루오라이트"
+    ],
+    "formula": "CaF2",
+    "class": "할로젠화물",
+    "mohs_min": 4,
+    "mohs_max": 4,
+    "streak": "흰색",
+    "luster": "유리광택",
+    "colors": [
+      "보라",
+      "녹색",
+      "노랑",
+      "파랑",
+      "무색",
+      "띠무늬"
+    ],
+    "crystal_system": "등축정계",
+    "density_min": 3,
+    "density_max": 3.25,
+    "cleavage": "네 방향 완전 (팔면체)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "모스 경도 4의 기준 광물로 정육면체 결정과 팔면체 쪼개짐이 특징이다. 색이 다양하며 자외선에 형광을 띠는 경우가 많다.",
+    "tests": [
+      "칼로 긁히나 손톱으론 안 긁힘",
+      "팔면체로 쪼개진 삼각형 모서리",
+      "염산에 거품 없음",
+      "자외선 형광(보라·파랑)"
+    ]
+  },
+  {
+    "id": "apatite",
+    "name_ko": "인회석",
+    "name_en": "Apatite",
+    "aliases_ko": [
+      "불소인회석"
+    ],
+    "formula": "Ca5(PO4)3(F,Cl,OH)",
+    "class": "인산염",
+    "mohs_min": 5,
+    "mohs_max": 5,
+    "streak": "흰색",
+    "luster": "유리광택~수지광택",
+    "colors": [
+      "녹색",
+      "청록",
+      "노랑",
+      "보라",
+      "갈색",
+      "무색"
+    ],
+    "crystal_system": "육방정계",
+    "density_min": 3.1,
+    "density_max": 3.35,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "모스 경도 5의 기준 광물로 화성암에 널리 들어 있는 인산칼슘 광물이다. 육각기둥 결정이 녹주석과 비슷하지만 훨씬 무르다.",
+    "tests": [
+      "칼로 겨우 긁힘(녹주석은 안 긁힘)",
+      "육각기둥 결정",
+      "염산에 거품 없이 녹음"
+    ]
+  },
+  {
+    "id": "turquoise",
+    "name_ko": "터키석",
+    "name_en": "Turquoise",
+    "aliases_ko": [
+      "터키옥",
+      "토이기석"
+    ],
+    "formula": "CuAl6(PO4)4(OH)8·4H2O",
+    "class": "인산염",
+    "mohs_min": 5,
+    "mohs_max": 6,
+    "streak": "흰색~연녹청색",
+    "luster": "납광택~토상광택",
+    "colors": [
+      "하늘색",
+      "청록색",
+      "녹색"
+    ],
+    "crystal_system": "삼사정계",
+    "density_min": 2.6,
+    "density_max": 2.9,
+    "cleavage": "없음 (치밀 덩어리)",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "구리를 포함한 인산염 광물로 건조 지역의 구리 광상 산화대에 생긴다. 하늘색~청록색 덩어리에 갈색·검은 모암 그물무늬가 있는 경우가 많다.",
+    "tests": [
+      "하늘색 덩어리에 갈색 그물 무늬",
+      "조흔이 흰색~연녹청색",
+      "시중 제품은 염색 하울라이트·플라스틱 모조품이 많음"
+    ]
+  },
+  {
+    "id": "pyromorphite",
+    "name_ko": "녹연석",
+    "name_en": "Pyromorphite",
+    "aliases_ko": [
+      "녹연광"
+    ],
+    "formula": "Pb5(PO4)3Cl",
+    "class": "인산염",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "흰색",
+    "luster": "수지광택~금강광택",
+    "colors": [
+      "녹색",
+      "황록색",
+      "노랑",
+      "갈색"
+    ],
+    "crystal_system": "육방정계",
+    "density_min": 6.5,
+    "density_max": 7.1,
+    "cleavage": "불명확",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "납을 포함한 유독 광물입니다. 만진 뒤 반드시 손을 씻고, 가루를 내거나 입에 대지 말며 어린이 손에 닿지 않게 보관하세요.",
+    "korea_localities": [],
+    "description": "납 광상의 산화대에 생기는 녹색 육각기둥 결정의 2차 납 광물이다. 작은 결정이 통 모양으로 모여 산출된다.",
+    "tests": [
+      "녹색 육각 통 모양 결정",
+      "같은 크기에 비해 매우 무거움",
+      "강한 수지광택"
+    ]
+  },
+  {
+    "id": "vivianite",
+    "name_ko": "남철석",
+    "name_en": "Vivianite",
+    "aliases_ko": [
+      "비비아나이트"
+    ],
+    "formula": "Fe3(PO4)2·8H2O",
+    "class": "인산염",
+    "mohs_min": 1.5,
+    "mohs_max": 2,
+    "streak": "흰색 (공기 중 청색으로 변함)",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "무색(신선)",
+      "청록색",
+      "남색",
+      "암청색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 2.67,
+    "density_max": 2.69,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "빛에 노출되면 어두워지고 부서지기 쉬우므로 어두운 곳에 보관합니다.",
+    "korea_localities": [],
+    "description": "철 인산염 광물로 신선할 때는 무색이지만 빛과 공기에 노출되면 점점 진한 청색으로 변한다. 이탄층, 화석 속, 광상 산화대에 산출된다.",
+    "tests": [
+      "손톱으로 긁힘",
+      "얇은 판이 휘어짐",
+      "시간이 지나며 청색이 진해짐"
+    ]
+  },
+  {
+    "id": "autunite",
+    "name_ko": "인회우라늄석",
+    "name_en": "Autunite",
+    "aliases_ko": [
+      "오투나이트"
+    ],
+    "formula": "Ca(UO2)2(PO4)2·10-12H2O",
+    "class": "인산염",
+    "mohs_min": 2,
+    "mohs_max": 2.5,
+    "streak": "담황색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "레몬색",
+      "황록색"
+    ],
+    "crystal_system": "정방정계",
+    "density_min": 3.1,
+    "density_max": 3.2,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": true,
+    "safety_note": "우라늄을 포함한 방사능 광물입니다. 만지지 말고, 가루를 흡입하거나 삼키지 마세요. 보관 시 밀폐 용기에 넣고 거처에서 떨어진 곳에 두세요.",
+    "korea_localities": [],
+    "description": "우라늄 광물이 산화되어 생기는 2차 광물로 사각 판 모양의 황록색 결정이다. 자외선을 비추면 강한 황록색 형광을 낸다.",
+    "tests": [
+      "장파 자외선에 강한 황록색 형광",
+      "얇은 사각 판 결정",
+      "가이거 계수기 반응(접촉 금지)"
+    ]
+  },
+  {
+    "id": "torbernite",
+    "name_ko": "인동우라늄석",
+    "name_en": "Torbernite",
+    "aliases_ko": [
+      "토버나이트"
+    ],
+    "formula": "Cu(UO2)2(PO4)2·8-12H2O",
+    "class": "인산염",
+    "mohs_min": 2,
+    "mohs_max": 2.5,
+    "streak": "담녹색",
+    "luster": "유리광택~진주광택",
+    "colors": [
+      "에메랄드녹색",
+      "사과녹색"
+    ],
+    "crystal_system": "정방정계",
+    "density_min": 3.22,
+    "density_max": 3.6,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": true,
+    "safety_note": "우라늄을 포함한 방사능 광물입니다. 만지지 말고, 가루를 흡입하거나 삼키지 마세요. 시간이 지나며 라돈 가스가 나올 수 있으니 밀폐·환기된 곳에 보관하세요.",
+    "korea_localities": [],
+    "description": "구리와 우라늄을 포함한 2차 광물로 진한 녹색 사각 판 결정이다. 인회우라늄석과 달리 자외선 형광이 거의 없다.",
+    "tests": [
+      "녹색 사각 판 결정",
+      "자외선 형광이 거의 없음(인회우라늄석과 구별)",
+      "가이거 계수기 반응(접촉 금지)"
+    ]
+  },
+  {
+    "id": "monazite",
+    "name_ko": "모나자이트",
+    "name_en": "Monazite",
+    "aliases_ko": [
+      "모나즈석"
+    ],
+    "formula": "(Ce,La,Nd,Th)PO4",
+    "class": "인산염",
+    "mohs_min": 5,
+    "mohs_max": 5.5,
+    "streak": "흰색",
+    "luster": "수지광택~유리광택",
+    "colors": [
+      "적갈색",
+      "황갈색",
+      "노랑"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 4.6,
+    "density_max": 5.4,
+    "cleavage": "한 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": true,
+    "safety_note": "토륨을 포함해 방사능을 띱니다. 다량을 모아 보관하지 말고, 침실·거실에 두지 말며 만진 뒤 손을 씻으세요.",
+    "korea_localities": [],
+    "description": "희토류와 토륨의 광석으로 화강암, 페그마타이트, 해변 사광에 산출된다. 작은 적갈색 알갱이가 무거운 모래(중사) 속에 농집된다.",
+    "tests": [
+      "적갈색 수지광택 알갱이",
+      "중사 속에서 비교적 무거움",
+      "가이거 계수기로 방사능 확인"
+    ]
+  },
+  {
+    "id": "scheelite",
+    "name_ko": "회중석",
+    "name_en": "Scheelite",
+    "aliases_ko": [
+      "셸라이트"
+    ],
+    "formula": "CaWO4",
+    "class": "텅스텐산염",
+    "mohs_min": 4.5,
+    "mohs_max": 5,
+    "streak": "흰색",
+    "luster": "유리광택~금강광택",
+    "colors": [
+      "흰색",
+      "황백색",
+      "주황갈색",
+      "회색"
+    ],
+    "crystal_system": "정방정계",
+    "density_min": 5.9,
+    "density_max": 6.1,
+    "cleavage": "한 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [
+      "강원 영월 상동 텅스텐 광산"
+    ],
+    "description": "텅스텐의 주 광석으로 스카른 광상에 산출된다. 밝은 색인데 놀랄 만큼 무겁고, 단파 자외선에 청백색 형광을 낸다.",
+    "tests": [
+      "단파 자외선에 밝은 청백색 형광",
+      "밝은 색에 비해 매우 무거움",
+      "칼로 겨우 긁힘",
+      "석영과 비슷해 보이나 무게로 구별"
+    ]
+  },
+  {
+    "id": "wulfenite",
+    "name_ko": "모연석",
+    "name_en": "Wulfenite",
+    "aliases_ko": [
+      "울페나이트"
+    ],
+    "formula": "PbMoO4",
+    "class": "몰리브덴산염",
+    "mohs_min": 3,
+    "mohs_max": 3,
+    "streak": "흰색",
+    "luster": "금강광택~수지광택",
+    "colors": [
+      "주황",
+      "노랑",
+      "적주황",
+      "갈색"
+    ],
+    "crystal_system": "정방정계",
+    "density_min": 6.5,
+    "density_max": 7,
+    "cleavage": "한 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "납을 포함한 유독 광물입니다. 만진 뒤 반드시 손을 씻고, 가루를 내거나 입에 대지 말며 어린이 손에 닿지 않게 보관하세요.",
+    "korea_localities": [],
+    "description": "납 광상 산화대에 생기는 얇은 사각 판 모양의 주황색 결정이다. 수집가에게 인기가 높다.",
+    "tests": [
+      "얇은 사각 판 결정",
+      "주황색에 강한 광택",
+      "크기에 비해 무거움"
+    ]
+  },
+  {
+    "id": "vanadinite",
+    "name_ko": "갈연석",
+    "name_en": "Vanadinite",
+    "aliases_ko": [
+      "바나디나이트"
+    ],
+    "formula": "Pb5(VO4)3Cl",
+    "class": "바나듐산염",
+    "mohs_min": 2.75,
+    "mohs_max": 3,
+    "streak": "흰색~담갈황색",
+    "luster": "금강광택~수지광택",
+    "colors": [
+      "적색",
+      "주황",
+      "갈색"
+    ],
+    "crystal_system": "육방정계",
+    "density_min": 6.8,
+    "density_max": 7.1,
+    "cleavage": "없음",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "납을 포함한 유독 광물입니다. 만진 뒤 반드시 손을 씻고, 가루를 내거나 입에 대지 말며 어린이 손에 닿지 않게 보관하세요.",
+    "korea_localities": [],
+    "description": "납 광상 산화대에 생기는 붉은 육각기둥 결정이다. 바나듐 광석으로도 쓰인다.",
+    "tests": [
+      "선명한 빨간 육각기둥",
+      "매우 무거움",
+      "녹연석과 같은 결정 모양에 붉은색"
+    ]
+  },
+  {
+    "id": "crocoite",
+    "name_ko": "홍연석",
+    "name_en": "Crocoite",
+    "aliases_ko": [
+      "크로코아이트"
+    ],
+    "formula": "PbCrO4",
+    "class": "크롬산염",
+    "mohs_min": 2.5,
+    "mohs_max": 3,
+    "streak": "주황황색",
+    "luster": "금강광택",
+    "colors": [
+      "주황빨강",
+      "주황"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 5.97,
+    "density_max": 6.02,
+    "cleavage": "한 방향 양호",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": true,
+    "radioactive": false,
+    "safety_note": "납과 크롬을 포함한 유독 광물입니다. 만진 뒤 손을 씻고 가루를 내지 마세요.",
+    "korea_localities": [],
+    "description": "납 광상 산화대에 생기는 주황빨강 기둥 결정으로 매우 드물다. 결정이 가늘고 부서지기 쉽다.",
+    "tests": [
+      "주황색 가는 기둥 결정",
+      "주황황색 조흔",
+      "무겁고 부서지기 쉬움"
+    ]
+  },
+  {
+    "id": "borax",
+    "name_ko": "붕사",
+    "name_en": "Borax",
+    "aliases_ko": [],
+    "formula": "Na2B4O5(OH)4·8H2O",
+    "class": "붕산염",
+    "mohs_min": 2,
+    "mohs_max": 2.5,
+    "streak": "흰색",
+    "luster": "유리광택~수지광택",
+    "colors": [
+      "무색",
+      "흰색",
+      "회색"
+    ],
+    "crystal_system": "단사정계",
+    "density_min": 1.71,
+    "density_max": 1.72,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "삼키면 해로우므로 맛보지 마세요. 건조한 곳에서 흰 가루(틴칼코나이트)로 변합니다.",
+    "korea_localities": [],
+    "description": "건조 지역 염호에 산출되는 붕산염 광물이다. 물에 녹으며 공기 중에서 물을 잃고 분필 같은 흰 가루로 변한다.",
+    "tests": [
+      "물에 녹음",
+      "매우 가벼움",
+      "표면이 흰 가루로 변함"
+    ]
+  },
+  {
+    "id": "ulexite",
+    "name_ko": "울렉사이트",
+    "name_en": "Ulexite",
+    "aliases_ko": [
+      "텔레비전석"
+    ],
+    "formula": "NaCaB5O6(OH)6·5H2O",
+    "class": "붕산염",
+    "mohs_min": 2.5,
+    "mohs_max": 2.5,
+    "streak": "흰색",
+    "luster": "견사광택~유리광택",
+    "colors": [
+      "흰색",
+      "무색"
+    ],
+    "crystal_system": "삼사정계",
+    "density_min": 1.95,
+    "density_max": 1.96,
+    "cleavage": "한 방향 완전",
+    "magnetic": false,
+    "acid_reaction": "없음",
+    "toxic": false,
+    "radioactive": false,
+    "safety_note": "",
+    "korea_localities": [],
+    "description": "건조 지역 염호에 산출되는 붕산염 광물이다. 섬유 다발 결정이 빛을 전달해 아래 글자가 표면에 떠 보여 '텔레비전석'이라 불린다.",
+    "tests": [
+      "섬유 방향 양 끝을 연마하면 글자가 표면에 떠 보임",
+      "가볍고 무름",
+      "견사광택"
+    ]
+  }
+]

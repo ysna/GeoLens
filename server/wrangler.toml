@@ -1,0 +1,27 @@
+name = "mineral-identify"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+# dev/deploy 직전에 ../data/minerals.json → src/mineral-index.json 생성 (없으면 [])
+[build]
+command = "node scripts/build-mineral-index.mjs"
+
+# 기본값. 비밀값(ANTHROPIC_API_KEY, APP_KEY)은 여기 쓰지 말고 `wrangler secret put` 으로 넣으세요.
+[vars]
+MODEL = "claude-sonnet-5-5"
+EFFORT = "medium"          # low | medium | high (모델 사고 깊이 / 비용·지연)
+TIMEOUT_MS = "55000"       # Anthropic 호출 제한 시간(ms)
+ALLOWED_ORIGINS = "*"      # 쉼표 구분. 네이티브 앱은 CORS 무관, 웹 빌드용
+RATE_LIMIT_PER_MIN = "10"  # 바인딩이 없을 때 쓰는 메모리 기반 제한(IP당 분당)
+FALLBACKS = "on"           # on 이면 거절(refusal) 시 서버측 대체 모델 사용
+
+# Cloudflare Rate Limiting 바인딩 (IP당 60초에 10회). 위치(colo)별 최선노력 제한입니다.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+[observability]
+enabled = true

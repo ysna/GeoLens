@@ -1,0 +1,70 @@
+# Shared contract v2 (app <-> server <-> data)
+
+The app is **English-only** (all UI, prompts, data, READMEs, store text). Free, open source (MIT), no ads, no accounts.
+Product principles (differentiators vs. existing rock-ID apps):
+1. **Guided "next best test" loop** – each result proposes the ONE cheap home test that best separates the top candidates; the user taps an answer, it is appended to observations and identification re-runs. Tests used per specimen are logged.
+2. **Honest confidence** – `confidence` high/medium/low shown as "Confident" / "Likely" / "Not sure yet"; slag, glass and man-made look-alikes are valid candidates.
+3. **One verdict per specimen** – 1-3 photos judged together, `photo_agreement` consistent/mixed/single shown.
+4. **Geology only** – safety warnings for toxic/radioactive/asbestos; never healing/metaphysical claims.
+5. **Free for good** – no subscription/ads/account; MIT licensed.
+6. **Field notebook** – local history with thumbnail, top candidate, confidence, number of tests.
+7. **Open accuracy (opt-in, off by default)** – user may mark the final answer as confirmed/corrected; anonymous record of (photos-only top-1, after-tests top-1, confirmed label) can be sent to POST /feedback so the project can publish its own accuracy numbers. No photos are stored unless the user separately opts in.
+
+## POST /identify
+Header `x-app-key: <APP_KEY>`. JSON body:
+```json
+{
+  "images": ["<base64 jpeg, no data: prefix>"],          // 1-3, each <= 1.8 MB decoded, long edge <= 1568
+  "observations": {
+    "streak": "white" | null, "hardness": "...", "magnetic": "...", "weight": "...", "acid": "...",
+    "memo": "free text" | null
+  },
+  "tests": [ { "test": "streak", "question": "...", "answer": "reddish-brown" } ]   // answers from the next-test loop, may be []
+}
+```
+Observation option strings (exact, shared in app `src/lib/observations.ts`):
+- streak: white/colorless, gray, black, reddish-brown, yellowish-brown, yellow, green, blue, other
+- hardness: "Scratched by fingernail (≤2.5)", "Scratched by copper coin (2.5–3.5)", "Scratched by steel knife (3.5–5.5)", "Scratches glass (5.5–6.5)", "Not scratched by steel file (≥6.5)"
+- magnetic: "Strongly attracted", "Weakly attracted", "No reaction"
+- weight: "Light for its size", "Average", "Heavy for its size"
+- acid: "Fizzes strongly", "Fizzes only when powdered", "No reaction"
+
+Response 200:
+```json
+{
+  "is_mineral": true,
+  "summary": "one or two sentences",
+  "confidence": "high" | "medium" | "low",
+  "photo_agreement": "consistent" | "mixed" | "single",
+  "agreement_note": "",
+  "observed": ["features seen in the photos"],
+  "candidates": [ {
+      "id": "quartz" | null, "name": "Quartz", "formula": "SiO2",
+      "probability": 72, "mohs": "7", "streak": "white", "luster": "vitreous",
+      "crystal_system": "trigonal", "density": "2.65",
+      "why": "evidence", "look_alikes": ["confusable mineral and how to tell apart"] } ],   // max 3, sorted, sum <= 100
+  "next_test": { "test": "streak", "question": "What color is the powder?", "how": "1-2 safe sentences",
+                 "options": ["2-5 mutually exclusive answers"] } | null,   // null if confidence high or nothing useful left; never repeat a test already in tests/observations
+  "safety": "",
+  "retake_tips": ["..."]
+}
+```
+Errors: `{ "error": { "code": "bad_request"|"unauthorized"|"rate_limited"|"upstream", "message": "English message" } }` 400/401/429/502.
+
+## POST /feedback (opt-in only)
+```json
+{ "app_version": "1.0.0", "photos_only_top": "quartz"|null, "final_top": "calcite"|null,
+  "final_confidence": "medium", "tests_used": ["streak","acid"], "user_label": "calcite"|null,
+  "user_verdict": "confirmed"|"corrected"|"unsure" }
+```
+No images, no free text, no device ids. Server stores in Cloudflare KV/D1 (aggregate-friendly) and `GET /stats` returns aggregate accuracy (top-1 photos-only vs after-tests vs user_label, counts) for publishing.
+
+## data/minerals.json
+Array, English text:
+```json
+{ "id": "quartz", "name": "Quartz", "aliases": ["rock crystal","amethyst"], "formula": "SiO2", "class": "silicate",
+  "mohs_min": 7, "mohs_max": 7, "streak": "white", "luster": "vitreous", "colors": ["colorless","white","purple"],
+  "crystal_system": "trigonal", "density_min": 2.65, "density_max": 2.65, "cleavage": "none (conchoidal fracture)",
+  "magnetic": "none"|"weak"|"strong", "acid_reaction": "none", "fluorescence": "", "toxic": false, "radioactive": false,
+  "safety_note": "", "localities": ["notable world localities"], "description": "2-3 sentences", "tests": ["distinguishing tests"] }
+```

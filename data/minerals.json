@@ -40,6 +40,24 @@
       "Eonyang, Ulsan, South Korea (amethyst)"
     ],
     "description": "One of the most common minerals in Earth's crust, found in granite, sandstone and hydrothermal veins. Crystals are six-sided prisms ending in a point; clear crystals are called rock crystal and purple ones amethyst.",
+    "environments": [
+      "igneous",
+      "metamorphic",
+      "sedimentary",
+      "hydrothermal"
+    ],
+    "formation": "Crystallizes late from silica-rich magmas such as granite and rhyolite, grows as crystals in hydrothermal veins and cavities, and survives weathering to dominate sand and sandstone. Commonly associated with feldspars, muscovite, biotite, calcite and vein sulfides such as pyrite.",
+    "composition": [
+      {
+        "element": "Si",
+        "wt_pct": 46.74
+      },
+      {
+        "element": "O",
+        "wt_pct": 53.26
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Scratches glass (hardness 7)",
       "No cleavage; breaks with shell-like conchoidal fracture",
@@ -88,6 +106,23 @@
       "Lake Superior region, USA (agate)"
     ],
     "description": "A compact, microcrystalline variety of quartz made of fine fibers. Banded material is called agate and opaque red or yellow material jasper; it fills cavities in volcanic rocks and is common as gravel.",
+    "environments": [
+      "sedimentary",
+      "hydrothermal",
+      "weathering"
+    ],
+    "formation": "Microcrystalline silica deposited from low-temperature silica-rich solutions, filling vesicles in volcanic rocks (agate) or replacing limestone and chalk as nodules (flint, chert). Often found with opal, quartz, calcite and zeolites in basalt cavities.",
+    "composition": [
+      {
+        "element": "Si",
+        "wt_pct": 46.74
+      },
+      {
+        "element": "O",
+        "wt_pct": 53.26
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Not scratched by a steel knife",
       "Translucent with a waxy luster",
@@ -134,6 +169,14 @@
       "Querétaro, Mexico (fire opal)"
     ],
     "description": "Hydrated amorphous silica, technically a mineraloid because it has no crystal structure. Precious opal shows a flashing play of color caused by stacked silica spheres; common opal lacks it.",
+    "environments": [
+      "sedimentary",
+      "hydrothermal",
+      "weathering"
+    ],
+    "formation": "Forms from silica gel deposited by low-temperature groundwater in cracks and cavities of weathered sedimentary rocks, or around hot springs and in volcanic rocks. Associated with chalcedony, limonite, clay minerals and sandstone or ironstone host rocks.",
+    "composition": [],
+    "composition_note": "Hydrated amorphous silica with variable water (typically 3-10 wt% H2O); water-free basis SiO2 ~ Si 46.74%, O 53.26%",
     "tests": [
       "Lighter and slightly softer than quartz",
       "No crystal faces",
@@ -177,6 +220,31 @@
       "Carlsbad (Karlovy Vary), Czech Republic"
     ],
     "description": "A potassium feldspar common in granite and pegmatite, often pink or salmon colored. It defines hardness 6 on the Mohs scale and often forms Carlsbad twins.",
+    "environments": [
+      "igneous",
+      "pegmatite",
+      "metamorphic"
+    ],
+    "formation": "Potassium feldspar crystallizing from felsic magmas in granite, syenite and pegmatite, and also formed in high-grade metamorphic rocks such as gneiss. Typically associated with quartz, plagioclase, muscovite and biotite.",
+    "composition": [
+      {
+        "element": "K",
+        "wt_pct": 14.05
+      },
+      {
+        "element": "Al",
+        "wt_pct": 9.69
+      },
+      {
+        "element": "Si",
+        "wt_pct": 30.27
+      },
+      {
+        "element": "O",
+        "wt_pct": 45.99
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Hardness 6: scratches glass with difficulty, not scratched by a knife",
       "Two cleavages at right angles with flat, shiny faces",
@@ -219,6 +287,31 @@
       "Minas Gerais, Brazil"
     ],
     "description": "A triclinic potassium feldspar typical of granite and pegmatite. The blue-green variety amazonite is a popular collector stone; many crystals show fine perthite intergrowth stripes.",
+    "environments": [
+      "igneous",
+      "pegmatite",
+      "metamorphic"
+    ],
+    "formation": "The low-temperature potassium feldspar of slowly cooled granites and granite pegmatites; also occurs in gneisses and arkosic sandstones. Associated with quartz, albite, muscovite, tourmaline and, in pegmatites, topaz and beryl.",
+    "composition": [
+      {
+        "element": "K",
+        "wt_pct": 14.05
+      },
+      {
+        "element": "Al",
+        "wt_pct": 9.69
+      },
+      {
+        "element": "Si",
+        "wt_pct": 30.27
+      },
+      {
+        "element": "O",
+        "wt_pct": 45.99
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Hardness 6-6.5",
       "Two cleavages close to 90°",
@@ -259,6 +352,12 @@
       "Drachenfels, Siebengebirge, Germany"
     ],
     "description": "A high-temperature potassium feldspar found as clear, glassy, tabular crystals in quickly cooled volcanic rocks such as rhyolite and trachyte.",
+    "environments": [
+      "igneous"
+    ],
+    "formation": "High-temperature potassium feldspar of rapidly cooled felsic volcanic rocks such as rhyolite, trachyte and tuff, where quenching preserves its disordered structure. Occurs as glassy phenocrysts with quartz, plagioclase, biotite and volcanic glass.",
+    "composition": [],
+    "composition_note": "K-Na solid solution; K end-member KAlSi3O8 ~ K 14.05%, Al 9.69%, Si 30.27%, O 45.99%",
     "tests": [
       "Clear glassy tabular crystals in volcanic rock",
       "Hardness 6",
@@ -301,6 +400,13 @@
       "worldwide in basalt, gabbro and granite"
     ],
     "description": "A solid-solution series from sodium-rich albite to calcium-rich anorthite and the most abundant mineral group in Earth's crust. It is a major component of basalt, gabbro, diorite and granite.",
+    "environments": [
+      "igneous",
+      "metamorphic"
+    ],
+    "formation": "The most abundant mineral group in Earth's crust, crystallizing from almost all magmas (Ca-rich in basalt and gabbro, Na-rich in granite) and forming in many metamorphic rocks. Associated with pyroxene and olivine in mafic rocks, and with quartz, K-feldspar and hornblende in felsic ones.",
+    "composition": [],
+    "composition_note": "Albite-anorthite solid solution series; albite NaAlSi3O8 ~ Na 8.77%, Al 10.29%, Si 32.13%, O 48.81%; anorthite CaAl2Si2O8 ~ Ca 14.41%, Al 19.40%, Si 20.19%, O 46.01%",
     "tests": [
       "Fine parallel twinning striations on cleavage faces",
       "Hardness 6-6.5",
@@ -343,6 +449,32 @@
       "Swiss Alps (Alpine-cleft crystals)"
     ],
     "description": "The sodium end member of plagioclase. Common in granite, pegmatite and low-grade metamorphic rocks; the bladed variety cleavelandite is a pegmatite collector favorite.",
+    "environments": [
+      "igneous",
+      "pegmatite",
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "Na end-member of plagioclase, common in granites, granite pegmatites (as platy cleavelandite) and low-grade greenschist-facies rocks, and formed by sodium metasomatism (albitization). Associated with quartz, microcline, muscovite, tourmaline and lepidolite.",
+    "composition": [
+      {
+        "element": "Na",
+        "wt_pct": 8.77
+      },
+      {
+        "element": "Al",
+        "wt_pct": 10.29
+      },
+      {
+        "element": "Si",
+        "wt_pct": 32.13
+      },
+      {
+        "element": "O",
+        "wt_pct": 48.81
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Fine twinning striations on cleavage faces",
       "Hardness 6-6.5",
@@ -385,6 +517,12 @@
       "Madagascar"
     ],
     "description": "A calcium-sodium plagioclase known for labradorescence, a blue, green or golden sheen that flashes at certain angles. It occurs in anorthosite, gabbro and basalt.",
+    "environments": [
+      "igneous"
+    ],
+    "formation": "Calcic plagioclase crystallizing from mafic magmas in basalt, gabbro and anorthosite; its play of color comes from fine exsolution lamellae formed during slow cooling. Associated with pyroxene, olivine, magnetite and ilmenite.",
+    "composition": [],
+    "composition_note": "Plagioclase with 50-70% anorthite component; typical An60, Na0.4Ca0.6Al1.6Si2.4O8 ~ Na 3.38%, Ca 8.85%, Al 15.88%, Si 24.80%, O 47.09%",
     "tests": [
       "Flash of blue or green color when tilted",
       "Twinning striations on cleavage faces",
@@ -429,6 +567,35 @@
       "Spruce Pine, North Carolina, USA"
     ],
     "description": "A light-colored mica found in granite, pegmatite and schist. It peels into thin, transparent, flexible and elastic sheets.",
+    "environments": [
+      "igneous",
+      "pegmatite",
+      "metamorphic"
+    ],
+    "formation": "Crystallizes in peraluminous granites and as large books in granite pegmatites, and is a major mineral of schists and phyllites formed by metamorphism of clay-rich sediments. Associated with quartz, K-feldspar, biotite, garnet and tourmaline.",
+    "composition": [
+      {
+        "element": "K",
+        "wt_pct": 9.82
+      },
+      {
+        "element": "Al",
+        "wt_pct": 20.32
+      },
+      {
+        "element": "Si",
+        "wt_pct": 21.15
+      },
+      {
+        "element": "O",
+        "wt_pct": 48.2
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.51
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Peels into thin flexible sheets with a fingernail",
       "Sheets spring back when bent (elastic)",
@@ -468,6 +635,14 @@
       "worldwide in granite and schist"
     ],
     "description": "A dark iron-magnesium mica common in granite and schist. It peels into thin elastic flakes like muscovite but is black to dark brown.",
+    "environments": [
+      "igneous",
+      "metamorphic",
+      "pegmatite"
+    ],
+    "formation": "Common dark mica of granites, granodiorites and diorites, and of schists and gneisses of medium to high metamorphic grade. Associated with quartz, feldspars, hornblende, muscovite and garnet.",
+    "composition": [],
+    "composition_note": "Mg-Fe mica solid solution between phlogopite and annite; annite KFe3AlSi3O10(OH)2 ~ K 7.64%, Fe 32.73%, Al 5.27%, Si 16.46%, O 37.51%, H 0.39%; phlogopite KMg3AlSi3O10(OH)2 ~ K 9.37%, Mg 17.47%, Al 6.47%, Si 20.19%, O 46.01%, H 0.48%",
     "tests": [
       "Peels into thin dark flexible flakes",
       "Scratched by a fingernail or coin",
@@ -511,6 +686,13 @@
       "Sri Lanka"
     ],
     "description": "A magnesium-rich mica typical of metamorphosed dolomitic marble and ultramafic rocks. It has a coppery or bronze sheen.",
+    "environments": [
+      "metamorphic",
+      "igneous"
+    ],
+    "formation": "Magnesium mica formed in metamorphosed impure dolomitic marbles and in ultramafic igneous rocks such as kimberlite and lamproite. Associated with calcite, dolomite, diopside, spinel and forsterite in marbles.",
+    "composition": [],
+    "composition_note": "F-OH substitution; Fe may replace Mg; OH end-member KMg3AlSi3O10(OH)2 ~ K 9.37%, Mg 17.47%, Al 6.47%, Si 20.19%, O 46.01%, H 0.48%",
     "tests": [
       "Splits into thin flexible sheets",
       "Bronze or coppery luster on cleavage",
@@ -552,6 +734,12 @@
       "Madagascar"
     ],
     "description": "A lithium-bearing mica found in granite pegmatites, typically as lilac to pink scaly masses. It is a minor lithium ore and often accompanies pink tourmaline.",
+    "environments": [
+      "pegmatite"
+    ],
+    "formation": "Lithium mica found almost exclusively in highly fractionated granite pegmatites, often in late replacement zones. Associated with elbaite tourmaline, spodumene, albite (cleavelandite), quartz and amblygonite.",
+    "composition": [],
+    "composition_note": "Variable Li-Al mica (polylithionite-trilithionite series); trilithionite KLi1.5Al1.5(AlSi3O10)F2 ~ K 9.79%, Li 2.61%, Al 16.90%, Si 21.11%, O 40.08%, F 9.52%",
     "tests": [
       "Lilac to pink fine-grained scaly mass",
       "Sheets split off in thin flakes",
@@ -593,6 +781,13 @@
       "worldwide in greenschist"
     ],
     "description": "A group of green sheet silicates that form when iron- and magnesium-bearing minerals are altered by low-grade metamorphism or hydrothermal fluids. It gives greenschist its color.",
+    "environments": [
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "Forms in low-grade (greenschist-facies) metamorphic rocks and by hydrothermal alteration of mafic minerals such as biotite, pyroxene, amphibole and garnet. Associated with actinolite, epidote, albite, quartz and calcite.",
+    "composition": [],
+    "composition_note": "Mg-Fe solid solution group; Mg end-member clinochlore Mg5Al(AlSi3O10)(OH)8 ~ Mg 21.87%, Al 9.71%, Si 15.16%, O 51.81%, H 1.45%",
     "tests": [
       "Green flakes are flexible but do not spring back (unlike mica)",
       "Soft, scratched by a fingernail",
@@ -633,6 +828,13 @@
       "worldwide in diorite and amphibolite"
     ],
     "description": "A common dark amphibole in granite, diorite and amphibolite. It forms elongated six-sided prisms with two cleavages that meet at roughly 56° and 124°.",
+    "environments": [
+      "igneous",
+      "metamorphic"
+    ],
+    "formation": "Common calcic amphibole of intermediate igneous rocks such as diorite, andesite and granodiorite, and the main mineral of amphibolite formed by medium-grade metamorphism of basalt. Associated with plagioclase, biotite, quartz and pyroxene.",
+    "composition": [],
+    "composition_note": "Highly variable Ca amphibole (Mg, Fe, Al, Na substitutions); magnesio-hornblende Ca2Mg4Al(Si7Al)O22(OH)2 ~ Ca 9.85%, Mg 11.94%, Al 6.63%, Si 24.15%, O 47.18%, H 0.25%",
     "tests": [
       "Two cleavages at 56°/124° (pyroxene is about 90°)",
       "Elongate black prisms",
@@ -673,6 +875,13 @@
       "worldwide in basalt and gabbro"
     ],
     "description": "The most common pyroxene, typical of basalt, gabbro and andesite. It forms short, stubby, nearly square prisms.",
+    "environments": [
+      "igneous",
+      "metamorphic"
+    ],
+    "formation": "The most common pyroxene, crystallizing from mafic magmas in basalt, gabbro and diabase; also found in high-grade metamorphic rocks. Associated with plagioclase, olivine, magnetite and ilmenite.",
+    "composition": [],
+    "composition_note": "Variable Ca-Mg-Fe pyroxene with some Al and Na; typical Ca0.9Mg0.8Fe0.3Si2O6 ~ Ca 16.07%, Mg 8.66%, Fe 7.46%, Si 25.03%, O 42.77%",
     "tests": [
       "Two cleavages at nearly 90° (amphibole is 56°/124°)",
       "Short stubby black prisms",
@@ -715,6 +924,30 @@
       "Merelani, Tanzania"
     ],
     "description": "A calcium-magnesium pyroxene found in skarns, metamorphosed limestone and some ultramafic rocks. Chromium-bearing chrome diopside is a vivid green gemstone.",
+    "environments": [
+      "metamorphic",
+      "igneous"
+    ],
+    "formation": "Typically formed by contact or regional metamorphism of siliceous dolomitic limestones (marbles and skarns); also occurs in ultramafic rocks and kimberlites. Associated with calcite, tremolite, grossular, wollastonite, forsterite and phlogopite.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 18.51
+      },
+      {
+        "element": "Mg",
+        "wt_pct": 11.22
+      },
+      {
+        "element": "Si",
+        "wt_pct": 25.94
+      },
+      {
+        "element": "O",
+        "wt_pct": 44.33
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Light to vivid green prisms",
       "Two cleavages at nearly 90°",
@@ -756,6 +989,26 @@
       "Kraubath, Styria, Austria"
     ],
     "description": "An orthorhombic magnesium pyroxene found in peridotite, norite and many meteorites. Iron-rich varieties may show a bronze-like sheen.",
+    "environments": [
+      "igneous",
+      "metamorphic"
+    ],
+    "formation": "Magnesium orthopyroxene of ultramafic and mafic rocks such as peridotite, pyroxenite, norite and gabbro, and of granulite-facies metamorphic rocks; also common in meteorites. Associated with olivine, augite, plagioclase, spinel and chromite.",
+    "composition": [
+      {
+        "element": "Mg",
+        "wt_pct": 24.21
+      },
+      {
+        "element": "Si",
+        "wt_pct": 27.98
+      },
+      {
+        "element": "O",
+        "wt_pct": 47.81
+      }
+    ],
+    "composition_note": "Mg end-member; natural enstatite usually contains some Fe (up to ~10%).",
     "tests": [
       "Bronze sheen on cleavage (bronzite)",
       "Two cleavages near 90°",
@@ -798,6 +1051,12 @@
       "Hawaii, USA (green sand beaches)"
     ],
     "description": "An olive-green magnesium-iron silicate that dominates Earth's upper mantle. It appears as sugary green grains in basalt and peridotite xenoliths; gem quality is called peridot.",
+    "environments": [
+      "igneous"
+    ],
+    "formation": "Crystallizes early from magnesium-rich, silica-poor magmas and is the main mineral of the upper mantle (peridotite, dunite); common as green grains in basalt and in mantle xenoliths. Associated with pyroxenes, chromite, spinel and plagioclase; alters readily to serpentine.",
+    "composition": [],
+    "composition_note": "Mg-Fe solid solution; forsterite Mg2SiO4 ~ Mg 34.55%, Si 19.96%, O 45.49%; fayalite Fe2SiO4 ~ Fe 54.81%, Si 13.78%, O 31.41%",
     "tests": [
       "Olive-green glassy grains",
       "Hardness 6.5-7, scratches glass",
@@ -840,6 +1099,30 @@
       "Gore Mountain, New York, USA"
     ],
     "description": "The most common garnet, found in mica schist and gneiss. It forms well-shaped dodecahedral or trapezohedral crystals and is used as an abrasive.",
+    "environments": [
+      "metamorphic",
+      "igneous"
+    ],
+    "formation": "The most common garnet, formed by medium- to high-grade regional metamorphism of aluminous, clay-rich sediments (garnet schist, gneiss), and found in some granites and pegmatites. Associated with biotite, muscovite, staurolite, kyanite, sillimanite and quartz.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 33.66
+      },
+      {
+        "element": "Al",
+        "wt_pct": 10.84
+      },
+      {
+        "element": "Si",
+        "wt_pct": 16.93
+      },
+      {
+        "element": "O",
+        "wt_pct": 38.57
+      }
+    ],
+    "composition_note": "End-member; natural garnets are solid solutions with pyrope, spessartine and grossular.",
     "tests": [
       "Twelve- or 24-faced rounded crystals",
       "Hardness 7-7.5, scratches glass",
@@ -881,6 +1164,30 @@
       "Kimberley, South Africa"
     ],
     "description": "A magnesium-rich red garnet formed at high pressure in peridotite and kimberlite; it is an important indicator mineral when prospecting for diamonds.",
+    "environments": [
+      "igneous",
+      "metamorphic"
+    ],
+    "formation": "Magnesian garnet formed at high pressure in mantle peridotites and eclogites and brought to the surface by kimberlites. Associated with olivine, enstatite, chromian diopside and, in kimberlites, diamond.",
+    "composition": [
+      {
+        "element": "Mg",
+        "wt_pct": 18.09
+      },
+      {
+        "element": "Al",
+        "wt_pct": 13.39
+      },
+      {
+        "element": "Si",
+        "wt_pct": 20.9
+      },
+      {
+        "element": "O",
+        "wt_pct": 47.63
+      }
+    ],
+    "composition_note": "End-member; natural garnets are solid solutions with almandine and other garnets.",
     "tests": [
       "Deep red, usually rounded grains",
       "Lighter than almandine",
@@ -926,6 +1233,29 @@
       "Sri Lanka (hessonite)"
     ],
     "description": "A calcium-aluminum garnet typical of skarn and metamorphosed impure limestone. Its colors range widely; green tsavorite and orange hessonite are gem varieties.",
+    "environments": [
+      "metamorphic"
+    ],
+    "formation": "Calcium garnet formed by contact or regional metamorphism of impure limestones (skarns, calc-silicate rocks) and in rodingites. Associated with diopside, wollastonite, vesuvianite, epidote and calcite.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 26.69
+      },
+      {
+        "element": "Al",
+        "wt_pct": 11.98
+      },
+      {
+        "element": "Si",
+        "wt_pct": 18.71
+      },
+      {
+        "element": "O",
+        "wt_pct": 42.62
+      }
+    ],
+    "composition_note": "End-member; natural grossular often contains some Fe3+ (andradite component).",
     "tests": [
       "Garnet crystal shape in skarn or marble",
       "Hardness 6.5-7.5",
@@ -967,6 +1297,31 @@
       "Ramona, California, USA"
     ],
     "description": "An orange to red manganese garnet found in granite pegmatites and manganese-rich metamorphic rocks.",
+    "environments": [
+      "pegmatite",
+      "igneous",
+      "metamorphic"
+    ],
+    "formation": "Manganese garnet of granite pegmatites, evolved granites and rhyolites, and metamorphosed manganese-rich sediments. Associated with quartz, albite, microcline, tourmaline and, in Mn-rich rocks, rhodonite.",
+    "composition": [
+      {
+        "element": "Mn",
+        "wt_pct": 33.29
+      },
+      {
+        "element": "Al",
+        "wt_pct": 10.9
+      },
+      {
+        "element": "Si",
+        "wt_pct": 17.02
+      },
+      {
+        "element": "O",
+        "wt_pct": 38.78
+      }
+    ],
+    "composition_note": "End-member; natural spessartine usually contains some Fe (almandine component).",
     "tests": [
       "Vivid orange garnet in pegmatite",
       "Hardness 6.5-7.5",
@@ -1010,6 +1365,30 @@
       "Namibia (demantoid)"
     ],
     "description": "A calcium-iron garnet found in skarns and serpentinites. Green demantoid shows stronger fire than diamond, and black melanite occurs in alkaline volcanic rocks.",
+    "environments": [
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "Calcium-iron garnet typical of skarns formed where magmas meet limestone; the green demantoid variety occurs in serpentinites. Associated with diopside-hedenbergite, magnetite, epidote, calcite and sulfides.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 23.66
+      },
+      {
+        "element": "Fe",
+        "wt_pct": 21.98
+      },
+      {
+        "element": "Si",
+        "wt_pct": 16.58
+      },
+      {
+        "element": "O",
+        "wt_pct": 37.78
+      }
+    ],
+    "composition_note": "End-member; natural andradite often contains some Al (grossular component).",
     "tests": [
       "Very bright adamantine luster",
       "Garnet crystal shape",
@@ -1049,6 +1428,44 @@
       "Skardu, Pakistan"
     ],
     "description": "The most common tourmaline, iron-rich and black, typical of granite and pegmatite. It forms long prisms with a rounded triangular cross section and lengthwise striations.",
+    "environments": [
+      "pegmatite",
+      "igneous",
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "Black iron tourmaline crystallizing in granites, granite pegmatites and boron-rich hydrothermal veins, and in some schists. Associated with quartz, microcline, albite, muscovite and garnet.",
+    "composition": [
+      {
+        "element": "Na",
+        "wt_pct": 2.18
+      },
+      {
+        "element": "Fe",
+        "wt_pct": 15.9
+      },
+      {
+        "element": "Al",
+        "wt_pct": 15.37
+      },
+      {
+        "element": "B",
+        "wt_pct": 3.08
+      },
+      {
+        "element": "O",
+        "wt_pct": 47.08
+      },
+      {
+        "element": "Si",
+        "wt_pct": 16
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.38
+      }
+    ],
+    "composition_note": "Idealized end-member; natural schorl usually contains some Mg and Al substitution.",
     "tests": [
       "Rounded triangular cross section",
       "Deep lengthwise striations on prisms",
@@ -1095,6 +1512,12 @@
       "Minas Gerais, Brazil"
     ],
     "description": "A colorful lithium tourmaline from pegmatites. A single crystal may be zoned pink in the core and green on the rim (watermelon tourmaline).",
+    "environments": [
+      "pegmatite"
+    ],
+    "formation": "Lithium tourmaline that grows in the cores and gem pockets of highly evolved lithium-rich granite pegmatites. Associated with lepidolite, spodumene, albite (cleavelandite), quartz, beryl and topaz.",
+    "composition": [],
+    "composition_note": "Li-Al substitution on one site; ideal Na(Li1.5Al1.5)Al6(BO3)3Si6O18(OH)4 ~ Na 2.45%, Li 1.11%, Al 21.60%, B 3.46%, O 52.95%, Si 17.99%, H 0.43%",
     "tests": [
       "Triangular cross section with striated prisms",
       "Color zoning along or across crystals",
@@ -1141,6 +1564,31 @@
       "Albany, Maine and New Hampshire pegmatites, USA"
     ],
     "description": "A beryllium silicate that forms six-sided prisms with flat ends in granite pegmatites. Green beryl is emerald and blue beryl is aquamarine.",
+    "environments": [
+      "pegmatite",
+      "hydrothermal",
+      "metamorphic"
+    ],
+    "formation": "Forms mainly in granite pegmatites and greisens where beryllium is concentrated in late melts and fluids; emerald forms where Be-bearing fluids meet chromium-rich rocks or in shale-hosted veins (Colombia). Associated with quartz, microcline, albite, muscovite, tourmaline and topaz.",
+    "composition": [
+      {
+        "element": "Be",
+        "wt_pct": 5.03
+      },
+      {
+        "element": "Al",
+        "wt_pct": 10.04
+      },
+      {
+        "element": "Si",
+        "wt_pct": 31.35
+      },
+      {
+        "element": "O",
+        "wt_pct": 53.58
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Six-sided prisms with flat terminations",
       "Hardness 7.5-8, scratches quartz",
@@ -1184,6 +1632,14 @@
       "Mursinka, Ural Mountains, Russia"
     ],
     "description": "A fluorine-bearing aluminum silicate from pegmatites and rhyolite cavities. It defines hardness 8 on the Mohs scale and has one perfect cleavage across the prism.",
+    "environments": [
+      "pegmatite",
+      "hydrothermal",
+      "igneous"
+    ],
+    "formation": "Crystallizes from fluorine-rich late fluids in granite pegmatites, greisens and gas cavities in rhyolite. Associated with quartz, microcline, albite, beryl, fluorite, cassiterite and lepidolite.",
+    "composition": [],
+    "composition_note": "F-OH substitution; F end-member Al2SiO4F2 ~ Al 29.32%, Si 15.26%, O 34.77%, F 20.65%",
     "tests": [
       "Hardness 8, easily scratches quartz",
       "Perfect cleavage perpendicular to the prism",
@@ -1228,6 +1684,27 @@
       "Ilmen Mountains, Russia"
     ],
     "description": "A durable zirconium silicate that forms small tetragonal prisms with pyramid ends. Its resistance to weathering makes it a key mineral for radiometric dating of rocks.",
+    "environments": [
+      "igneous",
+      "metamorphic",
+      "sedimentary"
+    ],
+    "formation": "Common accessory mineral in granites, syenites, pegmatites and many metamorphic rocks; very durable, so it concentrates in heavy-mineral sands. Associated with quartz, feldspars and biotite, and in placers with rutile, ilmenite, monazite and magnetite.",
+    "composition": [
+      {
+        "element": "Zr",
+        "wt_pct": 49.77
+      },
+      {
+        "element": "Si",
+        "wt_pct": 15.32
+      },
+      {
+        "element": "O",
+        "wt_pct": 34.91
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Small four-sided prisms with pyramid ends",
       "Hardness 7.5",
@@ -1269,6 +1746,25 @@
       "Nepal"
     ],
     "description": "An aluminum silicate of high-pressure metamorphic rocks. It forms blue bladed crystals whose hardness differs strongly with direction.",
+    "environments": [
+      "metamorphic"
+    ],
+    "formation": "High-pressure aluminosilicate formed by medium- to high-pressure regional metamorphism of aluminous (pelitic) rocks; also in quartz veins and eclogites. Associated with staurolite, garnet, muscovite, biotite and quartz.",
+    "composition": [
+      {
+        "element": "Al",
+        "wt_pct": 33.3
+      },
+      {
+        "element": "Si",
+        "wt_pct": 17.33
+      },
+      {
+        "element": "O",
+        "wt_pct": 49.37
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Knife scratches it along the blade but not across it (hardness 4.5 vs. 7)",
       "Bladed blue crystals",
@@ -1310,6 +1806,25 @@
       "Lancaster, Massachusetts, USA (chiastolite)"
     ],
     "description": "An aluminum silicate of low-pressure metamorphic rocks such as hornfels. The chiastolite variety shows a dark cross in cross section.",
+    "environments": [
+      "metamorphic"
+    ],
+    "formation": "Low-pressure aluminosilicate typical of contact-metamorphosed shales (hornfels) and low-pressure regional metamorphism; the chiastolite variety shows a dark cross of carbon inclusions. Associated with cordierite, biotite, muscovite and quartz.",
+    "composition": [
+      {
+        "element": "Al",
+        "wt_pct": 33.3
+      },
+      {
+        "element": "Si",
+        "wt_pct": 17.33
+      },
+      {
+        "element": "O",
+        "wt_pct": 49.37
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Nearly square prisms",
       "Dark cross in cross section (chiastolite)",
@@ -1351,6 +1866,25 @@
       "Myanmar"
     ],
     "description": "An aluminum silicate that forms in high-temperature metamorphic rocks. It typically occurs as fine fibrous or needle-like crystals.",
+    "environments": [
+      "metamorphic"
+    ],
+    "formation": "High-temperature aluminosilicate of high-grade gneisses and schists derived from clay-rich sediments, often as fibrous mats (fibrolite). Associated with biotite, garnet, cordierite, K-feldspar and quartz.",
+    "composition": [
+      {
+        "element": "Al",
+        "wt_pct": 33.3
+      },
+      {
+        "element": "Si",
+        "wt_pct": 17.33
+      },
+      {
+        "element": "O",
+        "wt_pct": 49.37
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Fine fibrous or needle-like silky masses",
       "Hardness 6.5-7.5",
@@ -1392,6 +1926,33 @@
       "Pizzo Forno, Switzerland"
     ],
     "description": "A brown silicate that forms in medium-grade metamorphic rocks such as mica schist. Crystals often twin into a cross shape.",
+    "environments": [
+      "metamorphic"
+    ],
+    "formation": "Forms during medium-grade regional metamorphism of aluminous, iron-rich mudrocks, often as cross-shaped twins in mica schist. Associated with almandine, kyanite, muscovite, biotite and quartz.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 13.11
+      },
+      {
+        "element": "Al",
+        "wt_pct": 28.51
+      },
+      {
+        "element": "Si",
+        "wt_pct": 13.19
+      },
+      {
+        "element": "O",
+        "wt_pct": 45.08
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.12
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Cross-shaped twins at 90° or 60°",
       "Brown prisms in schist",
@@ -1433,6 +1994,13 @@
       "Pakistan"
     ],
     "description": "A pistachio-green silicate formed by metamorphism and hydrothermal alteration. Its prisms show strong lengthwise striations.",
+    "environments": [
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "Common in low- to medium-grade (greenschist and epidote-amphibolite facies) metamorphic rocks and skarns, and as a hydrothermal alteration product of plagioclase and mafic minerals. Associated with chlorite, actinolite, albite, quartz and calcite.",
+    "composition": [],
+    "composition_note": "Al-Fe3+ substitution; typical Ca2Al2Fe(SiO4)3(OH) ~ Ca 16.59%, Al 11.17%, Fe 11.56%, Si 17.44%, O 43.04%, H 0.21%",
     "tests": [
       "Characteristic pistachio-green color",
       "Lengthwise striations on prisms",
@@ -1476,6 +2044,34 @@
       "Lexviken, Norway (thulite)"
     ],
     "description": "A calcium-aluminum silicate related to epidote. Blue-violet tanzanite and pink thulite are well-known varieties.",
+    "environments": [
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "Calcium-aluminum epidote-group mineral of medium- to high-pressure metamorphic rocks and of hydrothermally altered calcic plagioclase (saussurite); tanzanite forms in graphite-bearing metamorphic rocks at Merelani, Tanzania. Associated with plagioclase, garnet, amphibole, quartz and graphite.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 17.64
+      },
+      {
+        "element": "Al",
+        "wt_pct": 17.82
+      },
+      {
+        "element": "Si",
+        "wt_pct": 18.54
+      },
+      {
+        "element": "O",
+        "wt_pct": 45.78
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.22
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Strong pleochroism (color changes with angle)",
       "Hardness 6-7",
@@ -1517,6 +2113,30 @@
       "Val Chisone, Piedmont, Italy"
     ],
     "description": "The softest mineral (Mohs 1), formed by alteration of magnesium-rich rocks. It feels soapy or greasy; the massive rock form is soapstone.",
+    "environments": [
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "Forms by hydrothermal alteration and low-grade metamorphism of magnesium-rich rocks, such as ultramafic rocks (soapstone) and siliceous dolomites. Associated with serpentine, chlorite, magnesite, tremolite and dolomite.",
+    "composition": [
+      {
+        "element": "Mg",
+        "wt_pct": 19.23
+      },
+      {
+        "element": "Si",
+        "wt_pct": 29.62
+      },
+      {
+        "element": "O",
+        "wt_pct": 50.62
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.53
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Easily scratched by a fingernail (hardness 1)",
       "Soapy, slippery feel",
@@ -1558,6 +2178,30 @@
       "Indian Gulch, Mariposa County, California, USA"
     ],
     "description": "A soft aluminum sheet silicate formed by hydrothermal alteration. It looks very similar to talc and is used for carving and refractories.",
+    "environments": [
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "Forms by hydrothermal alteration of aluminous volcanic rocks and by low-grade metamorphism of aluminum-rich sediments. Associated with quartz, kaolinite, kyanite, andalusite and diaspore.",
+    "composition": [
+      {
+        "element": "Al",
+        "wt_pct": 14.98
+      },
+      {
+        "element": "Si",
+        "wt_pct": 31.18
+      },
+      {
+        "element": "O",
+        "wt_pct": 53.28
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.56
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Very soft, scratched by a fingernail",
       "Greasy feel like talc",
@@ -1599,6 +2243,31 @@
       "Hadong, Gyeongsangnam-do, South Korea"
     ],
     "description": "A white clay mineral formed by weathering of feldspar. It is the main ingredient of porcelain and china clay.",
+    "environments": [
+      "weathering",
+      "sedimentary",
+      "hydrothermal"
+    ],
+    "formation": "Clay mineral formed by chemical weathering or hydrothermal alteration of feldspar-rich rocks such as granite, especially under warm, wet, acidic conditions. Associated with quartz, muscovite, halloysite, gibbsite and residual feldspar.",
+    "composition": [
+      {
+        "element": "Al",
+        "wt_pct": 20.9
+      },
+      {
+        "element": "Si",
+        "wt_pct": 21.76
+      },
+      {
+        "element": "O",
+        "wt_pct": 55.78
+      },
+      {
+        "element": "H",
+        "wt_pct": 1.56
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Soft, chalky white mass",
       "Becomes plastic when wet",
@@ -1641,6 +2310,14 @@
       "Pohang, Gyeongsangbuk-do, South Korea (bentonite)"
     ],
     "description": "A swelling clay mineral formed by alteration of volcanic ash, the main component of bentonite. It absorbs water and swells to many times its volume.",
+    "environments": [
+      "weathering",
+      "sedimentary",
+      "hydrothermal"
+    ],
+    "formation": "Swelling smectite clay formed by alteration of volcanic ash and glass (bentonite) and by weathering of mafic rocks, typically under poorly drained, alkaline conditions. Associated with illite, kaolinite, zeolites, quartz and opal-CT.",
+    "composition": [],
+    "composition_note": "Variable smectite clay; interlayer cations and water vary; water-free Na0.33(Al1.67Mg0.33)Si4O10(OH)2 ~ Na 2.07%, Al 12.28%, Mg 2.19%, Si 30.61%, O 52.31%, H 0.55%",
     "tests": [
       "Swells and becomes slippery when wet",
       "Soft and earthy",
@@ -1685,6 +2362,13 @@
       "California, USA (state rock)"
     ],
     "description": "A group of green minerals formed by alteration of olivine and pyroxene in ultramafic rocks. Serpentinite rock often has a mottled, snakeskin-like surface.",
+    "environments": [
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "Formed by low-temperature hydration (serpentinization) of olivine- and pyroxene-rich ultramafic rocks such as peridotite and dunite. Associated with magnetite, chromite, brucite, talc, magnesite and chrysotile.",
+    "composition": [],
+    "composition_note": "Mg-Fe group (antigorite, lizardite, chrysotile); Mg end-member Mg3Si2O5(OH)4 ~ Mg 26.31%, Si 20.27%, O 51.96%, H 1.46%",
     "tests": [
       "Mottled green snakeskin pattern",
       "Waxy feel",
@@ -1726,6 +2410,30 @@
       "Hongseong-Boryeong area, South Korea (former mines)"
     ],
     "description": "The fibrous variety of serpentine and the most widely used form of asbestos. It forms silky, flexible fibers in veins within serpentinite.",
+    "environments": [
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "Fibrous serpentine that grows as cross-fiber veins in serpentinized ultramafic rocks. Associated with antigorite and lizardite (other serpentines), magnetite, brucite, talc and magnesite.",
+    "composition": [
+      {
+        "element": "Mg",
+        "wt_pct": 26.31
+      },
+      {
+        "element": "Si",
+        "wt_pct": 20.27
+      },
+      {
+        "element": "O",
+        "wt_pct": 51.96
+      },
+      {
+        "element": "H",
+        "wt_pct": 1.46
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Silky fibers that separate easily (do not test by pulling)",
       "Fibers run perpendicular across veins",
@@ -1769,6 +2477,33 @@
       "Chuncheon, Gangwon-do, South Korea (nephrite)"
     ],
     "description": "A white to pale green calcium-magnesium amphibole formed in metamorphosed dolomitic marble. Tough, felted masses form nephrite jade; fibrous forms are asbestos.",
+    "environments": [
+      "metamorphic"
+    ],
+    "formation": "Forms by contact and regional metamorphism of siliceous dolomitic marbles and in metamorphosed ultramafic rocks. Associated with calcite, dolomite, diopside, talc and phlogopite.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 9.87
+      },
+      {
+        "element": "Mg",
+        "wt_pct": 14.96
+      },
+      {
+        "element": "Si",
+        "wt_pct": 27.66
+      },
+      {
+        "element": "O",
+        "wt_pct": 47.27
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.25
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "White to pale green bladed or fibrous crystals",
       "Amphibole cleavage angles (56°/124°)",
@@ -1810,6 +2545,12 @@
       "Taiwan (nephrite)"
     ],
     "description": "An iron-bearing green amphibole in the tremolite series, common in greenschist. It often forms radiating needles; compact material is nephrite jade.",
+    "environments": [
+      "metamorphic"
+    ],
+    "formation": "Characteristic of greenschist-facies metamorphosed basalts and of altered ultramafic rocks; compact felted actinolite-tremolite is nephrite jade. Associated with chlorite, epidote, albite, talc and quartz.",
+    "composition": [],
+    "composition_note": "Mg-Fe solid solution between tremolite and ferro-actinolite; typical Ca2Mg4Fe(Si8O22)(OH)2 ~ Ca 9.50%, Mg 11.52%, Fe 6.62%, Si 26.62%, O 45.50%, H 0.24%",
     "tests": [
       "Radiating dark green needles",
       "Amphibole cleavage angles",
@@ -1852,6 +2593,34 @@
       "Quincy, Massachusetts, USA (in granite)"
     ],
     "description": "A sodium-iron amphibole found in alkaline granites and banded iron formations. Its fibrous form is crocidolite, and quartz replacement of those fibers produces tiger's eye.",
+    "environments": [
+      "igneous",
+      "metamorphic"
+    ],
+    "formation": "Sodic amphibole of alkali-rich igneous rocks (alkali granites, syenites) and of blueschists and metamorphosed banded iron formations, where its fibrous form is crocidolite. Associated with aegirine, albite, quartz, magnetite and glaucophane.",
+    "composition": [
+      {
+        "element": "Na",
+        "wt_pct": 4.91
+      },
+      {
+        "element": "Fe",
+        "wt_pct": 29.84
+      },
+      {
+        "element": "Si",
+        "wt_pct": 24.01
+      },
+      {
+        "element": "O",
+        "wt_pct": 41.03
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.22
+      }
+    ],
+    "composition_note": "Idealized; of the five Fe, three are Fe2+ and two are Fe3+.",
     "tests": [
       "Dark blue to black needles",
       "Bluish streak",
@@ -1893,6 +2662,29 @@
       "Collobrières, France"
     ],
     "description": "An iron-rich amphibole of metamorphosed iron formations. Its fibrous variety, amosite, was mined as brown asbestos.",
+    "environments": [
+      "metamorphic"
+    ],
+    "formation": "Iron-rich amphibole of metamorphosed banded iron formations; its fibrous form is amosite asbestos. Associated with magnetite, quartz, almandine, hedenbergite and cummingtonite.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 39.03
+      },
+      {
+        "element": "Si",
+        "wt_pct": 22.43
+      },
+      {
+        "element": "O",
+        "wt_pct": 38.34
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.2
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Brownish fibrous or radiating aggregates",
       "Found with iron formations",
@@ -1932,6 +2724,25 @@
       "Franklin, New Jersey, USA (fluorescent)"
     ],
     "description": "A white calcium silicate formed where limestone is heated by intruding magma (skarn). It forms fibrous or bladed white masses.",
+    "environments": [
+      "metamorphic"
+    ],
+    "formation": "Formed by high-temperature contact metamorphism of siliceous limestones (calcite + quartz -> wollastonite + CO2), typically in skarns. Associated with calcite, diopside, grossular, vesuvianite and epidote.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 34.5
+      },
+      {
+        "element": "Si",
+        "wt_pct": 24.18
+      },
+      {
+        "element": "O",
+        "wt_pct": 41.32
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "White bladed or fibrous mass",
       "Found in skarn and marble contacts",
@@ -1972,6 +2783,26 @@
       "Franklin, New Jersey, USA"
     ],
     "description": "A pink manganese silicate whose massive form usually has black veins of manganese oxide. It is used as an ornamental stone.",
+    "environments": [
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "Forms by metamorphism and metasomatism of manganese-rich sediments and in hydrothermal manganese-bearing ore deposits. Associated with rhodochrosite, spessartine, black manganese oxides (its dark veins), quartz and calcite.",
+    "composition": [
+      {
+        "element": "Mn",
+        "wt_pct": 41.93
+      },
+      {
+        "element": "Si",
+        "wt_pct": 21.44
+      },
+      {
+        "element": "O",
+        "wt_pct": 36.63
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Pink with black veins",
       "Harder than rhodochrosite (5.5-6.5)",
@@ -2010,6 +2841,34 @@
       "Jeffrey Mine, Quebec, Canada"
     ],
     "description": "A pale green calcium-aluminum silicate formed in basalt cavities and hydrothermal veins. It is typically botryoidal and often occurs with zeolites.",
+    "environments": [
+      "hydrothermal",
+      "metamorphic"
+    ],
+    "formation": "Low-temperature hydrothermal mineral lining cavities and veins in basalts and other mafic rocks, and characteristic of very low-grade (prehnite-pumpellyite) metamorphism. Associated with zeolites, calcite, datolite, epidote and native copper.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 19.44
+      },
+      {
+        "element": "Al",
+        "wt_pct": 13.09
+      },
+      {
+        "element": "Si",
+        "wt_pct": 20.43
+      },
+      {
+        "element": "O",
+        "wt_pct": 46.56
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.49
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Pale green botryoidal crust",
       "Found in basalt cavities",
@@ -2049,6 +2908,34 @@
       "Auvergne, France"
     ],
     "description": "A sodium zeolite that forms radiating sprays of fine needle-like crystals in basalt cavities.",
+    "environments": [
+      "hydrothermal",
+      "igneous"
+    ],
+    "formation": "Zeolite deposited by low-temperature hydrothermal fluids in basalt vesicles and in cavities of nepheline syenites. Associated with analcime, stilbite, mesolite and other zeolites, apophyllite, calcite and prehnite.",
+    "composition": [
+      {
+        "element": "Na",
+        "wt_pct": 12.09
+      },
+      {
+        "element": "Al",
+        "wt_pct": 14.19
+      },
+      {
+        "element": "Si",
+        "wt_pct": 22.16
+      },
+      {
+        "element": "O",
+        "wt_pct": 50.49
+      },
+      {
+        "element": "H",
+        "wt_pct": 1.06
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Radiating sprays of white needles",
       "Found in basalt cavities",
@@ -2090,6 +2977,38 @@
       "Berufjörður, Iceland"
     ],
     "description": "A zeolite that forms bow-tie or sheaf-shaped aggregates in basalt cavities.",
+    "environments": [
+      "hydrothermal",
+      "igneous"
+    ],
+    "formation": "Zeolite crystallizing from low-temperature fluids in vesicles and fractures of basalt, and in some granite cavities and pegmatites. Associated with heulandite, chabazite, apophyllite, calcite and quartz.",
+    "composition": [
+      {
+        "element": "Na",
+        "wt_pct": 0.81
+      },
+      {
+        "element": "Ca",
+        "wt_pct": 5.64
+      },
+      {
+        "element": "Al",
+        "wt_pct": 8.55
+      },
+      {
+        "element": "Si",
+        "wt_pct": 26.69
+      },
+      {
+        "element": "O",
+        "wt_pct": 56.32
+      },
+      {
+        "element": "H",
+        "wt_pct": 1.99
+      }
+    ],
+    "composition_note": "Idealized formula; Na-Ca ratio and water vary slightly.",
     "tests": [
       "Bow-tie or sheaf-shaped aggregates",
       "Pearly luster on cleavage",
@@ -2130,6 +3049,14 @@
       "Nova Scotia, Canada"
     ],
     "description": "A zeolite that forms coffin-shaped tabular crystals in basalt cavities. Its strongly pearly cleavage surface is distinctive.",
+    "environments": [
+      "hydrothermal",
+      "igneous",
+      "sedimentary"
+    ],
+    "formation": "Zeolite formed from low-temperature fluids in vesicles of basalt and andesite, and by alteration of volcanic glass in tuffs. Associated with stilbite, chabazite, apophyllite, calcite and quartz.",
+    "composition": [],
+    "composition_note": "Variable Ca-Na zeolite; Ca end-member CaAl2Si7O18·6H2O ~ Ca 5.84%, Al 7.86%, Si 28.63%, O 55.92%, H 1.76%",
     "tests": [
       "Coffin-shaped tabular crystals",
       "Strongly pearly cleavage face",
@@ -2171,6 +3098,35 @@
       "Bound Brook, New Jersey, USA"
     ],
     "description": "A zeolite that forms trapezohedral (24-faced) crystals in basalt and alkaline igneous rocks.",
+    "environments": [
+      "hydrothermal",
+      "igneous",
+      "sedimentary"
+    ],
+    "formation": "Forms in basalt vesicles and alkaline igneous rocks, and by alteration of volcanic ash in saline lake deposits. Associated with natrolite, prehnite, calcite, apophyllite and other zeolites.",
+    "composition": [
+      {
+        "element": "Na",
+        "wt_pct": 10.44
+      },
+      {
+        "element": "Al",
+        "wt_pct": 12.26
+      },
+      {
+        "element": "Si",
+        "wt_pct": 25.51
+      },
+      {
+        "element": "O",
+        "wt_pct": 50.87
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.92
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Trapezohedral crystals similar to garnet",
       "Much lighter and softer than garnet",
@@ -2209,6 +3165,13 @@
       "Faroe Islands"
     ],
     "description": "A zeolite that forms nearly cubic rhombohedral crystals in basalt cavities, often with penetration twins.",
+    "environments": [
+      "hydrothermal",
+      "igneous"
+    ],
+    "formation": "Zeolite lining vesicles in basalt and other volcanic rocks, deposited by low-temperature fluids. Associated with stilbite, heulandite, natrolite, calcite and apophyllite.",
+    "composition": [],
+    "composition_note": "Variable Ca-Na-K zeolite; Ca end-member CaAl2Si4O12·6H2O ~ Ca 7.91%, Al 10.66%, Si 22.18%, O 56.86%, H 2.39%",
     "tests": [
       "Nearly cubic rhombohedra",
       "No fizz with acid (calcite does)",
@@ -2251,6 +3214,13 @@
       "Sankt Andreasberg, Harz, Germany"
     ],
     "description": "A sheet silicate common in basalt cavities as square prisms or pyramids with zeolites. The basal face has a fish-eye-like pearly luster.",
+    "environments": [
+      "hydrothermal",
+      "igneous"
+    ],
+    "formation": "Secondary mineral deposited from low-temperature fluids in basalt vesicles, notably in the Deccan Traps of India, and in some hydrothermal veins. Associated with stilbite, heulandite and other zeolites, calcite and prehnite.",
+    "composition": [],
+    "composition_note": "F-OH substitution; fluorapophyllite KCa4Si8O20F·8H2O ~ K 4.31%, Ca 17.67%, Si 24.77%, O 49.38%, F 2.09%, H 1.78%",
     "tests": [
       "Square prisms or pyramids",
       "Pearly luster on the base",
@@ -2293,6 +3263,29 @@
       "Motagua Valley, Guatemala"
     ],
     "description": "A sodium pyroxene formed at high pressure in subduction zones. Its dense, tough aggregate is the most prized form of jade.",
+    "environments": [
+      "metamorphic"
+    ],
+    "formation": "Forms at high pressure and relatively low temperature in subduction zones, typically as veins or bodies within serpentinite and blueschist melanges. Associated with albite, glaucophane, omphacite, lawsonite and serpentine.",
+    "composition": [
+      {
+        "element": "Na",
+        "wt_pct": 11.37
+      },
+      {
+        "element": "Al",
+        "wt_pct": 13.35
+      },
+      {
+        "element": "Si",
+        "wt_pct": 27.79
+      },
+      {
+        "element": "O",
+        "wt_pct": 47.49
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Very tough, hard to break",
       "Heavier than nephrite (3.3)",
@@ -2336,6 +3329,29 @@
       "Pala, California, USA (kunzite)"
     ],
     "description": "A lithium pyroxene from granite pegmatites and a major lithium ore. Pink kunzite and green hiddenite are gem varieties.",
+    "environments": [
+      "pegmatite"
+    ],
+    "formation": "Lithium pyroxene of lithium-rich granite pegmatites, where it can form very large crystals. Associated with quartz, albite, microcline, lepidolite, elbaite and beryl.",
+    "composition": [
+      {
+        "element": "Li",
+        "wt_pct": 3.73
+      },
+      {
+        "element": "Al",
+        "wt_pct": 14.5
+      },
+      {
+        "element": "Si",
+        "wt_pct": 30.18
+      },
+      {
+        "element": "O",
+        "wt_pct": 51.59
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Lengthwise striated, flattened prisms",
       "Found in lithium pegmatites",
@@ -2378,6 +3394,12 @@
       "Khibiny Massif, Kola Peninsula, Russia"
     ],
     "description": "A silica-poor feldspathoid typical of alkaline igneous rocks. It does not occur together with quartz.",
+    "environments": [
+      "igneous"
+    ],
+    "formation": "Feldspathoid crystallizing from silica-undersaturated, sodium-rich alkaline magmas in nepheline syenite, phonolite and some basanites; it never forms together with primary quartz. Associated with alkali feldspar, aegirine, sodalite, cancrinite and zircon.",
+    "composition": [],
+    "composition_note": "Na-K solid solution; typical Na3KAl4Si4O16 ~ Na 11.80%, K 6.69%, Al 18.47%, Si 19.23%, O 43.81%",
     "tests": [
       "Greasy luster",
       "Never occurs with quartz",
@@ -2415,6 +3437,29 @@
       "Leucite Hills, Wyoming, USA"
     ],
     "description": "A potassium feldspathoid in potassium-rich volcanic rocks, forming white trapezohedral crystals.",
+    "environments": [
+      "igneous"
+    ],
+    "formation": "Feldspathoid crystallizing in potassium-rich, silica-poor lavas such as leucitites and leucite phonolites (e.g. Vesuvius). Associated with sanidine, nepheline and augite, and often altered to analcime.",
+    "composition": [
+      {
+        "element": "K",
+        "wt_pct": 17.91
+      },
+      {
+        "element": "Al",
+        "wt_pct": 12.36
+      },
+      {
+        "element": "Si",
+        "wt_pct": 25.74
+      },
+      {
+        "element": "O",
+        "wt_pct": 43.98
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "White trapezohedral crystals in volcanic rock",
       "Resembles analcime",
@@ -2456,6 +3501,34 @@
       "Mount Vesuvius, Italy"
     ],
     "description": "A blue feldspathoid of alkaline igneous rocks. It is often confused with lapis lazuli but has a white streak and usually lacks pyrite.",
+    "environments": [
+      "igneous",
+      "metamorphic"
+    ],
+    "formation": "Feldspathoid of silica-undersaturated alkaline igneous rocks such as nepheline syenite, and of some metasomatized rocks. Associated with nepheline, cancrinite, alkali feldspar and aegirine.",
+    "composition": [
+      {
+        "element": "Na",
+        "wt_pct": 18.98
+      },
+      {
+        "element": "Al",
+        "wt_pct": 16.7
+      },
+      {
+        "element": "Si",
+        "wt_pct": 17.39
+      },
+      {
+        "element": "O",
+        "wt_pct": 39.62
+      },
+      {
+        "element": "Cl",
+        "wt_pct": 7.32
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Royal blue with white veins",
       "White streak (lazurite is pale blue)",
@@ -2497,6 +3570,12 @@
       "Ovalle, Chile"
     ],
     "description": "A deep blue feldspathoid that is the main mineral in the gemstone lapis lazuli. It forms in metamorphosed marble and typically contains pyrite flecks.",
+    "environments": [
+      "metamorphic"
+    ],
+    "formation": "Forms by contact metamorphism and metasomatism of impure limestones next to intrusions, and is the main blue mineral of lapis lazuli. Associated with calcite, diopside, pyrite and sodalite.",
+    "composition": [],
+    "composition_note": "Variable sulfate, sulfide and chloride content; sulfate-rich Na6Ca2Al6Si6O24(SO4)2 ~ Na 12.27%, Ca 7.13%, Al 14.40%, Si 14.98%, O 45.53%, S 5.70%",
     "tests": [
       "Deep blue with gold pyrite flecks",
       "Light blue streak",
@@ -2540,6 +3619,30 @@
       "Tanzania"
     ],
     "description": "A magnesium-aluminum silicate of high-temperature metamorphic rocks. Gem-quality iolite changes strongly from blue to yellowish gray depending on viewing direction.",
+    "environments": [
+      "metamorphic",
+      "igneous"
+    ],
+    "formation": "Forms by low-pressure, high-temperature metamorphism of aluminous sediments (hornfels, gneiss) and in some peraluminous granites. Associated with andalusite, sillimanite, biotite, garnet, K-feldspar and quartz.",
+    "composition": [
+      {
+        "element": "Mg",
+        "wt_pct": 8.31
+      },
+      {
+        "element": "Al",
+        "wt_pct": 18.45
+      },
+      {
+        "element": "Si",
+        "wt_pct": 24.01
+      },
+      {
+        "element": "O",
+        "wt_pct": 49.23
+      }
+    ],
+    "composition_note": "Mg end-member; natural cordierite contains some Fe and channel water.",
     "tests": [
       "Strong pleochroism (blue to grayish yellow)",
       "Hardness 7-7.5",
@@ -2581,6 +3684,30 @@
       "Bancroft, Ontario, Canada"
     ],
     "description": "A calcium-titanium silicate that forms wedge-shaped crystals in granite and syenite. It has strong fire (dispersion) and adamantine luster.",
+    "environments": [
+      "igneous",
+      "metamorphic"
+    ],
+    "formation": "Common accessory mineral in intermediate and alkaline igneous rocks (diorite, syenite) and in gneisses, schists, skarns and alpine-type fissures. Associated with hornblende, feldspars, quartz, chlorite and epidote.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 20.45
+      },
+      {
+        "element": "Ti",
+        "wt_pct": 24.42
+      },
+      {
+        "element": "Si",
+        "wt_pct": 14.33
+      },
+      {
+        "element": "O",
+        "wt_pct": 40.81
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Wedge-shaped (envelope-like) crystals",
       "Adamantine luster",
@@ -2622,6 +3749,12 @@
       "Eden Mills, Vermont, USA"
     ],
     "description": "A calcium silicate typical of skarn, forming square prisms. It is often found with grossular garnet.",
+    "environments": [
+      "metamorphic"
+    ],
+    "formation": "Forms by contact metamorphism of impure limestones in skarns, and in rodingites within serpentinites. Associated with grossular, diopside, wollastonite, epidote and calcite.",
+    "composition": [],
+    "composition_note": "Mg-Fe substitution; Mg end-member Ca10Mg2Al4(SiO4)5(Si2O7)2(OH)4 ~ Ca 28.18%, Mg 3.42%, Al 7.59%, Si 17.77%, O 42.75%, H 0.28%",
     "tests": [
       "Square cross-section prisms",
       "Found with garnet in skarn",
@@ -2662,6 +3795,29 @@
       "Yunnan, China"
     ],
     "description": "A zinc silicate formed in the oxidized zones of zinc deposits. It often forms pale blue botryoidal crusts or fan-shaped aggregates.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Secondary zinc silicate formed in the oxidized zone of zinc deposits by alteration of sphalerite. Associated with smithsonite, cerussite, anglesite, limonite and relict galena.",
+    "composition": [
+      {
+        "element": "Zn",
+        "wt_pct": 54.29
+      },
+      {
+        "element": "Si",
+        "wt_pct": 11.66
+      },
+      {
+        "element": "O",
+        "wt_pct": 33.21
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.84
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Pale blue botryoidal crusts",
       "No fizz with acid (smithsonite fizzes)",
@@ -2702,6 +3858,12 @@
       "Atacama, Chile"
     ],
     "description": "A hydrated copper silicate formed in the oxidized zones of copper deposits as blue-green crusts or glassy masses.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Secondary copper silicate formed in the oxidized zones of copper deposits, especially in arid regions. Associated with malachite, azurite, cuprite, quartz and limonite.",
+    "composition": [],
+    "composition_note": "Poorly crystalline, with variable Cu, Al and water; real samples have less Cu; water-free Cu end-member Cu2H2Si2O5(OH)4 ~ Cu 38.13%, H 1.81%, Si 16.85%, O 43.20%",
     "tests": [
       "Blue-green mass",
       "Soft and sticks to the tongue (porous)",
@@ -2740,6 +3902,14 @@
       "Ytterby, Sweden"
     ],
     "description": "A rare-earth-bearing epidote-group mineral in granite and pegmatite. It is black with pitchy luster and often surrounded by radiating cracks caused by radiation damage.",
+    "environments": [
+      "igneous",
+      "pegmatite",
+      "metamorphic"
+    ],
+    "formation": "Rare-earth-bearing epidote-group mineral occurring as an accessory in granites, syenites and pegmatites and in some gneisses and skarns. Associated with quartz, feldspars, biotite, zircon and titanite.",
+    "composition": [],
+    "composition_note": "Rare-earth epidote-group mineral with variable Ce, La, Fe and Al; allanite-(Ce) CaCeAl2Fe(SiO4)3(OH) ~ Ca 6.87%, Ce 24.02%, Al 9.25%, Fe 9.57%, Si 14.45%, O 35.66%, H 0.17%",
     "tests": [
       "Black pitchy luster",
       "Radiating cracks around the grain",
@@ -2784,6 +3954,24 @@
       "Itabira, Minas Gerais, Brazil"
     ],
     "description": "The main iron ore mineral, occurring as metallic gray crystals or as red earthy masses. It always gives a reddish-brown streak, even when the specimen looks black.",
+    "environments": [
+      "sedimentary",
+      "hydrothermal",
+      "metamorphic",
+      "weathering"
+    ],
+    "formation": "Forms in banded iron formations, as cement and coatings in red sedimentary rocks, by oxidation of iron minerals, in hydrothermal veins and around volcanic vents. Associated with magnetite, goethite, quartz (jasper), siderite and calcite.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 69.94
+      },
+      {
+        "element": "O",
+        "wt_pct": 30.06
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Reddish-brown streak on unglazed porcelain",
       "Not attracted to an ordinary magnet (unlike magnetite); may be weakly attracted to a strong neodymium magnet",
@@ -2824,6 +4012,24 @@
       "Yangyang mine, Gangwon-do, South Korea"
     ],
     "description": "A strongly magnetic iron oxide that forms octahedral crystals. It is an important iron ore, and the naturally magnetized variety is lodestone.",
+    "environments": [
+      "igneous",
+      "metamorphic",
+      "sedimentary",
+      "hydrothermal"
+    ],
+    "formation": "Common accessory in mafic igneous rocks and layered intrusions, abundant in banded iron formations and skarns, and concentrated in black sands by erosion. Associated with ilmenite, hematite, chromite, pyroxene, olivine and garnet.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 72.36
+      },
+      {
+        "element": "O",
+        "wt_pct": 27.64
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Strongly attracted to a magnet",
       "Black streak",
@@ -2863,6 +4069,27 @@
       "Kragerø, Norway"
     ],
     "description": "An iron-titanium oxide found in gabbro and as black grains in beach sands. It is the main titanium ore.",
+    "environments": [
+      "igneous",
+      "metamorphic",
+      "sedimentary"
+    ],
+    "formation": "Accessory mineral of gabbros, anorthosites and other mafic rocks, sometimes in large magmatic ore bodies; resistant to weathering, so concentrated in beach and river sands. Associated with magnetite, hematite, rutile, zircon and plagioclase.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 36.81
+      },
+      {
+        "element": "Ti",
+        "wt_pct": 31.55
+      },
+      {
+        "element": "O",
+        "wt_pct": 31.64
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Weakly attracted to a magnet (much weaker than magnetite)",
       "Black to brownish-black streak",
@@ -2903,6 +4130,24 @@
       "Binntal, Switzerland"
     ],
     "description": "A titanium oxide that forms striated prisms and needle-like crystals. Golden needles inside quartz create rutilated quartz.",
+    "environments": [
+      "metamorphic",
+      "igneous",
+      "sedimentary",
+      "hydrothermal"
+    ],
+    "formation": "Forms in high-pressure and high-temperature metamorphic rocks (eclogite, gneiss), as an accessory in igneous rocks, in alpine-type quartz veins and as needles inside quartz; concentrated in heavy-mineral sands. Associated with ilmenite, zircon, hematite, quartz and kyanite.",
+    "composition": [
+      {
+        "element": "Ti",
+        "wt_pct": 59.93
+      },
+      {
+        "element": "O",
+        "wt_pct": 40.07
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Golden needles inside quartz",
       "Striated prisms with adamantine luster",
@@ -2945,6 +4190,23 @@
       "Bangka and Belitung, Indonesia"
     ],
     "description": "Tin oxide and the main ore of tin. It is very heavy for a nonmetallic-looking mineral and concentrates in stream placer deposits.",
+    "environments": [
+      "hydrothermal",
+      "pegmatite",
+      "sedimentary"
+    ],
+    "formation": "Forms in high-temperature hydrothermal veins and greisens related to granites, and in pegmatites; durable and heavy, so it accumulates in alluvial placers. Associated with wolframite, topaz, fluorite, quartz, tourmaline and arsenopyrite.",
+    "composition": [
+      {
+        "element": "Sn",
+        "wt_pct": 78.77
+      },
+      {
+        "element": "O",
+        "wt_pct": 21.23
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Very heavy for a brown stone (about 7)",
       "Pale streak despite dark color",
@@ -2989,6 +4251,23 @@
       "Yogo Gulch, Montana, USA (sapphire)"
     ],
     "description": "Aluminum oxide that defines hardness 9 on the Mohs scale. Red corundum is ruby and other colors are sapphire.",
+    "environments": [
+      "metamorphic",
+      "igneous",
+      "sedimentary"
+    ],
+    "formation": "Crystallizes in silica-poor rocks such as metamorphosed aluminous marbles and gneisses, syenites and syenite pegmatites, and as crystals carried up in some basalts; gem ruby and sapphire are often mined from alluvial gravels. Associated with spinel, mica, calcite, plagioclase and kyanite.",
+    "composition": [
+      {
+        "element": "Al",
+        "wt_pct": 52.93
+      },
+      {
+        "element": "O",
+        "wt_pct": 47.07
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Hardness 9, scratches topaz and quartz",
       "Six-sided barrel-shaped crystals",
@@ -3033,6 +4312,26 @@
       "Luc Yen, Vietnam"
     ],
     "description": "A magnesium-aluminum oxide that forms octahedral crystals in marble and skarn. Red spinel was historically mistaken for ruby.",
+    "environments": [
+      "metamorphic",
+      "igneous"
+    ],
+    "formation": "Forms in metamorphosed impure dolomitic marbles and in mafic and ultramafic igneous rocks; gem crystals are often recovered from alluvial gravels. Associated with calcite, forsterite, phlogopite, corundum and chondrodite.",
+    "composition": [
+      {
+        "element": "Mg",
+        "wt_pct": 17.08
+      },
+      {
+        "element": "Al",
+        "wt_pct": 37.93
+      },
+      {
+        "element": "O",
+        "wt_pct": 44.98
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Sharp octahedral crystals",
       "Hardness 7.5-8",
@@ -3072,6 +4371,25 @@
       "Kemi, Finland"
     ],
     "description": "An iron-chromium oxide found in peridotite and serpentinite. It is the only ore of chromium.",
+    "environments": [
+      "igneous"
+    ],
+    "formation": "Crystallizes from ultramafic magmas, forming layers in layered intrusions (e.g. Bushveld) and pods in ophiolitic peridotites and serpentinites. Associated with olivine, orthopyroxene, serpentine, magnetite and platinum-group minerals.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 24.95
+      },
+      {
+        "element": "Cr",
+        "wt_pct": 46.46
+      },
+      {
+        "element": "O",
+        "wt_pct": 28.59
+      }
+    ],
+    "composition_note": "Fe end-member; natural chromite contains Mg and Al substitution.",
     "tests": [
       "Dark brown streak (magnetite is black)",
       "Weakly magnetic",
@@ -3113,6 +4431,26 @@
       "Příbram, Czech Republic"
     ],
     "description": "An iron oxyhydroxide formed by weathering of iron minerals. It occurs as botryoidal or radiating fibrous masses and is a main component of rust and limonite.",
+    "environments": [
+      "weathering",
+      "sedimentary"
+    ],
+    "formation": "Forms by oxidation and weathering of iron-bearing minerals such as pyrite, siderite and magnetite, in gossans, laterites and bog iron deposits. Associated with hematite, lepidocrocite, manganese oxides and clay minerals.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 62.85
+      },
+      {
+        "element": "O",
+        "wt_pct": 36.01
+      },
+      {
+        "element": "H",
+        "wt_pct": 1.13
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Yellowish-brown streak (hematite is reddish-brown)",
       "Radiating fibrous inner structure",
@@ -3153,6 +4491,13 @@
       "worldwide in weathered iron-bearing rocks"
     ],
     "description": "A field name for mixtures of hydrous iron oxides, mostly goethite, rather than a single mineral. It forms yellow-brown rust-colored crusts and masses.",
+    "environments": [
+      "weathering",
+      "sedimentary"
+    ],
+    "formation": "Field term for poorly crystalline hydrous iron oxides formed by weathering of iron-bearing minerals, in gossans, bog iron ores, laterites and as rust-colored stains. Associated with goethite, hematite, jarosite and clay minerals.",
+    "composition": [],
+    "composition_note": "Field term for a mixture of hydrous iron oxides, mainly goethite, with variable water and clay; goethite FeO(OH) ~ Fe 62.85%, O 36.01%, H 1.13%",
     "tests": [
       "Yellowish-brown streak",
       "Rust-colored earthy mass",
@@ -3191,6 +4536,23 @@
       "Minas Gerais, Brazil"
     ],
     "description": "Manganese dioxide and an important manganese ore. Massive material is soft and blackens the fingers.",
+    "environments": [
+      "weathering",
+      "sedimentary",
+      "hydrothermal"
+    ],
+    "formation": "Forms under oxidizing conditions by weathering of manganese minerals, in sedimentary manganese deposits and bog ores, and as dendrites on rock surfaces. Associated with romanechite (psilomelane), manganite, goethite and rhodochrosite.",
+    "composition": [
+      {
+        "element": "Mn",
+        "wt_pct": 63.19
+      },
+      {
+        "element": "O",
+        "wt_pct": 36.81
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Sooty mass that blackens fingers",
       "Black streak",
@@ -3231,6 +4593,14 @@
       "Kalahari Manganese Field, South Africa"
     ],
     "description": "A field term for hard, botryoidal black manganese oxides, mainly romanechite (a barium manganese oxide). It forms kidney-shaped or banded masses.",
+    "environments": [
+      "weathering",
+      "sedimentary",
+      "hydrothermal"
+    ],
+    "formation": "Hard, botryoidal barium-manganese oxides formed by weathering of manganese-bearing rocks and in sedimentary and low-temperature hydrothermal manganese deposits. Associated with pyrolusite, cryptomelane, goethite and hematite.",
+    "composition": [],
+    "composition_note": "Field term for hard Ba-Mn oxide mixtures, mainly romanechite; composition varies; romanechite BaMn9O16(OH)4 ~ Ba 14.37%, Mn 51.73%, O 33.48%, H 0.42%",
     "tests": [
       "Black botryoidal masses",
       "Harder than pyrolusite and blackens fingers less",
@@ -3272,6 +4642,21 @@
       "Chessy, France"
     ],
     "description": "A copper oxide formed in the oxidized zones of copper deposits. It forms dark red octahedral crystals with native copper.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Secondary copper oxide formed in the oxidized zone of copper deposits, often coating or enclosing native copper. Associated with malachite, azurite, chrysocolla, native copper and limonite.",
+    "composition": [
+      {
+        "element": "Cu",
+        "wt_pct": 88.82
+      },
+      {
+        "element": "O",
+        "wt_pct": 11.18
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Dark red octahedrons",
       "Brownish-red streak",
@@ -3311,6 +4696,24 @@
       "Great Bear Lake, Northwest Territories, Canada"
     ],
     "description": "A uranium oxide and the main ore of uranium. The massive variety is called pitchblende, and it often has yellow or green uranium alteration minerals around it.",
+    "environments": [
+      "pegmatite",
+      "hydrothermal",
+      "sedimentary",
+      "igneous"
+    ],
+    "formation": "Occurs in granite pegmatites, in hydrothermal veins and in sandstone- and unconformity-hosted uranium deposits (massive pitchblende). Associated with pyrite, galena, fluorite, quartz and secondary uranium minerals such as autunite and torbernite.",
+    "composition": [
+      {
+        "element": "U",
+        "wt_pct": 88.15
+      },
+      {
+        "element": "O",
+        "wt_pct": 11.85
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Strong response on a radiation meter",
       "Extremely heavy pitch-black mass",
@@ -3354,6 +4757,26 @@
       "Sri Lanka"
     ],
     "description": "A beryllium aluminum oxide from pegmatites. Alexandrite changes color between green and red, and cymophane shows a cat's-eye effect.",
+    "environments": [
+      "pegmatite",
+      "metamorphic"
+    ],
+    "formation": "Forms in granite pegmatites and in mica schists where beryllium-bearing fluids reacted with aluminous or chromium-rich rocks (alexandrite); also recovered from alluvial gravels. Associated with beryl, phenakite, quartz, feldspar and mica.",
+    "composition": [
+      {
+        "element": "Be",
+        "wt_pct": 7.1
+      },
+      {
+        "element": "Al",
+        "wt_pct": 42.5
+      },
+      {
+        "element": "O",
+        "wt_pct": 50.4
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Hardness 8.5, scratches topaz",
       "Heart-shaped (V-shaped) twins",
@@ -3396,6 +4819,25 @@
       "Richmond, Massachusetts, USA"
     ],
     "description": "An aluminum hydroxide formed by intense tropical weathering and a main component of bauxite, the ore of aluminum.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Principal mineral of bauxite, formed by intense tropical weathering (lateritization) of aluminous rocks that leaches out silica. Associated with boehmite, diaspore, kaolinite, goethite and hematite.",
+    "composition": [
+      {
+        "element": "Al",
+        "wt_pct": 34.59
+      },
+      {
+        "element": "O",
+        "wt_pct": 61.53
+      },
+      {
+        "element": "H",
+        "wt_pct": 3.88
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "White pearly sheet-like mass",
       "Soft (2.5-3)",
@@ -3436,6 +4878,13 @@
       "Pasto Bueno, Peru"
     ],
     "description": "An iron-manganese tungstate and a key tungsten ore found in quartz veins with cassiterite. It is a group name for the ferberite-hübnerite series.",
+    "environments": [
+      "hydrothermal",
+      "pegmatite"
+    ],
+    "formation": "Forms in high-temperature quartz veins and greisens around granite intrusions. Associated with cassiterite, scheelite, quartz, topaz, arsenopyrite, molybdenite and fluorite.",
+    "composition": [],
+    "composition_note": "Fe-Mn solid solution; ferberite FeWO4 ~ Fe 18.39%, W 60.54%, O 21.07%; hubnerite MnWO4 ~ Mn 18.14%, W 60.72%, O 21.14%",
     "tests": [
       "Extremely heavy (about 7)",
       "Perfect cleavage with shiny faces",
@@ -3476,6 +4925,24 @@
       "Elba, Italy"
     ],
     "description": "The most common sulfide mineral, known as fool's gold. It forms brass-yellow cubes and pyritohedra, often with striated faces.",
+    "environments": [
+      "hydrothermal",
+      "sedimentary",
+      "metamorphic",
+      "igneous"
+    ],
+    "formation": "The most common sulfide, forming in hydrothermal veins, in organic-rich sediments under reducing conditions, and as an accessory in igneous and metamorphic rocks. Associated with chalcopyrite, sphalerite, galena, quartz and calcite.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 46.55
+      },
+      {
+        "element": "S",
+        "wt_pct": 53.45
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Greenish-black streak (gold's streak is yellow)",
       "Hard: not scratched by a knife (gold is soft)",
@@ -3517,6 +4984,22 @@
       "Vintířov, Czech Republic"
     ],
     "description": "An orthorhombic polymorph of pyrite. It forms cockscomb or spear-shaped crystals and radiating nodules in sedimentary rocks, and is paler than pyrite.",
+    "environments": [
+      "sedimentary",
+      "hydrothermal"
+    ],
+    "formation": "Forms at low temperature from acidic solutions, as nodules and concretions in chalk, clay and coal, and in low-temperature hydrothermal veins. Associated with pyrite, sphalerite, galena and calcite.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 46.55
+      },
+      {
+        "element": "S",
+        "wt_pct": 53.45
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Paler, more whitish yellow than pyrite",
       "Cockscomb or spear-shaped crystals",
@@ -3556,6 +5039,14 @@
       "Dalnegorsk, Russia"
     ],
     "description": "An iron sulfide that is usually attracted to a magnet. It is bronze-colored and occurs with nickel and copper ores, as at Sudbury.",
+    "environments": [
+      "igneous",
+      "hydrothermal",
+      "metamorphic"
+    ],
+    "formation": "Occurs in mafic igneous rocks and magmatic Ni-Cu sulfide deposits (e.g. Sudbury), in high-temperature hydrothermal and skarn deposits and in metamorphic rocks. Associated with pentlandite, chalcopyrite, pyrite and magnetite.",
+    "composition": [],
+    "composition_note": "Iron-deficient Fe(1-x)S with x = 0-0.2; Fe7S8 ~ Fe 60.38%, S 39.62%; troilite FeS ~ Fe 63.53%, S 36.47%",
     "tests": [
       "Attracted to a magnet (rare for a sulfide)",
       "Bronze color, darker than pyrite",
@@ -3595,6 +5086,26 @@
       "Cornwall, England"
     ],
     "description": "The most important copper ore. It is deeper yellow than pyrite and often tarnishes to iridescent colors.",
+    "environments": [
+      "hydrothermal",
+      "igneous"
+    ],
+    "formation": "The main copper ore mineral, forming in hydrothermal veins, porphyry copper deposits, volcanogenic massive sulfides and magmatic Ni-Cu sulfides. Associated with pyrite, bornite, sphalerite, galena and quartz.",
+    "composition": [
+      {
+        "element": "Cu",
+        "wt_pct": 34.63
+      },
+      {
+        "element": "Fe",
+        "wt_pct": 30.43
+      },
+      {
+        "element": "S",
+        "wt_pct": 34.94
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Softer than pyrite, scratched by a knife (3.5-4)",
       "Deeper yellow than pyrite",
@@ -3635,6 +5146,26 @@
       "Cornwall, England"
     ],
     "description": "A copper-iron sulfide whose copper-red fresh surface tarnishes quickly to purple and blue iridescence. Much 'peacock ore' sold to collectors is acid-treated chalcopyrite.",
+    "environments": [
+      "hydrothermal",
+      "weathering"
+    ],
+    "formation": "Copper-iron sulfide of porphyry copper deposits, hydrothermal veins and skarns, and of supergene enrichment zones. Associated with chalcopyrite, chalcocite, covellite, pyrite and quartz.",
+    "composition": [
+      {
+        "element": "Cu",
+        "wt_pct": 63.32
+      },
+      {
+        "element": "Fe",
+        "wt_pct": 11.13
+      },
+      {
+        "element": "S",
+        "wt_pct": 25.56
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Copper-red color on a fresh break",
       "Purple-blue iridescent tarnish",
@@ -3674,6 +5205,22 @@
       "Butte, Montana, USA"
     ],
     "description": "A copper sulfide and a rich copper ore, often formed in the enriched zone of copper deposits. It is dark gray and soft enough to be cut with a knife.",
+    "environments": [
+      "weathering",
+      "hydrothermal"
+    ],
+    "formation": "Forms mainly in the supergene enrichment zone of copper deposits beneath the oxidized zone, and also in hydrothermal veins. Associated with bornite, covellite, chalcopyrite and malachite.",
+    "composition": [
+      {
+        "element": "Cu",
+        "wt_pct": 79.86
+      },
+      {
+        "element": "S",
+        "wt_pct": 20.14
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Sectile: cut with a knife it leaves a shiny surface",
       "Dark gray metallic",
@@ -3714,6 +5261,22 @@
       "Mount Vesuvius, Italy (type locality)"
     ],
     "description": "A copper sulfide with a striking indigo blue color, formed in the secondary enrichment zone of copper deposits.",
+    "environments": [
+      "weathering",
+      "hydrothermal"
+    ],
+    "formation": "Usually secondary, forming in the supergene enrichment zone of copper deposits; rarely primary in hydrothermal veins and volcanic fumaroles. Associated with chalcocite, chalcopyrite, bornite and pyrite.",
+    "composition": [
+      {
+        "element": "Cu",
+        "wt_pct": 66.47
+      },
+      {
+        "element": "S",
+        "wt_pct": 33.53
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Indigo blue metallic plates",
       "Turns purple when wet",
@@ -3753,6 +5316,21 @@
       "Yeonhwa mine, Bonghwa, South Korea"
     ],
     "description": "A lead sulfide and the main ore of lead, often silver-bearing. It is very heavy and breaks into cubic fragments.",
+    "environments": [
+      "hydrothermal"
+    ],
+    "formation": "The main lead ore, deposited in hydrothermal veins and in carbonate-hosted (Mississippi Valley-type) and other sediment-hosted deposits from warm basinal brines. Associated with sphalerite, pyrite, chalcopyrite, fluorite, barite, calcite and quartz.",
+    "composition": [
+      {
+        "element": "Pb",
+        "wt_pct": 86.6
+      },
+      {
+        "element": "S",
+        "wt_pct": 13.4
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Very heavy (7.5)",
       "Breaks into cubes",
@@ -3796,6 +5374,12 @@
       "Yeonhwa mine, Bonghwa, South Korea"
     ],
     "description": "Zinc sulfide and the main ore of zinc. Iron content darkens it from yellow to black, but its streak is always pale.",
+    "environments": [
+      "hydrothermal"
+    ],
+    "formation": "The main zinc ore, formed in hydrothermal veins, Mississippi Valley-type carbonate-hosted deposits, skarns and volcanogenic massive sulfides. Associated with galena, pyrite, chalcopyrite, fluorite, barite and calcite.",
+    "composition": [],
+    "composition_note": "Fe commonly substitutes for Zn (up to ~25 mol%); pure ZnS ~ Zn 67.10%, S 32.90%",
     "tests": [
       "Pale streak despite dark color",
       "Resinous luster",
@@ -3835,6 +5419,21 @@
       "New Almaden, California, USA"
     ],
     "description": "Mercury sulfide and the main ore of mercury. Its bright red color was historically used as the pigment vermilion.",
+    "environments": [
+      "hydrothermal"
+    ],
+    "formation": "Forms from low-temperature hydrothermal fluids in veins and impregnations near young volcanic activity and hot springs. Associated with stibnite, realgar, pyrite, marcasite, opal, quartz and calcite.",
+    "composition": [
+      {
+        "element": "Hg",
+        "wt_pct": 86.22
+      },
+      {
+        "element": "S",
+        "wt_pct": 13.78
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Scarlet red streak",
       "Very heavy for a red mineral (about 8)",
@@ -3875,6 +5474,21 @@
       "Baia Sprie, Romania"
     ],
     "description": "Antimony sulfide, forming long, lead-gray, sword-like crystals. It is soft and may bend.",
+    "environments": [
+      "hydrothermal"
+    ],
+    "formation": "Forms in low-temperature hydrothermal veins and replacement deposits. Associated with quartz, cinnabar, realgar, orpiment, pyrite, calcite and barite.",
+    "composition": [
+      {
+        "element": "Sb",
+        "wt_pct": 71.69
+      },
+      {
+        "element": "S",
+        "wt_pct": 28.31
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Long sword-like prisms",
       "Lengthwise striations",
@@ -3912,6 +5526,23 @@
       "Kingsgate, New South Wales, Australia"
     ],
     "description": "Molybdenum sulfide and the main ore of molybdenum, forming soft, hexagonal metallic plates. It resembles graphite.",
+    "environments": [
+      "hydrothermal",
+      "pegmatite",
+      "igneous"
+    ],
+    "formation": "Occurs in porphyry molybdenum and copper deposits, high-temperature quartz veins, greisens, skarns and pegmatites related to granites. Associated with quartz, pyrite, chalcopyrite, scheelite, wolframite and fluorite.",
+    "composition": [
+      {
+        "element": "Mo",
+        "wt_pct": 59.94
+      },
+      {
+        "element": "S",
+        "wt_pct": 40.06
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Bluish streak on glazed porcelain (graphite is black)",
       "Heavier than graphite (4.7)",
@@ -3951,6 +5582,27 @@
       "Hunan, China"
     ],
     "description": "An iron arsenic sulfide, the most common arsenic mineral. It is silver-white and forms wedge- or diamond-shaped crystals.",
+    "environments": [
+      "hydrothermal",
+      "metamorphic",
+      "pegmatite"
+    ],
+    "formation": "The most common arsenic mineral, forming in moderate- to high-temperature hydrothermal veins (often gold-bearing), and in pegmatites and metamorphic rocks. Associated with gold, pyrite, chalcopyrite, cassiterite, wolframite and quartz.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 34.3
+      },
+      {
+        "element": "As",
+        "wt_pct": 46.01
+      },
+      {
+        "element": "S",
+        "wt_pct": 19.69
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Silver-white metallic",
       "Diamond-shaped cross sections",
@@ -3990,6 +5642,21 @@
       "Allchar, North Macedonia"
     ],
     "description": "An arsenic sulfide with a red to orange color, often found with orpiment.",
+    "environments": [
+      "hydrothermal"
+    ],
+    "formation": "Forms in low-temperature hydrothermal veins, hot-spring deposits and volcanic sublimates. Associated with orpiment, stibnite, cinnabar, calcite and barite.",
+    "composition": [
+      {
+        "element": "As",
+        "wt_pct": 70.03
+      },
+      {
+        "element": "S",
+        "wt_pct": 29.97
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Red with orange-yellow streak",
       "Very soft (1.5-2)",
@@ -4030,6 +5697,22 @@
       "Allchar, North Macedonia"
     ],
     "description": "A golden-yellow arsenic sulfide often found with realgar. It was historically used as a yellow pigment.",
+    "environments": [
+      "hydrothermal",
+      "weathering"
+    ],
+    "formation": "Forms in low-temperature hydrothermal veins and hot-spring deposits, and as an alteration product of realgar and other arsenic minerals. Associated with realgar, stibnite, cinnabar, calcite and barite.",
+    "composition": [
+      {
+        "element": "As",
+        "wt_pct": 60.91
+      },
+      {
+        "element": "S",
+        "wt_pct": 39.09
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Golden yellow with pearly cleavage",
       "Flexible flakes",
@@ -4069,6 +5752,25 @@
       "Bingham, Utah, USA"
     ],
     "description": "A copper antimony sulfosalt that forms tetrahedral crystals and is often rich in silver.",
+    "environments": [
+      "hydrothermal"
+    ],
+    "formation": "Common in moderate- to low-temperature hydrothermal veins, where it is often an important silver ore. Associated with chalcopyrite, galena, sphalerite, pyrite, quartz and siderite.",
+    "composition": [
+      {
+        "element": "Cu",
+        "wt_pct": 45.76
+      },
+      {
+        "element": "Sb",
+        "wt_pct": 29.23
+      },
+      {
+        "element": "S",
+        "wt_pct": 25.01
+      }
+    ],
+    "composition_note": "Ideal Cu end-member; natural tetrahedrite usually has Fe, Zn and some Ag replacing Cu.",
     "tests": [
       "Tetrahedral crystals",
       "Steel-gray metallic",
@@ -4109,6 +5811,22 @@
       "Comstock Lode, Nevada, USA"
     ],
     "description": "Silver sulfide and the main ore of silver. It is so soft and sectile that it can be cut like lead.",
+    "environments": [
+      "hydrothermal",
+      "weathering"
+    ],
+    "formation": "The main silver ore, formed in low-temperature hydrothermal veins and in supergene enrichment zones; above 177 C it crystallizes as cubic argentite, which inverts to acanthite on cooling. Associated with native silver, galena, proustite, pyrargyrite and quartz.",
+    "composition": [
+      {
+        "element": "Ag",
+        "wt_pct": 87.06
+      },
+      {
+        "element": "S",
+        "wt_pct": 12.94
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Sectile: cut with a knife it leaves a shiny surface",
       "Very heavy",
@@ -4150,6 +5868,18 @@
       "Unsan, North Pyongan, North Korea"
     ],
     "description": "Native gold, a soft and very heavy precious metal that does not tarnish. It occurs in quartz veins and in placer deposits as flakes and nuggets.",
+    "environments": [
+      "hydrothermal",
+      "sedimentary"
+    ],
+    "formation": "Deposited from hydrothermal fluids in quartz veins (orogenic and epithermal deposits), and concentrated by erosion into alluvial placers because of its high density. Associated with quartz, pyrite, arsenopyrite, gold tellurides and silver.",
+    "composition": [
+      {
+        "element": "Au",
+        "wt_pct": 100
+      }
+    ],
+    "composition_note": "Native gold commonly contains several to 20% silver.",
     "tests": [
       "Golden yellow streak (pyrite is greenish-black)",
       "Soft: dents or flattens instead of crumbling",
@@ -4190,6 +5920,18 @@
       "Cobalt, Ontario, Canada"
     ],
     "description": "Native silver, often found as wire-like or tree-like masses. It tarnishes black on the surface.",
+    "environments": [
+      "hydrothermal",
+      "weathering"
+    ],
+    "formation": "Native silver forms in hydrothermal veins (e.g. Kongsberg, Norway; Cobalt, Ontario) and in the oxidized and enriched zones of silver-bearing deposits. Associated with acanthite, calcite, cobalt-nickel arsenides, galena and native copper.",
+    "composition": [
+      {
+        "element": "Ag",
+        "wt_pct": 100
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Malleable and bendable",
       "Black tarnish over a silvery interior",
@@ -4230,6 +5972,18 @@
       "Dzhezkazgan, Kazakhstan"
     ],
     "description": "Native copper, occurring as tree-like or sheet-like masses. Its surface weathers to green or black coatings.",
+    "environments": [
+      "hydrothermal",
+      "weathering"
+    ],
+    "formation": "Forms in the oxidized zone of copper deposits and in basalt vesicles and conglomerates where copper-bearing fluids were reduced (Keweenaw Peninsula, Michigan). Associated with cuprite, malachite, azurite, calcite, prehnite and zeolites.",
+    "composition": [
+      {
+        "element": "Cu",
+        "wt_pct": 100
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Malleable and bendable",
       "Copper-red shiny streak",
@@ -4270,6 +6024,19 @@
       "Kawah Ijen, Java, Indonesia"
     ],
     "description": "Native sulfur, forming bright yellow crystals around volcanic vents and in sedimentary deposits.",
+    "environments": [
+      "hydrothermal",
+      "sedimentary",
+      "evaporite"
+    ],
+    "formation": "Deposited around volcanic fumaroles and hot springs, and formed by bacterial reduction of gypsum and anhydrite in sedimentary basins and salt-dome caprocks. Associated with gypsum, anhydrite, calcite, celestine and aragonite.",
+    "composition": [
+      {
+        "element": "S",
+        "wt_pct": 100
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Bright yellow and light (2.1)",
       "Faint sulfur smell",
@@ -4310,6 +6077,18 @@
       "Sri Lanka (vein graphite)"
     ],
     "description": "A soft form of native carbon found in metamorphic rocks. It marks paper and feels greasy, which is why it is used in pencils.",
+    "environments": [
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "Forms by metamorphism of organic-rich sediments and coal (graphitic schists and marbles), and in veins and pegmatites from carbon-bearing fluids. Associated with quartz, mica, calcite, feldspar and garnet.",
+    "composition": [
+      {
+        "element": "C",
+        "wt_pct": 100
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Leaves black marks on paper",
       "Greasy feel",
@@ -4349,6 +6128,17 @@
       "Argyle, Western Australia"
     ],
     "description": "A form of carbon created at high pressure in the mantle and the hardest mineral (Mohs 10). It is found in kimberlite and placer deposits.",
+    "environments": [
+      "igneous"
+    ],
+    "formation": "Crystallizes at very high pressure in the mantle (deeper than about 150 km) and is carried to the surface by kimberlite and lamproite eruptions; also concentrated in alluvial placers. Associated with pyrope garnet, chromian diopside, olivine and chromite.",
+    "composition": [
+      {
+        "element": "C",
+        "wt_pct": 100
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Hardness 10, scratches everything",
       "Adamantine luster",
@@ -4393,6 +6183,28 @@
       "Danyang, Chungcheongbuk-do, South Korea (limestone)"
     ],
     "description": "The main mineral of limestone and marble, found almost everywhere. It forms rhombohedral cleavage fragments and fizzes vigorously in acid.",
+    "environments": [
+      "sedimentary",
+      "biogenic",
+      "metamorphic",
+      "hydrothermal"
+    ],
+    "formation": "The main mineral of limestone and marble; precipitates from seawater and is built into shells by organisms, grows in caves as speleothems, and fills hydrothermal veins and carbonatites. Associated with dolomite, aragonite, quartz, fluorite and vein sulfides.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 40.04
+      },
+      {
+        "element": "C",
+        "wt_pct": 12
+      },
+      {
+        "element": "O",
+        "wt_pct": 47.96
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Fizzes vigorously in dilute acid",
       "Rhombohedral cleavage fragments",
@@ -4435,6 +6247,28 @@
       "Tazouta, Morocco"
     ],
     "description": "An orthorhombic polymorph of calcite. It forms needles, columns and coral-like masses (flos ferri) and is the material of many shells and pearls.",
+    "environments": [
+      "biogenic",
+      "sedimentary",
+      "hydrothermal",
+      "metamorphic"
+    ],
+    "formation": "Precipitated by many marine organisms (shells, corals, pearls), in caves and around hot springs, and stable at high pressure in blueschists; it slowly converts to calcite. Associated with calcite, gypsum, celestine and sulfur.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 40.04
+      },
+      {
+        "element": "C",
+        "wt_pct": 12
+      },
+      {
+        "element": "O",
+        "wt_pct": 47.96
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Fizzes in acid",
       "No rhombohedral cleavage (unlike calcite)",
@@ -4476,6 +6310,31 @@
       "The Dolomites, Italy"
     ],
     "description": "A calcium magnesium carbonate and the main mineral of dolostone. It often forms saddle-shaped curved rhombohedra.",
+    "environments": [
+      "sedimentary",
+      "hydrothermal",
+      "metamorphic"
+    ],
+    "formation": "Forms mainly by replacement of limestone by magnesium-rich brines (dolomitization) and as a hydrothermal vein and gangue mineral; metamorphosed to dolomitic marble. Associated with calcite, magnesite, gypsum, anhydrite, sphalerite and galena.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 21.73
+      },
+      {
+        "element": "Mg",
+        "wt_pct": 13.18
+      },
+      {
+        "element": "C",
+        "wt_pct": 13.03
+      },
+      {
+        "element": "O",
+        "wt_pct": 52.06
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Fizzes only weakly or when powdered",
       "Curved saddle-shaped crystals",
@@ -4514,6 +6373,27 @@
       "Satka, Ural Mountains, Russia"
     ],
     "description": "A magnesium carbonate formed by alteration of serpentinite or dolomite. Massive specimens look like white porcelain.",
+    "environments": [
+      "metamorphic",
+      "hydrothermal",
+      "sedimentary"
+    ],
+    "formation": "Forms by alteration of serpentinites and other ultramafic rocks by CO2-rich fluids, by replacement of dolomite, and in some evaporite and lake sediments. Associated with serpentine, talc, dolomite, chromite and opal.",
+    "composition": [
+      {
+        "element": "Mg",
+        "wt_pct": 28.83
+      },
+      {
+        "element": "C",
+        "wt_pct": 14.25
+      },
+      {
+        "element": "O",
+        "wt_pct": 56.93
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "White porcelain-like mass",
       "Fizzes only in hot acid",
@@ -4555,6 +6435,26 @@
       "Morro Velho, Minas Gerais, Brazil"
     ],
     "description": "An iron carbonate that forms brown curved rhombohedra. It is sometimes mined as an iron ore.",
+    "environments": [
+      "sedimentary",
+      "hydrothermal"
+    ],
+    "formation": "Forms in reducing sedimentary environments (clay ironstones, coal measures) and in hydrothermal veins. Associated with ankerite, pyrite, sphalerite, galena, chalcopyrite, quartz and barite.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 48.2
+      },
+      {
+        "element": "C",
+        "wt_pct": 10.37
+      },
+      {
+        "element": "O",
+        "wt_pct": 41.43
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Brown rhombohedra",
       "Heavy for a carbonate (3.9)",
@@ -4596,6 +6496,26 @@
       "N'Chwaning, Kalahari, South Africa"
     ],
     "description": "A pink manganese carbonate. Banded stalactitic material from Argentina is an ornamental stone and gem crystals come from Colorado.",
+    "environments": [
+      "hydrothermal",
+      "metamorphic"
+    ],
+    "formation": "Forms in moderate- to low-temperature hydrothermal veins with silver, lead and copper ores, and in metamorphosed manganese deposits. Associated with quartz, pyrite, tetrahedrite, fluorite and rhodonite.",
+    "composition": [
+      {
+        "element": "Mn",
+        "wt_pct": 47.79
+      },
+      {
+        "element": "C",
+        "wt_pct": 10.45
+      },
+      {
+        "element": "O",
+        "wt_pct": 41.76
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Fizzes in warm acid (rhodonite does not)",
       "Softer than rhodonite (3.5-4)",
@@ -4639,6 +6559,25 @@
       "Lavrion, Greece"
     ],
     "description": "A zinc carbonate formed in the oxidized zones of zinc deposits. It occurs as pearly botryoidal crusts.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Secondary zinc carbonate formed in the oxidized zone of zinc deposits, particularly where they are hosted by limestone. Associated with hemimorphite, cerussite, malachite, azurite and limonite.",
+    "composition": [
+      {
+        "element": "Zn",
+        "wt_pct": 52.14
+      },
+      {
+        "element": "C",
+        "wt_pct": 9.58
+      },
+      {
+        "element": "O",
+        "wt_pct": 38.28
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Pearly botryoidal crusts",
       "Heavy for a carbonate (4.4)",
@@ -4679,6 +6618,25 @@
       "Broken Hill, New South Wales, Australia"
     ],
     "description": "A lead carbonate formed in the oxidized zone of lead deposits. Its very bright luster and heaviness stand out, and it forms star-shaped twins.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Secondary lead carbonate formed by weathering of galena in the oxidized zone of lead deposits. Associated with anglesite, pyromorphite, smithsonite, malachite and galena.",
+    "composition": [
+      {
+        "element": "Pb",
+        "wt_pct": 77.54
+      },
+      {
+        "element": "C",
+        "wt_pct": 4.5
+      },
+      {
+        "element": "O",
+        "wt_pct": 17.96
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Very heavy for a clear mineral (6.5)",
       "Bright adamantine luster",
@@ -4717,6 +6675,29 @@
       "Bisbee, Arizona, USA"
     ],
     "description": "A green copper carbonate common in the oxidized zones of copper deposits. Polished pieces show concentric light and dark green bands.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Forms in the oxidized zones of copper deposits, especially in or near limestone, where copper-bearing solutions react with carbonate. Associated with azurite, cuprite, chrysocolla, native copper and limonite.",
+    "composition": [
+      {
+        "element": "Cu",
+        "wt_pct": 57.48
+      },
+      {
+        "element": "C",
+        "wt_pct": 5.43
+      },
+      {
+        "element": "O",
+        "wt_pct": 36.18
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.91
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Banded green layers",
       "Light green streak",
@@ -4757,6 +6738,29 @@
       "Tsumeb, Namibia"
     ],
     "description": "A deep blue copper carbonate found with malachite and often altering to it over time.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Forms in the oxidized zones of copper deposits where carbonate-rich waters react with copper minerals; it commonly alters to malachite. Associated with malachite, cuprite, chrysocolla, cerussite and limonite.",
+    "composition": [
+      {
+        "element": "Cu",
+        "wt_pct": 55.31
+      },
+      {
+        "element": "C",
+        "wt_pct": 6.97
+      },
+      {
+        "element": "O",
+        "wt_pct": 37.13
+      },
+      {
+        "element": "H",
+        "wt_pct": 0.58
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Deep azure blue",
       "Light blue streak",
@@ -4801,6 +6805,31 @@
       "Red River Floodway, Manitoba, Canada"
     ],
     "description": "A hydrated calcium sulfate formed by evaporation of seawater or lakes. Clear crystals are called selenite, fibrous ones satin spar, and fine-grained massive material alabaster.",
+    "environments": [
+      "evaporite",
+      "sedimentary",
+      "weathering"
+    ],
+    "formation": "Precipitates from evaporating seawater and saline lakes, forming thick beds with anhydrite and halite; also grows in clays and where sulfuric acid from oxidizing pyrite reacts with limestone. Associated with anhydrite, halite, calcite, dolomite and sulfur.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 23.28
+      },
+      {
+        "element": "S",
+        "wt_pct": 18.62
+      },
+      {
+        "element": "O",
+        "wt_pct": 55.76
+      },
+      {
+        "element": "H",
+        "wt_pct": 2.34
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Scratched by a fingernail (hardness 2)",
       "Thin cleavage sheets bend but do not spring back",
@@ -4842,6 +6871,26 @@
       "Simplon Tunnel, Switzerland"
     ],
     "description": "Anhydrous calcium sulfate found in evaporite deposits with gypsum. It turns into gypsum when it absorbs water.",
+    "environments": [
+      "evaporite",
+      "hydrothermal"
+    ],
+    "formation": "Forms in evaporite sequences, often by dehydration of buried gypsum, and in hydrothermal deposits and salt-dome caprocks. Associated with gypsum, halite, dolomite, calcite and sulfur.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 29.44
+      },
+      {
+        "element": "S",
+        "wt_pct": 23.55
+      },
+      {
+        "element": "O",
+        "wt_pct": 47.01
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Not scratched by a fingernail (harder than gypsum)",
       "Three cleavages at nearly 90° form blocky pieces",
@@ -4886,6 +6935,26 @@
       "Norman, Oklahoma, USA (barite roses)"
     ],
     "description": "Barium sulfate, notably heavy for a light-colored mineral. It forms tabular crystals and rose-shaped concretions and is used in drilling mud.",
+    "environments": [
+      "hydrothermal",
+      "sedimentary"
+    ],
+    "formation": "Forms in low-temperature hydrothermal veins, as gangue in lead-zinc deposits, in bedded marine sediments and around seafloor vents, and as desert roses in sand. Associated with fluorite, calcite, galena, sphalerite, quartz and celestine.",
+    "composition": [
+      {
+        "element": "Ba",
+        "wt_pct": 58.84
+      },
+      {
+        "element": "S",
+        "wt_pct": 13.74
+      },
+      {
+        "element": "O",
+        "wt_pct": 27.42
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Very heavy for a white mineral (4.5)",
       "Tabular crystals",
@@ -4926,6 +6995,27 @@
       "Clay Center, Ohio, USA"
     ],
     "description": "Strontium sulfate known for pale sky-blue crystals in geodes. It resembles barite but is lighter.",
+    "environments": [
+      "sedimentary",
+      "evaporite",
+      "hydrothermal"
+    ],
+    "formation": "Occurs mainly in sedimentary rocks such as dolomite and limestone and in evaporite sequences, often lining geodes; less commonly hydrothermal. Associated with gypsum, anhydrite, halite, calcite, dolomite and sulfur.",
+    "composition": [
+      {
+        "element": "Sr",
+        "wt_pct": 47.7
+      },
+      {
+        "element": "S",
+        "wt_pct": 17.45
+      },
+      {
+        "element": "O",
+        "wt_pct": 34.84
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Pale sky blue",
       "Lighter than barite (about 4.0)",
@@ -4965,6 +7055,25 @@
       "Monteponi, Sardinia, Italy"
     ],
     "description": "A lead sulfate formed by oxidation of galena. It often surrounds a galena core.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Secondary lead sulfate formed by oxidation of galena, often as a rim around a galena core. Associated with galena, cerussite, pyromorphite and limonite.",
+    "composition": [
+      {
+        "element": "Pb",
+        "wt_pct": 68.33
+      },
+      {
+        "element": "S",
+        "wt_pct": 10.57
+      },
+      {
+        "element": "O",
+        "wt_pct": 21.1
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Very heavy (6.3)",
       "Adamantine luster",
@@ -5005,6 +7114,34 @@
       "Okmaesan, Haenam, South Korea"
     ],
     "description": "A potassium aluminum sulfate formed by acidic hydrothermal alteration of volcanic rocks. It is used to make alum.",
+    "environments": [
+      "hydrothermal",
+      "weathering"
+    ],
+    "formation": "Forms by acid-sulfate alteration of feldspar-rich volcanic rocks by sulfuric-acid-bearing hydrothermal fluids, and near weathering pyrite. Associated with kaolinite, quartz, pyrite, jarosite and opal.",
+    "composition": [
+      {
+        "element": "K",
+        "wt_pct": 9.44
+      },
+      {
+        "element": "Al",
+        "wt_pct": 19.54
+      },
+      {
+        "element": "S",
+        "wt_pct": 15.48
+      },
+      {
+        "element": "O",
+        "wt_pct": 54.08
+      },
+      {
+        "element": "H",
+        "wt_pct": 1.46
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "White to pink fine-grained mass",
       "Found in altered volcanic rock",
@@ -5046,6 +7183,29 @@
       "Bisbee, Arizona, USA"
     ],
     "description": "A water-soluble copper sulfate that forms bright blue crusts in mines. Many sharp crystals on the market are lab-grown.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Forms in arid climates and in mine workings where copper sulfides oxidize and the water evaporates, as crusts and stalactites. Associated with other copper sulfates (brochantite, antlerite), melanterite, gypsum and limonite.",
+    "composition": [
+      {
+        "element": "Cu",
+        "wt_pct": 25.45
+      },
+      {
+        "element": "S",
+        "wt_pct": 12.84
+      },
+      {
+        "element": "O",
+        "wt_pct": 57.67
+      },
+      {
+        "element": "H",
+        "wt_pct": 4.04
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Vivid blue",
       "Dissolves in water",
@@ -5084,6 +7244,34 @@
       "Arizona, USA"
     ],
     "description": "A potassium iron sulfate formed where sulfides weather under acidic conditions. It was also detected on Mars.",
+    "environments": [
+      "weathering",
+      "hydrothermal"
+    ],
+    "formation": "Forms by oxidation of iron sulfides under acidic, oxidizing conditions in gossans and acid-sulfate soils, and in acid-sulfate hydrothermal alteration. Associated with goethite, hematite, alunite, gypsum and limonite.",
+    "composition": [
+      {
+        "element": "K",
+        "wt_pct": 7.81
+      },
+      {
+        "element": "Fe",
+        "wt_pct": 33.45
+      },
+      {
+        "element": "S",
+        "wt_pct": 12.8
+      },
+      {
+        "element": "O",
+        "wt_pct": 44.73
+      },
+      {
+        "element": "H",
+        "wt_pct": 1.21
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Yellow-brown crusts on weathered sulfides",
       "Pale yellow streak (goethite is yellowish-brown)",
@@ -5126,6 +7314,21 @@
       "Searles Lake, California, USA"
     ],
     "description": "Sodium chloride, or rock salt, found in evaporite deposits. It forms cubic crystals and dissolves easily in water.",
+    "environments": [
+      "evaporite"
+    ],
+    "formation": "Precipitates from evaporating seawater and saline lakes, forming thick rock-salt beds that can rise as salt domes. Associated with sylvite, gypsum, anhydrite, carnallite and polyhalite.",
+    "composition": [
+      {
+        "element": "Na",
+        "wt_pct": 39.34
+      },
+      {
+        "element": "Cl",
+        "wt_pct": 60.66
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Dissolves readily in water",
       "Cubic cleavage",
@@ -5167,6 +7370,21 @@
       "Carlsbad, New Mexico, USA"
     ],
     "description": "Potassium chloride and the main ore of potash fertilizer, occurring with halite in evaporites.",
+    "environments": [
+      "evaporite"
+    ],
+    "formation": "Crystallizes in the late stages of seawater evaporation, forming potash beds in marine evaporite sequences. Associated with halite, carnallite, polyhalite, kieserite and anhydrite.",
+    "composition": [
+      {
+        "element": "K",
+        "wt_pct": 52.45
+      },
+      {
+        "element": "Cl",
+        "wt_pct": 47.55
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Dissolves in water",
       "Cubic cleavage",
@@ -5210,6 +7428,23 @@
       "Xianghualing, Hunan, China"
     ],
     "description": "A calcium fluoride mineral that occurs in many colors and the namesake of fluorescence. It forms cubic crystals and defines hardness 4 on the Mohs scale.",
+    "environments": [
+      "hydrothermal",
+      "pegmatite",
+      "igneous"
+    ],
+    "formation": "Common in hydrothermal veins (often with lead-zinc ores), in Mississippi Valley-type deposits in carbonate rocks, and in granites, greisens and pegmatites. Associated with quartz, calcite, barite, galena, sphalerite and topaz.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 51.33
+      },
+      {
+        "element": "F",
+        "wt_pct": 48.67
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Cubic crystals",
       "Cleaves into octahedra",
@@ -5253,6 +7488,15 @@
       "Khibiny Massif, Kola Peninsula, Russia"
     ],
     "description": "A calcium phosphate that is the main mineral of phosphate rock and also forms tooth and bone. It defines hardness 5 on the Mohs scale.",
+    "environments": [
+      "igneous",
+      "metamorphic",
+      "sedimentary",
+      "biogenic"
+    ],
+    "formation": "A nearly universal accessory in igneous rocks, abundant in carbonatites and pegmatites and present in metamorphic rocks; marine phosphorites form from biological phosphate, and bones and teeth are made of apatite. Associated with magnetite, calcite, feldspars, quartz and mica.",
+    "composition": [],
+    "composition_note": "F-Cl-OH substitution; fluorapatite Ca5(PO4)3F ~ Ca 39.74%, P 18.43%, O 38.07%, F 3.77%",
     "tests": [
       "Six-sided prisms",
       "Hardness 5: barely scratched by a knife",
@@ -5291,6 +7535,33 @@
       "Hubei, China"
     ],
     "description": "A blue-green copper aluminum phosphate formed in dry regions. It is usually crossed by brown or black matrix veins.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Secondary phosphate formed in arid regions by weathering of copper-bearing, aluminum-rich rocks, filling veins and nodules. Associated with limonite, chrysocolla, kaolinite, alunite, quartz and malachite.",
+    "composition": [
+      {
+        "element": "Cu",
+        "wt_pct": 7.81
+      },
+      {
+        "element": "Al",
+        "wt_pct": 19.9
+      },
+      {
+        "element": "P",
+        "wt_pct": 15.23
+      },
+      {
+        "element": "O",
+        "wt_pct": 55.07
+      },
+      {
+        "element": "H",
+        "wt_pct": 1.98
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Sky blue to blue-green",
       "Brown or black matrix web",
@@ -5332,6 +7603,29 @@
       "Les Farges, Corrèze, France"
     ],
     "description": "A lead phosphate chloride formed in the oxidized zones of lead deposits. It forms green to yellow barrel-shaped six-sided prisms.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Secondary lead phosphate in the oxidized zone of lead deposits. Associated with cerussite, anglesite, mimetite, limonite and galena.",
+    "composition": [
+      {
+        "element": "Pb",
+        "wt_pct": 76.38
+      },
+      {
+        "element": "P",
+        "wt_pct": 6.85
+      },
+      {
+        "element": "O",
+        "wt_pct": 14.15
+      },
+      {
+        "element": "Cl",
+        "wt_pct": 2.61
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Green barrel-shaped six-sided prisms",
       "Very heavy (7)",
@@ -5372,6 +7666,32 @@
       "Anloua, Cameroon"
     ],
     "description": "A hydrated iron phosphate formed in clays, bogs and around fossils and bones. It darkens to blue in light and air.",
+    "environments": [
+      "sedimentary",
+      "weathering",
+      "hydrothermal",
+      "pegmatite"
+    ],
+    "formation": "Forms in reducing, phosphate-rich settings such as bogs, clays, lake sediments and fossil bones, and as a secondary mineral in pegmatites and in hydrothermal tin and sulfide veins. Associated with siderite, pyrite, limonite and other iron phosphates.",
+    "composition": [
+      {
+        "element": "Fe",
+        "wt_pct": 33.4
+      },
+      {
+        "element": "P",
+        "wt_pct": 12.35
+      },
+      {
+        "element": "O",
+        "wt_pct": 51.03
+      },
+      {
+        "element": "H",
+        "wt_pct": 3.22
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Very soft (1.5-2)",
       "Darkens to blue with exposure",
@@ -5409,6 +7729,12 @@
       "Margabal, Aveyron, France"
     ],
     "description": "A uranium phosphate formed by oxidation of uraninite. It forms square yellow-green flakes that glow intensely under UV light.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Secondary uranium mineral formed by oxidation of uraninite in granites, pegmatites and uranium deposits. Associated with torbernite, meta-autunite, uraninite, limonite and quartz.",
+    "composition": [],
+    "composition_note": "Water content varies (10-12 H2O; dehydrates to meta-autunite); Ca(UO2)2(PO4)2·11H2O ~ Ca 4.14%, U 49.17%, O 38.00%, P 6.40%, H 2.29%",
     "tests": [
       "Square yellow-green plates",
       "Glows bright yellow-green under UV",
@@ -5448,6 +7774,12 @@
       "Margabal, Aveyron, France"
     ],
     "description": "A copper uranyl phosphate that forms emerald-green square plates. Unlike autunite, it usually does not fluoresce because copper quenches it.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Secondary copper-uranium phosphate formed in the oxidized zones of uranium deposits where copper is also present. Associated with autunite, metatorbernite, uraninite, limonite and quartz.",
+    "composition": [],
+    "composition_note": "Water content varies (8-12 H2O; dehydrates to metatorbernite); Cu(UO2)2(PO4)2·12H2O ~ Cu 6.29%, U 47.15%, O 38.03%, P 6.14%, H 2.40%",
     "tests": [
       "Emerald green square plates",
       "Does not glow under UV (unlike autunite)",
@@ -5488,6 +7820,15 @@
       "Minas Gerais, Brazil"
     ],
     "description": "A rare-earth phosphate occurring as small grains in granite and as heavy beach sands. It is a source of rare-earth elements and thorium.",
+    "environments": [
+      "igneous",
+      "pegmatite",
+      "metamorphic",
+      "sedimentary"
+    ],
+    "formation": "Accessory mineral in granites, pegmatites and high-grade gneisses; durable and heavy, so it accumulates in beach and river sands. Associated with zircon, xenotime, ilmenite, rutile and magnetite.",
+    "composition": [],
+    "composition_note": "Rare-earth phosphate with variable Ce, La, Nd and Th; monazite-(Ce) CePO4 ~ Ce 59.60%, P 13.18%, O 27.22%",
     "tests": [
       "Yellow-brown heavy sand grains",
       "Responds to a radiation meter",
@@ -5527,6 +7868,26 @@
       "Xuebaoding, Sichuan, China"
     ],
     "description": "A calcium tungstate and an important tungsten ore. Prospectors use its bright blue-white glow under shortwave UV to find it at night.",
+    "environments": [
+      "hydrothermal",
+      "metamorphic"
+    ],
+    "formation": "Forms mainly in skarns at granite-limestone contacts and in high-temperature quartz veins and greisens. Associated with wolframite, cassiterite, molybdenite, garnet, diopside and quartz.",
+    "composition": [
+      {
+        "element": "Ca",
+        "wt_pct": 13.92
+      },
+      {
+        "element": "W",
+        "wt_pct": 63.85
+      },
+      {
+        "element": "O",
+        "wt_pct": 22.23
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Bright blue-white glow under shortwave UV",
       "Very heavy for a light-colored mineral (6)",
@@ -5568,6 +7929,25 @@
       "Mežica, Slovenia"
     ],
     "description": "A lead molybdate that forms thin, square, orange to yellow tabular crystals in the oxidized zones of lead deposits.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Secondary lead molybdate formed in the oxidized zone of lead deposits where molybdenum is available. Associated with cerussite, vanadinite, pyromorphite, mimetite and limonite.",
+    "composition": [
+      {
+        "element": "Pb",
+        "wt_pct": 56.44
+      },
+      {
+        "element": "Mo",
+        "wt_pct": 26.13
+      },
+      {
+        "element": "O",
+        "wt_pct": 17.43
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Thin square tabular crystals",
       "Bright orange to yellow",
@@ -5606,6 +7986,29 @@
       "Old Yuma mine, Arizona, USA"
     ],
     "description": "A lead vanadate chloride that forms bright red six-sided prisms in the oxidized zones of lead deposits.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Secondary lead vanadate in the oxidized zone of lead deposits, especially in arid regions. Associated with wulfenite, descloizite, cerussite, barite and mimetite.",
+    "composition": [
+      {
+        "element": "Pb",
+        "wt_pct": 73.15
+      },
+      {
+        "element": "V",
+        "wt_pct": 10.79
+      },
+      {
+        "element": "O",
+        "wt_pct": 13.56
+      },
+      {
+        "element": "Cl",
+        "wt_pct": 2.5
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Bright red six-sided prisms",
       "Very heavy (about 7)",
@@ -5644,6 +8047,25 @@
       "Callenberg, Saxony, Germany"
     ],
     "description": "A lead chromate that forms vivid orange-red slender prisms; Dundas, Tasmania, is the classic locality.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Rare secondary mineral formed where oxidizing lead-bearing veins cross chromium-rich ultramafic rocks (e.g. Dundas, Tasmania). Associated with cerussite, pyromorphite, gibbsite, limonite and dundasite.",
+    "composition": [
+      {
+        "element": "Pb",
+        "wt_pct": 64.11
+      },
+      {
+        "element": "Cr",
+        "wt_pct": 16.09
+      },
+      {
+        "element": "O",
+        "wt_pct": 19.8
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Vivid orange-red slender prisms",
       "Orange-yellow streak",
@@ -5684,6 +8106,29 @@
       "Tibet, China"
     ],
     "description": "A sodium borate formed in dry lake beds, used in cleaning products and glass. It slowly loses water in dry air and turns white.",
+    "environments": [
+      "evaporite"
+    ],
+    "formation": "Precipitates from evaporating alkaline saline lakes and playas in arid volcanic regions; dehydrates to powdery tincalconite in dry air. Associated with halite, ulexite, kernite, colemanite and trona.",
+    "composition": [
+      {
+        "element": "Na",
+        "wt_pct": 12.06
+      },
+      {
+        "element": "B",
+        "wt_pct": 11.34
+      },
+      {
+        "element": "O",
+        "wt_pct": 71.32
+      },
+      {
+        "element": "H",
+        "wt_pct": 5.29
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Dissolves in water",
       "Turns into white powder over time",
@@ -5725,6 +8170,33 @@
       "Atacama, Chile"
     ],
     "description": "A sodium calcium borate. Its parallel fibers carry light like optical fibers, so text beneath a polished piece appears on its top surface.",
+    "environments": [
+      "evaporite"
+    ],
+    "formation": "Forms in borate-bearing playa and lake deposits in arid regions, as fibrous masses ('TV rock') or cotton-ball nodules. Associated with borax, colemanite, halite, gypsum and kernite.",
+    "composition": [
+      {
+        "element": "Na",
+        "wt_pct": 5.67
+      },
+      {
+        "element": "Ca",
+        "wt_pct": 9.89
+      },
+      {
+        "element": "B",
+        "wt_pct": 13.34
+      },
+      {
+        "element": "O",
+        "wt_pct": 67.12
+      },
+      {
+        "element": "H",
+        "wt_pct": 3.98
+      }
+    ],
+    "composition_note": "",
     "tests": [
       "Text under it appears on the top surface (TV rock effect)",
       "Parallel silky fibers",

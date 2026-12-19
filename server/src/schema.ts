@@ -1,4 +1,4 @@
-// Tool input_schema == response schema (docs/CONTRACT.md v2). For strict tool use every object has
+// Tool input_schema == response schema (docs/CONTRACT.md v2 + v3 additions). For strict tool use every object has
 // additionalProperties:false and every field is required. Numeric ranges and array lengths may not be
 // supported by strict schemas, so normalize.ts enforces them on the server.
 import { TEST_IDS } from "./tests";
@@ -11,7 +11,7 @@ export const CANDIDATE_SCHEMA = {
   additionalProperties: false,
   required: [
     "id", "name", "formula", "probability", "mohs", "streak", "luster",
-    "crystal_system", "density", "why", "look_alikes",
+    "crystal_system", "density", "cleavage", "formation_environment", "why", "look_alikes",
   ],
   properties: {
     id: { anyOf: [{ type: "string" }, { type: "null" }], description: "id from the mineral list, or null if not listed" },
@@ -23,6 +23,14 @@ export const CANDIDATE_SCHEMA = {
     luster: str,
     crystal_system: { type: "string", description: "Crystal system; empty string if not applicable" },
     density: { type: "string", description: "Specific gravity, e.g. \"2.65\"" },
+    cleavage: {
+      type: "string",
+      description: "Cleavage (or fracture if none), e.g. \"perfect rhombohedral in 3 directions\"; empty string if not applicable",
+    },
+    formation_environment: {
+      type: "string",
+      description: "1-2 short sentences on how and where it forms (igneous, metamorphic, sedimentary, hydrothermal, weathering, ...)",
+    },
     why: { type: "string", description: "Evidence for this candidate, tied to photo features and user tests" },
     look_alikes: { ...strArr, description: "Confusable minerals and how to tell them apart" },
   },

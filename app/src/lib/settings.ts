@@ -4,16 +4,18 @@ import type { KV } from './history-core';
 export type Settings = {
   /** Opt-in anonymous accuracy feedback. OFF by default. */
   shareAccuracy: boolean;
+  /** Validation-study tools (Study tab). Off by default. Study data never leaves the device. */
+  studyMode: boolean;
 };
 
-export const DEFAULT_SETTINGS: Settings = { shareAccuracy: false };
+export const DEFAULT_SETTINGS: Settings = { shareAccuracy: false, studyMode: false };
 const KEY = 'settings:v1';
 
 export function parseSettings(raw: string | null): Settings {
   if (!raw) return DEFAULT_SETTINGS;
   try {
     const v = JSON.parse(raw);
-    return { shareAccuracy: v?.shareAccuracy === true };
+    return { shareAccuracy: v?.shareAccuracy === true, studyMode: v?.studyMode === true };
   } catch {
     return DEFAULT_SETTINGS;
   }

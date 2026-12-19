@@ -4,6 +4,7 @@ import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { ResultView } from '@/components/result-view';
 import { Button, T } from '@/components/ui';
+import { LocalityCard } from '@/components/locality-card';
 import { VerdictPanel } from '@/components/verdict-panel';
 import { Spacing } from '@/constants/theme';
 import { formatDate } from '@/lib/format';
@@ -59,7 +60,9 @@ export default function RecordScreen() {
             tests={rec.tests}
             photosOnlyTop={rec.photosOnlyTop}
             footer={
-              top ? (
+              <>
+              <LocalityCard record={rec} onChange={setRec} />
+              {top ? (
                 <VerdictPanel
                   verdict={rec.verdict}
                   topName={top.name}
@@ -71,7 +74,8 @@ export default function RecordScreen() {
                       .catch(() => undefined);
                   }}
                 />
-              ) : null
+              ) : null}
+              </>
             }
           />
           <View>

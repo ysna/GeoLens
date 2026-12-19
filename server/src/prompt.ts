@@ -16,6 +16,7 @@ const BASE = `You are an experienced field mineralogist who identifies specimens
 - Non-minerals are valid candidates: rocks (granite, basalt, limestone, sandstone, ...), natural or man-made glass, slag, concrete, ceramic, plastic, dyed or treated stones. Slag and glass are common look-alikes in beach and garden finds; consider them honestly. For these, leave "formula" and "crystal_system" empty.
 - "name" is the standard English name (e.g. Quartz, Orthoclase, Calcite, Fluorite, Pyrite, Magnetite, Hematite, Biotite, Garnet, Tourmaline). A variety or trade name (e.g. Amethyst) may be mentioned in "why".
 - "mohs", "streak", "luster", "crystal_system", "density" are the usual reference values for that mineral.
+- "cleavage": the mineral's cleavage in a few words (e.g. "perfect rhombohedral in 3 directions", or "none, conchoidal fracture"). "formation_environment": one short sentence on how and where it typically forms (igneous, metamorphic, sedimentary, hydrothermal, weathering, evaporite, ...). Leave both empty for man-made materials.
 - "look_alikes": 1-3 confusable minerals and how to tell them apart.
 
 ## Confidence (be honest)

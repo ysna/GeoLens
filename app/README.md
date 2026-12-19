@@ -29,6 +29,8 @@ between app, server and data is [`../docs/CONTRACT.md`](../docs/CONTRACT.md) (v2
 | Business model | Subscriptions, ads, accounts | **Free for good**, MIT licensed. |
 | History | Cloud account | **Field notebook** on the device: thumbnail, final answer, confidence, tests used, photos-only guess, your verdict. |
 | Accuracy | Marketing claims | **Open accuracy (opt-in, off by default)**: anonymous "photos-only vs after-tests vs confirmed" records so the project can publish real numbers. |
+| Look-alikes | A list of names | **Compare** the top candidates side by side (formula, hardness, streak, luster, cleavage, density, magnetism, acid…), differing rows highlighted, and the row the next test checks marked. |
+| Validation | None | **Study mode**: blind trials on your own known specimens → top-1/top-3 accuracy with 95% Wilson intervals, exact McNemar (photos vs after tests), calibration, by-condition accuracy, confusion pairs, CSV export. |
 
 ## Screens
 
@@ -40,7 +42,12 @@ src/app/(tabs)/history.tsx       Field notebook (list)
 src/app/record/[id].tsx          Field notebook entry (you can mark/change the answer here too)
 src/app/(tabs)/encyclopedia.tsx  Offline encyclopedia search
 src/app/mineral/[id].tsx         Encyclopedia entry
-src/app/(tabs)/settings.tsx      "Help improve accuracy" toggle, privacy, about, MIT license
+src/app/(tabs)/settings.tsx      "Help improve accuracy" and "Study mode (validation)" toggles, privacy, about, MIT license
+src/app/(tabs)/study.tsx         Study hub (tab shown only when Study mode is on): specimens, trials, model note
+src/app/study/specimen.tsx       Create/edit a study specimen (code, true mineral, source, notes)
+src/app/study/new-trial.tsx      Blind trial: specimen code + conditions + 1–3 photos → identify → test loop → Finish
+src/app/study/trial/[id].tsx     Trial detail (true mineral revealed, answers scored)
+src/app/study/analysis.tsx       Statistics, caveat, CSV / summary / JSON backup export and import
 ```
 
 ```
@@ -49,7 +56,12 @@ src/lib/specimen.ts      Next-best-test loop state (pure, unit-tested)
 src/lib/history-core.ts  Field notebook storage + v1→v2 migration (pure, unit-tested)
 src/lib/feedback.ts      /feedback payload builder (whitelisted keys, slug-only values)
 src/lib/observations.ts  Observation option strings — must match the contract byte-for-byte
-src/lib/minerals.ts      Encyclopedia loader/search (reads v2, tolerates a v1 asset)
+src/lib/minerals.ts      Encyclopedia loader/search (reads v2 + optional v3 fields, tolerates a v1 asset)
+src/lib/compare.ts       Candidate comparison table + next-test → property mapping (pure, unit-tested)
+src/lib/study-core.ts    Study specimens/trials: versioned schema, migration, store, backup (pure, unit-tested)
+src/lib/study-stats.ts   Wilson CI, exact McNemar, calibration, confusion, CSV, summary (pure, unit-tested)
+src/lib/geo.ts           Field-notebook coordinates + Macrostrat map link (pure, unit-tested)
+src/lib/share.ts         Share a text file via the OS share sheet; clipboard / download fallback
 assets/minerals.json     Bundled encyclopedia (refresh with `npm run sync-data`)
 app.config.ts            App name, bundle id, permission strings
 eas.json                 EAS build/submit profiles
@@ -69,7 +81,8 @@ npx expo start            # scan the QR code with Expo Go (Android) or the Camer
 
 - Your computer and phone must be on the same Wi-Fi. If that fails: `npx expo start --tunnel`.
 - Every native module used (expo-camera, expo-image-picker, expo-image-manipulator, expo-sqlite,
-  expo-file-system) ships inside Expo Go, so no development build is needed.
+  expo-file-system, expo-location, expo-sharing, expo-clipboard, expo-document-picker) ships inside Expo Go,
+  so no development build is needed.
 - The web build (`npm run web`) works for quick checks; the field notebook then uses localStorage.
 
 ### Environment variables
@@ -86,7 +99,8 @@ casual abuse. Never put real secrets (e.g. the Anthropic API key) in the app —
 
 ```bash
 npm run typecheck   # tsc --noEmit
-npm test            # jest: normalization, next-test loop, notebook migration, feedback has no PII, encyclopedia
+npm test            # jest: normalization, next-test loop, notebook migration, feedback has no PII, encyclopedia,
+                    #       study statistics (Wilson, McNemar, CSV, schema migration), compare table, location
 npm run doctor      # expo-doctor
 npm run sync-data   # ../data/minerals.json → assets/minerals.json (validates the v2 format)
 npx expo export --platform android   # production bundle smoke test
@@ -119,6 +133,16 @@ observation strings are translated, and tests/verdict start empty. Unreadable en
   Mineral ids and test names are forced to short lower-case slugs, so a typed correction can never be sent
   (it maps to an id only on an exact encyclopedia match; otherwise `user_label` is `null`). Sent once per
   specimen, fire-and-forget. This is covered by `__tests__/feedback.test.ts`.
+- **Field notebook locality and location:** the place you type and the optional coordinates from
+  "Add current location" (foreground permission, asked only when you tap it) are stored **only on the device**.
+  They are never sent with an identification or with accuracy feedback. "Open geologic map" opens
+  macrostrat.org in your browser with those coordinates — only when you tap it.
+- **Study mode:** specimens, true labels, notes and trials stay on the device. During a trial only the photos go
+  to `/identify` (no observations, notes, specimen code or true label). Study data is never sent to `/feedback`;
+  it leaves the device only when you export it yourself (CSV, summary, JSON backup).
+- Store questionnaires — location: Google Play's data-safety form does not require declaring data that is
+  processed only on the device and never sent off it; check the current wording when you fill it in. Apple's
+  App Privacy answers likewise cover only data sent off the device.
 - Store questionnaires: declare "Photos" collected for app functionality, not linked to identity, not used
   for tracking; and (if the toggle exists) "Other usage data", optional, not linked to identity.
 
@@ -221,7 +245,30 @@ dashboard for the current numbers.)
 To use EAS for the closed track, set `submit.production.android.track` in `eas.json` to `"alpha"`, or promote
 the internal release to closed testing in Play Console.
 
-## 4. Known limits / TODO
+## 4. Study mode (validation study)
+
+Settings → **Study mode (validation)** adds a **Study** tab.
+
+1. **Specimens:** add each known specimen with a code (S01, S02…), its true mineral (picked from the encyclopedia,
+   or "Other" + name), source and how you confirmed it.
+2. **New trial:** pick the specimen by code (the true mineral is hidden), record angle (top / side / close-up /
+   multiple angles), lighting (daylight / indoor warm / indoor cool / flash / low light), background (plain /
+   cluttered) and take or choose 1–3 photos. Identification is blind: photos only. The photos-only top-3,
+   probabilities, confidence and photo agreement are saved immediately. Then answer next best tests as usual and
+   tap **Finish trial** (finishing with no tests is fine: after-tests = photos-only). Unfinished trials are kept
+   but not analysed until finished.
+3. **Analysis & export:** n trials / n specimens; top-1 and top-3 accuracy (photos only and after tests) with 95%
+   Wilson score intervals; exact McNemar test on the paired top-1 results (b = photos right / after wrong,
+   c = photos wrong / after right); calibration by confidence (accuracy vs mean top probability); accuracy by
+   lighting, angle and background; specimen-level accuracy (majority of a specimen's trials correct — trials of
+   the same specimen are not independent); most-confused pairs and a confusion list. **Share CSV** (one row per
+   trial), **Share/Copy summary**, and **JSON backup** export/import (backups have no photos; import merges by id).
+
+Correctness: an encyclopedia specimen is correct when the candidate id equals its id; an "Other" specimen when the
+candidate name matches exactly (case/spaces ignored). Data schema: `study:data` in the on-device KV store,
+`schema: 1`, trials `v: 1` (see `src/lib/study-core.ts`).
+
+## 5. Known limits / TODO
 
 - Photos alone can't prove what a mineral is. Every result shows this disclaimer.
 - The next-test loop runs on the live result screen only (it needs the full-size photos); field notebook

@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { composition as computeComposition } from "./composition.mjs";
 
 const file = process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "minerals.json");
 const data = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -11,6 +12,8 @@ const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 const isBool = (v) => typeof v === "boolean";
 const isStrArr = (v) => Array.isArray(v) && v.every(isStr);
 const MAGNETIC = ["none", "weak", "strong"];
+const ENVIRONMENTS = ["igneous", "metamorphic", "sedimentary", "hydrothermal", "weathering", "evaporite", "pegmatite", "biogenic"];
+const isCompEntry = (e) => e && typeof e === "object" && isStr(e.element) && /^[A-Z][a-z]?$/.test(e.element) && isNum(e.wt_pct) && e.wt_pct > 0 && e.wt_pct <= 100 && Object.keys(e).length === 2;
 const HANGUL = /[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]/;
 const nonEmpty = (v) => isStr(v) && v.trim().length > 0;
 const schema = {
@@ -37,6 +40,11 @@ const schema = {
   localities: isStrArr,
   description: nonEmpty,
   tests: (v) => isStrArr(v) && v.length > 0,
+  // v3
+  environments: (v) => isStrArr(v) && v.length >= 1 && v.length <= 4 && v.every((e) => ENVIRONMENTS.includes(e)) && new Set(v).size === v.length,
+  formation: nonEmpty,
+  composition: (v) => Array.isArray(v) && v.every(isCompEntry),
+  composition_note: isStr,
 };
 
 if (!Array.isArray(data)) errors.push("root must be an array");
@@ -52,6 +60,24 @@ const names = new Set();
   if (isNum(m.mohs_min) && isNum(m.mohs_max) && m.mohs_min > m.mohs_max) errors.push(`${tag}: mohs_min > mohs_max`);
   if (isNum(m.density_min) && isNum(m.density_max) && m.density_min > m.density_max) errors.push(`${tag}: density_min > density_max`);
   if ((m.toxic || m.radioactive) && !m.safety_note) errors.push(`${tag}: toxic/radioactive but empty safety_note`);
+  if (Array.isArray(m.composition) && m.composition.every(isCompEntry)) {
+    if (m.composition.length > 0) {
+      const sum = m.composition.reduce((a, e) => a + e.wt_pct, 0);
+      if (sum < 99 || sum > 101) errors.push(`${tag}: composition wt% sums to ${sum.toFixed(2)} (expected 99-101)`);
+      if (new Set(m.composition.map((e) => e.element)).size !== m.composition.length) errors.push(`${tag}: duplicate element in composition`);
+      // Cross-check against the formula when it is an ideal (parsable) formula.
+      try {
+        const expected = computeComposition(m.formula);
+        const got = new Map(m.composition.map((e) => [e.element, e.wt_pct]));
+        const off = expected.filter((e) => Math.abs((got.get(e.element) ?? 0) - e.wt_pct) > 0.02);
+        if (off.length || expected.length !== got.size) errors.push(`${tag}: composition does not match formula ${m.formula}`);
+      } catch {
+        /* variable formula notation (e.g. "(Mg,Fe)2SiO4"): sum check only */
+      }
+    } else if (!nonEmpty(m.composition_note)) {
+      errors.push(`${tag}: empty composition needs a composition_note`);
+    }
+  }
   if (ids.has(m.id)) errors.push(`${tag}: duplicate id`);
   ids.add(m.id);
   const nameKey = isStr(m.name) ? m.name.toLowerCase() : m.name;

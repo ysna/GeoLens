@@ -5,6 +5,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, View, type ScrollViewInstanc
 import { NextTestCard } from '@/components/next-test-card';
 import { ResultView } from '@/components/result-view';
 import { Button, Card, Disclaimer, T } from '@/components/ui';
+import { LocalityCard } from '@/components/locality-card';
 import { VerdictPanel } from '@/components/verdict-panel';
 import { Spacing } from '@/constants/theme';
 import { ApiError, identify } from '@/lib/api';
@@ -70,6 +71,8 @@ export default function ResultScreen() {
           result: s.current,
           verdict: existing?.verdict ?? null,
           feedbackSent: existing?.feedbackSent ?? false,
+          locality: existing?.locality ?? null,
+          coords: existing?.coords ?? null,
         };
         await history.put(rec);
         setRecord(rec);
@@ -210,7 +213,9 @@ export default function ResultScreen() {
                 ) : null
               }
               footer={
-                top && record ? (
+                <>
+                {record && <LocalityCard record={record} onChange={setRecord} />}
+                {top && record ? (
                   <VerdictPanel
                     verdict={record.verdict}
                     topName={top.name}
@@ -222,7 +227,8 @@ export default function ResultScreen() {
                         .catch(() => undefined);
                     }}
                   />
-                ) : null
+                ) : null}
+                </>
               }
             />
             <View style={{ gap: Spacing.sm }}>

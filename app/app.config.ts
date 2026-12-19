@@ -20,6 +20,7 @@ const VERSION = '1.0.0';
 const BUILD_NUMBER = 1;
 
 const CAMERA_USAGE = `${APP_NAME} uses the camera to photograph rock and mineral specimens so it can identify them.`;
+const LOCATION_USAGE = `${APP_NAME} records where you found a specimen in your on-device field notebook, only when you tap "Add current location". It is never sent anywhere.`;
 const PHOTOS_USAGE = `${APP_NAME} lets you choose existing photos of a specimen to identify it.`;
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
@@ -40,6 +41,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     infoPlist: {
       NSCameraUsageDescription: CAMERA_USAGE,
       NSPhotoLibraryUsageDescription: PHOTOS_USAGE,
+      NSLocationWhenInUseUsageDescription: LOCATION_USAGE,
       ITSAppUsesNonExemptEncryption: false,
       CFBundleDevelopmentRegion: 'en',
     },
@@ -53,7 +55,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       backgroundImage: './assets/images/android-icon-background.png',
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
-    permissions: ['android.permission.CAMERA'],
+    permissions: [
+      'android.permission.CAMERA',
+      'android.permission.ACCESS_COARSE_LOCATION',
+      'android.permission.ACCESS_FINE_LOCATION',
+    ],
     blockedPermissions: ['android.permission.RECORD_AUDIO'],
     predictiveBackGestureEnabled: false,
   },
@@ -80,6 +86,20 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     'expo-sqlite',
+    [
+      'expo-location',
+      {
+        // Foreground only ("while using the app"); no background location, no motion.
+        locationWhenInUsePermission: LOCATION_USAGE,
+        locationAlwaysAndWhenInUsePermission: false,
+        locationAlwaysPermission: false,
+        motionUsagePermission: false,
+        locationFullAccuracyPermission: false,
+        isIosBackgroundLocationEnabled: false,
+        isAndroidBackgroundLocationEnabled: false,
+        isAndroidForegroundServiceEnabled: false,
+      },
+    ],
     [
       'expo-splash-screen',
       {

@@ -209,6 +209,25 @@ describe("anthropic request building and prompt", () => {
     expect(s.properties.candidates.items.required).not.toContain("name_ko");
     expect(s.properties.next_test.anyOf[1]).toEqual({ type: "null" });
   });
+  it("candidate schema carries the v3 fields and the prompt asks for them", () => {
+    const c = IDENTIFY_TOOL.input_schema.properties.candidates.items;
+    expect(c.required).toEqual(expect.arrayContaining(["cleavage", "formation_environment"]));
+    expect(c.properties.cleavage.type).toBe("string");
+    expect(c.properties.formation_environment.type).toBe("string");
+    expect(c.additionalProperties).toBe(false);
+    expect([...c.required].sort()).toEqual(Object.keys(c.properties).sort());
+    const p = buildSystemPrompt([]);
+    expect(p).toContain('"cleavage"');
+    expect(p).toContain('"formation_environment"');
+  });
+  it("system prompt lists only id|name|aliases, never index cleavage/formation", () => {
+    const p = buildSystemPrompt([
+      { id: "calcite", name: "Calcite", aliases: ["Iceland spar"], cleavage: "SECRET-CLEAVAGE-TEXT", formation: "SECRET-FORMATION-TEXT" },
+    ]);
+    expect(p).toContain("calcite|Calcite|Iceland spar");
+    expect(p).not.toContain("SECRET-FORMATION-TEXT");
+    expect(p).not.toContain("SECRET-CLEAVAGE-TEXT");
+  });
   it("extractToolInput falls back to JSON in text", () => {
     expect(extractToolInput({ content: [{ type: "text", text: 'x {"candidates": [], "is_mineral": false} y' }] })).toEqual({ candidates: [], is_mineral: false });
     expect(extractToolInput({ content: [{ type: "text", text: "no json" }] })).toBeNull();

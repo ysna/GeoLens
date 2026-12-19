@@ -7,6 +7,8 @@ export const MAX_CANDIDATES = 3;
 export const HIGH_CONFIDENCE_MIN_PROB = 70;
 export const MIN_OPTIONS = 2;
 export const MAX_OPTIONS = 5;
+export const MAX_CLEAVAGE = 120;
+export const MAX_FORMATION = 400;
 
 const DEFAULT_RETAKE_TIPS = [
   "Move closer and make sure the specimen is in sharp focus.",
@@ -76,6 +78,8 @@ function normCandidate(raw: unknown): Candidate | null {
     luster: s(c.luster, 60),
     crystal_system: s(c.crystal_system, 40),
     density: s(c.density, 40),
+    cleavage: s(c.cleavage, MAX_CLEAVAGE),
+    formation_environment: s(c.formation_environment, MAX_FORMATION),
     why: s(c.why, 800),
     look_alikes: sa(c.look_alikes, 4),
   };
@@ -126,6 +130,7 @@ export function normNextTest(raw: unknown, used: Set<string>): NextTest | null {
  * - coerce strings/arrays, cap lengths, strip healing/metaphysical sentences
  * - probability integer 0-100, sorted desc, max 3, sum <= 100, duplicates removed
  * - ids matched against the mineral index (fixed by name/alias), null if unknown
+ * - empty cleavage / formation_environment filled from the index when the id matches
  * - safety notes added from the index's toxic/radioactive flags
  * - confidence/photo_agreement enums enforced ("single" iff one photo)
  * - next_test dropped if confidence is high, it repeats a used test, or has < 2 options
@@ -148,7 +153,13 @@ export function normalizeResponse(raw: unknown, ctx: NormalizeContext = {}): Ide
         const note = hit.safety || (hit.radioactive ? SAFETY_DEFAULT_RADIOACTIVE : SAFETY_DEFAULT_TOXIC);
         safetyNotes.push({ name: hit.name || c.name, note });
       }
-      return { ...c, id: hit.id };
+      // Fill empty reference fields from the field guide (these are never put in the prompt).
+      return {
+        ...c,
+        id: hit.id,
+        cleavage: c.cleavage || s(hit.cleavage, MAX_CLEAVAGE),
+        formation_environment: c.formation_environment || s(hit.formation, MAX_FORMATION),
+      };
     });
   }
 

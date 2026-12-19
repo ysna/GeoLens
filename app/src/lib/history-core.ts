@@ -1,3 +1,4 @@
+import { migrateCoords, type Coords } from './geo';
 import { normalizeIdentifyResult } from './normalize';
 import { EMPTY_OBSERVATIONS } from './observations';
 import type {
@@ -45,6 +46,10 @@ export type HistoryRecord = {
   result: IdentifyResult;
   verdict: VerdictRecord | null;
   feedbackSent: boolean;
+  /** Where it was found (typed by the user). Device only; never sent. Optional (added later in v2). */
+  locality?: string | null;
+  /** Optional coordinates from "Add current location". Device only; never sent. */
+  coords?: Coords | null;
 };
 
 export type HistorySummary = {
@@ -141,6 +146,8 @@ export function migrateRecord(raw: unknown): HistoryRecord | null {
       result,
       verdict: (r.verdict as VerdictRecord | null) ?? null,
       feedbackSent: r.feedbackSent === true,
+      locality: typeof r.locality === 'string' && r.locality.trim() ? r.locality.slice(0, 200) : null,
+      coords: migrateCoords(r.coords),
     };
   }
 

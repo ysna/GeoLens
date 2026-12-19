@@ -32,6 +32,11 @@ describe("scripts/build-mineral-index.mjs", () => {
       { id: "cinnabar", name: "Cinnabar", toxic: true, safety: "Contains mercury." },
     ]);
   });
+  it("carries cleavage and formation (v3) for the server-side fallback", () => {
+    expect(
+      build([{ id: "calcite", name: "Calcite", cleavage: "perfect rhombohedral", formation: "Forms in limestone.", composition: [{ element: "Ca", wt_pct: 40.04 }] }]),
+    ).toEqual([{ id: "calcite", name: "Calcite", cleavage: "perfect rhombohedral", formation: "Forms in limestone." }]);
+  });
   it("falls back to v1 (name_en) and drops Korean text", () => {
     expect(
       build([{ id: "galena", name_ko: "방연석", name_en: "Galena", aliases_ko: ["방연광"], toxic: true, safety_note: "납 성분" }]),

@@ -50,6 +50,8 @@ export function normalizeCandidate(raw: unknown): Candidate | null {
     luster: str(r.luster),
     crystal_system: str(r.crystal_system),
     density: str(r.density),
+    cleavage: str(r.cleavage),
+    formation_environment: str(r.formation_environment),
     why: str(r.why),
     look_alikes: strList(r.look_alikes),
   };

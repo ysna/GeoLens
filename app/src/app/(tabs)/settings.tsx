@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
 import { Button, Card, Section, T } from '@/components/ui';
@@ -24,6 +25,7 @@ export default function SettingsScreen() {
   const { colors } = useTheme();
   const [settings, setSettings] = useSettings();
   const on = settings?.shareAccuracy === true;
+  const studyOn = settings?.studyMode === true;
 
   const clearNotebook = () => {
     const go = () => history.clear().catch(() => undefined);
@@ -82,13 +84,55 @@ export default function SettingsScreen() {
         </Card>
       </Section>
 
+      <Section label="Validation study">
+        <Card>
+          <Pressable
+            accessibilityRole="switch"
+            accessibilityState={{ checked: studyOn, disabled: !settings }}
+            accessibilityLabel="Study mode (validation)"
+            disabled={!settings}
+            onPress={() => setSettings({ studyMode: !studyOn })}
+            style={styles.switchRow}>
+            <View style={{ flex: 1 }}>
+              <T variant="h2">Study mode (validation)</T>
+              <T variant="small" muted>
+                Adds a Study tab
+              </T>
+            </View>
+            <Switch
+              value={studyOn}
+              onValueChange={(v) => setSettings({ studyMode: v })}
+              disabled={!settings}
+              trackColor={{ true: colors.accent, false: colors.surfaceAlt }}
+              thumbColor={Platform.OS === 'android' ? colors.text : undefined}
+              accessibilityElementsHidden
+              importantForAccessibility="no"
+            />
+          </Pressable>
+          <T>
+            Test {APP_NAME} on specimens you already know: record each specimen&apos;s true mineral, photograph it
+            under different conditions, and the app measures top-1 / top-3 accuracy (with confidence intervals),
+            how much the home tests help, and which minerals get confused. Identification stays blind — only the
+            photos are sent, never the true label or your notes.
+          </T>
+          <T variant="small" muted>
+            Study data stays on this device and is never sent with accuracy feedback. Export it yourself as CSV
+            or a JSON backup.
+          </T>
+          {studyOn && <Button title="Open the study" variant="secondary" onPress={() => router.push('/study')} />}
+        </Card>
+      </Section>
+
       <Section label="Privacy">
         <Card>
           <T>
             Your photos and observations are sent to the {APP_NAME} server only to identify the specimen. The
             server asks an AI model and returns the result; the project does not keep your photos.
           </T>
-          <T>Your field notebook (photos, results, answers) is stored only on this device.</T>
+          <T>
+            Your field notebook (photos, results, answers, and any locality or location you add) is stored only on
+            this device. Location is read only when you tap “Add current location” and is never sent anywhere.
+          </T>
           {!!PRIVACY_URL && (
             <Button title="Full privacy policy" variant="ghost" onPress={() => Linking.openURL(PRIVACY_URL)} />
           )}

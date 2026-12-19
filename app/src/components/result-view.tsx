@@ -11,6 +11,7 @@ import { getMineral } from '@/lib/minerals';
 import type { Candidate, Confidence, IdentifyResult, Observations, PhotoAgreement, TestAnswer } from '@/lib/types';
 import { useTheme } from '@/lib/use-theme';
 
+import { CompareCard } from './compare-card';
 import {
   BulletList,
   Card,
@@ -121,6 +122,9 @@ export function ResultView({
           {result.candidates.map((c, i) => (
             <CandidateCard key={`${c.id ?? c.name}-${i}`} c={c} rank={i + 1} />
           ))}
+          {result.candidates.length >= 2 && (
+            <CompareCard candidates={result.candidates} nextTest={result.next_test} />
+          )}
         </View>
       )}
 
@@ -279,8 +283,14 @@ function CandidateCard({ c, rank }: { c: Candidate; rank: number }) {
               { label: 'Luster', value: c.luster },
               { label: 'Crystal system', value: c.crystal_system },
               { label: 'Density (g/cm³)', value: c.density },
+              { label: 'Cleavage', value: c.cleavage },
             ]}
           />
+          {!!c.formation_environment && (
+            <Section label="How it forms">
+              <T selectable>{c.formation_environment}</T>
+            </Section>
+          )}
           {!!c.why && (
             <Section label="Why">
               <T selectable>{c.why}</T>

@@ -1,9 +1,10 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { BulletList, Card, PropertyGrid, SafetyBanner, Section, T } from '@/components/ui';
-import { Spacing } from '@/constants/theme';
-import { formatRange, getMineral, MAGNETIC_LABEL } from '@/lib/minerals';
+import { BulletList, Card, PropertyGrid, SafetyBanner, Section, T, Tag } from '@/components/ui';
+import { Radius, Spacing } from '@/constants/theme';
+import { ENVIRONMENT_LABEL, formatRange, getMineral, MAGNETIC_LABEL } from '@/lib/minerals';
+import type { CompositionPart } from '@/lib/types';
 import { useTheme } from '@/lib/use-theme';
 
 export default function MineralScreen() {
@@ -59,6 +60,37 @@ export default function MineralScreen() {
         />
       </Card>
 
+      {(m.environments.length > 0 || !!m.formation) && (
+        <Section label="How it forms">
+          {m.environments.length > 0 && (
+            <View style={styles.chips} accessibilityLabel={`Environments: ${m.environments.join(', ')}`}>
+              {m.environments.map((e) => (
+                <Tag key={e} label={ENVIRONMENT_LABEL[e] ?? e} color={colors.textMuted} />
+              ))}
+            </View>
+          )}
+          {!!m.formation && <T selectable>{m.formation}</T>}
+        </Section>
+      )}
+
+      {(m.composition.length > 0 || !!m.composition_note) && (
+        <Section label="Composition (wt%)">
+          <Card>
+            {m.composition.length > 0 && <CompositionBars parts={m.composition} />}
+            {!!m.composition_note && (
+              <T variant="small" muted selectable>
+                {m.composition_note}
+              </T>
+            )}
+            {m.composition.length > 0 && (
+              <T variant="small" muted>
+                Calculated from the ideal formula; real specimens vary.
+              </T>
+            )}
+          </Card>
+        </Section>
+      )}
+
       {m.tests.length > 0 && (
         <Section label="How to tell it apart">
           <BulletList items={m.tests} />
@@ -73,6 +105,37 @@ export default function MineralScreen() {
   );
 }
 
+function CompositionBars({ parts }: { parts: CompositionPart[] }) {
+  const { colors } = useTheme();
+  return (
+    <View style={{ gap: Spacing.sm }}>
+      {parts.map((p) => (
+        <View
+          key={p.element}
+          style={styles.barRow}
+          accessible
+          accessibilityLabel={`${p.element} ${p.wt_pct.toFixed(2)} percent by weight`}>
+          <T variant="mono" style={styles.el}>
+            {p.element}
+          </T>
+          <View style={[styles.track, { backgroundColor: colors.surfaceAlt }]}>
+            <View style={[styles.fill, { width: `${Math.min(100, p.wt_pct)}%`, backgroundColor: colors.accent }]} />
+          </View>
+          <T variant="small" style={styles.val}>
+            {p.wt_pct.toFixed(2)}%
+          </T>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   container: { padding: Spacing.lg, gap: Spacing.lg, paddingBottom: Spacing.xxl * 2 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
+  barRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  el: { width: 34 },
+  track: { flex: 1, height: 12, borderRadius: Radius.sm, overflow: 'hidden' },
+  fill: { height: '100%', borderRadius: Radius.sm },
+  val: { width: 64, textAlign: 'right', fontVariant: ['tabular-nums'] },
 });

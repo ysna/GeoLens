@@ -25,6 +25,10 @@ export type Candidate = {
   luster: string;
   crystal_system: string;
   density: string;
+  /** v3: "" when the server did not say. */
+  cleavage: string;
+  /** v3: 1-2 sentences on how/where it forms; "" when missing. */
+  formation_environment: string;
   why: string;
   look_alikes: string[];
 };
@@ -101,4 +105,11 @@ export type Mineral = {
   localities: string[];
   description: string;
   tests: string[];
+  /** v3 (optional in the data; [] / "" when missing). */
+  environments: string[];
+  formation: string;
+  composition: CompositionPart[];
+  composition_note: string;
 };
+
+export type CompositionPart = { element: string; wt_pct: number };

@@ -17,7 +17,8 @@ export const sampleToolInput = {
   observed: ["colorless and transparent", "hexagonal prism", "vitreous luster"],
   candidates: [
     { id: "quartz", name: "Quartz", formula: "SiO2", probability: 72, mohs: "7", streak: "white",
-      luster: "vitreous", crystal_system: "trigonal", density: "2.65", why: "hexagonal prism, glassy luster",
+      luster: "vitreous", crystal_system: "trigonal", density: "2.65", cleavage: "none (conchoidal fracture)",
+      formation_environment: "Crystallizes from silica-rich magmas and in hydrothermal veins.", why: "hexagonal prism, glassy luster",
       look_alikes: ["Calcite: fizzes in vinegar, much softer"] },
   ],
   next_test: {

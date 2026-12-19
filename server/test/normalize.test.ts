@@ -6,7 +6,7 @@ import { sampleToolInput } from "./helpers";
 
 const cand = (name: string, probability: unknown, extra: Record<string, unknown> = {}) => ({
   id: null, name, formula: "", probability, mohs: "", streak: "", luster: "",
-  crystal_system: "", density: "", why: "", look_alikes: [], ...extra,
+  crystal_system: "", density: "", cleavage: "", formation_environment: "", why: "", look_alikes: [], ...extra,
 });
 const base = { is_mineral: true, summary: "s", observed: [], safety: "", retake_tips: [], agreement_note: "" };
 const nt = (test: string, options: unknown[] = ["A", "B"]) => ({ test, question: "Q?", how: "How.", options });
@@ -95,6 +95,30 @@ describe("normalizeResponse", () => {
     const lookup = buildLookup([{ id: "serpentine", name: "Serpentine", safety: "Fibrous varieties are asbestos." }]);
     const r = normalizeResponse({ ...base, candidates: [cand("Serpentine", 60)] }, { lookup });
     expect(r.safety).toBe("Serpentine: Fibrous varieties are asbestos.");
+  });
+
+  it("fills empty cleavage / formation_environment from the index, keeps model values", () => {
+    const lookup = buildLookup([
+      { id: "calcite", name: "Calcite", cleavage: "perfect rhombohedral in 3 directions", formation: "Forms in limestone." },
+    ]);
+    const r = normalizeResponse(
+      { ...base, candidates: [cand("Calcite", 50), cand("Slag", 20, { cleavage: 7, formation_environment: ["x"] })] },
+      { lookup },
+    );
+    expect(r.candidates[0]).toMatchObject({ id: "calcite", cleavage: "perfect rhombohedral in 3 directions", formation_environment: "Forms in limestone." });
+    expect(r.candidates[1]).toMatchObject({ id: null, cleavage: "7", formation_environment: "" });
+    const kept = normalizeResponse({ ...base, candidates: [cand("Calcite", 50, { cleavage: "3 directions", formation_environment: "Caves." })] }, { lookup });
+    expect(kept.candidates[0]).toMatchObject({ cleavage: "3 directions", formation_environment: "Caves." });
+  });
+
+  it("defaults and caps cleavage / formation_environment", () => {
+    const r = normalizeResponse({
+      ...base,
+      candidates: [{ name: "Quartz", probability: 50 }, cand("Pyrite", 30, { cleavage: "c".repeat(500), formation_environment: "f".repeat(2000) })],
+    });
+    expect(r.candidates[0]).toMatchObject({ cleavage: "", formation_environment: "" });
+    expect(r.candidates[1]!.cleavage).toHaveLength(120);
+    expect(r.candidates[1]!.formation_environment).toHaveLength(400);
   });
 
   it("dedupes candidates that resolve to the same index id", () => {

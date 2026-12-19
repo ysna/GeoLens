@@ -56,6 +56,10 @@ export interface Candidate {
   luster: string;
   crystal_system: string;
   density: string;
+  /** v3: e.g. "perfect rhombohedral in 3 directions"; "" if unknown */
+  cleavage: string;
+  /** v3: 1-2 sentences on how/where it forms; "" if unknown */
+  formation_environment: string;
   why: string;
   look_alikes: string[];
 }
@@ -88,4 +92,8 @@ export interface MineralIndexEntry {
   toxic?: boolean;
   radioactive?: boolean;
   safety?: string;
+  /** Reference cleavage, used only as a fallback when the model leaves cleavage empty (not sent in the prompt). */
+  cleavage?: string;
+  /** Reference formation text, used only as a fallback for formation_environment (not sent in the prompt). */
+  formation?: string;
 }

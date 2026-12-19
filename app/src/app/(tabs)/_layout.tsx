@@ -2,10 +2,13 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router/js-tabs';
 
 import { APP_NAME } from '@/constants/app-info';
+import { useSettings } from '@/lib/use-settings';
 import { useTheme } from '@/lib/use-theme';
 
 export default function TabsLayout() {
   const { colors } = useTheme();
+  const [settings] = useSettings();
+  const studyOn = settings?.studyMode === true;
   return (
     <Tabs
       screenOptions={{
@@ -44,6 +47,18 @@ export default function TabsLayout() {
           title: 'Encyclopedia',
           tabBarIcon: ({ focused, size }) => (
             <Ionicons name="book-outline" color={focused ? colors.accent : colors.textMuted} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="study"
+        options={{
+          title: 'Study',
+          headerTitle: 'Validation study',
+          // Hidden unless "Study mode (validation)" is on in Settings.
+          href: studyOn ? undefined : null,
+          tabBarIcon: ({ focused, size }) => (
+            <Ionicons name="flask-outline" color={focused ? colors.accent : colors.textMuted} size={size} />
           ),
         }}
       />

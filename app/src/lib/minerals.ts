@@ -1,5 +1,5 @@
 import raw from '../../assets/minerals.json';
-import type { MagneticLevel, Mineral } from './types';
+import type { CompositionPart, MagneticLevel, Mineral } from './types';
 
 /**
  * Bundled offline encyclopedia. Refresh from ../data/minerals.json with `npm run sync-data`.
@@ -46,8 +46,37 @@ export function toMineral(input: unknown): Mineral | null {
     localities: list(m.localities),
     description: s(m.description),
     tests: list(m.tests),
+    environments: list(m.environments).map((e) => e.trim().toLowerCase()).filter(Boolean),
+    formation: s(m.formation),
+    composition: composition(m.composition),
+    composition_note: s(m.composition_note),
   };
 }
+
+/** v3 `composition`: [{element, wt_pct}], tolerant of a missing or malformed field. */
+function composition(v: unknown): CompositionPart[] {
+  if (!Array.isArray(v)) return [];
+  const out: CompositionPart[] = [];
+  for (const x of v) {
+    if (!x || typeof x !== 'object') continue;
+    const r = x as Record<string, unknown>;
+    const element = s(r.element).trim();
+    const pct = typeof r.wt_pct === 'number' ? r.wt_pct : typeof r.wt_pct === 'string' ? parseFloat(r.wt_pct) : NaN;
+    if (element && Number.isFinite(pct) && pct > 0 && pct <= 100) out.push({ element, wt_pct: pct });
+  }
+  return out.sort((a, b) => b.wt_pct - a.wt_pct);
+}
+
+export const ENVIRONMENT_LABEL: Record<string, string> = {
+  igneous: 'Igneous',
+  metamorphic: 'Metamorphic',
+  sedimentary: 'Sedimentary',
+  hydrothermal: 'Hydrothermal',
+  weathering: 'Weathering',
+  evaporite: 'Evaporite',
+  pegmatite: 'Pegmatite',
+  biogenic: 'Biogenic',
+};
 
 export function loadMinerals(data: unknown): Mineral[] {
   return (Array.isArray(data) ? data : []).map(toMineral).filter((m): m is Mineral => m !== null);

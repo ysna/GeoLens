@@ -56,7 +56,17 @@ export type HistoryRecord = {
   locality?: string | null;
   /** Optional coordinates from "Add current location". Device only; never sent. */
   coords?: Coords | null;
+  /**
+   * The offline "Try a sample specimen" demo. Shown with a "Sample" badge; never sent as feedback,
+   * left out of the CSV export, and never part of Study / Accuracy Lab data.
+   */
+  sample?: true;
 };
+
+/** True for records made by the offline sample demo. */
+export function isSampleRecord(r: HistoryRecord | HistorySummary | null | undefined): boolean {
+  return !!r && 'sample' in r && r.sample === true;
+}
 
 export type HistorySummary = {
   id: string;
@@ -75,6 +85,7 @@ export type HistorySummary = {
   photoCount?: number;
   locality?: string | null;
   hasCoords?: boolean;
+  sample?: true;
 };
 
 export interface KV {
@@ -121,6 +132,7 @@ export function summarize(r: HistoryRecord): HistorySummary {
     photoCount: r.thumbnails.length,
     locality: r.locality ?? null,
     hasCoords: !!r.coords,
+    ...(r.sample === true ? { sample: true as const } : {}),
   };
 }
 
@@ -175,6 +187,7 @@ export function migrateRecord(raw: unknown): HistoryRecord | null {
       feedbackSent: r.feedbackSent === true,
       locality: typeof r.locality === 'string' && r.locality.trim() ? r.locality.slice(0, 200) : null,
       coords: migrateCoords(r.coords),
+      ...(r.sample === true ? { sample: true as const } : {}),
     };
   }
 

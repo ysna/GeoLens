@@ -7,6 +7,9 @@ import { Platform } from 'react-native';
  * Contrast (WCAG): `text`/`textMuted` ≥ 4.5:1 on background and surface; `accent` is the text-safe
  * purple (≥ 4.5:1); `primary` fills carry white bold text (≥ 4.5:1). `brand` is decorative only
  * (bars, icons, borders) — never body text on a light background.
+ * Tags (text on an 8% tint of their own color) and teal/confidence colors stay ≥ 4.5:1 on
+ * background, surface and surfaceAlt. Disabled buttons use textMuted on surfaceAlt (≥ 4.5:1), not
+ * a faded primary. Checked by the contrast table in the Dec 2026 accessibility pass.
  */
 export const Palette = {
   light: {
@@ -21,16 +24,16 @@ export const Palette = {
     primary: '#6a3fc8', // white text 6.6:1
     brand: '#9d80f2',
     brandSoft: '#ece4ff',
-    teal: '#137a71',
+    teal: '#107068', // 5.6:1 on surface
     tealSoft: '#dcf6f2',
     onHero: '#22304a', // ink on the lavender gradient, ≥ 4.5:1
     danger: '#b3261e',
     dangerBg: '#fde7e4',
-    ok: '#137a71',
+    ok: '#107068',
     // Confidence tags: teal / amber / periwinkle (low is honest, not an error).
-    confHigh: '#137a71',
-    confMedium: '#9a5b00',
-    confLow: '#4d63a8',
+    confHigh: '#107068',
+    confMedium: '#8a5200',
+    confLow: '#455a9e',
   },
   dark: {
     background: '#141c2c', // deep navy
@@ -47,7 +50,7 @@ export const Palette = {
     teal: '#7fe3d3',
     tealSoft: '#173a44',
     onHero: '#22304a',
-    danger: '#ff7a70',
+    danger: '#ff8a80',
     dangerBg: '#3d1f2a',
     ok: '#7fe3d3',
     confHigh: '#7fe3d3',

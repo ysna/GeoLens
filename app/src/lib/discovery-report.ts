@@ -245,7 +245,7 @@ export function buildReport(
       ? [rec.photosOnlyTop]
       : [];
   return {
-    title: REPORT_TITLE,
+    title: rec.sample ? `${REPORT_TITLE} (sample specimen)` : REPORT_TITLE,
     motto: REPORT_MOTTO,
     date: reportDate(rec.createdAt),
     place,

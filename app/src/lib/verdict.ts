@@ -20,7 +20,7 @@ export async function saveVerdict(
   let rec = await history.update(id, (r) => ({ ...r, verdict }));
   if (!rec) return null;
   const { shareAccuracy } = await settings.get();
-  if (shareAccuracy && !rec.feedbackSent) {
+  if (shareAccuracy && !rec.feedbackSent && !rec.sample) {
     const payload = feedbackFromRecord(rec, appVersion());
     if (payload) {
       sendFeedback(payload);

@@ -1,4 +1,4 @@
-import type { HistoryRecord } from './history-core';
+import { isSampleRecord, type HistoryRecord } from './history-core';
 import { cleanId } from './normalize';
 import type { Confidence, FeedbackPayload, UserVerdict } from './types';
 
@@ -39,6 +39,8 @@ export function buildFeedbackPayload(input: {
 
 /** Feedback for a stored specimen that has a verdict; null if there is nothing to report. */
 export function feedbackFromRecord(rec: HistoryRecord, appVersion: string): FeedbackPayload | null {
+  // The offline sample demo is scripted, not a real specimen: never report it.
+  if (isSampleRecord(rec)) return null;
   if (!rec.verdict || !rec.result.is_mineral) return null;
   return buildFeedbackPayload({
     appVersion,

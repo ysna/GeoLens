@@ -7,6 +7,7 @@ import { T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { formatMysteryNumber, mysteryNumber } from '@/lib/discovery';
 import { formatFormula } from '@/lib/formula';
+import { LESSONS } from '@/lib/lessons';
 import { LOOKALIKE_SETS } from '@/lib/lookalikes';
 import { MISSIONS } from '@/lib/missions';
 import { formatRange, MINERALS, searchMinerals } from '@/lib/minerals';
@@ -37,6 +38,14 @@ function topics(): Topic[] {
   ];
 }
 
+const LESSONS_TOPIC: Topic = {
+  key: 'lessons',
+  title: 'Lessons',
+  sub: `${LESSONS.length} free classroom lessons`,
+  icon: 'easel-outline',
+  href: '/lessons',
+};
+
 /** Learn tab: search the encyclopedia, topic cards (Mystery, 2x2 grid, Field missions), then every mineral A–Z. */
 export default function LearnScreen() {
   const { colors } = useTheme();
@@ -66,6 +75,7 @@ export default function LearnScreen() {
         ))}
       </View>
       <TopicCard topic={missions} wide />
+      <TopicCard topic={LESSONS_TOPIC} wide />
       <View style={styles.allHead}>
         <T variant="label">All minerals ({MINERALS.length})</T>
         <T variant="small" muted>

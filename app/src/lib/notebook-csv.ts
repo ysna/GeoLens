@@ -1,4 +1,4 @@
-import type { HistoryRecord } from './history-core';
+import { isSampleRecord, type HistoryRecord } from './history-core';
 import { csvField } from './study-stats';
 import type { Observations } from './types';
 
@@ -36,7 +36,8 @@ export function notebookToCsv(records: HistoryRecord[], opts: { includeLocation?
   const loc = opts.includeLocation === true;
   const header = loc ? [...NOTEBOOK_COLUMNS, ...LOCATION_COLUMNS] : [...NOTEBOOK_COLUMNS];
   const lines = [header.join(',')];
-  const sorted = [...records].sort((a, b) => a.createdAt - b.createdAt);
+  // Sample-demo records are scripted, not real specimens: leave them out.
+  const sorted = records.filter((r) => !isSampleRecord(r)).sort((a, b) => a.createdAt - b.createdAt);
   for (const r of sorted) {
     const top = r.result.is_mineral ? r.result.candidates[0] : undefined;
     const obs = OBS_KEYS.filter((k) => r.observations[k]).map((k) => `${k}=${r.observations[k]}`);

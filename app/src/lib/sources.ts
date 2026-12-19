@@ -59,8 +59,8 @@ export const SOURCES = loadSources(raw);
 /** Intro line for the everyday-minerals / critical-minerals screens. */
 export const USES_SOURCES_INTRO = 'For mineral uses and critical minerals, see these U.S. Geological Survey references:';
 
-export function referencesFor(scope: SourceScope, s: Sources = SOURCES): Reference[] {
-  return s.references.filter((r) => r.scope === scope);
+export function referencesFor(scope: SourceScope | 'all', s: Sources = SOURCES): Reference[] {
+  return scope === 'all' ? s.references : s.references.filter((r) => r.scope === scope);
 }
 
 /** "Check this mineral" links for one mineral, built from its English name. */

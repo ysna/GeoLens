@@ -5,6 +5,7 @@ import { useCallback, useState } from 'react';
 import { FlatList, Platform, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { ConfidenceTag } from '@/components/result-view';
+import { SampleBadge } from '@/components/sample-ui';
 import { notify } from '@/components/study-ui';
 import { Button, T } from '@/components/ui';
 import { Radius, Spacing, TapTarget } from '@/constants/theme';
@@ -122,7 +123,7 @@ function Row({ item }: { item: HistorySummary }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${item.title}, ${meta}${place ? `, ${place}` : ''}${item.verdict ? `, ${VERDICT_LABEL[item.verdict]}` : ''}`}
+      accessibilityLabel={`${item.sample ? 'Sample, ' : ''}${item.title}, ${meta}${place ? `, ${place}` : ''}${item.verdict ? `, ${VERDICT_LABEL[item.verdict]}` : ''}`}
       onPress={() => router.push({ pathname: '/record/[id]', params: { id: item.id } })}
       style={({ pressed }) => [
         styles.card,
@@ -148,7 +149,8 @@ function Row({ item }: { item: HistorySummary }) {
           <T variant="h2" numberOfLines={1} style={{ flex: 1 }}>
             {item.title}
           </T>
-          {item.isMineral && item.finalTop && <ConfidenceTag confidence={item.confidence} />}
+          {item.sample && <SampleBadge />}
+          {item.isMineral && item.finalTop && !item.sample && <ConfidenceTag confidence={item.confidence} />}
         </View>
         {!!place && (
           <View style={styles.metaRow}>

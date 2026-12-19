@@ -295,8 +295,8 @@ function CandidateRow({ c, rank }: { c: Candidate; rank: number }) {
   const body = (
     <>
       <View style={styles.candTop}>
-        <View style={[styles.rank, { backgroundColor: rank === 1 ? colors.brand : colors.surfaceAlt }]}>
-          <T variant="small" style={{ fontWeight: '800', color: rank === 1 ? '#22304a' : colors.text }}>
+        <View style={[styles.rank, { backgroundColor: rank === 1 ? colors.primary : colors.surfaceAlt }]}>
+          <T variant="small" style={{ fontWeight: '800', color: rank === 1 ? colors.accentText : colors.text }}>
             {rank}
           </T>
         </View>

@@ -11,7 +11,7 @@ import { Expandable, T } from './ui';
  * Collapsed "Sources" row: the general references (data/sources.json) and, on a mineral page,
  * "check this mineral" links built from its name.
  */
-export function SourcesRow({ scope, mineralName, intro }: { scope: SourceScope; mineralName?: string; intro?: string }) {
+export function SourcesRow({ scope, mineralName, intro }: { scope: SourceScope | 'all'; mineralName?: string; intro?: string }) {
   const refs = referencesFor(scope);
   const checks = mineralName ? checkLinksFor(mineralName) : [];
   if (refs.length === 0 && checks.length === 0) return null;

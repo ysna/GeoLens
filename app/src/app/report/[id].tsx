@@ -7,6 +7,7 @@ import * as Sharing from 'expo-sharing';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Switch, TextInput, View } from 'react-native';
 
+import { SampleBadge } from '@/components/sample-ui';
 import { Button, Card, T } from '@/components/ui';
 import { Radius, Spacing, TapTarget } from '@/constants/theme';
 import {
@@ -158,6 +159,7 @@ export default function ReportScreen() {
       <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <Stack.Screen options={{ title: 'Discovery report' }} />
         <View style={{ gap: 2 }}>
+          {rec?.sample && <SampleBadge />}
           <T variant="h2" style={{ color: colors.accent }}>
             {report.title}
           </T>

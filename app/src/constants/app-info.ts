@@ -5,6 +5,8 @@ export const APP_NAME = 'GeoLens';
 /** Short description (About tab, README). */
 export const TAGLINE = 'Your Pocket Geoscience Lab';
 export const MOTTO = 'Observe. Hypothesize. Test. Discover.';
+/** What GeoLens stands for: the photo is a starting point, tests settle it. */
+export const EVIDENCE_LINE = 'A photo suggests. Evidence decides.';
 
 /** About → "Why GeoLens?" (collapsed by default). */
 export const WHY_GEOLENS = [
@@ -17,6 +19,18 @@ export const PILLARS: { title: string; text: string; icon: 'camera-outline' | 'f
   { title: 'Investigate', text: 'Evidence-based testing', icon: 'flask-outline' },
   { title: 'Learn', text: 'Accessible geoscience', icon: 'school-outline' },
   { title: 'Explore', text: 'Responsible field exploration', icon: 'compass-outline' },
+];
+
+/** About → "How GeoLens was built" (collapsed). */
+export const HOW_BUILT = [
+  'Developed by Yeseong Na, a student mineral collector. Free and open source.',
+  'Mineral data is compiled from standard references (see Sources).',
+];
+
+/** About → "How accuracy is checked" (collapsed). */
+export const HOW_CHECKED = [
+  'The Accuracy Lab tests GeoLens on independently labeled specimens, comparing photo-only answers with answers after observations and tests.',
+  'Results use Wilson 95% confidence intervals and an exact McNemar test; each specimen is counted once.',
 ];
 
 /** Public source repository. Empty = hidden in the UI. */

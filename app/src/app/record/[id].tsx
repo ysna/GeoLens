@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { ReportProblem } from '@/components/report-problem';
+import { SampleBadge } from '@/components/sample-ui';
 import { ResultView } from '@/components/result-view';
 import { Button, T } from '@/components/ui';
 import { LocalityCard } from '@/components/locality-card';
@@ -56,6 +57,14 @@ export default function RecordScreen() {
       {rec === null && <T>Entry not found.</T>}
       {rec && (
         <>
+          {rec.sample && (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.sm }}>
+              <SampleBadge />
+              <T variant="small" muted style={{ flex: 1 }}>
+                Offline demo · illustrations · not shared or used in studies
+              </T>
+            </View>
+          )}
           <PhotoGallery uris={rec.thumbnails} />
           <LocalityCard record={rec} onChange={setRec} />
           <ResultView
@@ -70,7 +79,7 @@ export default function RecordScreen() {
                   verdict={rec.verdict}
                   topName={top.name}
                   topId={top.id}
-                  sharing={settingsValue?.shareAccuracy === true}
+                  sharing={!rec.sample && settingsValue?.shareAccuracy === true}
                   onSubmit={(v) => {
                     saveVerdict(rec.id, v)
                       .then((r) => r && setRec(r))

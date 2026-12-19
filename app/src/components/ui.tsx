@@ -92,7 +92,16 @@ export function Button({
         : variant === 'secondary'
           ? colors.surfaceAlt
           : 'transparent';
-  const fg = variant === 'primary' ? colors.accentText : variant === 'danger' ? '#fff' : colors.text;
+  // Disabled buttons stay readable (textMuted on surfaceAlt ≥ 4.5:1) instead of fading the fill.
+  const off = !!disabled && (variant === 'primary' || variant === 'danger');
+  const fill = off ? colors.surfaceAlt : bg;
+  const fg = off
+    ? colors.textMuted
+    : variant === 'primary'
+      ? colors.accentText
+      : variant === 'danger'
+        ? '#fff'
+        : colors.text;
   return (
     <Pressable
       accessibilityRole="button"
@@ -104,9 +113,9 @@ export function Button({
       style={({ pressed }) => [
         styles.button,
         {
-          backgroundColor: bg,
-          borderColor: variant === 'ghost' ? colors.border : bg,
-          opacity: disabled ? 0.45 : pressed ? 0.8 : 1,
+          backgroundColor: fill,
+          borderColor: variant === 'ghost' || off ? colors.border : fill,
+          opacity: disabled ? (off ? 1 : 0.6) : pressed ? 0.8 : 1,
         },
         style,
       ]}>
@@ -201,7 +210,7 @@ export function BulletList({ items }: { items: string[] }) {
     <View style={{ gap: Spacing.xs }}>
       {items.map((x, i) => (
         <View key={i} style={{ flexDirection: 'row', gap: Spacing.sm }}>
-          <Text style={{ color: colors.brand, fontSize: 16, lineHeight: 24 }}>•</Text>
+          <Text style={{ color: colors.accent, fontSize: 16, lineHeight: 24 }}>•</Text>
           <T style={{ flex: 1 }}>{x}</T>
         </View>
       ))}
@@ -459,7 +468,7 @@ export function Tag({
     <View
       accessible
       accessibilityLabel={accessibilityLabel ?? label}
-      style={[tagStyles.tag, { borderColor: color, backgroundColor: background ?? `${color}1f` }]}>
+      style={[tagStyles.tag, { borderColor: color, backgroundColor: background ?? `${color}14` }]}>
       {icon}
       <Text style={[tagStyles.text, { color }]}>{label}</Text>
     </View>

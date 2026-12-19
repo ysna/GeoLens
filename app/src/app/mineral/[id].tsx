@@ -2,6 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { HazardCard, openSafetyGuide } from '@/components/hazard-card';
+import { MineralPhotos } from '@/components/mineral-photos';
 import { CrystalHero, FactGrid, keyFacts, TitleBlock } from '@/components/mineral-hero';
 import { FoundInUsaRow } from '@/components/near-ui';
 import { ReportProblem } from '@/components/report-problem';
@@ -13,6 +14,7 @@ import { Radius, Spacing } from '@/constants/theme';
 import { capitalize, firstSentence } from '@/lib/formula';
 import { acidKind } from '@/lib/quiz';
 import { setsFor } from '@/lib/lookalikes';
+import { photosFor } from '@/lib/photos';
 import { ENVIRONMENT_LABEL, formatRange, getMineral, MAGNETIC_LABEL } from '@/lib/minerals';
 import { isHazard, NO_DESTRUCTIVE_TESTS } from '@/lib/safety';
 import type { CompositionPart, Mineral } from '@/lib/types';
@@ -40,12 +42,17 @@ export default function MineralScreen() {
   const safetyTag = [m.hazard === 'asbestos' && 'Asbestos', m.radioactive && 'Radioactive', m.toxic && 'Toxic'].filter(Boolean).join(' · ') || 'Read first';
   const hazard = isHazard(m);
   const sets = setsFor(m.id);
+  const photos = photosFor(m.id);
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container}>
       <Stack.Screen options={{ title: m.name }} />
 
-      <CrystalHero formula={m.formula} color={m.colors[0]} label={`${m.name} illustration`} />
+      {photos.length > 0 ? (
+        <MineralPhotos name={m.name} photos={photos} />
+      ) : (
+        <CrystalHero formula={m.formula} color={m.colors[0]} label={`${m.name} illustration`} />
+      )}
 
       <TitleBlock name={m.name} line={firstSentence(m.description)} />
 

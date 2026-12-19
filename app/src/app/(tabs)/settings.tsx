@@ -3,8 +3,9 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
+import { SourcesRow } from '@/components/sources-row';
 import { Button, Card, Chip, Expandable, T } from '@/components/ui';
-import { APP_NAME, appVersion, DEVELOPER, LICENSE, MOTTO, PILLARS, PRIVACY_URL, REPO_URL, TAGLINE, WHY_GEOLENS } from '@/constants/app-info';
+import { APP_NAME, appVersion, DEVELOPER, EVIDENCE_LINE, HOW_BUILT, HOW_CHECKED, LICENSE, MOTTO, PILLARS, PRIVACY_URL, REPO_URL, TAGLINE, WHY_GEOLENS } from '@/constants/app-info';
 import { Spacing, TapTarget } from '@/constants/theme';
 import { history } from '@/lib/history';
 import type { ThemePref } from '@/lib/settings';
@@ -44,6 +45,7 @@ export default function SettingsScreen() {
         <T muted style={{ textAlign: 'center' }}>
           {MOTTO}
         </T>
+        <T style={{ textAlign: 'center', fontWeight: '800', color: colors.accent }}>{EVIDENCE_LINE}</T>
       </View>
 
       <Expandable title="Why GeoLens?" icon="sparkles-outline">
@@ -62,6 +64,20 @@ export default function SettingsScreen() {
           ))}
         </View>
       </Expandable>
+
+      <Expandable title="How GeoLens was built" icon="construct-outline">
+        {HOW_BUILT.map((p) => (
+          <T key={p.slice(0, 20)}>{p}</T>
+        ))}
+      </Expandable>
+
+      <Expandable title="How accuracy is checked" icon="analytics-outline">
+        {HOW_CHECKED.map((p) => (
+          <T key={p.slice(0, 20)}>{p}</T>
+        ))}
+      </Expandable>
+
+      <SourcesRow scope="all" intro="Mineral data and everyday uses are compiled from these references:" />
 
       <Card style={{ gap: Spacing.xs }}>
         <Row icon="person-circle-outline" text={`Developed by ${DEVELOPER}`} />

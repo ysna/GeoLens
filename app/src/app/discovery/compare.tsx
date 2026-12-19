@@ -292,7 +292,7 @@ function HypothesisCard({
         <Side label="GeoLens" name={topC ? topC.name : '—'} sub={topC ? `Score ${topC.probability}` : undefined} />
       </View>
       {topC && <ScoreInfo align="center" />}
-      <View style={[styles.agree, { backgroundColor: `${tone}1f`, borderColor: tone }]} accessibilityLiveRegion="polite">
+      <View style={[styles.agree, { backgroundColor: `${tone}14`, borderColor: tone }]} accessibilityLiveRegion="polite">
         <T style={{ fontWeight: '800', color: tone }}>{agreementText(agreement, hypothesis.name)}</T>
       </View>
 

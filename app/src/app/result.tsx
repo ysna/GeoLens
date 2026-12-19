@@ -5,6 +5,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, View, type ScrollViewInstanc
 
 import { NextTestCard } from '@/components/next-test-card';
 import { ReportProblem } from '@/components/report-problem';
+import { SampleBanner } from '@/components/sample-ui';
 import { ResultView } from '@/components/result-view';
 import { Button, Card, Disclaimer, T } from '@/components/ui';
 import { LocalityCard } from '@/components/locality-card';
@@ -15,6 +16,7 @@ import { history, newId, saveThumbnail, snapshot, snapshotTop3, type HistoryReco
 import { makeThumbnail, prepareImage } from '@/lib/images';
 import { ERROR_MESSAGES } from '@/lib/normalize';
 import { cleanObservations } from '@/lib/observations';
+import { sampleIdentify } from '@/lib/sample';
 import { useSession } from '@/lib/session';
 import { answerTest, applyResult, EMPTY_SPECIMEN, topCandidate, type SpecimenState } from '@/lib/specimen';
 import type { ApiErrorCode } from '@/lib/types';
@@ -32,7 +34,9 @@ const RETRYABLE: ApiErrorCode[] = ['network', 'timeout', 'upstream', 'rate_limit
 
 export default function ResultScreen() {
   const { colors } = useTheme();
-  const { photos, observations, reset } = useSession();
+  const { photos, observations, reset, sample } = useSession();
+  /** Sample demo: canned, offline answers; never the server. */
+  const identifyFn = sample ? sampleIdentify : identify;
   const [settingsValue] = useSettings();
   const obs = useMemo(() => cleanObservations(observations), [observations]);
 
@@ -76,6 +80,7 @@ export default function ResultScreen() {
           feedbackSent: existing?.feedbackSent ?? false,
           locality: existing?.locality ?? null,
           coords: existing?.coords ?? null,
+          ...(sample ? { sample: true as const } : {}),
         };
         await history.put(rec);
         setRecord(rec);
@@ -85,7 +90,7 @@ export default function ResultScreen() {
         setSaveFailed(true);
       }
     },
-    [photos, obs]
+    [photos, obs, sample]
   );
 
   const newController = () => {
@@ -100,10 +105,11 @@ export default function ResultScreen() {
     try {
       setPhase({ kind: 'preparing' });
       if (photos.length === 0) throw new ApiError('bad_request', 'No photos yet. Take a photo first.');
-      if (!imagesRef.current) imagesRef.current = await Promise.all(photos.map(prepareImage));
+      // The sample demo never uploads, so its photos are not prepared.
+      if (!imagesRef.current) imagesRef.current = sample ? [] : await Promise.all(photos.map(prepareImage));
       if (controller.signal.aborted) return;
       setPhase({ kind: 'uploading' });
-      const result = await identify(imagesRef.current, obs, [], controller.signal);
+      const result = await identifyFn(imagesRef.current, obs, [], controller.signal);
       if (controller.signal.aborted) return;
       const s = applyResult(EMPTY_SPECIMEN, result);
       setSpec(s);
@@ -121,7 +127,7 @@ export default function ResultScreen() {
         });
       }
     }
-  }, [photos, obs, persist]);
+  }, [photos, obs, persist, sample, identifyFn]);
 
   /** Next-best-test loop: append the answer and re-run with the same images + observations. */
   const onAnswer = async (answer: string) => {
@@ -133,7 +139,7 @@ export default function ResultScreen() {
     setPendingAnswer(answer);
     setRerunError(null);
     try {
-      const result = await identify(imagesRef.current, obs, withAnswer.tests, controller.signal);
+      const result = await identifyFn(imagesRef.current, obs, withAnswer.tests, controller.signal);
       if (controller.signal.aborted) return;
       const s = applyResult(withAnswer, result);
       setSpec(s);
@@ -173,8 +179,10 @@ export default function ResultScreen() {
         {(phase.kind === 'preparing' || phase.kind === 'uploading') && (
           <View style={styles.loading} accessibilityLiveRegion="polite">
             <ActivityIndicator size="large" color={colors.accent} />
-            <T variant="h2">{phase.kind === 'preparing' ? 'Preparing photos…' : 'Examining your specimen…'}</T>
-            {phase.kind === 'uploading' && (
+            <T variant="h2">
+              {phase.kind === 'preparing' ? 'Preparing photos…' : sample ? 'Examining the sample…' : 'Examining your specimen…'}
+            </T>
+            {phase.kind === 'uploading' && !sample && (
               <T muted style={{ textAlign: 'center' }}>
                 Usually 10–30 seconds
               </T>
@@ -197,6 +205,7 @@ export default function ResultScreen() {
 
         {phase.kind === 'done' && result && (
           <>
+            {sample && <SampleBanner testsDone={spec.tests.length} hasVerdict={!!record?.verdict} />}
             <ResultView
               result={result}
               images={photos.map((p) => p.uri)}
@@ -217,13 +226,13 @@ export default function ResultScreen() {
               }
               footer={
                 <>
-                {record && <LocalityCard record={record} onChange={setRecord} />}
+                {record && !sample && <LocalityCard record={record} onChange={setRecord} />}
                 {top && record ? (
                   <VerdictPanel
                     verdict={record.verdict}
                     topName={top.name}
                     topId={top.id}
-                    sharing={settingsValue?.shareAccuracy === true}
+                    sharing={!sample && settingsValue?.shareAccuracy === true}
                     onSubmit={(v) => {
                       saveVerdict(record.id, v)
                         .then((r) => r && setRecord(r))
@@ -235,25 +244,33 @@ export default function ResultScreen() {
               }
             />
             <View style={{ gap: Spacing.sm }}>
+              {record?.verdict && (
+                <Button
+                  title="Create report"
+                  icon={<Ionicons name="document-text-outline" size={20} color={colors.accentText} />}
+                  onPress={() => router.push({ pathname: '/report/[id]', params: { id: record.id } })}
+                />
+              )}
               <Button
-                title="Identify another"
-                icon={<Ionicons name="camera" size={20} color={colors.accentText} />}
+                title={sample ? 'Back to Identify' : 'Identify another'}
+                variant={record?.verdict ? 'secondary' : 'primary'}
+                icon={<Ionicons name="camera" size={20} color={record?.verdict ? colors.text : colors.accentText} />}
                 onPress={startOver}
               />
               {!result.is_mineral && (
                 <Button title="Retake photos" variant="secondary" onPress={() => router.dismissAll()} />
               )}
-              <ReportProblem
+              {!sample && <ReportProblem
                 screen="result"
                 mineralId={top?.id ?? null}
                 mineralName={top?.name ?? null}
                 candidates={result.is_mineral ? result.candidates.map((c) => c.id ?? c.name) : []}
-              />
+              />}
               <T variant="small" muted style={{ textAlign: 'center' }}>
                 {saveFailed
                   ? "Couldn't save to the notebook."
                   : record
-                    ? 'Saved to your notebook'
+                    ? sample ? 'Saved to your notebook as a sample' : 'Saved to your notebook'
                     : ''}
               </T>
             </View>

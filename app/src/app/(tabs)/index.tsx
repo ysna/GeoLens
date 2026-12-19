@@ -6,14 +6,18 @@ import { router, useIsFocused } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
+import { TrySampleCard } from '@/components/sample-ui';
 import { Button, Card, T } from '@/components/ui';
+import { EVIDENCE_LINE } from '@/constants/app-info';
 import { Radius, Spacing } from '@/constants/theme';
 import { MAX_PHOTOS, useSession } from '@/lib/session';
+import { useStartSample } from '@/lib/use-sample';
 import { useTheme } from '@/lib/use-theme';
 
 export default function CaptureScreen() {
   const { colors } = useTheme();
   const { photos, addPhotos, removePhoto } = useSession();
+  const sample = useStartSample();
   const [permission, requestPermission] = useCameraPermissions();
   const [showTips, setShowTips] = useState(true);
   const [ready, setReady] = useState(false);
@@ -61,6 +65,9 @@ export default function CaptureScreen() {
     <ScrollView
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={styles.container}>
+      <T variant="small" muted style={styles.motto}>
+        {EVIDENCE_LINE}
+      </T>
       <View style={[styles.preview, { backgroundColor: colors.surfaceAlt, borderColor: colors.border }]}>
         {!permission ? null : granted && !cameraError ? (
           focused && (
@@ -154,6 +161,8 @@ export default function CaptureScreen() {
           icon={<Ionicons name="images-outline" size={20} color={colors.text} />}
         />
       )}
+
+      <TrySampleCard onPress={sample.start} busy={sample.busy} />
 
       <Button
         title={photos.length ? `Next (${photos.length}/${MAX_PHOTOS})` : 'Take a photo first'}
@@ -249,7 +258,8 @@ function RoundButton({
 }
 
 const styles = StyleSheet.create({
-  container: { padding: Spacing.lg, gap: Spacing.lg },
+  container: { padding: Spacing.lg, paddingTop: Spacing.sm, gap: Spacing.lg },
+  motto: { textAlign: 'center', fontWeight: '700', marginBottom: -Spacing.sm },
   preview: {
     aspectRatio: 3 / 4,
     width: '100%',

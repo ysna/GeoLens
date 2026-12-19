@@ -8,7 +8,9 @@ import { Radius, Spacing } from '@/constants/theme';
 import { formatMysteryNumber, mysteryNumber } from '@/lib/discovery';
 import { formatFormula } from '@/lib/formula';
 import { LOOKALIKE_SETS } from '@/lib/lookalikes';
+import { MISSIONS } from '@/lib/missions';
 import { formatRange, MINERALS, searchMinerals } from '@/lib/minerals';
+import { useMissionsDone } from '@/lib/use-missions';
 import { useTheme } from '@/lib/use-theme';
 
 type Topic = { key: string; title: string; sub: string; icon: keyof typeof Ionicons.glyphMap; href: Href };
@@ -35,12 +37,21 @@ function topics(): Topic[] {
   ];
 }
 
-/** Learn tab: search the encyclopedia, five topic cards, then every mineral A–Z. */
+/** Learn tab: search the encyclopedia, topic cards (Mystery, 2x2 grid, Field missions), then every mineral A–Z. */
 export default function LearnScreen() {
   const { colors } = useTheme();
   const [q, setQ] = useState('');
   const results = useMemo(() => searchMinerals(q), [q]);
   const cards = useMemo(topics, []);
+  const [done] = useMissionsDone();
+  const finished = done.filter((id) => MISSIONS.some((m) => m.id === id)).length;
+  const missions: Topic = {
+    key: 'missions',
+    title: 'Field missions',
+    sub: finished ? `${finished} of ${MISSIONS.length} done · photos only` : `${MISSIONS.length} outdoor tasks · photos only`,
+    icon: 'compass-outline',
+    href: '/missions',
+  };
 
   const header = q ? (
     <T variant="small" muted style={{ paddingBottom: Spacing.xs }}>
@@ -54,6 +65,7 @@ export default function LearnScreen() {
           <TopicCard key={c.key} topic={c} />
         ))}
       </View>
+      <TopicCard topic={missions} wide />
       <View style={styles.allHead}>
         <T variant="label">All minerals ({MINERALS.length})</T>
         <T variant="small" muted>

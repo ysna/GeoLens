@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "minerals": {
+    "quartz": [
+      { "q": "Why does quartz resist chemical weathering better than feldspar?", "hint": "Think about its strong silicon–oxygen bonds and lack of cleavage." },
+      { "q": "How can one formula, SiO2, come in purple, pink, smoky and clear?", "hint": "Tiny traces of iron, titanium or natural radiation change the color." },
+      { "q": "Why is most sand on beaches made of quartz?", "hint": "Hard, no cleavage, hardly dissolves: it outlasts the other grains." }
+    ],
+    "orthoclase": [
+      { "q": "Granite has pink feldspar and white feldspar. How could you tell them apart?", "hint": "Look for fine parallel lines (striations) on plagioclase." },
+      { "q": "Why does weathered granite often feel crumbly and clay-rich?", "hint": "Feldspar breaks down to clay while quartz grains stay." }
+    ],
+    "plagioclase": [
+      { "q": "Why are there fine straight lines on some plagioclase cleavage faces?", "hint": "They are twin planes repeated many times." },
+      { "q": "Why does plagioclase in basalt have more calcium than in granite?", "hint": "Calcium-rich plagioclase crystallizes at higher temperature." }
+    ],
+    "muscovite": [
+      { "q": "Why does muscovite peel into thin, flexible sheets?", "hint": "Its atoms are arranged in layers held together weakly." },
+      { "q": "Why do schists sparkle, and what does that say about their history?", "hint": "Mica grows aligned when rocks are squeezed and heated." }
+    ],
+    "biotite": [
+      { "q": "Biotite and muscovite are both mica. Why is one dark and one light?", "hint": "Compare iron and magnesium in their formulas." },
+      { "q": "Why does biotite weather faster than muscovite?", "hint": "Iron in biotite oxidizes easily." }
+    ],
+    "olivine": [
+      { "q": "Why is olivine common in basalt but rare in sandstone?", "hint": "It forms at high temperature and breaks down quickly at the surface." },
+      { "q": "Why are some beaches in Hawaii green?", "hint": "Olivine grains eroded from nearby lava." }
+    ],
+    "calcite": [
+      { "q": "Why does calcite fizz in acid but quartz does not?", "hint": "Acid reacts with carbonate and releases carbon dioxide gas." },
+      { "q": "How do sea creatures help make limestone?", "hint": "Shells and skeletons are made of calcium carbonate." },
+      { "q": "Why do you see two images through a clear calcite crystal?", "hint": "Light splits into two rays inside it (double refraction)." }
+    ],
+    "halite": [
+      { "q": "Halite dissolves in water. How can thick layers of it survive underground?", "hint": "Dry climates and sealing layers of clay or anhydrite protect it." },
+      { "q": "Why does halite break into cubes?", "hint": "It has three cleavages at right angles." }
+    ],
+    "gypsum": [
+      { "q": "Why can you scratch gypsum with a fingernail?", "hint": "Its layers are held by weak bonds with water molecules." },
+      { "q": "What does a layer of gypsum tell you about the ancient climate?", "hint": "It forms when salty water evaporates." }
+    ],
+    "fluorite": [
+      { "q": "Why does fluorite come in so many colors?", "hint": "Trace elements and defects in the crystal absorb different light." },
+      { "q": "Why do some fluorites glow under UV light?", "hint": "Trace elements such as europium absorb UV and give off visible light." }
+    ],
+    "pyrite": [
+      { "q": "How can you tell pyrite from gold without any tools?", "hint": "Compare brittleness, streak and shape: gold bends, pyrite shatters." },
+      { "q": "Why does pyrite in some rocks leave rusty stains?", "hint": "Oxygen and water turn its iron into iron oxides." }
+    ],
+    "galena": [
+      { "q": "Why does galena feel so heavy for its size?", "hint": "Lead is a very heavy element." },
+      { "q": "Why does galena break into perfect little cubes?", "hint": "It has cubic cleavage in three directions." }
+    ],
+    "magnetite": [
+      { "q": "Why is magnetite attracted to a magnet when hematite usually is not?", "hint": "Compare how their iron atoms are arranged." },
+      { "q": "Where would black sand on a beach come from?", "hint": "Heavy magnetite grains are left behind as lighter grains wash away." }
+    ],
+    "hematite": [
+      { "q": "Why can grey, metallic hematite leave a red streak?", "hint": "Powder shows the mineral's true color." },
+      { "q": "Why are many red rocks colored by hematite?", "hint": "Iron oxidizes in air and water; a little stains a lot." }
+    ],
+    "chalcopyrite": [
+      { "q": "Why are green and blue minerals a clue to buried copper ore?", "hint": "Copper sulfides oxidize near the surface to malachite and azurite." },
+      { "q": "Chalcopyrite and pyrite are both brassy. How do they differ?", "hint": "Chalcopyrite is softer and more yellow; it scratches with steel." }
+    ],
+    "malachite": [
+      { "q": "Why is malachite often banded in light and dark green?", "hint": "It grows in layers as conditions change." },
+      { "q": "Why does malachite form near the surface but not deep underground?", "hint": "It needs oxygen and carbonated water." }
+    ],
+    "azurite": [
+      { "q": "Why do azurite and malachite often appear together?", "hint": "Both form from copper in the oxidized zone." },
+      { "q": "Why might an azurite crystal slowly turn green?", "hint": "Azurite can change to malachite over time." }
+    ],
+    "gold": [
+      { "q": "Why is gold found in stream gravels far from where it formed?", "hint": "It is dense and does not rust, so it collects where water slows." },
+      { "q": "Why does gold stay shiny when most metals tarnish?", "hint": "It hardly reacts with oxygen." }
+    ],
+    "graphite": [
+      { "q": "Graphite and diamond are both carbon. Why is one soft and one the hardest?", "hint": "Compare layers with weak bonds to a 3-D network." },
+      { "q": "Why does a pencil leave a mark on paper?", "hint": "Thin graphite layers slide off onto the paper." }
+    ],
+    "diamond": [
+      { "q": "Why are diamonds brought up in volcanic pipes rather than formed at the surface?", "hint": "They need very high pressure, found deep in the mantle." },
+      { "q": "Why doesn't diamond turn into graphite at the surface?", "hint": "The change is extremely slow at low temperature." }
+    ],
+    "talc": [
+      { "q": "Why is talc the softest mineral on the Mohs scale?", "hint": "Its layers are held together by very weak forces." },
+      { "q": "Talc forms from changed rocks. What rock might it have been before?", "hint": "Often magnesium-rich rocks altered by hot water." }
+    ],
+    "corundum": [
+      { "q": "Ruby and sapphire are the same mineral. Why are they different colors?", "hint": "Traces of chromium make red; iron and titanium make blue." },
+      { "q": "Why is corundum used as an abrasive?", "hint": "Hardness 9, second only to diamond among common minerals." }
+    ],
+    "kaolinite": [
+      { "q": "Which minerals in granite turn into kaolinite clay, and why?", "hint": "Feldspars react with water and weak acids." },
+      { "q": "Why does wet kaolinite feel slippery and moldable?", "hint": "Tiny flat crystals slide past each other with water between them." }
+    ],
+    "sulfur": [
+      { "q": "Why is yellow sulfur often found around volcanic vents?", "hint": "Volcanic gases contain sulfur that crystallizes as they cool." },
+      { "q": "Why should you not heat sulfur at home?", "hint": "It melts and burns, giving off toxic sulfur dioxide." }
+    ],
+    "sphalerite": [
+      { "q": "Why can sphalerite look black, brown, yellow or red?", "hint": "Varying amounts of iron replace zinc." },
+      { "q": "Why are sphalerite and galena so often found together?", "hint": "Zinc and lead are carried by the same hot brines." }
+    ],
+    "beryl": [
+      { "q": "Emerald and aquamarine are both beryl. What makes their colors?", "hint": "Chromium or vanadium for green; iron for blue." },
+      { "q": "Why do large beryl crystals grow in pegmatites?", "hint": "Water-rich last melts let atoms move easily and crystals grow big." }
+    ],
+    "schorl": [
+      { "q": "Why are tourmaline crystals often striated along their length?", "hint": "Many narrow faces grow side by side." },
+      { "q": "Why is tourmaline common in granite pegmatites?", "hint": "Boron collects in the last melt." }
+    ]
+  }
+}

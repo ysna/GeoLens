@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "missions": [
+    {
+      "id": "three-minerals",
+      "title": "Find three different minerals",
+      "icon": "search-outline",
+      "goal": "Compare three minerals side by side.",
+      "steps": [
+        "Find three rocks or minerals that look different.",
+        "Compare color and luster (shiny, glassy or dull).",
+        "Test hardness: does a coin or a steel nail scratch it?",
+        "Take a photo of each with a coin for scale."
+      ],
+      "record": [
+        "Color",
+        "Luster",
+        "Scratched by coin or steel?"
+      ],
+      "safety": "Scratch away from your body and keep fingers clear of the nail tip.",
+      "link": {
+        "label": "Identify a mineral",
+        "href": "/"
+      }
+    },
+    {
+      "id": "local-geology",
+      "title": "Explore your local geology",
+      "icon": "map-outline",
+      "goal": "Compare the bedrock map with rocks you can see.",
+      "steps": [
+        "Open Near you and read the bedrock under your area.",
+        "Find an outcrop, road cut or riverbank you can safely view.",
+        "Photograph the rock and note its color and grain size.",
+        "Does it match the map? Why or why not?"
+      ],
+      "record": [
+        "Map rock type",
+        "What you saw",
+        "Match: yes / no / not sure"
+      ],
+      "safety": "Stay off road shoulders and away from cliff edges and fast water.",
+      "link": {
+        "label": "Open Near you",
+        "href": "/near"
+      }
+    },
+    {
+      "id": "weathering",
+      "title": "Discover evidence of weathering",
+      "icon": "rainy-outline",
+      "goal": "Compare a fresh rock surface with a weathered one.",
+      "steps": [
+        "Find a rock with a broken (fresh) face and an old outer surface.",
+        "Compare color: look for rusty or crumbly patches.",
+        "Look for clay, rounded grains or loose sand nearby.",
+        "Photograph both surfaces close up."
+      ],
+      "record": [
+        "Fresh color",
+        "Weathered color",
+        "Clues you found"
+      ],
+      "safety": "Look, don't break: never hammer rocks to make a fresh surface.",
+      "link": {
+        "label": "Look up kaolinite",
+        "href": "/mineral/kaolinite"
+      }
+    },
+    {
+      "id": "buildings",
+      "title": "Rocks in buildings",
+      "icon": "business-outline",
+      "goal": "Spot granite, marble and sandstone in your town.",
+      "steps": [
+        "Visit steps, walls, counters or monuments.",
+        "Granite: speckled grains. Marble: smooth, often veined. Sandstone: gritty layers.",
+        "Look for mica flakes, quartz or fossils.",
+        "Photograph each stone and note where it is."
+      ],
+      "record": [
+        "Place",
+        "Rock type guess",
+        "Minerals you could see"
+      ],
+      "safety": "Only visit public places, and never scratch or test buildings or monuments.",
+      "link": {
+        "label": "Everyday minerals",
+        "href": "/uses"
+      }
+    },
+    {
+      "id": "streak-hunt",
+      "title": "Streak hunt",
+      "icon": "brush-outline",
+      "goal": "Find a mineral whose streak differs from its color.",
+      "steps": [
+        "Use the back of an unglazed tile (a streak plate).",
+        "Rub a small corner of each specimen across it once.",
+        "Compare the powder color with the specimen's color.",
+        "Photograph the tile with each streak labeled."
+      ],
+      "record": [
+        "Specimen color",
+        "Streak color",
+        "Same or different?"
+      ],
+      "safety": "Skip any specimen marked toxic or dusty, and wash your hands afterwards.",
+      "link": {
+        "label": "Look up hematite",
+        "href": "/mineral/hematite"
+      }
+    },
+    {
+      "id": "lookalike-challenge",
+      "title": "Look-alike challenge",
+      "icon": "git-compare-outline",
+      "goal": "Tell two look-alike minerals apart with one test.",
+      "steps": [
+        "Pick a look-alike set, like pyrite and gold.",
+        "Read which single test tells them apart.",
+        "Try it on a specimen you can safely handle.",
+        "Photograph the result."
+      ],
+      "record": [
+        "Pair",
+        "Test used",
+        "Result"
+      ],
+      "safety": "Use only safe tests: no acids stronger than vinegar, no flames.",
+      "link": {
+        "label": "Open look-alikes",
+        "href": "/lookalikes"
+      }
+    },
+    {
+      "id": "photo-collection",
+      "title": "Photo collection",
+      "icon": "images-outline",
+      "goal": "Build a collection of five specimens, in photos only.",
+      "steps": [
+        "Photograph five different specimens where you find them.",
+        "Identify each one in the app.",
+        "Each result saves to your Notebook: add a short note.",
+        "Compare: which was hardest to identify?"
+      ],
+      "record": [
+        "Five Notebook entries",
+        "One note per photo"
+      ],
+      "safety": "Ask permission on private land and stay on trails in parks.",
+      "link": {
+        "label": "Open Notebook",
+        "href": "/history"
+      }
+    }
+  ]
+}

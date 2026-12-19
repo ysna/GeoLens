@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "relations": [
+    {
+      "type": "polymorph",
+      "from": "calcite",
+      "to": "aragonite",
+      "text": "Both are CaCO3; aragonite has a denser structure and slowly changes to calcite at the surface."
+    },
+    {
+      "type": "polymorph",
+      "from": "graphite",
+      "to": "diamond",
+      "text": "Both are pure carbon; diamond needs very high pressure, like that found deep in the mantle."
+    },
+    {
+      "type": "polymorph",
+      "from": "kyanite",
+      "to": "andalusite",
+      "text": "Both are Al2SiO5; kyanite forms at higher pressure, andalusite at low pressure."
+    },
+    {
+      "type": "polymorph",
+      "from": "andalusite",
+      "to": "sillimanite",
+      "text": "Both are Al2SiO5; sillimanite forms at the highest temperatures of the three."
+    },
+    {
+      "type": "polymorph",
+      "from": "kyanite",
+      "to": "sillimanite",
+      "text": "Both are Al2SiO5; which one grows tells geologists the pressure and temperature of metamorphism."
+    },
+    {
+      "type": "polymorph",
+      "from": "pyrite",
+      "to": "marcasite",
+      "text": "Both are FeS2; marcasite has an orthorhombic structure and crumbles more easily in damp air."
+    },
+    {
+      "type": "polymorph",
+      "from": "orthoclase",
+      "to": "microcline",
+      "text": "Both are KAlSi3O8; microcline is the form that is stable at lower temperature."
+    },
+    {
+      "type": "polymorph",
+      "from": "orthoclase",
+      "to": "sanidine",
+      "text": "Both are KAlSi3O8; sanidine is the high-temperature form, preserved in quickly cooled volcanic rocks."
+    },
+    {
+      "type": "variety",
+      "from": "quartz",
+      "to": "chalcedony",
+      "text": "Chalcedony is quartz made of crystals too small to see, the material of agate and carnelian."
+    },
+    {
+      "type": "variety",
+      "from": "plagioclase",
+      "to": "labradorite",
+      "text": "Labradorite is a calcium-rich plagioclase, known for its blue flash of color."
+    },
+    {
+      "type": "weathering",
+      "from": "orthoclase",
+      "to": "kaolinite",
+      "text": "Water and weak acids slowly break down K-feldspar into kaolinite clay."
+    },
+    {
+      "type": "weathering",
+      "from": "plagioclase",
+      "to": "kaolinite",
+      "text": "Plagioclase weathers to clay such as kaolinite, often faster than K-feldspar."
+    },
+    {
+      "type": "weathering",
+      "from": "kaolinite",
+      "to": "gibbsite",
+      "text": "In hot, wet climates heavy leaching removes silica from kaolinite, leaving gibbsite in bauxite."
+    },
+    {
+      "type": "alteration",
+      "from": "pyrite",
+      "to": "goethite",
+      "text": "When pyrite oxidizes, goethite can replace it and even keep its cube shape."
+    },
+    {
+      "type": "alteration",
+      "from": "pyrite",
+      "to": "limonite",
+      "text": "Oxidizing pyrite releases iron that forms rusty limonite stains and crusts."
+    },
+    {
+      "type": "alteration",
+      "from": "chalcopyrite",
+      "to": "malachite",
+      "text": "Near the surface, copper from oxidizing chalcopyrite forms green malachite."
+    },
+    {
+      "type": "alteration",
+      "from": "chalcopyrite",
+      "to": "azurite",
+      "text": "Copper from oxidizing chalcopyrite can form blue azurite where carbonate-rich water is present."
+    },
+    {
+      "type": "alteration",
+      "from": "galena",
+      "to": "cerussite",
+      "text": "In the oxidized zone, lead from galena combines with carbonate to form cerussite."
+    },
+    {
+      "type": "alteration",
+      "from": "galena",
+      "to": "anglesite",
+      "text": "Oxidizing galena forms lead sulfate, anglesite, often as a crust around a galena core."
+    },
+    {
+      "type": "alteration",
+      "from": "sphalerite",
+      "to": "smithsonite",
+      "text": "Zinc released from oxidizing sphalerite forms smithsonite, especially in limestone."
+    },
+    {
+      "type": "alteration",
+      "from": "magnetite",
+      "to": "hematite",
+      "text": "Oxidized magnetite turns to hematite that keeps the octahedral shape, called martite."
+    },
+    {
+      "type": "alteration",
+      "from": "azurite",
+      "to": "malachite",
+      "text": "Azurite often changes to the more stable malachite, which can keep azurite's crystal shape."
+    },
+    {
+      "type": "alteration",
+      "from": "olivine",
+      "to": "serpentine",
+      "text": "Hot water reacting with olivine-rich rock turns it into serpentine."
+    },
+    {
+      "type": "alteration",
+      "from": "anhydrite",
+      "to": "gypsum",
+      "text": "Anhydrite takes up water near the surface and becomes gypsum."
+    },
+    {
+      "type": "associated",
+      "from": "azurite",
+      "to": "malachite",
+      "text": "Both are copper carbonates of the oxidized zone and are often found together."
+    },
+    {
+      "type": "associated",
+      "from": "galena",
+      "to": "sphalerite",
+      "text": "Lead and zinc ores often occur together, as in Mississippi Valley-type deposits."
+    },
+    {
+      "type": "associated",
+      "from": "gold",
+      "to": "quartz",
+      "text": "Gold is commonly found in hydrothermal quartz veins."
+    },
+    {
+      "type": "associated",
+      "from": "realgar",
+      "to": "orpiment",
+      "text": "These two arsenic sulfides often occur together in low-temperature veins and hot-spring deposits."
+    },
+    {
+      "type": "associated",
+      "from": "halite",
+      "to": "sylvite",
+      "text": "Both crystallize when seawater or salt lakes evaporate; sylvite comes late in the sequence."
+    },
+    {
+      "type": "associated",
+      "from": "pentlandite",
+      "to": "pyrrhotite",
+      "text": "Pentlandite, the main nickel ore, usually occurs within pyrrhotite, as at Sudbury."
+    },
+    {
+      "type": "associated",
+      "from": "staurolite",
+      "to": "kyanite",
+      "text": "Both grow together in metamorphosed mudrocks such as mica schist."
+    }
+  ],
+  "varieties": {
+    "quartz": [
+      "amethyst",
+      "citrine",
+      "smoky quartz",
+      "rose quartz",
+      "milky quartz",
+      "rock crystal"
+    ],
+    "corundum": [
+      "ruby",
+      "sapphire"
+    ],
+    "beryl": [
+      "emerald",
+      "aquamarine",
+      "morganite",
+      "heliodor",
+      "goshenite"
+    ],
+    "chalcedony": [
+      "agate",
+      "carnelian",
+      "onyx"
+    ],
+    "spodumene": [
+      "kunzite",
+      "hiddenite"
+    ],
+    "gypsum": [
+      "selenite",
+      "satin spar",
+      "alabaster",
+      "desert rose"
+    ],
+    "microcline": [
+      "amazonite"
+    ],
+    "olivine": [
+      "peridot"
+    ]
+  }
+}

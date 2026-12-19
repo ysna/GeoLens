@@ -5,6 +5,7 @@ import { HazardCard, openSafetyGuide } from '@/components/hazard-card';
 import { CrystalHero, FactGrid, keyFacts, TitleBlock } from '@/components/mineral-hero';
 import { FoundInUsaRow } from '@/components/near-ui';
 import { ReportProblem } from '@/components/report-problem';
+import { QuestionsToExplore, RelatedMinerals } from '@/components/related-ui';
 import { SourcesRow } from '@/components/sources-row';
 import { UsedInRow } from '@/components/uses-ui';
 import { BulletList, Expandable, GuideLink, LinkRow, PropertyGrid, T, Tag } from '@/components/ui';
@@ -112,6 +113,10 @@ export default function MineralScreen() {
             )}
           </Expandable>
         )}
+
+        <RelatedMinerals mineral={m} />
+
+        <QuestionsToExplore mineral={m} />
 
         <FoundInUsaRow mineral={m} />
 

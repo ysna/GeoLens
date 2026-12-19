@@ -10,6 +10,7 @@ import { AGREEMENT_LABEL, CONFIDENCE_LABEL, updatedAfter } from '@/lib/labels';
 import { firstSentence } from '@/lib/formula';
 import { setForCandidates } from '@/lib/lookalikes';
 import { formatRange, getMineral } from '@/lib/minerals';
+import { thinkAboutIt } from '@/lib/questions';
 import { dustHazards } from '@/lib/safety';
 import { optionLabel } from '@/lib/observations';
 import type { Candidate, Confidence, IdentifyResult, Observations, PhotoAgreement, TestAnswer } from '@/lib/types';
@@ -134,7 +135,27 @@ export function ResultView({
 
       {footer}
 
+      {top && <ThinkAboutIt id={top.id} />}
+
       <Disclaimer />
+    </View>
+  );
+}
+
+/** One open question for the top candidate, as a single line. */
+function ThinkAboutIt({ id }: { id: string | null | undefined }) {
+  const { colors } = useTheme();
+  const q = thinkAboutIt(id);
+  if (!q) return null;
+  return (
+    <View style={styles.think} accessibilityLabel={`Think about it: ${q}`}>
+      <Ionicons name="bulb-outline" size={18} color={colors.accent} />
+      <T variant="small" style={{ flex: 1 }}>
+        <T variant="small" style={{ fontWeight: '800', color: colors.accent }}>
+          Think about it:{' '}
+        </T>
+        {q}
+      </T>
     </View>
   );
 }
@@ -371,6 +392,7 @@ const styles = StyleSheet.create({
   pct: { backgroundColor: '#ffffff', borderRadius: 999, paddingHorizontal: Spacing.md, paddingVertical: 4 },
   pctRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   pctText: { fontSize: 18, fontWeight: '800', color: Palette.light.accent },
+  think: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.sm, paddingHorizontal: Spacing.xs },
   heroNote: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   cand: { gap: 6, paddingVertical: 4 },
   candTop: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, minHeight: 36 },

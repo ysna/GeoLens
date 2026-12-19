@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Copy ../data/minerals.json, ../data/lookalikes.json, ../data/uses.json and ../data/sources.json (monorepo data folder) to app/assets/.
+ * Copy ../data/minerals.json, lookalikes.json, uses.json, sources.json, relationships.json, questions.json and
+ * missions.json (monorepo data folder) to app/assets/.
  * Metro does not bundle files outside the project root, so the app keeps its own copy.
  * Usage: npm run sync-data
  */
@@ -99,3 +100,27 @@ try {
 const sources = JSON.parse(fs.readFileSync(srcSrc, 'utf8'));
 fs.writeFileSync(srcDst, JSON.stringify(sources, null, 2) + '\n');
 console.log(`Copied ${sources.references.length} references to ${path.relative(process.cwd(), srcDst)}.`);
+
+// Learning extras (related minerals, inquiry questions, field missions): each validated against
+// minerals.json by its ../data/validate-*.mjs, then copied.
+for (const [name, validator, count] of [
+  ['relationships.json', 'validate-relationships.mjs', (d) => `${d.relations.length} mineral relationships`],
+  ['questions.json', 'validate-questions.mjs', (d) => `questions for ${Object.keys(d.minerals).length} minerals`],
+  ['missions.json', 'validate-missions.mjs', (d) => `${d.missions.length} field missions`],
+]) {
+  const from = path.resolve(__dirname, '..', '..', 'data', name);
+  const to = path.resolve(__dirname, '..', 'assets', name);
+  if (!fs.existsSync(from)) fail(`Source not found: ${from}`);
+  try {
+    require('child_process').execFileSync(
+      process.execPath,
+      [path.resolve(__dirname, '..', '..', 'data', validator), from, src],
+      { stdio: 'inherit' }
+    );
+  } catch {
+    fail(`${name} is invalid (see above).`);
+  }
+  const d = JSON.parse(fs.readFileSync(from, 'utf8'));
+  fs.writeFileSync(to, JSON.stringify(d, null, 2) + '\n');
+  console.log(`Copied ${count(d)} to ${path.relative(process.cwd(), to)}.`);
+}

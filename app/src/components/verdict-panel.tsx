@@ -67,9 +67,6 @@ export function VerdictPanel({
   return (
     <Card>
       <T variant="label">Done? Mark the answer</T>
-      <T muted>
-        Did you confirm what it is (a test, a label, an expert)? Your answer is saved in your field notebook.
-      </T>
 
       {mode === 'choose' ? (
         <View style={{ gap: Spacing.sm }}>
@@ -138,9 +135,7 @@ export function VerdictPanel({
       )}
 
       <T variant="small" muted>
-        {sharing
-          ? 'Accuracy sharing is on: only mineral ids, test names and your verdict are sent — never photos or text.'
-          : 'Stays on this device. You can opt in to anonymous accuracy sharing in Settings.'}
+        {sharing ? 'Accuracy sharing on — no photos or text are sent.' : 'Saved on this device only.'}
       </T>
     </Card>
   );

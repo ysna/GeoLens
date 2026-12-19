@@ -1,13 +1,14 @@
 import Constants from 'expo-constants';
 
-/** TODO(Yeseong): final app name. Also update `name` in app.config.ts. */
 export const APP_NAME = 'GeoLens';
 
-/** TODO(Yeseong): public GitHub repository URL once the code is published. Empty = hidden in the UI. */
-export const REPO_URL = '';
+/** Public source repository. Empty = hidden in the UI. */
+export const REPO_URL = 'https://github.com/ysna/GeoLens';
 
-/** TODO(Yeseong): hosted privacy policy URL (required by both stores). Empty = hidden in the UI. */
-export const PRIVACY_URL = '';
+/** Hosted privacy policy (required by both stores). Empty = hidden in the UI. */
+export const PRIVACY_URL = 'https://ysna.github.io/GeoLens/privacy.html';
+
+export const DEVELOPER = 'Yeseong Na';
 
 export const LICENSE = 'MIT';
 

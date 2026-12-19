@@ -8,7 +8,7 @@ import {
   type HistoryRecord,
 } from '../src/lib/history-core';
 import { normalizeIdentifyResult } from '../src/lib/normalize';
-import { EMPTY_OBSERVATIONS } from '../src/lib/observations';
+import { EMPTY_OBSERVATIONS, HARDNESS_OPTIONS, optionLabel, STREAK_OPTIONS } from '../src/lib/observations';
 
 function rec(id: string, createdAt: number, name = 'Quartz', patch: Partial<HistoryRecord> = {}): HistoryRecord {
   return {
@@ -64,6 +64,7 @@ describe('history store', () => {
     const list = await store.list();
     expect(list.map((x) => x.id)).toEqual(['b', 'c', 'a']);
     expect(list[0]).toMatchObject({ title: 'Calcite', probability: 70, thumbnail: 'file:///b.jpg', confidence: 'medium' });
+    expect(list[0]).toMatchObject({ photoCount: 1, locality: null, hasCoords: false });
 
     await store.remove('c');
     expect((await store.list()).map((x) => x.id)).toEqual(['b', 'a']);
@@ -164,5 +165,15 @@ describe('history migration v1 → v2', () => {
     await store.put(rec('new', 2000));
     const again = createHistoryStore(kv);
     expect((await again.list()).map((x) => x.id)).toEqual(['new', 'old1']);
+  });
+});
+
+describe('observation display labels', () => {
+  it('every contract option has a short label; the contract strings are unchanged', () => {
+    for (const o of [...STREAK_OPTIONS, ...HARDNESS_OPTIONS]) expect(optionLabel(o).length).toBeLessThanOrEqual(o.length);
+    expect(optionLabel('No reaction')).toBe('None');
+    expect(optionLabel('Scratched by steel knife (3.5–5.5)')).toBe('Knife 3.5–5.5');
+    expect(HARDNESS_OPTIONS[2]).toBe('Scratched by steel knife (3.5–5.5)');
+    expect(optionLabel('something new')).toBe('something new');
   });
 });

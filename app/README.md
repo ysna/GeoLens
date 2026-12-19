@@ -42,7 +42,7 @@ src/app/(tabs)/history.tsx       Field notebook (list)
 src/app/record/[id].tsx          Field notebook entry (you can mark/change the answer here too)
 src/app/(tabs)/encyclopedia.tsx  Offline encyclopedia search
 src/app/mineral/[id].tsx         Encyclopedia entry
-src/app/(tabs)/settings.tsx      "Help improve accuracy" and "Study mode (validation)" toggles, privacy, about, MIT license
+src/app/(tabs)/settings.tsx      About: developer, MIT/GitHub, privacy link, accuracy + Study mode toggles, Appearance (Light default / Dark / System)
 src/app/(tabs)/study.tsx         Study hub (tab shown only when Study mode is on): specimens, trials, model note
 src/app/study/specimen.tsx       Create/edit a study specimen (code, true mineral, source, notes)
 src/app/study/new-trial.tsx      Blind trial: specimen code + conditions + 1–3 photos → identify → test loop → Finish
@@ -60,6 +60,8 @@ src/lib/minerals.ts      Encyclopedia loader/search (reads v2 + optional v3 fiel
 src/lib/compare.ts       Candidate comparison table + next-test → property mapping (pure, unit-tested)
 src/lib/study-core.ts    Study specimens/trials: versioned schema, migration, store, backup (pure, unit-tested)
 src/lib/study-stats.ts   Wilson CI, exact McNemar, calibration, confusion, CSV, summary (pure, unit-tested)
+src/components/ui.tsx    Theme-aware building blocks (BrandTitle header logo, CoralGradient, Expandable, chips)
+src/constants/theme.ts   Coral/navy/teal palette (light default + dark), contrast notes
 src/lib/geo.ts           Field-notebook coordinates + Macrostrat map link (pure, unit-tested)
 src/lib/share.ts         Share a text file via the OS share sheet; clipboard / download fallback
 assets/minerals.json     Bundled encyclopedia (refresh with `npm run sync-data`)

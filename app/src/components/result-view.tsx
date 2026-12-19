@@ -1,13 +1,14 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import type { ReactNode } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Radius, Spacing, TapTarget } from '@/constants/theme';
+import { Palette, Radius, Spacing } from '@/constants/theme';
 import type { TopSnapshot } from '@/lib/history-core';
 import { AGREEMENT_LABEL, CONFIDENCE_LABEL, updatedAfter } from '@/lib/labels';
 import { getMineral } from '@/lib/minerals';
+import { optionLabel } from '@/lib/observations';
 import type { Candidate, Confidence, IdentifyResult, Observations, PhotoAgreement, TestAnswer } from '@/lib/types';
 import { useTheme } from '@/lib/use-theme';
 
@@ -15,11 +16,13 @@ import { CompareCard } from './compare-card';
 import {
   BulletList,
   Card,
+  CoralGradient,
   Disclaimer,
+  Expandable,
+  InfoChip,
   ProbabilityBar,
   PropertyGrid,
   SafetyBanner,
-  Section,
   T,
   Tag,
 } from './ui';
@@ -29,7 +32,7 @@ const OBS_LABELS: [keyof Observations, string][] = [
   ['hardness', 'Hardness'],
   ['magnetic', 'Magnet'],
   ['weight', 'Weight'],
-  ['acid', 'Acid'],
+  ['acid', 'Vinegar'],
   ['memo', 'Notes'],
 ];
 
@@ -40,131 +43,91 @@ export function ResultView({
   tests = [],
   photosOnlyTop,
   nextTest,
+  header,
   footer,
 }: {
   result: IdentifyResult;
+  /** Specimen photos; the first one is shown small in the answer card. */
   images?: string[];
   observations?: Observations;
   tests?: TestAnswer[];
   photosOnlyTop?: TopSnapshot | null;
-  /** Rendered right after the candidates (the interactive "Next best test" card). */
+  /** Rendered right after the answer (the interactive "Next best test" card). */
   nextTest?: ReactNode;
+  /** Rendered right after the answer card, before the next test (e.g. locality). */
+  header?: ReactNode;
   /** Rendered after the details (e.g. the verdict panel). */
   footer?: ReactNode;
 }) {
-  const { colors } = useTheme();
   const obs = observations ? OBS_LABELS.filter(([k]) => observations[k]) : [];
   const hasCandidates = result.is_mineral && result.candidates.length > 0;
+  const top = hasCandidates ? result.candidates[0] : null;
 
   return (
-    <View style={{ gap: Spacing.lg }}>
+    <View style={{ gap: Spacing.md }}>
       <SafetyBanner text={result.safety} />
 
-      {images && images.length > 0 && (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: Spacing.sm }}>
-          {images.map((uri, i) => (
-            <Image
-              key={i}
-              source={{ uri }}
-              style={[styles.photo, { borderColor: colors.border }]}
-              contentFit="cover"
-              accessibilityLabel={`Specimen photo ${i + 1}`}
-            />
-          ))}
-        </ScrollView>
-      )}
-
-      {hasCandidates && (
-        <VerdictRow result={result} testsCount={tests.length} photosOnlyTop={photosOnlyTop ?? null} />
-      )}
-
-      {!!result.summary && (
+      {top ? (
+        <Hero
+          result={result}
+          photo={images?.[0]}
+          testsCount={tests.length}
+          photosOnlyTop={photosOnlyTop ?? null}
+        />
+      ) : !result.is_mineral ? (
         <Card>
-          <T variant="label">Summary</T>
-          <T selectable>{result.summary}</T>
-          {result.observed.length > 0 && (
-            <>
-              <T variant="small" muted>
-                Seen in the photos
-              </T>
-              <BulletList items={result.observed} />
-            </>
-          )}
-        </Card>
-      )}
-
-      {!result.is_mineral ? (
-        <Card style={{ borderColor: colors.accent }}>
-          <T variant="h2">This doesn&apos;t look like a rock or mineral</T>
-          <T muted>Try another photo:</T>
+          <T variant="h2">Not a rock or mineral?</T>
           <BulletList
             items={
-              result.retake_tips.length
-                ? result.retake_tips
-                : [
-                    'Use bright, natural light',
-                    'Fill the frame with the specimen',
-                    'Put a coin next to it for scale',
-                  ]
+              result.retake_tips.length ? result.retake_tips : ['Bright light', 'Fill the frame', 'Coin for scale']
             }
           />
         </Card>
-      ) : result.candidates.length === 0 ? (
+      ) : (
         <Card>
           <T variant="h2">No likely match</T>
-          <BulletList
-            items={result.retake_tips.length ? result.retake_tips : ['Try again from a different angle.']}
-          />
+          <BulletList items={result.retake_tips.length ? result.retake_tips : ['Try a different angle.']} />
         </Card>
-      ) : (
-        <View style={{ gap: Spacing.md }}>
-          <T variant="label">Candidates</T>
-          {result.candidates.map((c, i) => (
-            <CandidateCard key={`${c.id ?? c.name}-${i}`} c={c} rank={i + 1} />
-          ))}
-          {result.candidates.length >= 2 && (
-            <CompareCard candidates={result.candidates} nextTest={result.next_test} />
-          )}
-        </View>
       )}
+
+      {header}
 
       {nextTest}
 
-      {tests.length > 0 && (
-        <Card>
-          <T variant="label">Tests you did</T>
-          {tests.map((t, i) => (
-            <View key={`${t.test}-${i}`} style={styles.testRow}>
-              <Ionicons name="checkmark-circle" size={20} color={colors.confHigh} />
-              <View style={{ flex: 1 }}>
-                <T variant="small" muted>
-                  {t.question}
-                </T>
-                <T style={{ fontWeight: '700' }}>{t.answer}</T>
-              </View>
-            </View>
-          ))}
+      {hasCandidates && <CandidateList candidates={result.candidates} />}
+
+      {(obs.length > 0 || tests.length > 0) && (
+        <Card style={{ gap: Spacing.sm }}>
+          <T variant="label">Your checks</T>
+          <View style={styles.chips}>
+            {tests.map((t, i) => (
+              <InfoChip key={`t-${t.test}-${i}`} icon="checkmark-circle" label={testName(t.test)} value={optionLabel(t.answer)} />
+            ))}
+            {observations &&
+              obs.map(([k, label]) => (
+                <InfoChip key={k} label={label} value={optionLabel(observations[k] ?? '')} />
+              ))}
+          </View>
         </Card>
       )}
 
-      {result.is_mineral && result.retake_tips.length > 0 && result.candidates.length > 0 && (
-        <Section label="For a better photo">
-          <BulletList items={result.retake_tips} />
-        </Section>
-      )}
-
-      {obs.length > 0 && observations && (
-        <Card>
-          <T variant="label">Your observations</T>
-          <PropertyGrid items={obs.map(([k, label]) => ({ label, value: observations[k] ?? '' }))} />
-        </Card>
-      )}
+      {top && <Details result={result} top={top} />}
 
       {footer}
 
       <Disclaimer />
     </View>
   );
+}
+
+function testName(test: string): string {
+  const t = test.toLowerCase();
+  if (t.includes('acid') || t.includes('vinegar')) return 'Vinegar';
+  if (t.includes('magnet')) return 'Magnet';
+  if (t.includes('streak')) return 'Streak';
+  if (t.includes('hard') || t.includes('scratch')) return 'Hardness';
+  if (t.includes('weight') || t.includes('heavy')) return 'Weight';
+  return test.charAt(0).toUpperCase() + test.slice(1);
 }
 
 export function confidenceColor(c: Confidence, colors: ReturnType<typeof useTheme>['colors']): string {
@@ -175,8 +138,9 @@ function agreementIcon(a: PhotoAgreement): keyof typeof Ionicons.glyphMap {
   return a === 'consistent' ? 'images' : a === 'mixed' ? 'git-compare' : 'image';
 }
 
-export function ConfidenceTag({ confidence }: { confidence: Confidence }) {
-  const { colors } = useTheme();
+export function ConfidenceTag({ confidence, onHero }: { confidence: Confidence; onHero?: boolean }) {
+  const theme = useTheme();
+  const colors = onHero ? Palette.light : theme.colors;
   const color = confidenceColor(confidence, colors);
   const icon: keyof typeof Ionicons.glyphMap =
     confidence === 'high' ? 'shield-checkmark' : confidence === 'medium' ? 'thumbs-up' : 'help-circle';
@@ -184,151 +148,187 @@ export function ConfidenceTag({ confidence }: { confidence: Confidence }) {
     <Tag
       label={CONFIDENCE_LABEL[confidence]}
       color={color}
+      background={onHero ? '#ffffff' : undefined}
       icon={<Ionicons name={icon} size={16} color={color} />}
       accessibilityLabel={`Confidence: ${CONFIDENCE_LABEL[confidence]}`}
     />
   );
 }
 
-function VerdictRow({
+/** The answer, first: big name, confidence tag and percentage on the coral gradient. */
+function Hero({
   result,
+  photo,
   testsCount,
   photosOnlyTop,
 }: {
   result: IdentifyResult;
+  photo?: string;
   testsCount: number;
   photosOnlyTop: TopSnapshot | null;
 }) {
-  const { colors } = useTheme();
+  const ink = Palette.light.text;
   const top = result.candidates[0];
   const agreement = result.photo_agreement;
+  const changed = testsCount > 0 && photosOnlyTop && photosOnlyTop.name !== top.name;
   return (
-    <Card style={{ borderColor: confidenceColor(result.confidence, colors), borderWidth: 2 }}>
-      <T variant="label">Verdict</T>
-      <T variant="title" selectable>
-        {top.name}
-      </T>
-      <View style={styles.tagRow}>
-        <ConfidenceTag confidence={result.confidence} />
-        {agreement && (
-          <Tag
-            label={AGREEMENT_LABEL[agreement]}
-            color={agreement === 'mixed' ? colors.confMedium : colors.textMuted}
-            icon={
-              <Ionicons
-                name={agreementIcon(agreement)}
-                size={16}
-                color={agreement === 'mixed' ? colors.confMedium : colors.textMuted}
-              />
-            }
-          />
-        )}
-      </View>
-      {!!result.agreement_note && (
-        <T variant="small" muted selectable>
-          {result.agreement_note}
-        </T>
-      )}
-      {testsCount > 0 && (
-        <View style={[styles.updated, { borderColor: colors.border }]}>
-          <View style={styles.updatedLine}>
-            <Ionicons name="flask" size={14} color={colors.accent} />
-            <T variant="small" style={{ color: colors.accent, fontWeight: '700' }}>
-              {updatedAfter(testsCount)}
-            </T>
-          </View>
-          {photosOnlyTop && (
-            <T variant="small" muted>
-              Photos only: {photosOnlyTop.name} ({photosOnlyTop.probability}%)
+    <View style={styles.hero} accessibilityLabel={`Best match ${top.name}, ${top.probability} percent, ${CONFIDENCE_LABEL[result.confidence]}`}>
+      <CoralGradient />
+      <View style={styles.heroRow}>
+        <View style={{ flex: 1, gap: 2 }}>
+          <T variant="label" style={{ color: ink, opacity: 0.85 }}>
+            Best match
+          </T>
+          <T variant="title" selectable style={[styles.heroName, { color: ink }]}>
+            {top.name}
+          </T>
+          {!!top.formula && (
+            <T variant="mono" style={{ color: ink }}>
+              {top.formula}
             </T>
           )}
         </View>
+        {photo ? (
+          <Image source={{ uri: photo }} style={styles.heroPhoto} contentFit="cover" accessibilityLabel="Specimen photo" />
+        ) : null}
+      </View>
+      <View style={styles.heroTags}>
+        <ConfidenceTag confidence={result.confidence} onHero />
+        <T style={[styles.heroPct, { color: ink }]}>{top.probability}%</T>
+        {agreement === 'mixed' && (
+          <Tag
+            label={AGREEMENT_LABEL[agreement]}
+            color={Palette.light.confMedium}
+            background="#ffffff"
+            icon={<Ionicons name={agreementIcon(agreement)} size={16} color={Palette.light.confMedium} />}
+          />
+        )}
+      </View>
+      {testsCount > 0 && (
+        <View style={styles.heroNote}>
+          <Ionicons name="flask" size={14} color={ink} />
+          <T variant="small" style={{ color: ink, fontWeight: '700' }}>
+            {updatedAfter(testsCount)}
+            {changed ? ` · was ${photosOnlyTop.name}` : ''}
+          </T>
+        </View>
       )}
+    </View>
+  );
+}
+
+function CandidateList({ candidates }: { candidates: Candidate[] }) {
+  return (
+    <Card style={{ gap: Spacing.sm }}>
+      <T variant="label">Candidates</T>
+      {candidates.map((c, i) => (
+        <CandidateRow key={`${c.id ?? c.name}-${i}`} c={c} rank={i + 1} />
+      ))}
     </Card>
   );
 }
 
-function CandidateCard({ c, rank }: { c: Candidate; rank: number }) {
+function CandidateRow({ c, rank }: { c: Candidate; rank: number }) {
   const { colors } = useTheme();
-  const [open, setOpen] = useState(rank === 1);
   const entry = getMineral(c.id);
-  return (
-    <Card style={rank === 1 ? { borderColor: colors.accent, borderWidth: 2 } : undefined}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
-        accessibilityLabel={`#${rank} ${c.name}, ${c.probability} percent. ${open ? 'Hide' : 'Show'} details`}
-        onPress={() => setOpen((v) => !v)}
-        style={styles.headerRow}>
-        <View style={{ flex: 1 }}>
-          <T variant="small" muted>
-            #{rank}
-            {c.formula ? ` · ${c.formula}` : ''}
+  const body = (
+    <>
+      <View style={styles.candTop}>
+        <View style={[styles.rank, { backgroundColor: rank === 1 ? colors.brand : colors.surfaceAlt }]}>
+          <T variant="small" style={{ fontWeight: '800', color: rank === 1 ? '#22304a' : colors.text }}>
+            {rank}
           </T>
-          <T variant={rank === 1 ? 'title' : 'h2'}>{c.name}</T>
         </View>
-        <T variant="h2" style={{ color: colors.accent }}>
-          {c.probability}%
+        <T style={{ flex: 1, fontWeight: rank === 1 ? '800' : '600' }} numberOfLines={1}>
+          {c.name}
         </T>
-        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={20} color={colors.textMuted} />
-      </Pressable>
+        <T style={{ fontWeight: '800', color: rank === 1 ? colors.accent : colors.textMuted }}>{c.probability}%</T>
+        {entry && <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />}
+      </View>
       <ProbabilityBar value={c.probability} />
+    </>
+  );
+  if (!entry) return <View style={styles.cand}>{body}</View>;
+  return (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel={`${c.name}, ${c.probability} percent. Open in the encyclopedia`}
+      onPress={() => router.push({ pathname: '/mineral/[id]', params: { id: entry.id } })}
+      style={({ pressed }) => [styles.cand, { opacity: pressed ? 0.7 : 1 }]}>
+      {body}
+    </Pressable>
+  );
+}
 
-      {open && (
-        <>
-          <PropertyGrid
-            items={[
-              { label: 'Mohs hardness', value: c.mohs },
-              { label: 'Streak', value: c.streak },
-              { label: 'Luster', value: c.luster },
-              { label: 'Crystal system', value: c.crystal_system },
-              { label: 'Density (g/cm³)', value: c.density },
-              { label: 'Cleavage', value: c.cleavage },
-            ]}
-          />
-          {!!c.formation_environment && (
-            <Section label="How it forms">
-              <T selectable>{c.formation_environment}</T>
-            </Section>
+/** Everything beyond the answer, collapsed. */
+function Details({ result, top }: { result: IdentifyResult; top: Candidate }) {
+  const props = [
+    { label: 'Mohs hardness', value: top.mohs },
+    { label: 'Streak', value: top.streak },
+    { label: 'Luster', value: top.luster },
+    { label: 'Crystal system', value: top.crystal_system },
+    { label: 'Density (g/cm³)', value: top.density },
+    { label: 'Cleavage', value: top.cleavage },
+  ];
+  const why = [top.why, result.summary].filter(Boolean);
+  return (
+    <View style={{ gap: Spacing.sm }}>
+      {(why.length > 0 || result.observed.length > 0) && (
+        <Expandable title="Why" icon="eye-outline">
+          {why.map((w, i) => (
+            <T key={i} selectable>
+              {w}
+            </T>
+          ))}
+          {result.observed.length > 0 && (
+            <View style={styles.chips}>
+              {result.observed.map((o, i) => (
+                <InfoChip key={i} value={o} />
+              ))}
+            </View>
           )}
-          {!!c.why && (
-            <Section label="Why">
-              <T selectable>{c.why}</T>
-            </Section>
+          {!!result.agreement_note && (
+            <T variant="small" muted selectable>
+              {result.agreement_note}
+            </T>
           )}
-          {c.look_alikes.length > 0 && (
-            <Section label="Look-alikes">
-              <BulletList items={c.look_alikes} />
-            </Section>
+          {result.retake_tips.length > 0 && (
+            <T variant="small" muted>
+              Tip: {result.retake_tips[0]}
+            </T>
           )}
-          {entry && (
-            <Pressable
-              accessibilityRole="link"
-              accessibilityLabel={`Open ${entry.name} in the encyclopedia`}
-              onPress={() => router.push({ pathname: '/mineral/[id]', params: { id: entry.id } })}
-              style={({ pressed }) => [styles.link, { borderColor: colors.accent, opacity: pressed ? 0.7 : 1 }]}>
-              <T style={{ color: colors.accent, fontWeight: '700' }}>{entry.name} in the encyclopedia →</T>
-            </Pressable>
-          )}
-        </>
+        </Expandable>
       )}
-    </Card>
+      {props.some((p) => p.value) && (
+        <Expandable title="Properties" icon="list-outline" summary={top.mohs ? `H ${top.mohs}` : undefined}>
+          <PropertyGrid items={props} />
+        </Expandable>
+      )}
+      {top.look_alikes.length > 0 && (
+        <Expandable title="Look-alikes" icon="copy-outline">
+          <BulletList items={top.look_alikes} />
+        </Expandable>
+      )}
+      {!!top.formation_environment && (
+        <Expandable title="How it forms" icon="earth-outline">
+          <T selectable>{top.formation_environment}</T>
+        </Expandable>
+      )}
+      {result.candidates.length >= 2 && <CompareCard candidates={result.candidates} nextTest={result.next_test} />}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  photo: { width: 120, height: 120, borderRadius: Radius.md, borderWidth: 1 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, minHeight: TapTarget },
-  tagRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
-  updated: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: Spacing.sm, gap: 2 },
-  updatedLine: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  testRow: { flexDirection: 'row', gap: Spacing.sm, alignItems: 'flex-start' },
-  link: {
-    minHeight: TapTarget,
-    borderWidth: 1,
-    borderRadius: Radius.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: Spacing.md,
-  },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
+  hero: { borderRadius: Radius.lg, overflow: 'hidden', padding: Spacing.lg, gap: Spacing.md },
+  heroRow: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.md },
+  heroName: { fontSize: 34, lineHeight: 40, fontFamily: undefined, fontWeight: '800' },
+  heroPhoto: { width: 76, height: 76, borderRadius: Radius.md, borderWidth: 3, borderColor: '#ffffff' },
+  heroTags: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.sm },
+  heroPct: { fontSize: 26, fontWeight: '800' },
+  heroNote: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  cand: { gap: 6, paddingVertical: 4 },
+  candTop: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, minHeight: 36 },
+  rank: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
 });

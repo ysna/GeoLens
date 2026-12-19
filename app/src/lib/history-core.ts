@@ -65,6 +65,10 @@ export type HistorySummary = {
   finalTop: string | null;
   verdict: UserVerdict | null;
   verdictLabel: string | null;
+  /** Added later; missing in older index entries. */
+  photoCount?: number;
+  locality?: string | null;
+  hasCoords?: boolean;
 };
 
 export interface KV {
@@ -102,6 +106,9 @@ export function summarize(r: HistoryRecord): HistorySummary {
     finalTop: top?.name ?? null,
     verdict: r.verdict?.verdict ?? null,
     verdictLabel: r.verdict?.labelName ?? null,
+    photoCount: r.thumbnails.length,
+    locality: r.locality ?? null,
+    hasCoords: !!r.coords,
   };
 }
 

@@ -7,7 +7,7 @@ import { buildComparison } from '@/lib/compare';
 import type { Candidate, NextTest } from '@/lib/types';
 import { useTheme } from '@/lib/use-theme';
 
-import { Card, T } from './ui';
+import { T } from './ui';
 
 /**
  * "Compare" — the top candidates side by side. Rows where they differ are highlighted; the row the
@@ -18,41 +18,38 @@ export function CompareCard({ candidates, nextTest }: { candidates: Candidate[];
   const [open, setOpen] = useState(false);
   const cmp = useMemo(() => buildComparison(candidates, nextTest?.test), [candidates, nextTest?.test]);
   const nDiffer = cmp.rows.filter((r) => r.differs).length;
-  const testedRow = cmp.rows.find((r) => r.tested);
 
   return (
-    <Card>
+    <View style={[styles.box, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         accessibilityLabel={`Compare the top ${cmp.columns.length} candidates. ${open ? 'Hide' : 'Show'}`}
         onPress={() => setOpen((v) => !v)}
         style={styles.header}>
-        <Ionicons name="git-compare-outline" size={20} color={colors.accent} />
-        <View style={{ flex: 1 }}>
-          <T variant="label">Compare candidates</T>
+        <Ionicons name="git-compare-outline" size={20} color={colors.brand} />
+        <T style={{ flex: 1, fontWeight: '700' }}>Compare</T>
+        {!open && nDiffer > 0 && (
           <T variant="small" muted>
-            {nDiffer > 0
-              ? `${nDiffer} ${nDiffer === 1 ? 'property differs' : 'properties differ'}${testedRow ? ` · the next test checks ${testedRow.label.toLowerCase()}` : ''}`
-              : 'Side by side from the encyclopedia'}
+            {nDiffer} {nDiffer === 1 ? 'difference' : 'differences'}
           </T>
-        </View>
+        )}
         <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={20} color={colors.textMuted} />
       </Pressable>
 
       {open && (
-        <View style={{ gap: Spacing.sm }}>
+        <View style={{ gap: Spacing.sm, paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg }}>
           <View style={styles.row}>
             {cmp.columns.map((c, i) => (
               <View key={`${c.name}-${i}`} style={styles.cell}>
-                <T variant="small" style={{ fontWeight: '800', color: i === 0 ? colors.accent : colors.text }}>
+                <T variant="small" style={{ fontWeight: '800', color: i === 0 ? colors.accent : colors.text }} numberOfLines={2}>
                   {c.name}
                 </T>
               </View>
             ))}
           </View>
           {cmp.rows.map((r) => {
-            const bg = r.tested ? `${colors.accent}2e` : r.differs ? colors.surfaceAlt : 'transparent';
+            const bg = r.tested ? colors.brandSoft : r.differs ? colors.surfaceAlt : 'transparent';
             return (
               <View
                 key={r.key}
@@ -60,7 +57,7 @@ export function CompareCard({ candidates, nextTest }: { candidates: Candidate[];
                 accessibilityLabel={`${r.label}: ${r.values.map((v, i) => `${cmp.columns[i].name} ${v || 'unknown'}`).join('; ')}${r.differs ? '. Differs' : ''}${r.tested ? '. Checked by the next test' : ''}`}
                 style={[
                   styles.prop,
-                  { backgroundColor: bg, borderColor: r.tested ? colors.accent : colors.border },
+                  { backgroundColor: bg, borderColor: r.tested ? colors.brand : colors.border },
                 ]}>
                 <View style={styles.labelRow}>
                   <T variant="small" muted style={{ flex: 1, fontWeight: r.differs ? '700' : '400' }}>
@@ -68,7 +65,7 @@ export function CompareCard({ candidates, nextTest }: { candidates: Candidate[];
                   </T>
                   {r.tested ? (
                     <T variant="small" style={{ color: colors.accent, fontWeight: '800' }}>
-                      ⚑ Next test
+                      ⚑ Test
                     </T>
                   ) : r.differs ? (
                     <T variant="small" style={{ color: colors.confMedium, fontWeight: '700' }}>
@@ -89,19 +86,17 @@ export function CompareCard({ candidates, nextTest }: { candidates: Candidate[];
             );
           })}
           <T variant="small" muted>
-            {cmp.columns.some((c) => !c.fromEncyclopedia)
-              ? 'Values come from the offline encyclopedia where the mineral is listed, otherwise from the result.'
-              : 'Values come from the offline encyclopedia.'}{' '}
-            Highlighted rows are where the candidates differ — the cheapest of those to check is your best test.
+            Highlighted rows differ.
           </T>
         </View>
       )}
-    </Card>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, minHeight: TapTarget },
+  box: { borderRadius: Radius.lg, borderWidth: 1, overflow: 'hidden' },
+  header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, minHeight: TapTarget, paddingHorizontal: Spacing.lg },
   row: { flexDirection: 'row', gap: Spacing.sm },
   cell: { flex: 1 },
   prop: { borderWidth: StyleSheet.hairlineWidth, borderRadius: Radius.sm, padding: Spacing.sm, gap: 4 },

@@ -313,7 +313,7 @@ function CiBar({ x }: { x: Proportion }) {
           width: `${(x.ci.high - x.ci.low) * 100}%`,
           top: 0,
           bottom: 0,
-          backgroundColor: `${colors.accent}55`,
+          backgroundColor: `${colors.brand}55`,
           borderRadius: 4,
         }}
       />
@@ -325,7 +325,7 @@ function CiBar({ x }: { x: Proportion }) {
           marginLeft: -1.5,
           top: -2,
           bottom: -2,
-          backgroundColor: colors.accent,
+          backgroundColor: colors.brand,
         }}
       />
     </View>

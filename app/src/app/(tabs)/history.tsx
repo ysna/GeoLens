@@ -32,11 +32,10 @@ export default function HistoryScreen() {
   if (items && items.length === 0) {
     return (
       <View style={[styles.empty, { backgroundColor: colors.background }]}>
-        <Ionicons name="journal-outline" size={48} color={colors.textMuted} />
-        <T variant="h2">Your field notebook is empty</T>
+        <Ionicons name="journal-outline" size={48} color={colors.brand} />
+        <T variant="h2">No specimens yet</T>
         <T muted style={{ textAlign: 'center' }}>
-          Every specimen you identify is saved here — on this device only — with the tests you did and
-          your final answer.
+          Identified specimens appear here.
         </T>
       </View>
     );
@@ -55,66 +54,78 @@ export default function HistoryScreen() {
 
 function Row({ item }: { item: HistorySummary }) {
   const { colors } = useTheme();
-  const changed =
-    item.testsUsed > 0 && item.photosOnlyTop && item.finalTop && item.photosOnlyTop !== item.finalTop;
-  const meta = [
-    formatDate(item.createdAt),
-    item.testsUsed > 0 ? plural(item.testsUsed, 'test') : null,
-  ]
+  const meta = [formatDate(item.createdAt), item.testsUsed > 0 ? plural(item.testsUsed, 'test') : null]
     .filter(Boolean)
     .join(' · ');
+  const place = item.locality || (item.hasCoords ? 'Location saved' : '');
+  const extra = (item.photoCount ?? 1) - 1;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${item.title}, ${meta}${item.verdict ? `, ${VERDICT_LABEL[item.verdict]}` : ''}`}
+      accessibilityLabel={`${item.title}, ${meta}${place ? `, ${place}` : ''}${item.verdict ? `, ${VERDICT_LABEL[item.verdict]}` : ''}`}
       onPress={() => router.push({ pathname: '/record/[id]', params: { id: item.id } })}
       style={({ pressed }) => [
-        styles.row,
-        { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.8 : 1 },
+        styles.card,
+        { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.85 : 1 },
       ]}>
-      {item.thumbnail ? (
-        <Image source={{ uri: item.thumbnail }} style={styles.thumb} contentFit="cover" />
-      ) : (
-        <View style={[styles.thumb, { backgroundColor: colors.surfaceAlt }]} />
-      )}
-      <View style={{ flex: 1, gap: 4 }}>
-        <T variant="h2" numberOfLines={1}>
-          {item.title}
-        </T>
+      <View style={[styles.photo, { backgroundColor: colors.surfaceAlt }]}>
+        {item.thumbnail ? (
+          <Image source={{ uri: item.thumbnail }} style={StyleSheet.absoluteFill} contentFit="cover" />
+        ) : (
+          <Ionicons name="image-outline" size={40} color={colors.textMuted} />
+        )}
+        {extra > 0 && (
+          <View style={styles.count}>
+            <Ionicons name="images" size={14} color="#fff" />
+            <T variant="small" style={{ color: '#fff', fontWeight: '700' }}>
+              +{extra}
+            </T>
+          </View>
+        )}
+      </View>
+      <View style={styles.body}>
+        <View style={styles.titleRow}>
+          <T variant="h2" numberOfLines={1} style={{ flex: 1 }}>
+            {item.title}
+          </T>
+          {item.isMineral && item.finalTop && <ConfidenceTag confidence={item.confidence} />}
+        </View>
+        {!!place && (
+          <View style={styles.metaRow}>
+            <Ionicons name="location" size={14} color={colors.teal} />
+            <T variant="small" numberOfLines={1} style={{ flex: 1, fontWeight: '600' }}>
+              {place}
+            </T>
+          </View>
+        )}
         <T variant="small" muted numberOfLines={1}>
           {meta}
+          {item.verdict
+            ? ` · ${VERDICT_LABEL[item.verdict]}${item.verdict === 'corrected' && item.verdictLabel ? `: ${item.verdictLabel}` : ''}`
+            : ''}
         </T>
-        {changed && (
-          <T variant="small" muted numberOfLines={1}>
-            Photos only: {item.photosOnlyTop}
-          </T>
-        )}
-        <View style={styles.tags}>
-          {item.isMineral && item.finalTop && <ConfidenceTag confidence={item.confidence} />}
-          {item.verdict && (
-            <T variant="small" style={{ color: colors.accent, fontWeight: '700' }} numberOfLines={1}>
-              {VERDICT_LABEL[item.verdict]}
-              {item.verdict === 'corrected' && item.verdictLabel ? `: ${item.verdictLabel}` : ''}
-            </T>
-          )}
-        </View>
       </View>
-      <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.md, padding: Spacing.xl },
-  row: {
+  card: { borderRadius: Radius.lg, borderWidth: 1, overflow: 'hidden' },
+  photo: { height: 180, alignItems: 'center', justifyContent: 'center' },
+  count: {
+    position: 'absolute',
+    right: Spacing.sm,
+    bottom: Spacing.sm,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.md,
-    padding: Spacing.md,
-    borderRadius: Radius.lg,
-    borderWidth: 1,
-    minHeight: 96,
+    gap: 4,
+    backgroundColor: 'rgba(34,48,74,0.75)',
+    borderRadius: 999,
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: 3,
   },
-  thumb: { width: 72, height: 72, borderRadius: Radius.sm },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.sm },
+  body: { padding: Spacing.md, gap: 4 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
 });

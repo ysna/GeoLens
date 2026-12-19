@@ -30,17 +30,14 @@ export function NextTestCard({
 
   if (!next) {
     return (
-      <Card>
-        <View style={styles.titleRow}>
-          <Ionicons name="flask-outline" size={20} color={colors.textMuted} />
-          <T variant="label" style={{ color: colors.textMuted }}>
-            Next best test
-          </T>
-        </View>
-        <T muted>
-          {confidence === 'high'
-            ? 'Confident enough — no more tests needed. Mark your answer below.'
-            : 'No simple home test would separate these candidates further. Mark your answer below, or show the specimen to a local geology club or museum.'}
+      <Card style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, paddingVertical: Spacing.md }}>
+        <Ionicons
+          name={confidence === 'high' ? 'checkmark-circle' : 'flask-outline'}
+          size={22}
+          color={confidence === 'high' ? colors.confHigh : colors.textMuted}
+        />
+        <T style={{ flex: 1 }}>
+          {confidence === 'high' ? 'No more tests needed.' : 'No easy home test left — ask a geology club.'}
         </T>
       </Card>
     );
@@ -48,22 +45,21 @@ export function NextTestCard({
 
   return (
     <View
-      style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.accent }]}
+      style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.brand }]}
       accessibilityLabel="Next best test">
       <View style={styles.titleRow}>
-        <Ionicons name="flask" size={20} color={colors.accent} />
+        <View style={[styles.badge, { backgroundColor: colors.brand }]}>
+          <Ionicons name="flask" size={16} color="#22304a" />
+        </View>
         <T variant="label">Next best test</T>
       </View>
       <T variant="h2" selectable>
         {next.question}
       </T>
       {!!next.how && (
-        <View style={[styles.how, { backgroundColor: colors.surfaceAlt }]}>
-          <T variant="small" muted>
-            How to do it
-          </T>
-          <T selectable>{next.how}</T>
-        </View>
+        <T variant="small" muted selectable>
+          {next.how}
+        </T>
       )}
       <View style={{ gap: Spacing.sm }} accessibilityRole="radiogroup" accessibilityLabel={next.question}>
         {next.options.map((o) => {
@@ -79,16 +75,16 @@ export function NextTestCard({
               style={({ pressed }) => [
                 styles.option,
                 {
-                  borderColor: pending ? colors.accent : colors.border,
-                  backgroundColor: pending ? `${colors.accent}33` : colors.background,
+                  borderColor: pending ? colors.brand : colors.border,
+                  backgroundColor: pending ? colors.brandSoft : colors.background,
                   opacity: busy && !pending ? 0.5 : pressed ? 0.8 : 1,
                 },
               ]}>
-              <T style={{ flex: 1, fontWeight: '600' }}>{o}</T>
+              <T style={{ flex: 1, fontWeight: '700' }}>{o}</T>
               {pending ? (
                 <ActivityIndicator color={colors.accent} />
               ) : (
-                <Ionicons name="arrow-forward" size={18} color={colors.textMuted} />
+                <Ionicons name="arrow-forward" size={18} color={colors.accent} />
               )}
             </Pressable>
           );
@@ -96,17 +92,13 @@ export function NextTestCard({
       </View>
       {busy ? (
         <T variant="small" muted accessibilityLiveRegion="polite">
-          Re-checking with your answer…
+          Checking…
         </T>
       ) : error ? (
         <T variant="small" style={{ color: colors.danger }} accessibilityLiveRegion="polite">
           {error} Tap an answer to try again.
         </T>
-      ) : (
-        <T variant="small" muted>
-          Your answer is added to this specimen and the identification runs again with the same photos.
-        </T>
-      )}
+      ) : null}
     </View>
   );
 }
@@ -114,7 +106,7 @@ export function NextTestCard({
 const styles = StyleSheet.create({
   card: { borderRadius: Radius.lg, borderWidth: 2, padding: Spacing.lg, gap: Spacing.md },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
-  how: { borderRadius: Radius.md, padding: Spacing.md, gap: 2 },
+  badge: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   option: {
     minHeight: TapTarget,
     borderWidth: 1.5,

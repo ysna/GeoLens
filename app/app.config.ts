@@ -33,7 +33,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   icon: './assets/images/icon.png', // GeoLens icon; SVG sources in assets/icon-src/
   scheme: 'geolens',
   userInterfaceStyle: 'automatic',
-  backgroundColor: '#15171a',
+  backgroundColor: '#fff7f6',
   ios: {
     bundleIdentifier: BUNDLE_ID,
     buildNumber: String(BUILD_NUMBER),

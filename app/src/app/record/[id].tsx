@@ -5,6 +5,7 @@ import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { ResultView } from '@/components/result-view';
 import { Button, T } from '@/components/ui';
 import { LocalityCard } from '@/components/locality-card';
+import { PhotoGallery } from '@/components/photo-gallery';
 import { VerdictPanel } from '@/components/verdict-panel';
 import { Spacing } from '@/constants/theme';
 import { formatDate } from '@/lib/format';
@@ -49,19 +50,19 @@ export default function RecordScreen() {
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={styles.container}
       keyboardShouldPersistTaps="handled">
-      <Stack.Screen options={{ title: rec ? formatDate(rec.createdAt) : 'Field notebook' }} />
-      {rec === null && <T>This entry could not be found.</T>}
+      <Stack.Screen options={{ title: rec ? formatDate(rec.createdAt) : 'Specimen' }} />
+      {rec === null && <T>Entry not found.</T>}
       {rec && (
         <>
+          <PhotoGallery uris={rec.thumbnails} />
+          <LocalityCard record={rec} onChange={setRec} />
           <ResultView
             result={rec.result}
-            images={rec.thumbnails}
             observations={rec.observations}
             tests={rec.tests}
             photosOnlyTop={rec.photosOnlyTop}
             footer={
               <>
-              <LocalityCard record={rec} onChange={setRec} />
               {top ? (
                 <VerdictPanel
                   verdict={rec.verdict}
@@ -79,7 +80,7 @@ export default function RecordScreen() {
             }
           />
           <View>
-            <Button title="Delete this entry" variant="ghost" onPress={confirmDelete} />
+            <Button title="Delete entry" variant="ghost" onPress={confirmDelete} />
           </View>
         </>
       )}
@@ -88,5 +89,5 @@ export default function RecordScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: Spacing.lg, gap: Spacing.lg, paddingBottom: Spacing.xxl * 2 },
+  container: { padding: Spacing.lg, gap: Spacing.md, paddingBottom: Spacing.xxl * 2 },
 });

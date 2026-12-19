@@ -238,12 +238,12 @@ export function formatP(p: number): string {
 export const CAVEAT =
   'These numbers describe how GeoLens did on this particular set of specimens, photographed under these conditions. ' +
   'They are not a general accuracy for all rocks and minerals: the specimens were not a random sample, several photos ' +
-  'of the same specimen are not independent (see the specimen-level line), and the model behind the server can change.';
+  'of the same specimen are not independent (see the specimen-level line), and the identification server can change.';
 
 export function summaryText(an: StudyAnalysis, meta: { appVersion: string; modelNote: string; now?: number }): string {
   const L: string[] = [];
   L.push('GeoLens validation study — summary');
-  L.push(`Generated: ${new Date(meta.now ?? Date.now()).toISOString()} · app ${meta.appVersion}${meta.modelNote ? ` · model note: ${meta.modelNote}` : ''}`);
+  L.push(`Generated: ${new Date(meta.now ?? Date.now()).toISOString()} · app ${meta.appVersion}${meta.modelNote ? ` · run note: ${meta.modelNote}` : ''}`);
   L.push(`Finished trials: ${an.nTrials} on ${an.nSpecimens} specimens${an.nUnfinished ? ` (${an.nUnfinished} unfinished trials excluded)` : ''}`);
   L.push('');
   L.push('Accuracy (Wilson 95% CI)');

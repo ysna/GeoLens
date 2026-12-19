@@ -26,6 +26,7 @@ export default function RootLayout() {
         <Stack
           screenOptions={{
             headerStyle: { backgroundColor: colors.background },
+            headerShadowVisible: false,
             headerTintColor: colors.text,
             headerTitleStyle: { fontWeight: '700' },
             contentStyle: { backgroundColor: colors.background },
@@ -34,12 +35,12 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false, title: APP_NAME }} />
           <Stack.Screen name="observe" options={{ title: 'Observations' }} />
           <Stack.Screen name="result" options={{ title: 'Result', gestureEnabled: true }} />
-          <Stack.Screen name="record/[id]" options={{ title: 'Field notebook' }} />
+          <Stack.Screen name="record/[id]" options={{ title: 'Specimen' }} />
           <Stack.Screen name="mineral/[id]" options={{ title: 'Encyclopedia' }} />
           <Stack.Screen name="study/specimen" options={{ title: 'Specimen' }} />
           <Stack.Screen name="study/new-trial" options={{ title: 'New trial' }} />
           <Stack.Screen name="study/trial/[id]" options={{ title: 'Trial' }} />
-          <Stack.Screen name="study/analysis" options={{ title: 'Study analysis' }} />
+          <Stack.Screen name="study/analysis" options={{ title: 'Analysis' }} />
         </Stack>
       </SessionProvider>
     </ThemeProvider>

@@ -46,3 +46,45 @@ export function cleanObservations(o: Observations): Observations {
   const memo = o.memo?.trim();
   return { ...o, memo: memo ? memo.slice(0, 500) : null };
 }
+
+/** Short display labels for the option strings above (UI only; the full strings are what is sent). */
+export const OPTION_LABEL: Record<string, string> = {
+  'white/colorless': 'White',
+  gray: 'Gray',
+  black: 'Black',
+  'reddish-brown': 'Red-brown',
+  'yellowish-brown': 'Yellow-brown',
+  yellow: 'Yellow',
+  green: 'Green',
+  blue: 'Blue',
+  other: 'Other',
+  'Scratched by fingernail (≤2.5)': 'Fingernail ≤2.5',
+  'Scratched by copper coin (2.5–3.5)': 'Coin 2.5–3.5',
+  'Scratched by steel knife (3.5–5.5)': 'Knife 3.5–5.5',
+  'Scratches glass (5.5–6.5)': 'Scratches glass 5.5–6.5',
+  'Not scratched by steel file (≥6.5)': 'Beats a file ≥6.5',
+  'Strongly attracted': 'Strong',
+  'Weakly attracted': 'Weak',
+  'Light for its size': 'Light',
+  Average: 'Average',
+  'Heavy for its size': 'Heavy',
+  'Fizzes strongly': 'Fizzes',
+  'Fizzes only when powdered': 'Only as powder',
+};
+
+export function optionLabel(v: string): string {
+  if (v === 'No reaction') return 'None';
+  return OPTION_LABEL[v] ?? v;
+}
+
+/** Swatch colors for the streak chips. */
+export const STREAK_SWATCH: Record<string, string> = {
+  'white/colorless': '#ffffff',
+  gray: '#9aa0a6',
+  black: '#222222',
+  'reddish-brown': '#8b3a2b',
+  'yellowish-brown': '#a8792f',
+  yellow: '#f2c94c',
+  green: '#3f8f5a',
+  blue: '#3f6fd1',
+};

@@ -132,7 +132,7 @@ export const ERROR_MESSAGES: Record<ApiErrorCode, string> = {
   upstream: 'The identification service is not responding. Please try again shortly.',
   network: 'No internet connection. Check your connection and try again.',
   timeout: 'This is taking too long. Check your connection and try again.',
-  config: 'Server address is not configured (EXPO_PUBLIC_API_URL).',
+  config: "This build isn't connected to the identification service.",
   invalid_response: "We couldn't understand the server's reply. Please try again shortly.",
   unknown: 'Something went wrong. Please try again.',
 };

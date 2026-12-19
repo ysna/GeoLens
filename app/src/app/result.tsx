@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
@@ -171,11 +172,11 @@ export default function ResultScreen() {
           <View style={styles.loading} accessibilityLiveRegion="polite">
             <ActivityIndicator size="large" color={colors.accent} />
             <T variant="h2">{phase.kind === 'preparing' ? 'Preparing photos…' : 'Examining your specimen…'}</T>
-            <T muted style={{ textAlign: 'center' }}>
-              {phase.kind === 'uploading'
-                ? 'This usually takes 10–30 seconds. Keep this screen open.'
-                : 'Resizing the photos.'}
-            </T>
+            {phase.kind === 'uploading' && (
+              <T muted style={{ textAlign: 'center' }}>
+                Usually 10–30 seconds
+              </T>
+            )}
             <Button title="Cancel" variant="ghost" onPress={() => router.back()} />
           </View>
         )}
@@ -232,15 +233,19 @@ export default function ResultScreen() {
               }
             />
             <View style={{ gap: Spacing.sm }}>
-              <Button title="Identify another specimen" onPress={startOver} />
+              <Button
+                title="Identify another"
+                icon={<Ionicons name="camera" size={20} color={colors.accentText} />}
+                onPress={startOver}
+              />
               {!result.is_mineral && (
                 <Button title="Retake photos" variant="secondary" onPress={() => router.dismissAll()} />
               )}
               <T variant="small" muted style={{ textAlign: 'center' }}>
                 {saveFailed
-                  ? "Couldn't save to your field notebook."
+                  ? "Couldn't save to the notebook."
                   : record
-                    ? 'Saved to your field notebook.'
+                    ? 'Saved to your notebook'
                     : ''}
               </T>
             </View>
@@ -254,6 +259,6 @@ export default function ResultScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: Spacing.lg, gap: Spacing.lg, paddingBottom: Spacing.xxl * 2 },
+  container: { padding: Spacing.lg, gap: Spacing.md, paddingBottom: Spacing.xxl * 2 },
   loading: { alignItems: 'center', gap: Spacing.md, paddingVertical: Spacing.xxl },
 });

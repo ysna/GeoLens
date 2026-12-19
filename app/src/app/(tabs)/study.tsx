@@ -39,8 +39,8 @@ export default function StudyScreen() {
       <View style={[styles.empty, { backgroundColor: colors.background }]}>
         <Ionicons name="flask-outline" size={48} color={colors.textMuted} />
         <T variant="h2">Study mode is off</T>
-        <T muted style={{ textAlign: 'center' }}>Turn on “Study mode (validation)” in Settings.</T>
-        <Button title="Open Settings" variant="secondary" onPress={() => router.navigate('/settings')} />
+        <T muted style={{ textAlign: 'center' }}>Turn on Study mode in About.</T>
+        <Button title="Open About" variant="secondary" onPress={() => router.navigate('/settings')} />
       </View>
     );
   }
@@ -67,8 +67,7 @@ export default function StudyScreen() {
           {unfinished ? ` · ${unfinished} unfinished` : ''}
         </T>
         <T variant="small" muted>
-          1. Add each known specimen with its true mineral. 2. Run blind trials under different angles and
-          lighting. 3. Read the analysis and export the CSV.
+          Add known specimens → run blind trials → see accuracy.
         </T>
         <Button
           title="New trial"
@@ -84,18 +83,18 @@ export default function StudyScreen() {
         />
       </Card>
 
-      <Section label="Model note">
+      <Section label="Run note">
         <T variant="small" muted>
-          Saved with each new trial and in the CSV — e.g. the server version or the date the model changed.
+          Saved with each trial, e.g. today’s date.
         </T>
         <TextInput
           value={note}
           onChangeText={setNote}
           onBlur={() => note !== data?.modelNote && study.setModelNote(note.trim()).catch(() => undefined)}
-          placeholder="e.g. server 2026-12-19"
+          placeholder="e.g. 2026-12-19"
           placeholderTextColor={colors.textMuted}
           maxLength={120}
-          accessibilityLabel="Model note"
+          accessibilityLabel="Run note"
           style={[styles.input, { color: colors.text, backgroundColor: colors.surface, borderColor: colors.border }]}
         />
       </Section>

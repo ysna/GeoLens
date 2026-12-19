@@ -96,7 +96,7 @@ export default function TrialScreen() {
             { label: 'Background', value: t.conditions.background },
             { label: 'Photos', value: String(t.conditions.nPhotos) },
             { label: 'App version', value: t.appVersion },
-            { label: 'Model note', value: t.modelNote },
+            { label: 'Run note', value: t.modelNote },
           ]}
         />
       </Card>

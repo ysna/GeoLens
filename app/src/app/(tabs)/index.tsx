@@ -84,10 +84,7 @@ export default function CaptureScreen() {
             accessibilityLabel="Hide photo tips"
             onPress={() => setShowTips(false)}
             style={styles.tips}>
-            <T style={styles.tipsText}>💡 Bright light, specimen fills the frame, a coin next to it for scale</T>
-            <T variant="small" style={[styles.tipsText, { opacity: 0.8 }]}>
-              Up to {MAX_PHOTOS} angles of the same specimen · tap to hide
-            </T>
+            <T style={styles.tipsText}>☀️ Bright light · fill the frame · coin for scale</T>
           </Pressable>
         )}
 
@@ -108,7 +105,7 @@ export default function CaptureScreen() {
                 styles.shutter,
                 { borderColor: '#fff', opacity: !ready || full ? 0.4 : pressed || busy ? 0.6 : 1 },
               ]}>
-              <View style={[styles.shutterInner, { backgroundColor: colors.accent }]} />
+              <View style={[styles.shutterInner, { backgroundColor: colors.brand }]} />
             </Pressable>
             <RoundButton
               label="Show photo tips"
@@ -125,7 +122,7 @@ export default function CaptureScreen() {
           return (
             <View
               key={i}
-              style={[styles.thumb, { borderColor: p ? colors.accent : colors.border, backgroundColor: colors.surface }]}>
+              style={[styles.thumb, { borderColor: p ? colors.brand : colors.border, backgroundColor: colors.surface }]}>
               {p ? (
                 <>
                   <Image source={{ uri: p.uri }} style={StyleSheet.absoluteFill} contentFit="cover" />
@@ -139,9 +136,7 @@ export default function CaptureScreen() {
                   </Pressable>
                 </>
               ) : (
-                <T variant="small" muted>
-                  {i + 1}
-                </T>
+                <Ionicons name="add" size={24} color={colors.textMuted} />
               )}
             </View>
           );
@@ -164,7 +159,7 @@ export default function CaptureScreen() {
         onPress={() => router.push('/observe')}
       />
       <T variant="small" muted style={{ textAlign: 'center' }}>
-        1–3 photos of the same specimen are judged together as one verdict.
+        Up to {MAX_PHOTOS} angles of one specimen
       </T>
     </ScrollView>
   );
@@ -179,17 +174,18 @@ function PermissionPanel({
   canAskAgain: boolean;
   onRequest: () => void;
 }) {
+  const { colors } = useTheme();
   return (
     <View style={styles.permission}>
       <Card style={{ alignItems: 'center' }}>
-        <Ionicons name="camera-outline" size={36} color="#d0742a" />
+        <View style={[styles.camBadge, { backgroundColor: colors.brandSoft }]}>
+          <Ionicons name="camera" size={32} color={colors.brand} />
+        </View>
         <T variant="h2" style={{ textAlign: 'center' }}>
-          {error ? 'Camera unavailable' : 'Camera access needed'}
+          {error ? 'Camera unavailable' : 'Snap your specimen'}
         </T>
         <T muted style={{ textAlign: 'center' }}>
-          {error
-            ? 'You can still identify a specimen from photos you already have.'
-            : 'Allow camera access to photograph specimens. Without it, you can still pick photos you already have.'}
+          {error ? 'Pick photos you already have instead.' : 'Allow the camera, or pick saved photos.'}
         </T>
         {!error &&
           (canAskAgain ? (
@@ -243,12 +239,12 @@ const styles = StyleSheet.create({
     top: Spacing.md,
     left: Spacing.md,
     right: Spacing.md,
-    backgroundColor: 'rgba(21,23,26,0.78)',
+    backgroundColor: 'rgba(34,48,74,0.72)',
     borderRadius: Radius.md,
     padding: Spacing.md,
     gap: 2,
   },
-  tipsText: { color: '#ece8df' },
+  tipsText: { color: '#ffffff', fontWeight: '600', textAlign: 'center' },
   controls: {
     position: 'absolute',
     bottom: Spacing.lg,
@@ -271,11 +267,12 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: 'rgba(21,23,26,0.6)',
+    backgroundColor: 'rgba(34,48,74,0.6)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   permission: { flex: 1, justifyContent: 'center', padding: Spacing.lg },
+  camBadge: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
   thumbRow: { flexDirection: 'row', gap: Spacing.md, justifyContent: 'center' },
   thumb: {
     width: 92,

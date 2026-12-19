@@ -84,7 +84,7 @@ export default function MineralScreen() {
             )}
             {m.composition.length > 0 && (
               <T variant="small" muted>
-                Calculated from the ideal formula; real specimens vary.
+                From the ideal formula; real specimens vary.
               </T>
             )}
           </Card>
@@ -119,7 +119,7 @@ function CompositionBars({ parts }: { parts: CompositionPart[] }) {
             {p.element}
           </T>
           <View style={[styles.track, { backgroundColor: colors.surfaceAlt }]}>
-            <View style={[styles.fill, { width: `${Math.min(100, p.wt_pct)}%`, backgroundColor: colors.accent }]} />
+            <View style={[styles.fill, { width: `${Math.min(100, p.wt_pct)}%`, backgroundColor: colors.brand }]} />
           </View>
           <T variant="small" style={styles.val}>
             {p.wt_pct.toFixed(2)}%

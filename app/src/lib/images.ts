@@ -1,4 +1,5 @@
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import { Platform } from 'react-native';
 
 import { fitLongEdge } from './normalize';
 
@@ -37,11 +38,17 @@ export async function prepareImage(photo: Photo): Promise<string> {
   throw new Error('Could not convert the image.');
 }
 
-/** Small thumbnail for the field notebook (320 px long edge). */
+/**
+ * Field-notebook photo, one per specimen photo: 720 px long edge (≈60–90 KB) so the entry can show it
+ * full-width. Web keeps 400 px because it lives in localStorage.
+ */
+export const THUMB_EDGE = Platform.OS === 'web' ? 400 : 720;
+
 export async function makeThumbnail(photo: Photo): Promise<{ uri: string; base64: string }> {
   const ctx = ImageManipulator.manipulate(photo.uri);
-  const target = photo.width && photo.height ? fitLongEdge(photo.width, photo.height, 320) : null;
-  ctx.resize(target ?? { width: 320 });
+  const target = photo.width && photo.height ? fitLongEdge(photo.width, photo.height, THUMB_EDGE) : null;
+  if (target) ctx.resize(target);
+  else if (!photo.width || !photo.height) ctx.resize({ width: THUMB_EDGE });
   const ref = await ctx.renderAsync();
   const saved = await ref.saveAsync({ format: SaveFormat.JPEG, compress: 0.7, base64: true });
   return { uri: saved.uri, base64: stripDataPrefix(saved.base64 ?? '') };

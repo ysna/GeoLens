@@ -117,4 +117,11 @@ describe('settings', () => {
     expect(parseSettings('{"shareAccuracy":"yes"}').shareAccuracy).toBe(false);
     expect(parseSettings('{"shareAccuracy":true}').shareAccuracy).toBe(true);
   });
+  it('theme is light by default and only accepts known values', () => {
+    expect(DEFAULT_SETTINGS.theme).toBe('light');
+    expect(parseSettings(null).theme).toBe('light');
+    expect(parseSettings('{"theme":"dark"}').theme).toBe('dark');
+    expect(parseSettings('{"theme":"system"}').theme).toBe('system');
+    expect(parseSettings('{"theme":"neon"}').theme).toBe('light');
+  });
 });

@@ -6,6 +6,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, View, type ScrollViewInstanc
 import { LocalityCard } from '@/components/locality-card';
 import { NextTestCard } from '@/components/next-test-card';
 import { ResultView } from '@/components/result-view';
+import { ScoreInfo } from '@/components/score-info';
 import { Button, Card, Disclaimer, T } from '@/components/ui';
 import { VerdictPanel } from '@/components/verdict-panel';
 import { Radius, Spacing } from '@/constants/theme';
@@ -289,6 +290,7 @@ function HypothesisCard({
         <Ionicons name={same ? 'checkmark-circle' : 'git-compare-outline'} size={26} color={tone} />
         <Side label="GeoLens" name={topC ? topC.name : '—'} sub={topC ? `Score ${topC.probability}` : undefined} />
       </View>
+      {topC && <ScoreInfo align="center" />}
       <View style={[styles.agree, { backgroundColor: `${tone}1f`, borderColor: tone }]} accessibilityLiveRegion="polite">
         <T style={{ fontWeight: '800', color: tone }}>{agreementText(agreement, hypothesis.name)}</T>
       </View>

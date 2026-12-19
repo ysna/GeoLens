@@ -3,13 +3,15 @@
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Radius, Spacing, TapTarget } from '@/constants/theme';
-import { isWidespread } from '@/lib/near-me';
+import { isWidespread, type StateMineral } from '@/lib/near-me';
 import type { Mineral } from '@/lib/types';
 import { stateName } from '@/lib/us-states';
 import { useTheme } from '@/lib/use-theme';
+import { whyHere } from '@/lib/why-here';
 
 import { T, Tag } from './ui';
 
@@ -60,6 +62,15 @@ export function FoundInUsaRow({ mineral }: { mineral: Mineral }) {
           </T>
         )
       )}
+      <Pressable
+        accessibilityRole="link"
+        accessibilityHint="Opens Minerals near you with US collecting rules"
+        hitSlop={6}
+        onPress={() => openNear()}
+        style={({ pressed }) => [styles.inline, { opacity: pressed ? 0.7 : 1 }]}>
+        <Ionicons name="hand-left-outline" size={16} color={colors.accent} />
+        <Text style={{ color: colors.accent, fontSize: 14, fontWeight: '700' }}>Can I collect there? Rules by land type</Text>
+      </Pressable>
     </View>
   );
 }
@@ -88,7 +99,41 @@ export function MineralRow({ mineral, sub }: { mineral: Mineral; sub?: string })
   );
 }
 
+/** A "recorded in this state" row: the mineral row plus a tap-to-expand "Why here?" line. */
+export function StateMineralRow({ item, state, stateLabel }: { item: StateMineral; state: string; stateLabel: string }) {
+  const { colors } = useTheme();
+  const [open, setOpen] = useState(false);
+  const why = whyHere(item.mineral, state);
+  const sub = item.places.length ? item.places.join(' · ') : `Common in rocks of ${stateLabel}`;
+  return (
+    <View style={{ gap: 4 }}>
+      <MineralRow mineral={item.mineral} sub={sub} />
+      {why && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded: open }}
+          accessibilityLabel={`Why ${item.mineral.name} here?`}
+          hitSlop={4}
+          onPress={() => setOpen((o) => !o)}
+          style={({ pressed }) => [styles.why, { opacity: pressed ? 0.7 : 1 }]}>
+          <View style={styles.inline}>
+            <Ionicons name={open ? 'chevron-up' : 'help-circle-outline'} size={16} color={colors.teal} />
+            <Text style={{ color: colors.teal, fontSize: 14, fontWeight: '700' }}>Why here?</Text>
+          </View>
+          {open && (
+            <T variant="small" selectable>
+              {why.local ? why.text : `In general: ${why.text}`}
+            </T>
+          )}
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  inline: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32 },
+  why: { paddingHorizontal: Spacing.md, gap: 2 },
   box: { borderWidth: 1, borderRadius: Radius.lg, padding: Spacing.md, paddingHorizontal: Spacing.lg, gap: Spacing.sm },
   head: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   smallIcon: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },

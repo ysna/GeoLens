@@ -1,9 +1,11 @@
 import { Stack } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { SourcesRow } from '@/components/sources-row';
 import { DiscussCard, MineralChips } from '@/components/uses-ui';
 import { Expandable, T } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { USES_SOURCES_INTRO } from '@/lib/sources';
 import { CRITICAL } from '@/lib/uses';
 import { useTheme } from '@/lib/use-theme';
 
@@ -45,6 +47,8 @@ export default function CriticalScreen() {
       </View>
 
       <DiscussCard questions={CRITICAL.questions} />
+
+      <SourcesRow scope="uses" intro={USES_SOURCES_INTRO} />
     </ScrollView>
   );
 }

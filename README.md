@@ -1,5 +1,7 @@
 # GeoLens
 
+**Your Pocket Geoscience Lab** — *Observe. Identify. Test. Explore.*
+
 A free, open-source mobile app that identifies minerals from photos — and, unlike photo-only rock-ID apps, **coaches you through the hands-on tests a geologist would use** until the answer is trustworthy.
 
 > No ads. No account. No subscription. MIT licensed.
@@ -20,7 +22,7 @@ GeoLens starts with minerals; the plan is to grow into broader field geology (ro
 
 - `app/` – Expo (React Native) app for iOS and Android: camera, observations, results with the test loop, field notebook, offline encyclopedia of 140 minerals, settings. See `app/README.md` for running and store publishing.
 - `server/` – Cloudflare Worker: `POST /identify` (Claude vision), `POST /feedback` and `GET /stats` (D1). See `server/README.md` for deployment.
-- `data/` – `minerals.json`, the open mineral reference dataset (140 species, English), plus `validate.mjs`.
+- `data/` – `minerals.json`, the open mineral reference dataset (140 species, English), plus `validate.mjs`; `sources.json`, the general references shown under "Sources" in the app (checked by `validate-sources.mjs`).
 - `docs/CONTRACT.md` – the API and data contract shared by all three parts.
 
 ## Quick start

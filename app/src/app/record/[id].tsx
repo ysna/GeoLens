@@ -2,6 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
+import { ReportProblem } from '@/components/report-problem';
 import { ResultView } from '@/components/result-view';
 import { Button, T } from '@/components/ui';
 import { LocalityCard } from '@/components/locality-card';
@@ -78,6 +79,12 @@ export default function RecordScreen() {
               ) : null}
               </>
             }
+          />
+          <ReportProblem
+            screen="record"
+            mineralId={top?.id ?? null}
+            mineralName={top?.name ?? null}
+            candidates={rec.result.is_mineral ? rec.result.candidates.map((c) => c.id ?? c.name) : []}
           />
           <View>
             <Button title="Delete entry" variant="ghost" onPress={confirmDelete} />

@@ -16,6 +16,7 @@ import type { Candidate, Confidence, IdentifyResult, Observations, PhotoAgreemen
 import { useTheme } from '@/lib/use-theme';
 
 import { CompareCard } from './compare-card';
+import { ScoreInfo, ScoreInfoText } from './score-info';
 import { HazardCard, openSafetyGuide } from './hazard-card';
 import { CrystalHero, FactGrid, keyFacts, PhotoHero, TitleBlock } from './mineral-hero';
 import {
@@ -190,12 +191,20 @@ function Hero({
   const entry = getMineral(top.id);
   const agreement = result.photo_agreement;
   const changed = testsCount > 0 && photosOnlyTop && photosOnlyTop.name !== top.name;
+  const [scoreInfo, setScoreInfo] = useState(false);
   const tags = (
     <>
       <ConfidenceTag confidence={result.confidence} onHero />
-      <View style={styles.pct} accessible accessibilityLabel={`Candidate score ${top.probability} out of 100`}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Candidate score ${top.probability} out of 100. What is this score?`}
+        accessibilityState={{ expanded: scoreInfo }}
+        onPress={() => setScoreInfo((v) => !v)}
+        hitSlop={6}
+        style={({ pressed }) => [styles.pct, styles.pctRow, { opacity: pressed ? 0.8 : 1 }]}>
         <T style={styles.pctText}>Score {top.probability}</T>
-      </View>
+        <Ionicons name="information-circle-outline" size={16} color={Palette.light.accent} />
+      </Pressable>
       {agreement === 'mixed' && (
         <Tag
           label={AGREEMENT_LABEL[agreement]}
@@ -218,6 +227,7 @@ function Hero({
       )}
       <TitleBlock name={top.name} line={line} />
       {!photo && <View style={styles.heroTags}>{tags}</View>}
+      {scoreInfo && <ScoreInfoText />}
       {testsCount > 0 && (
         <View style={styles.heroNote}>
           <Ionicons name="flask" size={14} color={colors.accent} />
@@ -239,35 +249,18 @@ function Hero({
   );
 }
 
-export const SCORE_NOTE = 'Scores rank candidates against each other. They are not percent chances.';
-
 function CandidateList({ candidates }: { candidates: Candidate[] }) {
-  const { colors } = useTheme();
-  const [info, setInfo] = useState(false);
   return (
     <Card style={{ gap: Spacing.sm }}>
       <View style={styles.listHead}>
         <T variant="label" style={{ flex: 1 }}>
           Candidates
         </T>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="About candidate scores"
-          accessibilityState={{ expanded: info }}
-          onPress={() => setInfo((v) => !v)}
-          hitSlop={8}
-          style={({ pressed }) => [styles.infoBtn, { opacity: pressed ? 0.7 : 1 }]}>
-          <T variant="small" muted style={{ fontWeight: '700' }}>
-            Candidate score
-          </T>
-          <Ionicons name={info ? 'information-circle' : 'information-circle-outline'} size={20} color={colors.accent} />
-        </Pressable>
-      </View>
-      {info && (
-        <T variant="small" muted accessibilityLiveRegion="polite">
-          {SCORE_NOTE}
+        <T variant="small" muted style={{ fontWeight: '700' }}>
+          Score /100
         </T>
-      )}
+      </View>
+      <ScoreInfo />
       {candidates.map((c, i) => (
         <CandidateRow key={`${c.id ?? c.name}-${i}`} c={c} rank={i + 1} />
       ))}
@@ -375,8 +368,8 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
   heroTags: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.sm },
   listHead: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
-  infoBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 40, paddingLeft: Spacing.sm },
   pct: { backgroundColor: '#ffffff', borderRadius: 999, paddingHorizontal: Spacing.md, paddingVertical: 4 },
+  pctRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   pctText: { fontSize: 18, fontWeight: '800', color: Palette.light.accent },
   heroNote: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   cand: { gap: 6, paddingVertical: 4 },

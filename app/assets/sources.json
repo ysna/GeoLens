@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "intro": "Properties are typical values compiled from standard references:",
+  "references": [
+    {
+      "id": "handbook-of-mineralogy",
+      "scope": "minerals",
+      "title": "Handbook of Mineralogy",
+      "authors": "Anthony, J. W., Bideaux, R. A., Bladh, K. W. & Nichols, M. C. (eds.)",
+      "publisher": "Mineralogical Society of America, Chantilly, VA",
+      "url": "https://handbookofmineralogy.org/"
+    },
+    {
+      "id": "mindat",
+      "scope": "minerals",
+      "title": "Mindat.org",
+      "publisher": "Hudson Institute of Mineralogy",
+      "url": "https://www.mindat.org/"
+    },
+    {
+      "id": "rruff",
+      "scope": "minerals",
+      "title": "RRUFF Project database and IMA Database of Mineral Properties (IMA list of minerals)",
+      "authors": "Lafuente, B., Downs, R. T., Yang, H. & Stone, N. (2015)",
+      "publisher": "RRUFF Project, with the International Mineralogical Association",
+      "url": "https://rruff.info/"
+    },
+    {
+      "id": "usgs-mcs-2025",
+      "scope": "uses",
+      "title": "Mineral Commodity Summaries 2025",
+      "publisher": "U.S. Geological Survey",
+      "year": 2025,
+      "url": "https://doi.org/10.3133/mcs2025"
+    },
+    {
+      "id": "usgs-critical-2025",
+      "scope": "uses",
+      "title": "Final 2025 List of Critical Minerals (90 FR 50494, Nov 7, 2025)",
+      "publisher": "U.S. Geological Survey, Department of the Interior",
+      "year": 2025,
+      "url": "https://www.federalregister.gov/documents/2025/11/07/2025-19813/final-2025-list-of-critical-minerals"
+    }
+  ],
+  "check_links": [
+    {
+      "id": "mindat",
+      "label": "Check on Mindat",
+      "url": "https://www.mindat.org/search.php?search={name}"
+    },
+    {
+      "id": "rruff",
+      "label": "Check on RRUFF",
+      "url": "https://rruff.info/{name}"
+    }
+  ]
+}

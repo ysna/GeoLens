@@ -160,7 +160,7 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
   );
 }
 
-/** Candidate score bar (0–100). Scores rank candidates; they are not percent chances. */
+/** Candidate score bar (0–100). Scores rank candidates; they are not probabilities (see score-info.tsx). */
 export function ScoreBar({ value }: { value: number }) {
   const { colors } = useTheme();
   const v = Math.max(0, Math.min(100, value));

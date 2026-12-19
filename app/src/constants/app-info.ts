@@ -2,6 +2,10 @@ import Constants from 'expo-constants';
 
 export const APP_NAME = 'GeoLens';
 
+/** Short description (About tab, README). */
+export const TAGLINE = 'Your Pocket Geoscience Lab';
+export const MOTTO = 'Observe. Identify. Test. Explore.';
+
 /** Public source repository. Empty = hidden in the UI. */
 export const REPO_URL = 'https://github.com/ysna/GeoLens';
 

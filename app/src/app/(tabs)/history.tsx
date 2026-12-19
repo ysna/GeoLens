@@ -2,14 +2,17 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, Platform, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { ConfidenceTag } from '@/components/result-view';
-import { T } from '@/components/ui';
-import { Radius, Spacing } from '@/constants/theme';
+import { notify } from '@/components/study-ui';
+import { Button, T } from '@/components/ui';
+import { Radius, Spacing, TapTarget } from '@/constants/theme';
 import { formatDate, plural } from '@/lib/format';
-import { history, type HistorySummary } from '@/lib/history';
+import { history, type HistoryRecord, type HistorySummary } from '@/lib/history';
 import { VERDICT_LABEL } from '@/lib/labels';
+import { notebookToCsv } from '@/lib/notebook-csv';
+import { shareTextFile } from '@/lib/share';
 import { useTheme } from '@/lib/use-theme';
 
 export default function HistoryScreen() {
@@ -47,8 +50,65 @@ export default function HistoryScreen() {
       contentContainerStyle={{ padding: Spacing.lg, gap: Spacing.md }}
       data={items ?? []}
       keyExtractor={(i) => i.id}
+      ListHeaderComponent={items && items.length > 0 ? <ExportBar items={items} /> : undefined}
       renderItem={({ item }) => <Row item={item} />}
     />
+  );
+}
+
+/** "Export" the notebook as CSV. Location is left out unless the user turns it on. */
+function ExportBar({ items }: { items: HistorySummary[] }) {
+  const { colors } = useTheme();
+  const [withLocation, setWithLocation] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const hasLocation = items.some((i) => i.hasCoords || !!i.locality);
+
+  const doExport = async () => {
+    setBusy(true);
+    try {
+      const recs = (await Promise.all(items.map((i) => history.get(i.id)))).filter((r): r is HistoryRecord => !!r);
+      const csv = notebookToCsv(recs, { includeLocation: hasLocation && withLocation });
+      const out = await shareTextFile(`geolens-notebook-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv');
+      if (out === 'copied') notify('Copied', 'Sharing is not available here, so the CSV was copied to the clipboard.');
+    } catch {
+      notify('Export failed', 'Could not export the notebook.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <View style={styles.export}>
+      {hasLocation && (
+        <Pressable
+          accessibilityRole="switch"
+          accessibilityState={{ checked: withLocation }}
+          accessibilityLabel="Include location"
+          onPress={() => setWithLocation((v) => !v)}
+          style={styles.locToggle}>
+          <T variant="small" style={{ fontWeight: '600' }}>
+            Include location?
+          </T>
+          <Switch
+            value={withLocation}
+            onValueChange={setWithLocation}
+            trackColor={{ true: colors.primary, false: colors.border }}
+            thumbColor={Platform.OS === 'android' ? '#ffffff' : undefined}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+          />
+        </Pressable>
+      )}
+      <View style={{ flex: hasLocation ? 0 : 1, alignItems: 'flex-end' }}>
+        <Button
+          title="Export CSV"
+          variant="secondary"
+          loading={busy}
+          icon={<Ionicons name="share-outline" size={18} color={colors.accent} />}
+          onPress={doExport}
+        />
+      </View>
+    </View>
   );
 }
 
@@ -127,5 +187,7 @@ const styles = StyleSheet.create({
   },
   body: { padding: Spacing.md, gap: 4 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  export: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
+  locToggle: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, minHeight: TapTarget },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
 });

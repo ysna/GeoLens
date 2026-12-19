@@ -2,9 +2,11 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack } from 'expo-router';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
+import { SourcesRow } from '@/components/sources-row';
 import { UseIconTile } from '@/components/uses-ui';
 import { T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
+import { USES_SOURCES_INTRO } from '@/lib/sources';
 import { CRITICAL, USE_THEMES } from '@/lib/uses';
 import { useTheme } from '@/lib/use-theme';
 
@@ -46,6 +48,7 @@ export default function UsesHubScreen() {
             </Pressable>
           </View>
         }
+        ListFooterComponent={<SourcesRow scope="uses" intro={USES_SOURCES_INTRO} />}
         renderItem={({ item: t }) => (
           <Pressable
             accessibilityRole="button"

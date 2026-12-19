@@ -3,14 +3,16 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { MineralRow } from '@/components/near-ui';
+import { CollectingCard } from '@/components/collecting-card';
+import { GeoTimeline } from '@/components/geo-timeline';
+import { StateMineralRow } from '@/components/near-ui';
 import { MineralChips } from '@/components/uses-ui';
 import { Button, Card, T } from '@/components/ui';
 import { Radius, Spacing, TapTarget } from '@/constants/theme';
 import { geologicMapUrl, type Coords } from '@/lib/geo';
 import { getCurrentCoords, LocationError } from '@/lib/location';
-import { fetchBedrock, type Bedrock } from '@/lib/macrostrat';
-import { commonInState, notableFinds } from '@/lib/near-me';
+import { fetchBedrock, SCALE_LABEL, type BedrockUnit } from '@/lib/macrostrat';
+import { nearScopes } from '@/lib/near-me';
 import { isStateCode, stateAt, stateName, US_STATES } from '@/lib/us-states';
 import { useTheme } from '@/lib/use-theme';
 
@@ -107,16 +109,9 @@ export default function NearScreen() {
 
       {state && !picking && coords && <BedrockCard coords={coords} />}
 
-      {state && !picking && <StateLists code={state} name={name ?? state} nearby={fromLocation} />}
+      {state && !picking && <StateLists code={state} name={name ?? state} />}
 
-      {state && !picking && (
-        <View style={[styles.note, { borderColor: colors.border }]}>
-          <Ionicons name="hand-left-outline" size={18} color={colors.textMuted} />
-          <T variant="small" muted style={{ flex: 1 }}>
-            Collect only where it's legal — ask landowners; many parks forbid collecting.
-          </T>
-        </View>
-      )}
+      <CollectingCard />
     </ScrollView>
   );
 }
@@ -151,35 +146,31 @@ function StatePicker({ selected, onPick }: { selected: string | null; onPick: (c
   );
 }
 
-function StateLists({ code, name, nearby }: { code: string; name: string; nearby: boolean }) {
-  const notable = useMemo(() => notableFinds(code), [code]);
-  const common = useMemo(() => commonInState(code), [code]);
-  const local = common.filter((x) => !x.widespread);
-  const wide = common.filter((x) => x.widespread);
+/** Scopes (b) and (c): minerals recorded in the state, then the ones common almost everywhere. */
+function StateLists({ code, name }: { code: string; name: string }) {
+  const { inState, everywhere } = useMemo(() => nearScopes(code), [code]);
   return (
     <>
       <View style={{ gap: Spacing.sm }}>
-        <T variant="label">Notable finds in {name}</T>
-        {notable.length ? (
-          notable.map(({ mineral, places }) => <MineralRow key={mineral.id} mineral={mineral} sub={places.join(' · ')} />)
+        <T variant="label">Minerals recorded in {name}</T>
+        <T variant="small" muted>
+          Known occurrences in the state — not a guarantee you'll find them here.
+        </T>
+        {inState.length ? (
+          inState.map((item) => <StateMineralRow key={item.mineral.id} item={item} state={code} stateLabel={name} />)
         ) : (
-          <T muted>No famous localities listed for {name} yet.</T>
+          <T muted>None listed for {name} yet.</T>
         )}
       </View>
-      <View style={{ gap: Spacing.sm }}>
-        <T variant="label">{nearby ? 'Common in rocks around you' : `Common in rocks of ${name}`}</T>
-        {local.map(({ mineral }) => (
-          <MineralRow key={mineral.id} mineral={mineral} sub={`Common in ${name}`} />
-        ))}
-        {wide.length > 0 && (
-          <>
-            <T variant="small" muted>
-              Widespread across the US
-            </T>
-            <MineralChips ids={wide.map((x) => x.mineral.id)} />
-          </>
-        )}
-      </View>
+      {everywhere.length > 0 && (
+        <View style={{ gap: Spacing.sm }}>
+          <T variant="label">Common almost everywhere in the US</T>
+          <T variant="small" muted>
+            Rock-forming minerals found in most states.
+          </T>
+          <MineralChips ids={everywhere.map((m) => m.id)} />
+        </View>
+      )}
     </>
   );
 }
@@ -187,7 +178,7 @@ function StateLists({ code, name, nearby }: { code: string; name: string; nearby
 function BedrockCard({ coords }: { coords: Coords }) {
   const { colors } = useTheme();
   const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
-  const [unit, setUnit] = useState<Bedrock | null>(null);
+  const [unit, setUnit] = useState<BedrockUnit | null>(null);
 
   const load = async () => {
     setStatus('loading');
@@ -206,9 +197,12 @@ function BedrockCard({ coords }: { coords: Coords }) {
           <Ionicons name="layers-outline" size={20} color={colors.accent} />
         </View>
         <T variant="h2" style={{ flex: 1 }}>
-          Local bedrock
+          Bedrock at this spot
         </T>
       </View>
+      <T variant="small" muted>
+        From the geologic map at your location.
+      </T>
       {status === 'done' && unit && (
         <View style={{ gap: 2 }} accessibilityLiveRegion="polite">
           <T style={{ fontWeight: '700' }} selectable>
@@ -220,6 +214,22 @@ function BedrockCard({ coords }: { coords: Coords }) {
               {unit.age}
             </T>
           )}
+        </View>
+      )}
+      {status === 'done' && unit && <GeoTimeline bAge={unit.bAge} tAge={unit.tAge} label={unit.age} />}
+      {status === 'done' && unit && (
+        <View style={{ gap: 2 }}>
+          <T variant="small" muted>
+            Source: Macrostrat (macrostrat.org), compiled from published geologic maps.
+          </T>
+          {!!unit.scale && (
+            <T variant="small" muted>
+              Map scale: {SCALE_LABEL[unit.scale]}
+            </T>
+          )}
+          <T variant="small" muted>
+            Bedrock under your feet is not proof of where a loose specimen came from — rocks can be carried by rivers, glaciers, or people.
+          </T>
         </View>
       )}
       {status === 'done' && !unit && <T muted>No mapped unit found here.</T>}
@@ -273,6 +283,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.md,
     justifyContent: 'center',
   },
-  note: { flexDirection: 'row', gap: Spacing.sm, alignItems: 'flex-start', borderTopWidth: StyleSheet.hairlineWidth, paddingTop: Spacing.md },
   link: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: TapTarget, alignSelf: 'flex-start' },
 });

@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
 import { Button, Card, Chip, T } from '@/components/ui';
-import { APP_NAME, appVersion, DEVELOPER, LICENSE, PRIVACY_URL, REPO_URL } from '@/constants/app-info';
+import { APP_NAME, appVersion, DEVELOPER, LICENSE, MOTTO, PRIVACY_URL, REPO_URL, TAGLINE } from '@/constants/app-info';
 import { Spacing, TapTarget } from '@/constants/theme';
 import { history } from '@/lib/history';
 import type { ThemePref } from '@/lib/settings';
@@ -40,8 +40,9 @@ export default function SettingsScreen() {
         <T variant="h2">
           {APP_NAME} <T muted>v{appVersion()}</T>
         </T>
+        <T style={{ textAlign: 'center', fontWeight: '700' }}>{TAGLINE}</T>
         <T muted style={{ textAlign: 'center' }}>
-          Identify rocks and minerals — one simple test at a time.
+          {MOTTO}
         </T>
       </View>
 

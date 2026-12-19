@@ -32,3 +32,29 @@ export function commonInState(state: string, minerals: Mineral[] = MINERALS): Co
 export function isWidespread(m: Pick<Mineral, 'us_states_common'>): boolean {
   return m.us_states_common.includes('*');
 }
+
+/**
+ * The three scopes on "Minerals near you", kept separate so the screen never mixes them:
+ * - inState: minerals recorded in the state (a notable locality there, or listed as common in its rocks).
+ *   Known occurrences, not a promise for any particular spot.
+ * - everywhere: widespread nationwide minerals not already in `inState`.
+ * (The third scope, bedrock at the user's spot, comes from Macrostrat, not from this data.)
+ */
+export type StateMineral = { mineral: Mineral; places: string[]; commonInRocks: boolean };
+export type NearScopes = { inState: StateMineral[]; everywhere: Mineral[] };
+
+export function nearScopes(state: string, minerals: Mineral[] = MINERALS): NearScopes {
+  const code = state.toUpperCase();
+  const inState: StateMineral[] = [];
+  const everywhere: Mineral[] = [];
+  for (const m of minerals) {
+    const places = [...new Set(m.us_localities.filter((l) => l.state === code).map((l) => l.place))];
+    const commonInRocks = m.us_states_common.includes(code);
+    if (places.length || commonInRocks) inState.push({ mineral: m, places, commonInRocks });
+    else if (isWidespread(m)) everywhere.push(m);
+  }
+  const az = (a: Mineral, b: Mineral) => a.name.localeCompare(b.name, 'en');
+  inState.sort((a, b) => az(a.mineral, b.mineral));
+  everywhere.sort(az);
+  return { inState, everywhere };
+}

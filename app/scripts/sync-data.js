@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Copy ../data/minerals.json, ../data/lookalikes.json and ../data/uses.json (monorepo data folder) to app/assets/.
+ * Copy ../data/minerals.json, ../data/lookalikes.json, ../data/uses.json and ../data/sources.json (monorepo data folder) to app/assets/.
  * Metro does not bundle files outside the project root, so the app keeps its own copy.
  * Usage: npm run sync-data
  */
@@ -82,3 +82,20 @@ try {
 const uses = JSON.parse(fs.readFileSync(usesSrc, 'utf8'));
 fs.writeFileSync(usesDst, JSON.stringify(uses, null, 2) + '\n');
 console.log(`Copied ${uses.themes.length} everyday-use themes to ${path.relative(process.cwd(), usesDst)}.`);
+
+// General references ("Sources" rows): validated by ../data/validate-sources.mjs, then copied.
+const srcSrc = path.resolve(__dirname, '..', '..', 'data', 'sources.json');
+const srcDst = path.resolve(__dirname, '..', 'assets', 'sources.json');
+if (!fs.existsSync(srcSrc)) fail(`Source not found: ${srcSrc}`);
+try {
+  require('child_process').execFileSync(
+    process.execPath,
+    [path.resolve(__dirname, '..', '..', 'data', 'validate-sources.mjs'), srcSrc],
+    { stdio: 'inherit' }
+  );
+} catch {
+  fail('sources.json is invalid (see above).');
+}
+const sources = JSON.parse(fs.readFileSync(srcSrc, 'utf8'));
+fs.writeFileSync(srcDst, JSON.stringify(sources, null, 2) + '\n');
+console.log(`Copied ${sources.references.length} references to ${path.relative(process.cwd(), srcDst)}.`);

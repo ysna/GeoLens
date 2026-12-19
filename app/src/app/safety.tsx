@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { CollectingCard } from '@/components/collecting-card';
 import { BulletList, Card, T } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { SAFETY_GUIDE } from '@/lib/safety';
@@ -30,6 +31,7 @@ export default function SafetyGuideScreen() {
           </Card>
         );
       })}
+      <CollectingCard />
     </ScrollView>
   );
 }

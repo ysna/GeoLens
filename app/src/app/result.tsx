@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import { NextTestCard } from '@/components/next-test-card';
+import { ReportProblem } from '@/components/report-problem';
 import { ResultView } from '@/components/result-view';
 import { Button, Card, Disclaimer, T } from '@/components/ui';
 import { LocalityCard } from '@/components/locality-card';
@@ -241,6 +242,12 @@ export default function ResultScreen() {
               {!result.is_mineral && (
                 <Button title="Retake photos" variant="secondary" onPress={() => router.dismissAll()} />
               )}
+              <ReportProblem
+                screen="result"
+                mineralId={top?.id ?? null}
+                mineralName={top?.name ?? null}
+                candidates={result.is_mineral ? result.candidates.map((c) => c.id ?? c.name) : []}
+              />
               <T variant="small" muted style={{ textAlign: 'center' }}>
                 {saveFailed
                   ? "Couldn't save to the notebook."

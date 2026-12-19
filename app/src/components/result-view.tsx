@@ -4,19 +4,20 @@ import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Palette, Radius, Spacing } from '@/constants/theme';
+import { Palette, Spacing } from '@/constants/theme';
 import type { TopSnapshot } from '@/lib/history-core';
 import { AGREEMENT_LABEL, CONFIDENCE_LABEL, updatedAfter } from '@/lib/labels';
-import { getMineral } from '@/lib/minerals';
+import { firstSentence } from '@/lib/formula';
+import { formatRange, getMineral } from '@/lib/minerals';
 import { optionLabel } from '@/lib/observations';
 import type { Candidate, Confidence, IdentifyResult, Observations, PhotoAgreement, TestAnswer } from '@/lib/types';
 import { useTheme } from '@/lib/use-theme';
 
 import { CompareCard } from './compare-card';
+import { CrystalHero, FactGrid, keyFacts, PhotoHero, TitleBlock } from './mineral-hero';
 import {
   BulletList,
   Card,
-  CoralGradient,
   Disclaimer,
   Expandable,
   InfoChip,
@@ -155,7 +156,7 @@ export function ConfidenceTag({ confidence, onHero }: { confidence: Confidence; 
   );
 }
 
-/** The answer, first: big name, confidence tag and percentage on the coral gradient. */
+/** The answer, first: specimen photo, big name, one line, key facts, confidence tag and percentage. */
 function Hero({
   result,
   photo,
@@ -167,52 +168,56 @@ function Hero({
   testsCount: number;
   photosOnlyTop: TopSnapshot | null;
 }) {
-  const ink = Palette.light.text;
+  const { colors } = useTheme();
   const top = result.candidates[0];
+  const entry = getMineral(top.id);
   const agreement = result.photo_agreement;
   const changed = testsCount > 0 && photosOnlyTop && photosOnlyTop.name !== top.name;
+  const tags = (
+    <>
+      <ConfidenceTag confidence={result.confidence} onHero />
+      <View style={styles.pct} accessible accessibilityLabel={`${top.probability} percent`}>
+        <T style={styles.pctText}>{top.probability}%</T>
+      </View>
+      {agreement === 'mixed' && (
+        <Tag
+          label={AGREEMENT_LABEL[agreement]}
+          color={Palette.light.confMedium}
+          background="#ffffff"
+          icon={<Ionicons name={agreementIcon(agreement)} size={16} color={Palette.light.confMedium} />}
+        />
+      )}
+    </>
+  );
+  const line = firstSentence(entry?.description ?? '') || firstSentence(top.why);
   return (
-    <View style={styles.hero} accessibilityLabel={`Best match ${top.name}, ${top.probability} percent, ${CONFIDENCE_LABEL[result.confidence]}`}>
-      <CoralGradient />
-      <View style={styles.heroRow}>
-        <View style={{ flex: 1, gap: 2 }}>
-          <T variant="label" style={{ color: ink, opacity: 0.85 }}>
-            Best match
-          </T>
-          <T variant="title" selectable style={[styles.heroName, { color: ink }]}>
-            {top.name}
-          </T>
-          {!!top.formula && (
-            <T variant="mono" style={{ color: ink }}>
-              {top.formula}
-            </T>
-          )}
-        </View>
-        {photo ? (
-          <Image source={{ uri: photo }} style={styles.heroPhoto} contentFit="cover" accessibilityLabel="Specimen photo" />
-        ) : null}
-      </View>
-      <View style={styles.heroTags}>
-        <ConfidenceTag confidence={result.confidence} onHero />
-        <T style={[styles.heroPct, { color: ink }]}>{top.probability}%</T>
-        {agreement === 'mixed' && (
-          <Tag
-            label={AGREEMENT_LABEL[agreement]}
-            color={Palette.light.confMedium}
-            background="#ffffff"
-            icon={<Ionicons name={agreementIcon(agreement)} size={16} color={Palette.light.confMedium} />}
-          />
-        )}
-      </View>
+    <View
+      style={{ gap: Spacing.md }}
+      accessibilityLabel={`Best match ${top.name}, ${top.probability} percent, ${CONFIDENCE_LABEL[result.confidence]}`}>
+      {photo ? (
+        <PhotoHero uri={photo}>{tags}</PhotoHero>
+      ) : (
+        <CrystalHero formula={top.formula || entry?.formula || ''} color={entry?.colors[0]} label={`${top.name} illustration`} />
+      )}
+      <TitleBlock name={top.name} line={line} />
+      {!photo && <View style={styles.heroTags}>{tags}</View>}
       {testsCount > 0 && (
         <View style={styles.heroNote}>
-          <Ionicons name="flask" size={14} color={ink} />
-          <T variant="small" style={{ color: ink, fontWeight: '700' }}>
+          <Ionicons name="flask" size={14} color={colors.accent} />
+          <T variant="small" style={{ color: colors.accent, fontWeight: '700' }}>
             {updatedAfter(testsCount)}
             {changed ? ` · was ${photosOnlyTop.name}` : ''}
           </T>
         </View>
       )}
+      <FactGrid
+        facts={keyFacts({
+          formula: top.formula || entry?.formula,
+          mohs: top.mohs || (entry ? formatRange(entry.mohs_min, entry.mohs_max) : ''),
+          crystal_system: top.crystal_system || entry?.crystal_system,
+          class: entry?.class,
+        })}
+      />
     </View>
   );
 }
@@ -310,7 +315,7 @@ function Details({ result, top }: { result: IdentifyResult; top: Candidate }) {
         </Expandable>
       )}
       {!!top.formation_environment && (
-        <Expandable title="How it forms" icon="earth-outline">
+        <Expandable title="How does it form?" icon="earth-outline">
           <T selectable>{top.formation_environment}</T>
         </Expandable>
       )}
@@ -321,12 +326,9 @@ function Details({ result, top }: { result: IdentifyResult; top: Candidate }) {
 
 const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
-  hero: { borderRadius: Radius.lg, overflow: 'hidden', padding: Spacing.lg, gap: Spacing.md },
-  heroRow: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.md },
-  heroName: { fontSize: 34, lineHeight: 40, fontFamily: undefined, fontWeight: '800' },
-  heroPhoto: { width: 76, height: 76, borderRadius: Radius.md, borderWidth: 3, borderColor: '#ffffff' },
   heroTags: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.sm },
-  heroPct: { fontSize: 26, fontWeight: '800' },
+  pct: { backgroundColor: '#ffffff', borderRadius: 999, paddingHorizontal: Spacing.md, paddingVertical: 4 },
+  pctText: { fontSize: 18, fontWeight: '800', color: Palette.light.accent },
   heroNote: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   cand: { gap: 6, paddingVertical: 4 },
   candTop: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, minHeight: 36 },

@@ -1,10 +1,13 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { BulletList, Card, PropertyGrid, SafetyBanner, Section, T, Tag } from '@/components/ui';
+import { CrystalHero, FactGrid, keyFacts, TitleBlock } from '@/components/mineral-hero';
+import { BulletList, Expandable, LinkRow, PropertyGrid, T, Tag } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
+import { capitalize, firstSentence } from '@/lib/formula';
+import { acidKind } from '@/lib/quiz';
 import { ENVIRONMENT_LABEL, formatRange, getMineral, MAGNETIC_LABEL } from '@/lib/minerals';
-import type { CompositionPart } from '@/lib/types';
+import type { CompositionPart, Mineral } from '@/lib/types';
 import { useTheme } from '@/lib/use-theme';
 
 export default function MineralScreen() {
@@ -21,61 +24,65 @@ export default function MineralScreen() {
     );
   }
 
-  const warnings = [
-    m.toxic ? 'May be toxic. Do not lick it, avoid breathing its dust, and wash your hands after handling.' : '',
-    m.radioactive ? 'Radioactive. Store away from living areas and wash your hands after handling.' : '',
+  const safety = [
+    m.toxic ? 'May be toxic: don’t lick it, avoid its dust, wash your hands.' : '',
+    m.radioactive ? 'Radioactive: store away from living areas, wash your hands.' : '',
     m.safety_note,
-  ]
-    .filter(Boolean)
-    .join('\n');
+  ].filter(Boolean);
+  const safetyTag = [m.radioactive && 'Radioactive', m.toxic && 'Toxic'].filter(Boolean).join(' · ') || 'Read first';
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container}>
       <Stack.Screen options={{ title: m.name }} />
-      <View>
-        {!!m.class && <T variant="label">{m.class}</T>}
-        <T variant="title">{m.name}</T>
-        {m.aliases.length > 0 && <T muted>Also: {m.aliases.join(', ')}</T>}
-      </View>
 
-      <SafetyBanner text={warnings} />
+      <CrystalHero formula={m.formula} color={m.colors[0]} label={`${m.name} illustration`} />
 
-      {!!m.description && <T selectable>{m.description}</T>}
+      <TitleBlock name={m.name} line={firstSentence(m.description)} />
 
-      <Card>
-        <PropertyGrid
-          items={[
-            { label: 'Formula', value: m.formula },
-            { label: 'Mohs hardness', value: formatRange(m.mohs_min, m.mohs_max) },
-            { label: 'Streak', value: m.streak },
-            { label: 'Luster', value: m.luster },
-            { label: 'Crystal system', value: m.crystal_system },
-            { label: 'Density (g/cm³)', value: formatRange(m.density_min, m.density_max) },
-            { label: 'Cleavage', value: m.cleavage },
-            { label: 'Magnetism', value: MAGNETIC_LABEL[m.magnetic] },
-            { label: 'Acid reaction', value: m.acid_reaction },
-            { label: 'Fluorescence', value: m.fluorescence },
-            { label: 'Colors', value: m.colors.join(', ') },
-          ]}
-        />
-      </Card>
+      <FactGrid
+        facts={keyFacts({
+          formula: m.formula,
+          mohs: formatRange(m.mohs_min, m.mohs_max),
+          crystal_system: m.crystal_system,
+          class: m.class,
+        })}
+      />
 
-      {(m.environments.length > 0 || !!m.formation) && (
-        <Section label="How it forms">
-          {m.environments.length > 0 && (
-            <View style={styles.chips} accessibilityLabel={`Environments: ${m.environments.join(', ')}`}>
-              {m.environments.map((e) => (
-                <Tag key={e} label={ENVIRONMENT_LABEL[e] ?? e} color={colors.textMuted} />
-              ))}
-            </View>
-          )}
-          {!!m.formation && <T selectable>{m.formation}</T>}
-        </Section>
-      )}
+      <View style={{ gap: Spacing.sm }}>
+        {safety.length > 0 && (
+          <Expandable title="Safety" icon="warning-outline" tone="danger" summary={safetyTag}>
+            <BulletList items={safety} />
+          </Expandable>
+        )}
 
-      {(m.composition.length > 0 || !!m.composition_note) && (
-        <Section label="Composition (wt%)">
-          <Card>
+        {(m.environments.length > 0 || !!m.formation) && (
+          <Expandable title="How does it form?" icon="earth-outline">
+            {m.environments.length > 0 && (
+              <View style={styles.chips} accessibilityLabel={`Environments: ${m.environments.join(', ')}`}>
+                {m.environments.map((e) => (
+                  <Tag key={e} label={ENVIRONMENT_LABEL[e] ?? capitalize(e)} color={colors.teal} />
+                ))}
+              </View>
+            )}
+            {!!m.formation && <T selectable>{m.formation}</T>}
+            {m.localities.length > 0 && (
+              <T variant="small" muted selectable>
+                Found at: {m.localities.join(' · ')}
+              </T>
+            )}
+          </Expandable>
+        )}
+
+        <Expandable title="Test it yourself" icon="flask-outline">
+          {m.tests.length > 0 && <BulletList items={m.tests} />}
+          <PropertyGrid items={testProps(m)} />
+        </Expandable>
+
+        {(m.composition.length > 0 || !!m.composition_note) && (
+          <Expandable
+            title="Composition"
+            icon="pie-chart-outline"
+            summary={m.composition.slice(0, 2).map((p) => `${p.element} ${Math.round(p.wt_pct)}%`).join(' · ')}>
             {m.composition.length > 0 && <CompositionBars parts={m.composition} />}
             {!!m.composition_note && (
               <T variant="small" muted selectable>
@@ -84,25 +91,45 @@ export default function MineralScreen() {
             )}
             {m.composition.length > 0 && (
               <T variant="small" muted>
-                From the ideal formula; real specimens vary.
+                Weight %, from the ideal formula.
               </T>
             )}
-          </Card>
-        </Section>
-      )}
+          </Expandable>
+        )}
 
-      {m.tests.length > 0 && (
-        <Section label="How to tell it apart">
-          <BulletList items={m.tests} />
-        </Section>
-      )}
-      {m.localities.length > 0 && (
-        <Section label="Notable localities">
-          <BulletList items={m.localities} />
-        </Section>
-      )}
+        <LinkRow
+          title="Mineral quiz"
+          icon="school-outline"
+          summary="10 questions"
+          onPress={() => router.push({ pathname: '/quiz', params: { mineral: m.id } })}
+        />
+      </View>
     </ScrollView>
   );
+}
+
+function testProps(m: Mineral) {
+  return [
+    { label: 'Streak', value: capitalize(m.streak) },
+    { label: 'Luster', value: capitalize(m.luster) },
+    { label: 'Cleavage', value: short(m.cleavage) },
+    { label: 'Density (g/cm³)', value: formatRange(m.density_min, m.density_max) },
+    { label: 'Magnet', value: MAGNETIC_LABEL[m.magnetic] },
+    { label: 'Acid', value: acidShort(m) },
+    { label: 'UV glow', value: short(m.fluorescence) },
+  ];
+}
+
+/** First clause only, so the grid stays compact. */
+function short(v: string): string {
+  return capitalize(v.split(/;/)[0].trim());
+}
+
+function acidShort(m: Mineral): string {
+  const k = acidKind(m);
+  if (k === 'fizz') return /vigorous/i.test(m.acid_reaction) ? 'Fizzes strongly' : 'Fizzes';
+  if (k === 'none') return 'No reaction';
+  return short(m.acid_reaction.replace(/hydrochloric acid/gi, 'acid'));
 }
 
 function CompositionBars({ parts }: { parts: CompositionPart[] }) {
@@ -114,7 +141,7 @@ function CompositionBars({ parts }: { parts: CompositionPart[] }) {
           key={p.element}
           style={styles.barRow}
           accessible
-          accessibilityLabel={`${p.element} ${p.wt_pct.toFixed(2)} percent by weight`}>
+          accessibilityLabel={`${p.element} ${p.wt_pct.toFixed(1)} percent by weight`}>
           <T variant="mono" style={styles.el}>
             {p.element}
           </T>
@@ -122,7 +149,7 @@ function CompositionBars({ parts }: { parts: CompositionPart[] }) {
             <View style={[styles.fill, { width: `${Math.min(100, p.wt_pct)}%`, backgroundColor: colors.brand }]} />
           </View>
           <T variant="small" style={styles.val}>
-            {p.wt_pct.toFixed(2)}%
+            {p.wt_pct.toFixed(1)}%
           </T>
         </View>
       ))}
@@ -137,5 +164,5 @@ const styles = StyleSheet.create({
   el: { width: 34 },
   track: { flex: 1, height: 12, borderRadius: Radius.sm, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: Radius.sm },
-  val: { width: 64, textAlign: 'right', fontVariant: ['tabular-nums'] },
+  val: { width: 56, textAlign: 'right', fontVariant: ['tabular-nums'] },
 });

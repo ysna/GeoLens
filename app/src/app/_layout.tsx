@@ -37,6 +37,7 @@ export default function RootLayout() {
           <Stack.Screen name="result" options={{ title: 'Result', gestureEnabled: true }} />
           <Stack.Screen name="record/[id]" options={{ title: 'Specimen' }} />
           <Stack.Screen name="mineral/[id]" options={{ title: 'Encyclopedia' }} />
+          <Stack.Screen name="quiz" options={{ title: 'Mineral quiz' }} />
           <Stack.Screen name="study/specimen" options={{ title: 'Specimen' }} />
           <Stack.Screen name="study/new-trial" options={{ title: 'New trial' }} />
           <Stack.Screen name="study/trial/[id]" options={{ title: 'Trial' }} />

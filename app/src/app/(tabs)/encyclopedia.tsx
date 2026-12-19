@@ -4,7 +4,8 @@ import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { T } from '@/components/ui';
-import { Fonts, Radius, Spacing } from '@/constants/theme';
+import { Radius, Spacing } from '@/constants/theme';
+import { formatFormula } from '@/lib/formula';
 import { formatRange, MINERALS, searchMinerals } from '@/lib/minerals';
 import { useTheme } from '@/lib/use-theme';
 
@@ -56,8 +57,8 @@ export default function EncyclopediaScreen() {
             <View style={{ flex: 1 }}>
               <T variant="h2">{m.name}</T>
               <T variant="small" muted numberOfLines={1}>
-                <T variant="small" style={{ fontFamily: Fonts.mono }} muted>
-                  {m.formula}
+                <T variant="small" style={{ fontWeight: '700' }} muted>
+                  {formatFormula(m.formula)}
                 </T>
                 {m.aliases.length ? ` · ${m.aliases.slice(0, 3).join(', ')}` : ''}
               </T>

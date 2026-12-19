@@ -269,16 +269,20 @@ export function Expandable({
   icon,
   summary,
   initiallyOpen = false,
+  tone,
   children,
 }: {
   title: string;
   icon?: keyof typeof Ionicons.glyphMap;
   summary?: string;
   initiallyOpen?: boolean;
+  /** "danger": red icon and summary (safety). */
+  tone?: 'danger';
   children: ReactNode;
 }) {
   const { colors } = useTheme();
   const [open, setOpen] = useState(initiallyOpen);
+  const iconColor = tone === 'danger' ? colors.danger : colors.accent;
   return (
     <View style={[styles.exp, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <Pressable
@@ -287,10 +291,16 @@ export function Expandable({
         accessibilityLabel={`${title}. ${open ? 'Hide' : 'Show'}`}
         onPress={() => setOpen((v) => !v)}
         style={({ pressed }) => [styles.expHeader, { opacity: pressed ? 0.7 : 1 }]}>
-        {icon && <Ionicons name={icon} size={20} color={colors.brand} />}
+        {icon && (
+          <View style={[styles.expIcon, { backgroundColor: tone === 'danger' ? colors.dangerBg : colors.brandSoft }]}>
+            <Ionicons name={icon} size={18} color={iconColor} />
+          </View>
+        )}
         <Text style={[styles.expTitle, { color: colors.text }]}>{title}</Text>
         {!!summary && !open && (
-          <Text style={{ color: colors.textMuted, fontSize: 14 }} numberOfLines={1}>
+          <Text
+            style={{ color: tone === 'danger' ? colors.danger : colors.textMuted, fontSize: 14, fontWeight: tone ? '700' : '400' }}
+            numberOfLines={1}>
             {summary}
           </Text>
         )}
@@ -298,6 +308,43 @@ export function Expandable({
       </Pressable>
       {open && <View style={styles.expBody}>{children}</View>}
     </View>
+  );
+}
+
+/** A row that looks like a collapsed Expandable but navigates (chevron right). */
+export function LinkRow({
+  title,
+  icon,
+  summary,
+  onPress,
+}: {
+  title: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  summary?: string;
+  onPress: () => void;
+}) {
+  const { colors } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={summary ? `${title}. ${summary}` : title}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.exp,
+        styles.expHeader,
+        { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.7 : 1 },
+      ]}>
+      <View style={[styles.expIcon, { backgroundColor: colors.brandSoft }]}>
+        <Ionicons name={icon} size={18} color={colors.accent} />
+      </View>
+      <Text style={[styles.expTitle, { color: colors.text }]}>{title}</Text>
+      {!!summary && (
+        <Text style={{ color: colors.textMuted, fontSize: 14 }} numberOfLines={1}>
+          {summary}
+        </Text>
+      )}
+      <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+    </Pressable>
   );
 }
 
@@ -361,6 +408,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
   },
   expTitle: { flex: 1, fontSize: 16, fontWeight: '700' },
+  expIcon: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   expBody: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg, gap: Spacing.md },
   info: {
     flexDirection: 'row',

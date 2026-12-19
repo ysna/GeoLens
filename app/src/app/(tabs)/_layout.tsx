@@ -1,5 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
+import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { BrandTitle } from '@/components/ui';
 import { useSettings } from '@/lib/use-settings';
@@ -48,6 +50,19 @@ export default function TabsLayout() {
         options={{
           title: 'Minerals',
           headerTitle: () => <BrandTitle title="Encyclopedia" />,
+          headerRight: () => (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Mineral quiz"
+              onPress={() => router.push('/quiz')}
+              style={({ pressed }) => [
+                styles.quizBtn,
+                { backgroundColor: colors.brandSoft, opacity: pressed ? 0.7 : 1 },
+              ]}>
+              <Ionicons name="school-outline" size={20} color={colors.accent} />
+              <Text style={{ color: colors.accent, fontWeight: '800', fontSize: 16 }}>Quiz</Text>
+            </Pressable>
+          ),
           tabBarIcon: ({ focused, size }) => (
             <Ionicons name={focused ? 'book' : 'book-outline'} color={focused ? colors.accent : colors.textMuted} size={size} />
           ),
@@ -78,3 +93,17 @@ export default function TabsLayout() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  quizBtn: {
+    minHeight: 52,
+    minWidth: 52,
+    marginRight: 12,
+    paddingHorizontal: 14,
+    borderRadius: 999,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+});

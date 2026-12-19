@@ -41,7 +41,8 @@ src/app/result.tsx               Result: verdict + confidence, candidates, Next 
 src/app/(tabs)/history.tsx       Field notebook (list)
 src/app/record/[id].tsx          Field notebook entry (you can mark/change the answer here too)
 src/app/(tabs)/encyclopedia.tsx  Offline encyclopedia search
-src/app/mineral/[id].tsx         Encyclopedia entry
+src/app/mineral/[id].tsx         Encyclopedia entry (illustrated hero, 2×2 key facts, collapsible rows)
+src/app/quiz.tsx                 Mineral quiz: 10 offline questions, instant feedback, best score
 src/app/(tabs)/settings.tsx      About: developer, MIT/GitHub, privacy link, accuracy + Study mode toggles, Appearance (Light default / Dark / System)
 src/app/(tabs)/study.tsx         Study hub (tab shown only when Study mode is on): specimens, trials, model note
 src/app/study/specimen.tsx       Create/edit a study specimen (code, true mineral, source, notes)
@@ -57,6 +58,8 @@ src/lib/history-core.ts  Field notebook storage + v1→v2 migration (pure, unit-
 src/lib/feedback.ts      /feedback payload builder (whitelisted keys, slug-only values)
 src/lib/observations.ts  Observation option strings — must match the contract byte-for-byte
 src/lib/minerals.ts      Encyclopedia loader/search (reads v2 + optional v3 fields, tolerates a v1 asset)
+src/lib/quiz.ts         Quiz generator (seeded; never ambiguous: every distractor contradicts a clue) (pure, unit-tested)
+src/lib/formula.ts      Formula subscripts (SiO₂), Mohs "7 / 10", first sentence, hero tint (pure, unit-tested)
 src/lib/compare.ts       Candidate comparison table + next-test → property mapping (pure, unit-tested)
 src/lib/study-core.ts    Study specimens/trials: versioned schema, migration, store, backup (pure, unit-tested)
 src/lib/study-stats.ts   Wilson CI, exact McNemar, calibration, confusion, CSV, summary (pure, unit-tested)

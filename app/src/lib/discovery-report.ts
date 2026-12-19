@@ -300,12 +300,12 @@ export function reportHtml(r: Report): string {
 @page { size: Letter; margin: 0.55in; }
 * { box-sizing: border-box; }
 body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1f2328; font-size: 12.5px; line-height: 1.45; margin: 0; padding: 20px; }
-h1 { font-size: 19px; margin: 0 0 2px; color: #b4452d; }
+h1 { font-size: 19px; margin: 0 0 2px; color: #6a3fc8; }
 .meta { color: #59636e; margin-bottom: 10px; }
 .name { margin: 4px 0 10px; color: #59636e; }
 .name span { display: inline-block; width: 220px; border-bottom: 1px solid #8c959f; height: 14px; vertical-align: bottom; }
 h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #1f2328; margin: 14px 0 4px; break-after: avoid; }
-h2 .n { display: inline-block; width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 9px; background: #b4452d; color: #fff; font-size: 11px; margin-right: 6px; }
+h2 .n { display: inline-block; width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 9px; background: #6a3fc8; color: #fff; font-size: 11px; margin-right: 6px; }
 h3 { font-size: 11.5px; margin: 8px 0 2px; color: #59636e; }
 p { margin: 0; }
 .student { font-size: 13px; }
@@ -320,7 +320,7 @@ th { background: #f6f8fa; font-size: 11.5px; }
 .muted { color: #59636e; }
 .small { font-size: 11px; }
 section { break-inside: avoid; }
-footer { margin-top: 18px; padding-top: 8px; border-top: 1px solid #d0d7de; text-align: center; font-weight: 700; color: #b4452d; letter-spacing: .04em; }
+footer { margin-top: 18px; padding-top: 8px; border-top: 1px solid #d0d7de; text-align: center; font-weight: 700; color: #6a3fc8; letter-spacing: .04em; }
 </style></head>
 <body>
 <h1>${e(r.title)}</h1>

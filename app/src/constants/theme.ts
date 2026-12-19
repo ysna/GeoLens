@@ -1,29 +1,29 @@
 import { Platform } from 'react-native';
 
 /**
- * GeoLens palette, matched to the app icon: coral #ff9a8b → #ff5e7e, navy ink #22304a, teal stone
- * #2bb3a3 / #7fe3d3. Light (airy, warm pink) is the default; dark is coral on navy.
+ * GeoLens palette, matched to the app icon: light purple #d9ccff → #b39cf7, navy ink #22304a,
+ * teal stone #2bb3a3 / #7fe3d3. Light (airy lavender) is the default; dark is purple on navy.
  *
  * Contrast (WCAG): `text`/`textMuted` ≥ 4.5:1 on background and surface; `accent` is the text-safe
- * coral (≥ 4.5:1); `primary` fills carry white bold text (≥ 4.5:1). `brand` is decorative only
+ * purple (≥ 4.5:1); `primary` fills carry white bold text (≥ 4.5:1). `brand` is decorative only
  * (bars, icons, borders) — never body text on a light background.
  */
 export const Palette = {
   light: {
-    background: '#fff7f6',
+    background: '#f8f5ff',
     surface: '#ffffff',
-    surfaceAlt: '#ffeceb',
-    border: '#f6d9d8',
+    surfaceAlt: '#efe9ff',
+    border: '#e2d9f7',
     text: '#22304a', // navy ink, 12.5:1
     textMuted: '#5d6880', // 5.3:1
-    accent: '#c92f52', // text-safe coral, 5.0:1
+    accent: '#6a3fc8', // text-safe purple, 6.2:1
     accentText: '#ffffff', // on `primary`
-    primary: '#d93556', // white text 4.6:1
-    brand: '#ff6f7f',
-    brandSoft: '#ffe3e6',
+    primary: '#6a3fc8', // white text 6.6:1
+    brand: '#9d80f2',
+    brandSoft: '#ece4ff',
     teal: '#137a71',
     tealSoft: '#dcf6f2',
-    onHero: '#22304a', // ink on the coral gradient, ≥ 4.5:1
+    onHero: '#22304a', // ink on the lavender gradient, ≥ 4.5:1
     danger: '#b3261e',
     dangerBg: '#fde7e4',
     ok: '#137a71',
@@ -39,11 +39,11 @@ export const Palette = {
     border: '#34426a',
     text: '#f4f1f5',
     textMuted: '#aab3c8',
-    accent: '#ff8a96',
+    accent: '#c4b0ff',
     accentText: '#ffffff',
-    primary: '#d93556',
-    brand: '#ff7f8c',
-    brandSoft: '#3a2a44',
+    primary: '#6a3fc8',
+    brand: '#b39cff',
+    brandSoft: '#2f2a4a',
     teal: '#7fe3d3',
     tealSoft: '#173a44',
     onHero: '#22304a',

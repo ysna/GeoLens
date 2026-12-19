@@ -452,7 +452,7 @@ export function Tag({
   color: string;
   icon?: ReactNode;
   accessibilityLabel?: string;
-  /** Solid background (e.g. white on the coral hero). Default: a tint of `color`. */
+  /** Solid background (e.g. white on the lavender hero). Default: a tint of `color`. */
   background?: string;
 }) {
   return (

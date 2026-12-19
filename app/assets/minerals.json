@@ -40,6 +40,27 @@
       "Minas Gerais, Brazil",
       "Eonyang, Ulsan, South Korea (amethyst)"
     ],
+    "us_localities": [
+      {
+        "state": "AR",
+        "place": "Hot Springs (Ouachita Mts.)"
+      },
+      {
+        "state": "NY",
+        "place": "Herkimer"
+      },
+      {
+        "state": "AZ",
+        "place": "Four Peaks (amethyst)"
+      },
+      {
+        "state": "CO",
+        "place": "Crystal Peak (smoky quartz)"
+      }
+    ],
+    "us_states_common": [
+      "*"
+    ],
     "description": "One of the most common minerals in Earth's crust, found in granite, sandstone and hydrothermal veins. Crystals are six-sided prisms ending in a point; clear crystals are called rock crystal and purple ones amethyst.",
     "environments": [
       "igneous",
@@ -107,6 +128,27 @@
       "Idar-Oberstein, Germany",
       "Lake Superior region, USA (agate)"
     ],
+    "us_localities": [
+      {
+        "state": "MN",
+        "place": "Lake Superior shore (agate)"
+      },
+      {
+        "state": "MI",
+        "place": "Lake Superior shore (agate)"
+      },
+      {
+        "state": "AZ",
+        "place": "Petrified Forest"
+      },
+      {
+        "state": "OR",
+        "place": "Priday (thundereggs)"
+      }
+    ],
+    "us_states_common": [
+      "*"
+    ],
     "description": "A compact, microcrystalline variety of quartz made of fine fibers. Banded material is called agate and opaque red or yellow material jasper; it fills cavities in volcanic rocks and is common as gravel.",
     "environments": [
       "sedimentary",
@@ -171,6 +213,21 @@
       "Lightning Ridge, New South Wales, Australia",
       "Querétaro, Mexico (fire opal)"
     ],
+    "us_localities": [
+      {
+        "state": "NV",
+        "place": "Virgin Valley"
+      },
+      {
+        "state": "ID",
+        "place": "Spencer"
+      },
+      {
+        "state": "OR",
+        "place": "Opal Butte"
+      }
+    ],
+    "us_states_common": [],
     "description": "Hydrated amorphous silica, technically a mineraloid because it has no crystal structure. Precious opal shows a flashing play of color caused by stacked silica spheres; common opal lacks it.",
     "environments": [
       "sedimentary",
@@ -222,6 +279,10 @@
       "Itrongay, Madagascar (gem orthoclase)",
       "Baveno, Italy",
       "Carlsbad (Karlovy Vary), Czech Republic"
+    ],
+    "us_localities": [],
+    "us_states_common": [
+      "*"
     ],
     "description": "A potassium feldspar common in granite and pegmatite, often pink or salmon colored. It defines hardness 6 on the Mohs scale and often forms Carlsbad twins.",
     "environments": [
@@ -291,6 +352,19 @@
       "Ilmen Mountains, Russia",
       "Minas Gerais, Brazil"
     ],
+    "us_localities": [
+      {
+        "state": "CO",
+        "place": "Crystal Peak (amazonite)"
+      },
+      {
+        "state": "VA",
+        "place": "Amelia (amazonite)"
+      }
+    ],
+    "us_states_common": [
+      "*"
+    ],
     "description": "A triclinic potassium feldspar typical of granite and pegmatite. The blue-green variety amazonite is a popular collector stone; many crystals show fine perthite intergrowth stripes.",
     "environments": [
       "igneous",
@@ -357,6 +431,17 @@
       "Eifel, Germany",
       "Drachenfels, Siebengebirge, Germany"
     ],
+    "us_localities": [],
+    "us_states_common": [
+      "NV",
+      "NM",
+      "CA",
+      "OR",
+      "ID",
+      "CO",
+      "AZ",
+      "UT"
+    ],
     "description": "A high-temperature potassium feldspar found as clear, glassy, tabular crystals in quickly cooled volcanic rocks such as rhyolite and trachyte.",
     "environments": [
       "igneous"
@@ -405,6 +490,10 @@
     "safety_note": "",
     "localities": [
       "worldwide in basalt, gabbro and granite"
+    ],
+    "us_localities": [],
+    "us_states_common": [
+      "*"
     ],
     "description": "A solid-solution series from sodium-rich albite to calcium-rich anorthite and the most abundant mineral group in Earth's crust. It is a major component of basalt, gabbro, diorite and granite.",
     "environments": [
@@ -455,6 +544,15 @@
       "Amelia Court House, Virginia, USA (cleavelandite)",
       "Minas Gerais, Brazil",
       "Swiss Alps (Alpine-cleft crystals)"
+    ],
+    "us_localities": [
+      {
+        "state": "VA",
+        "place": "Amelia (cleavelandite)"
+      }
+    ],
+    "us_states_common": [
+      "*"
     ],
     "description": "The sodium end member of plagioclase. Common in granite, pegmatite and low-grade metamorphic rocks; the bladed variety cleavelandite is a pegmatite collector favorite.",
     "environments": [
@@ -525,6 +623,20 @@
       "Ylämaa, Finland (spectrolite)",
       "Madagascar"
     ],
+    "us_localities": [
+      {
+        "state": "OR",
+        "place": "Plush (Oregon sunstone)"
+      },
+      {
+        "state": "NY",
+        "place": "Adirondack Mts."
+      }
+    ],
+    "us_states_common": [
+      "NY",
+      "MN"
+    ],
     "description": "A calcium-sodium plagioclase known for labradorescence, a blue, green or golden sheen that flashes at certain angles. It occurs in anorthosite, gabbro and basalt.",
     "environments": [
       "igneous"
@@ -575,6 +687,23 @@
       "Minas Gerais, Brazil",
       "Bihar and Jharkhand, India (sheet mica)",
       "Spruce Pine, North Carolina, USA"
+    ],
+    "us_localities": [
+      {
+        "state": "NC",
+        "place": "Spruce Pine district"
+      },
+      {
+        "state": "SD",
+        "place": "Black Hills pegmatites"
+      },
+      {
+        "state": "NH",
+        "place": "Ruggles mine (Grafton)"
+      }
+    ],
+    "us_states_common": [
+      "*"
     ],
     "description": "A light-colored mica found in granite, pegmatite and schist. It peels into thin, transparent, flexible and elastic sheets.",
     "environments": [
@@ -645,6 +774,10 @@
       "Mount Vesuvius, Italy",
       "worldwide in granite and schist"
     ],
+    "us_localities": [],
+    "us_states_common": [
+      "*"
+    ],
     "description": "A dark iron-magnesium mica common in granite and schist. It peels into thin elastic flakes like muscovite but is black to dark brown.",
     "environments": [
       "igneous",
@@ -697,6 +830,8 @@
       "Madagascar",
       "Sri Lanka"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A magnesium-rich mica typical of metamorphosed dolomitic marble and ultramafic rocks. It has a coppery or bronze sheen.",
     "environments": [
       "metamorphic",
@@ -746,6 +881,17 @@
       "Pala, California, USA",
       "Madagascar"
     ],
+    "us_localities": [
+      {
+        "state": "CA",
+        "place": "Pala district"
+      },
+      {
+        "state": "ME",
+        "place": "Oxford County pegmatites"
+      }
+    ],
+    "us_states_common": [],
     "description": "A lithium-bearing mica found in granite pegmatites, typically as lilac to pink scaly masses. It is a minor lithium ore and often accompanies pink tourmaline.",
     "environments": [
       "pegmatite"
@@ -793,6 +939,10 @@
     "localities": [
       "Zillertal, Austria",
       "worldwide in greenschist"
+    ],
+    "us_localities": [],
+    "us_states_common": [
+      "*"
     ],
     "description": "A group of green sheet silicates that form when iron- and magnesium-bearing minerals are altered by low-grade metamorphism or hydrothermal fluids. It gives greenschist its color.",
     "environments": [
@@ -842,6 +992,10 @@
       "Bilin, Czech Republic",
       "worldwide in diorite and amphibolite"
     ],
+    "us_localities": [],
+    "us_states_common": [
+      "*"
+    ],
     "description": "A common dark amphibole in granite, diorite and amphibolite. It forms elongated six-sided prisms with two cleavages that meet at roughly 56° and 124°.",
     "environments": [
       "igneous",
@@ -889,6 +1043,21 @@
       "Mount Vesuvius, Italy",
       "Eifel, Germany",
       "worldwide in basalt and gabbro"
+    ],
+    "us_localities": [],
+    "us_states_common": [
+      "WA",
+      "OR",
+      "ID",
+      "CA",
+      "NV",
+      "AZ",
+      "NM",
+      "HI",
+      "NJ",
+      "CT",
+      "MN",
+      "MI"
     ],
     "description": "The most common pyroxene, typical of basalt, gabbro and andesite. It forms short, stubby, nearly square prisms.",
     "environments": [
@@ -940,6 +1109,13 @@
       "Val d'Ala, Piedmont, Italy",
       "Merelani, Tanzania"
     ],
+    "us_localities": [
+      {
+        "state": "NY",
+        "place": "De Kalb (St. Lawrence Co.)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A calcium-magnesium pyroxene found in skarns, metamorphosed limestone and some ultramafic rocks. Chromium-bearing chrome diopside is a vivid green gemstone.",
     "environments": [
       "metamorphic",
@@ -1006,6 +1182,8 @@
       "Bamle, Norway",
       "Kraubath, Styria, Austria"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "An orthorhombic magnesium pyroxene found in peridotite, norite and many meteorites. Iron-rich varieties may show a bronze-like sheen.",
     "environments": [
       "igneous",
@@ -1069,6 +1247,25 @@
       "Zabargad Island, Egypt",
       "Hawaii, USA (green sand beaches)"
     ],
+    "us_localities": [
+      {
+        "state": "AZ",
+        "place": "Peridot Mesa (San Carlos)"
+      },
+      {
+        "state": "HI",
+        "place": "Papakolea green sand beach"
+      },
+      {
+        "state": "NC",
+        "place": "Webster (dunite)"
+      }
+    ],
+    "us_states_common": [
+      "HI",
+      "AZ",
+      "NM"
+    ],
     "description": "An olive-green magnesium-iron silicate that dominates Earth's upper mantle. It appears as sugary green grains in basalt and peridotite xenoliths; gem quality is called peridot.",
     "environments": [
       "igneous"
@@ -1117,6 +1314,34 @@
       "Wrangell, Alaska, USA",
       "Zillertal, Austria",
       "Gore Mountain, New York, USA"
+    ],
+    "us_localities": [
+      {
+        "state": "ID",
+        "place": "Emerald Creek (star garnet)"
+      },
+      {
+        "state": "NY",
+        "place": "Gore Mountain"
+      },
+      {
+        "state": "AK",
+        "place": "Garnet Ledge (Wrangell)"
+      }
+    ],
+    "us_states_common": [
+      "NY",
+      "VT",
+      "NH",
+      "ME",
+      "MA",
+      "CT",
+      "PA",
+      "NC",
+      "GA",
+      "ID",
+      "MT",
+      "AK"
     ],
     "description": "The most common garnet, found in mica schist and gneiss. It forms well-shaped dodecahedral or trapezohedral crystals and is used as an abrasive.",
     "environments": [
@@ -1184,6 +1409,13 @@
       "Arizona, USA (anthill garnets)",
       "Kimberley, South Africa"
     ],
+    "us_localities": [
+      {
+        "state": "AZ",
+        "place": "Garnet Ridge (Navajo Nation)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A magnesium-rich red garnet formed at high pressure in peridotite and kimberlite; it is an important indicator mineral when prospecting for diamonds.",
     "environments": [
       "igneous",
@@ -1254,6 +1486,8 @@
       "Tsavo, Kenya (tsavorite)",
       "Sri Lanka (hessonite)"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A calcium-aluminum garnet typical of skarn and metamorphosed impure limestone. Its colors range widely; green tsavorite and orange hessonite are gem varieties.",
     "environments": [
       "metamorphic"
@@ -1319,6 +1553,13 @@
       "Loliondo, Tanzania",
       "Ramona, California, USA"
     ],
+    "us_localities": [
+      {
+        "state": "CA",
+        "place": "Little Three mine (Ramona)"
+      }
+    ],
+    "us_states_common": [],
     "description": "An orange to red manganese garnet found in granite pegmatites and manganese-rich metamorphic rocks.",
     "environments": [
       "pegmatite",
@@ -1388,6 +1629,8 @@
       "Val Malenco, Italy",
       "Namibia (demantoid)"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A calcium-iron garnet found in skarns and serpentinites. Green demantoid shows stronger fire than diamond, and black melanite occurs in alkaline volcanic rocks.",
     "environments": [
       "metamorphic",
@@ -1451,6 +1694,16 @@
       "Erongo Mountains, Namibia",
       "Minas Gerais, Brazil",
       "Skardu, Pakistan"
+    ],
+    "us_localities": [],
+    "us_states_common": [
+      "ME",
+      "NH",
+      "CT",
+      "NC",
+      "SD",
+      "CO",
+      "CA"
     ],
     "description": "The most common tourmaline, iron-rich and black, typical of granite and pegmatite. It forms long prisms with a rounded triangular cross section and lengthwise striations.",
     "environments": [
@@ -1537,6 +1790,17 @@
       "Pala and Mesa Grande, California, USA",
       "Minas Gerais, Brazil"
     ],
+    "us_localities": [
+      {
+        "state": "ME",
+        "place": "Mount Mica (Paris)"
+      },
+      {
+        "state": "CA",
+        "place": "Pala & Mesa Grande"
+      }
+    ],
+    "us_states_common": [],
     "description": "A colorful lithium tourmaline from pegmatites. A single crystal may be zoned pink in the core and green on the rim (watermelon tourmaline).",
     "environments": [
       "pegmatite"
@@ -1590,6 +1854,21 @@
       "Minas Gerais, Brazil (aquamarine)",
       "Albany, Maine and New Hampshire pegmatites, USA"
     ],
+    "us_localities": [
+      {
+        "state": "NC",
+        "place": "Hiddenite (emerald)"
+      },
+      {
+        "state": "UT",
+        "place": "Wah Wah Mts. (red beryl)"
+      },
+      {
+        "state": "CO",
+        "place": "Mount Antero (aquamarine)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A beryllium silicate that forms six-sided prisms with flat ends in granite pegmatites. Green beryl is emerald and blue beryl is aquamarine.",
     "environments": [
       "pegmatite",
@@ -1659,6 +1938,21 @@
       "Thomas Range, Utah, USA",
       "Mursinka, Ural Mountains, Russia"
     ],
+    "us_localities": [
+      {
+        "state": "UT",
+        "place": "Topaz Mountain (Thomas Range)"
+      },
+      {
+        "state": "CO",
+        "place": "Pikes Peak area"
+      },
+      {
+        "state": "TX",
+        "place": "Mason County"
+      }
+    ],
+    "us_states_common": [],
     "description": "A fluorine-bearing aluminum silicate from pegmatites and rhyolite cavities. It defines hardness 8 on the Mohs scale and has one perfect cleavage across the prism.",
     "environments": [
       "pegmatite",
@@ -1712,6 +2006,8 @@
       "Mudtank, Northern Territory, Australia",
       "Ilmen Mountains, Russia"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A durable zirconium silicate that forms small tetragonal prisms with pyramid ends. Its resistance to weathering makes it a key mineral for radiometric dating of rocks.",
     "environments": [
       "igneous",
@@ -1775,6 +2071,20 @@
       "Pizzo Forno, Switzerland",
       "Nepal"
     ],
+    "us_localities": [
+      {
+        "state": "VA",
+        "place": "Willis Mountain"
+      }
+    ],
+    "us_states_common": [
+      "VA",
+      "NC",
+      "SC",
+      "GA",
+      "CT",
+      "ID"
+    ],
     "description": "An aluminum silicate of high-pressure metamorphic rocks. It forms blue bladed crystals whose hardness differs strongly with direction.",
     "environments": [
       "metamorphic"
@@ -1836,6 +2146,8 @@
       "Minas Gerais, Brazil",
       "Lancaster, Massachusetts, USA (chiastolite)"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "An aluminum silicate of low-pressure metamorphic rocks such as hornfels. The chiastolite variety shows a dark cross in cross section.",
     "environments": [
       "metamorphic"
@@ -1897,6 +2209,8 @@
       "Sri Lanka",
       "Myanmar"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "An aluminum silicate that forms in high-temperature metamorphic rocks. It typically occurs as fine fibrous or needle-like crystals.",
     "environments": [
       "metamorphic"
@@ -1957,6 +2271,28 @@
       "Fannin County, Georgia, USA",
       "Patrick County, Virginia, USA (fairy stones)",
       "Pizzo Forno, Switzerland"
+    ],
+    "us_localities": [
+      {
+        "state": "VA",
+        "place": "Fairy Stone State Park"
+      },
+      {
+        "state": "GA",
+        "place": "Fannin County"
+      },
+      {
+        "state": "NM",
+        "place": "Taos area"
+      }
+    ],
+    "us_states_common": [
+      "VA",
+      "NC",
+      "GA",
+      "NH",
+      "CT",
+      "NM"
     ],
     "description": "A brown silicate that forms in medium-grade metamorphic rocks such as mica schist. Crystals often twin into a cross shape.",
     "environments": [
@@ -2027,6 +2363,20 @@
       "Prince of Wales Island, Alaska, USA",
       "Pakistan"
     ],
+    "us_localities": [
+      {
+        "state": "AK",
+        "place": "Green Monster Mtn (Prince of Wales Is.)"
+      }
+    ],
+    "us_states_common": [
+      "CA",
+      "VA",
+      "NC",
+      "MI",
+      "AK",
+      "CO"
+    ],
     "description": "A pistachio-green silicate formed by metamorphism and hydrothermal alteration. Its prisms show strong lengthwise striations.",
     "environments": [
       "metamorphic",
@@ -2078,6 +2428,8 @@
       "Longido, Tanzania (ruby in zoisite)",
       "Lexviken, Norway (thulite)"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A calcium-aluminum silicate related to epidote. Blue-violet tanzanite and pink thulite are well-known varieties.",
     "environments": [
       "metamorphic",
@@ -2148,6 +2500,17 @@
       "Luzenac, France",
       "Val Chisone, Piedmont, Italy"
     ],
+    "us_localities": [
+      {
+        "state": "NY",
+        "place": "Gouverneur talc district"
+      },
+      {
+        "state": "MT",
+        "place": "Dillon area"
+      }
+    ],
+    "us_states_common": [],
     "description": "The softest mineral (Mohs 1), formed by alteration of magnesium-rich rocks. It feels soapy or greasy; the massive rock form is soapstone.",
     "environments": [
       "metamorphic",
@@ -2214,6 +2577,13 @@
       "Robbins, North Carolina, USA",
       "Indian Gulch, Mariposa County, California, USA"
     ],
+    "us_localities": [
+      {
+        "state": "NC",
+        "place": "Robbins (Moore County)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A soft aluminum sheet silicate formed by hydrothermal alteration. It looks very similar to talc and is used for carving and refractories.",
     "environments": [
       "metamorphic",
@@ -2279,6 +2649,15 @@
       "Cornwall, England (china clay)",
       "Georgia, USA",
       "Hadong, Gyeongsangnam-do, South Korea"
+    ],
+    "us_localities": [
+      {
+        "state": "GA",
+        "place": "Sandersville (kaolin belt)"
+      }
+    ],
+    "us_states_common": [
+      "*"
     ],
     "description": "A white clay mineral formed by weathering of feldspar. It is the main ingredient of porcelain and china clay.",
     "environments": [
@@ -2348,6 +2727,20 @@
       "Wyoming, USA (bentonite)",
       "Pohang, Gyeongsangbuk-do, South Korea (bentonite)"
     ],
+    "us_localities": [
+      {
+        "state": "WY",
+        "place": "Clay Spur (bentonite)"
+      }
+    ],
+    "us_states_common": [
+      "WY",
+      "SD",
+      "MT",
+      "TX",
+      "MS",
+      "CA"
+    ],
     "description": "A swelling clay mineral formed by alteration of volcanic ash, the main component of bentonite. It absorbs water and swells to many times its volume.",
     "environments": [
       "weathering",
@@ -2401,6 +2794,24 @@
       "Val Malenco, Italy",
       "California, USA (state rock)"
     ],
+    "us_localities": [
+      {
+        "state": "CA",
+        "place": "Coast Ranges"
+      },
+      {
+        "state": "MD",
+        "place": "Soldiers Delight"
+      }
+    ],
+    "us_states_common": [
+      "CA",
+      "OR",
+      "VT",
+      "MD",
+      "PA",
+      "NC"
+    ],
     "description": "A group of green minerals formed by alteration of olivine and pyroxene in ultramafic rocks. Serpentinite rock often has a mottled, snakeskin-like surface.",
     "environments": [
       "metamorphic",
@@ -2450,6 +2861,21 @@
       "Asbestos, Quebec, Canada",
       "Hongseong-Boryeong area, South Korea (former mines)"
     ],
+    "us_localities": [
+      {
+        "state": "VT",
+        "place": "Belvidere Mountain"
+      },
+      {
+        "state": "CA",
+        "place": "New Idria (San Benito Co.)"
+      },
+      {
+        "state": "AZ",
+        "place": "Salt River Canyon"
+      }
+    ],
+    "us_states_common": [],
     "description": "The fibrous variety of serpentine and the most widely used form of asbestos. It forms silky, flexible fibers in veins within serpentinite.",
     "environments": [
       "metamorphic",
@@ -2518,6 +2944,13 @@
       "British Columbia, Canada (nephrite)",
       "Chuncheon, Gangwon-do, South Korea (nephrite)"
     ],
+    "us_localities": [
+      {
+        "state": "MT",
+        "place": "Libby (vermiculite mine)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A white to pale green calcium-magnesium amphibole formed in metamorphosed dolomitic marble. Tough, felted masses form nephrite jade; fibrous forms are asbestos.",
     "environments": [
       "metamorphic"
@@ -2587,6 +3020,8 @@
       "Zillertal, Austria",
       "Taiwan (nephrite)"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "An iron-bearing green amphibole in the tremolite series, common in greenschist. It often forms radiating needles; compact material is nephrite jade.",
     "environments": [
       "metamorphic"
@@ -2636,6 +3071,8 @@
       "Northern Cape, South Africa (crocidolite, tiger's eye)",
       "Quincy, Massachusetts, USA (in granite)"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A sodium-iron amphibole found in alkaline granites and banded iron formations. Its fibrous form is crocidolite, and quartz replacement of those fibers produces tiger's eye.",
     "environments": [
       "igneous",
@@ -2706,6 +3143,8 @@
       "Penge, Limpopo, South Africa (amosite)",
       "Collobrières, France"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "An iron-rich amphibole of metamorphosed iron formations. Its fibrous variety, amosite, was mined as brown asbestos.",
     "environments": [
       "metamorphic"
@@ -2769,6 +3208,13 @@
       "Willsboro, New York, USA",
       "Franklin, New Jersey, USA (fluorescent)"
     ],
+    "us_localities": [
+      {
+        "state": "NY",
+        "place": "Willsboro (Adirondacks)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A white calcium silicate formed where limestone is heated by intruding magma (skarn). It forms fibrous or bladed white masses.",
     "environments": [
       "metamorphic"
@@ -2829,6 +3275,17 @@
       "Ekaterinburg, Ural Mountains, Russia",
       "Franklin, New Jersey, USA"
     ],
+    "us_localities": [
+      {
+        "state": "MA",
+        "place": "Plainfield"
+      },
+      {
+        "state": "NJ",
+        "place": "Franklin (fowlerite)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A pink manganese silicate whose massive form usually has black veins of manganese oxide. It is used as an ornamental stone.",
     "environments": [
       "metamorphic",
@@ -2888,6 +3345,13 @@
       "Paterson, New Jersey, USA",
       "Jeffrey Mine, Quebec, Canada"
     ],
+    "us_localities": [
+      {
+        "state": "NJ",
+        "place": "Watchung basalts (Paterson)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A pale green calcium-aluminum silicate formed in basalt cavities and hydrothermal veins. It is typically botryoidal and often occurs with zeolites.",
     "environments": [
       "hydrothermal",
@@ -2956,6 +3420,17 @@
       "Mont Saint-Hilaire, Quebec, Canada",
       "Auvergne, France"
     ],
+    "us_localities": [
+      {
+        "state": "NJ",
+        "place": "Watchung basalts (Paterson)"
+      },
+      {
+        "state": "CA",
+        "place": "Dallas Gem mine (San Benito Co.)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A sodium zeolite that forms radiating sprays of fine needle-like crystals in basalt cavities.",
     "environments": [
       "hydrothermal",
@@ -3026,6 +3501,13 @@
       "Nova Scotia, Canada",
       "Berufjörður, Iceland"
     ],
+    "us_localities": [
+      {
+        "state": "NJ",
+        "place": "Watchung basalts (Paterson)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A zeolite that forms bow-tie or sheaf-shaped aggregates in basalt cavities.",
     "environments": [
       "hydrothermal",
@@ -3099,6 +3581,13 @@
       "Berufjörður, Iceland",
       "Nova Scotia, Canada"
     ],
+    "us_localities": [
+      {
+        "state": "NJ",
+        "place": "Watchung basalts (Paterson)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A zeolite that forms coffin-shaped tabular crystals in basalt cavities. Its strongly pearly cleavage surface is distinctive.",
     "environments": [
       "hydrothermal",
@@ -3149,6 +3638,13 @@
       "Cyclopean Islands, Sicily, Italy",
       "Bound Brook, New Jersey, USA"
     ],
+    "us_localities": [
+      {
+        "state": "NJ",
+        "place": "Watchung basalts (Paterson)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A zeolite that forms trapezohedral (24-faced) crystals in basalt and alkaline igneous rocks.",
     "environments": [
       "hydrothermal",
@@ -3217,6 +3713,13 @@
       "Nova Scotia, Canada",
       "Faroe Islands"
     ],
+    "us_localities": [
+      {
+        "state": "NJ",
+        "place": "Watchung basalts (Paterson)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A zeolite that forms nearly cubic rhombohedral crystals in basalt cavities, often with penetration twins.",
     "environments": [
       "hydrothermal",
@@ -3267,6 +3770,13 @@
       "Nashik, Maharashtra, India",
       "Sankt Andreasberg, Harz, Germany"
     ],
+    "us_localities": [
+      {
+        "state": "NJ",
+        "place": "Watchung basalts (Paterson)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A sheet silicate common in basalt cavities as square prisms or pyramids with zeolites. The basal face has a fish-eye-like pearly luster.",
     "environments": [
       "hydrothermal",
@@ -3317,6 +3827,13 @@
       "Itoigawa, Niigata, Japan",
       "Motagua Valley, Guatemala"
     ],
+    "us_localities": [
+      {
+        "state": "CA",
+        "place": "Clear Creek (San Benito Co.)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A sodium pyroxene formed at high pressure in subduction zones. Its dense, tough aggregate is the most prized form of jade.",
     "environments": [
       "metamorphic"
@@ -3384,6 +3901,21 @@
       "Nuristan, Afghanistan (kunzite)",
       "Pala, California, USA (kunzite)"
     ],
+    "us_localities": [
+      {
+        "state": "NC",
+        "place": "Kings Mountain belt"
+      },
+      {
+        "state": "SD",
+        "place": "Etta mine (Black Hills)"
+      },
+      {
+        "state": "CA",
+        "place": "Pala (kunzite)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A lithium pyroxene from granite pegmatites and a major lithium ore. Pink kunzite and green hiddenite are gem varieties.",
     "environments": [
       "pegmatite"
@@ -3450,6 +3982,13 @@
       "Mount Vesuvius, Italy",
       "Khibiny Massif, Kola Peninsula, Russia"
     ],
+    "us_localities": [
+      {
+        "state": "AR",
+        "place": "Magnet Cove"
+      }
+    ],
+    "us_states_common": [],
     "description": "A silica-poor feldspathoid typical of alkaline igneous rocks. It does not occur together with quartz.",
     "environments": [
       "igneous"
@@ -3494,6 +4033,13 @@
       "Roccamonfina, Italy",
       "Leucite Hills, Wyoming, USA"
     ],
+    "us_localities": [
+      {
+        "state": "WY",
+        "place": "Leucite Hills"
+      }
+    ],
+    "us_states_common": [],
     "description": "A potassium feldspathoid in potassium-rich volcanic rocks, forming white trapezohedral crystals.",
     "environments": [
       "igneous"
@@ -3559,6 +4105,13 @@
       "Mont Saint-Hilaire, Quebec, Canada",
       "Mount Vesuvius, Italy"
     ],
+    "us_localities": [
+      {
+        "state": "ME",
+        "place": "Litchfield"
+      }
+    ],
+    "us_states_common": [],
     "description": "A blue feldspathoid of alkaline igneous rocks. It is often confused with lapis lazuli but has a white streak and usually lacks pyrite.",
     "environments": [
       "igneous",
@@ -3629,6 +4182,13 @@
       "Lake Baikal area, Russia",
       "Ovalle, Chile"
     ],
+    "us_localities": [
+      {
+        "state": "CO",
+        "place": "Italian Mountain"
+      }
+    ],
+    "us_states_common": [],
     "description": "A deep blue feldspathoid that is the main mineral in the gemstone lapis lazuli. It forms in metamorphosed marble and typically contains pyrite flecks.",
     "environments": [
       "metamorphic"
@@ -3679,6 +4239,8 @@
       "Madagascar",
       "Tanzania"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A magnesium-aluminum silicate of high-temperature metamorphic rocks. Gem-quality iolite changes strongly from blue to yellowish gray depending on viewing direction.",
     "environments": [
       "metamorphic",
@@ -3745,6 +4307,8 @@
       "Tormiq, Pakistan",
       "Bancroft, Ontario, Canada"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A calcium-titanium silicate that forms wedge-shaped crystals in granite and syenite. It has strong fire (dispersion) and adamantine luster.",
     "environments": [
       "igneous",
@@ -3811,6 +4375,8 @@
       "Jeffrey Mine, Quebec, Canada",
       "Eden Mills, Vermont, USA"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A calcium silicate typical of skarn, forming square prisms. It is often found with grossular garnet.",
     "environments": [
       "metamorphic"
@@ -3858,6 +4424,8 @@
       "Mapimí, Durango, Mexico",
       "Yunnan, China"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A zinc silicate formed in the oxidized zones of zinc deposits. It often forms pale blue botryoidal crusts or fan-shaped aggregates.",
     "environments": [
       "weathering"
@@ -3922,6 +4490,22 @@
       "Katanga, Democratic Republic of the Congo",
       "Atacama, Chile"
     ],
+    "us_localities": [
+      {
+        "state": "AZ",
+        "place": "Globe-Miami district"
+      },
+      {
+        "state": "AZ",
+        "place": "Ray mine"
+      }
+    ],
+    "us_states_common": [
+      "AZ",
+      "NM",
+      "NV",
+      "UT"
+    ],
     "description": "A hydrated copper silicate formed in the oxidized zones of copper deposits as blue-green crusts or glassy masses.",
     "environments": [
       "weathering"
@@ -3967,6 +4551,8 @@
       "Arendal, Norway",
       "Ytterby, Sweden"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A rare-earth-bearing epidote-group mineral in granite and pegmatite. It is black with pitchy luster and often surrounded by radiating cracks caused by radiation damage.",
     "environments": [
       "igneous",
@@ -4019,6 +4605,23 @@
       "Lake Superior iron ranges, USA",
       "Cumbria, England (kidney ore)",
       "Itabira, Minas Gerais, Brazil"
+    ],
+    "us_localities": [
+      {
+        "state": "MN",
+        "place": "Mesabi Range"
+      },
+      {
+        "state": "MI",
+        "place": "Marquette Range"
+      },
+      {
+        "state": "AL",
+        "place": "Red Mountain (Birmingham)"
+      }
+    ],
+    "us_states_common": [
+      "*"
     ],
     "description": "The main iron ore mineral, occurring as metallic gray crystals or as red earthy masses. It always gives a reddish-brown streak, even when the specimen looks black.",
     "environments": [
@@ -4079,6 +4682,27 @@
       "Mineville, New York, USA",
       "Yangyang mine, Gangwon-do, South Korea"
     ],
+    "us_localities": [
+      {
+        "state": "MN",
+        "place": "Mesabi Range (taconite)"
+      },
+      {
+        "state": "NY",
+        "place": "Adirondack iron mines"
+      },
+      {
+        "state": "AR",
+        "place": "Magnet Cove (lodestone)"
+      },
+      {
+        "state": "UT",
+        "place": "Iron Springs district"
+      }
+    ],
+    "us_states_common": [
+      "*"
+    ],
     "description": "A strongly magnetic iron oxide that forms octahedral crystals. It is an important iron ore, and the naturally magnetized variety is lodestone.",
     "environments": [
       "igneous",
@@ -4137,6 +4761,17 @@
       "Lac Tio, Quebec, Canada",
       "Kragerø, Norway"
     ],
+    "us_localities": [
+      {
+        "state": "NY",
+        "place": "Tahawus (Adirondacks)"
+      },
+      {
+        "state": "FL",
+        "place": "Trail Ridge (mineral sands)"
+      }
+    ],
+    "us_states_common": [],
     "description": "An iron-titanium oxide found in gabbro and as black grains in beach sands. It is the main titanium ore.",
     "environments": [
       "igneous",
@@ -4199,6 +4834,17 @@
       "Ibitiara, Bahia, Brazil (rutilated quartz)",
       "Binntal, Switzerland"
     ],
+    "us_localities": [
+      {
+        "state": "GA",
+        "place": "Graves Mountain"
+      },
+      {
+        "state": "VA",
+        "place": "Roseland district"
+      }
+    ],
+    "us_states_common": [],
     "description": "A titanium oxide that forms striated prisms and needle-like crystals. Golden needles inside quartz create rutilated quartz.",
     "environments": [
       "metamorphic",
@@ -4260,6 +4906,13 @@
       "Llallagua, Bolivia",
       "Bangka and Belitung, Indonesia"
     ],
+    "us_localities": [
+      {
+        "state": "AK",
+        "place": "Lost River (Seward Peninsula)"
+      }
+    ],
+    "us_states_common": [],
     "description": "Tin oxide and the main ore of tin. It is very heavy for a nonmetallic-looking mineral and concentrates in stream placer deposits.",
     "environments": [
       "hydrothermal",
@@ -4319,6 +4972,8 @@
       "Greenbushes, Western Australia",
       "Tanco mine, Manitoba, Canada"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A series of black niobium-tantalum oxides, sold as \"coltan\". It is the main ore of tantalum and an ore of niobium.",
     "environments": [
       "pegmatite",
@@ -4371,6 +5026,25 @@
       "Ratnapura, Sri Lanka (sapphire)",
       "Yogo Gulch, Montana, USA (sapphire)"
     ],
+    "us_localities": [
+      {
+        "state": "MT",
+        "place": "Yogo Gulch (sapphire)"
+      },
+      {
+        "state": "MT",
+        "place": "Rock Creek (sapphire)"
+      },
+      {
+        "state": "NC",
+        "place": "Cowee Valley (ruby)"
+      },
+      {
+        "state": "NC",
+        "place": "Corundum Hill"
+      }
+    ],
+    "us_states_common": [],
     "description": "Aluminum oxide that defines hardness 9 on the Mohs scale. Red corundum is ruby and other colors are sapphire.",
     "environments": [
       "metamorphic",
@@ -4433,6 +5107,13 @@
       "Badakhshan, Tajikistan/Afghanistan",
       "Luc Yen, Vietnam"
     ],
+    "us_localities": [
+      {
+        "state": "NY",
+        "place": "Amity (Orange County)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A magnesium-aluminum oxide that forms octahedral crystals in marble and skarn. Red spinel was historically mistaken for ruby.",
     "environments": [
       "metamorphic",
@@ -4493,6 +5174,21 @@
       "Great Dyke, Zimbabwe",
       "Kemi, Finland"
     ],
+    "us_localities": [
+      {
+        "state": "MD",
+        "place": "State Line district"
+      },
+      {
+        "state": "PA",
+        "place": "State Line district"
+      },
+      {
+        "state": "MT",
+        "place": "Stillwater Complex"
+      }
+    ],
+    "us_states_common": [],
     "description": "An iron-chromium oxide found in peridotite and serpentinite. It is the only ore of chromium.",
     "environments": [
       "igneous"
@@ -4554,6 +5250,10 @@
       "Pikes Peak, Colorado, USA",
       "Příbram, Czech Republic"
     ],
+    "us_localities": [],
+    "us_states_common": [
+      "*"
+    ],
     "description": "An iron oxyhydroxide formed by weathering of iron minerals. It occurs as botryoidal or radiating fibrous masses and is a main component of rust and limonite.",
     "environments": [
       "weathering",
@@ -4611,6 +5311,8 @@
     "localities": [
       "Katanga Copperbelt, DR Congo"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A black cobalt oxyhydroxide that forms where cobalt-bearing ores weather. It is a major cobalt ore of the Central African Copperbelt.",
     "environments": [
       "weathering"
@@ -4671,6 +5373,10 @@
     "localities": [
       "worldwide in weathered iron-bearing rocks"
     ],
+    "us_localities": [],
+    "us_states_common": [
+      "*"
+    ],
     "description": "A field name for mixtures of hydrous iron oxides, mostly goethite, rather than a single mineral. It forms yellow-brown rust-colored crusts and masses.",
     "environments": [
       "weathering",
@@ -4717,6 +5423,8 @@
       "Kalahari Manganese Field, South Africa",
       "Minas Gerais, Brazil"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "Manganese dioxide and an important manganese ore. Massive material is soft and blackens the fingers.",
     "environments": [
       "weathering",
@@ -4775,6 +5483,8 @@
       "Romanèche-Thorins, France (romanechite)",
       "Kalahari Manganese Field, South Africa"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A field term for hard, botryoidal black manganese oxides, mainly romanechite (a barium manganese oxide). It forms kidney-shaped or banded masses.",
     "environments": [
       "weathering",
@@ -4825,6 +5535,13 @@
       "Bisbee, Arizona, USA",
       "Chessy, France"
     ],
+    "us_localities": [
+      {
+        "state": "AZ",
+        "place": "Bisbee"
+      }
+    ],
+    "us_states_common": [],
     "description": "A copper oxide formed in the oxidized zones of copper deposits. It forms dark red octahedral crystals with native copper.",
     "environments": [
       "weathering"
@@ -4880,6 +5597,13 @@
       "Shinkolobwe, Democratic Republic of the Congo",
       "Great Bear Lake, Northwest Territories, Canada"
     ],
+    "us_localities": [
+      {
+        "state": "NM",
+        "place": "Grants uranium district"
+      }
+    ],
+    "us_states_common": [],
     "description": "A uranium oxide and the main ore of uranium. The massive variety is called pitchblende, and it often has yellow or green uranium alteration minerals around it.",
     "environments": [
       "pegmatite",
@@ -4942,6 +5666,13 @@
       "Minas Gerais, Brazil",
       "Sri Lanka"
     ],
+    "us_localities": [
+      {
+        "state": "CT",
+        "place": "Haddam"
+      }
+    ],
+    "us_states_common": [],
     "description": "A beryllium aluminum oxide from pegmatites. Alexandrite changes color between green and red, and cymophane shows a cat's-eye effect.",
     "environments": [
       "pegmatite",
@@ -5005,6 +5736,13 @@
       "Boké, Guinea (bauxite)",
       "Richmond, Massachusetts, USA"
     ],
+    "us_localities": [
+      {
+        "state": "AR",
+        "place": "Bauxite (Saline County)"
+      }
+    ],
+    "us_states_common": [],
     "description": "An aluminum hydroxide formed by intense tropical weathering and a main component of bauxite, the ore of aluminum.",
     "environments": [
       "weathering"
@@ -5065,6 +5803,13 @@
       "Jiangxi, China",
       "Pasto Bueno, Peru"
     ],
+    "us_localities": [
+      {
+        "state": "CO",
+        "place": "Boulder County (ferberite)"
+      }
+    ],
+    "us_states_common": [],
     "description": "An iron-manganese tungstate and a key tungsten ore found in quartz veins with cassiterite. It is a group name for the ferberite-hübnerite series.",
     "environments": [
       "hydrothermal",
@@ -5112,6 +5857,15 @@
       "Navajún, La Rioja, Spain (cubes)",
       "Huanzala, Peru",
       "Elba, Italy"
+    ],
+    "us_localities": [
+      {
+        "state": "IL",
+        "place": "Sparta (pyrite suns)"
+      }
+    ],
+    "us_states_common": [
+      "*"
     ],
     "description": "The most common sulfide mineral, known as fool's gold. It forms brass-yellow cubes and pyritohedra, often with striated faces.",
     "environments": [
@@ -5173,6 +5927,27 @@
       "Joplin, Missouri, USA (Tri-State district)",
       "Vintířov, Czech Republic"
     ],
+    "us_localities": [
+      {
+        "state": "MO",
+        "place": "Tri-State district"
+      },
+      {
+        "state": "KS",
+        "place": "Tri-State district"
+      },
+      {
+        "state": "OK",
+        "place": "Tri-State district"
+      }
+    ],
+    "us_states_common": [
+      "IL",
+      "MO",
+      "KS",
+      "OK",
+      "PA"
+    ],
     "description": "An orthorhombic polymorph of pyrite. It forms cockscomb or spear-shaped crystals and radiating nodules in sedimentary rocks, and is paler than pyrite.",
     "environments": [
       "sedimentary",
@@ -5229,6 +6004,8 @@
       "Santa Eulalia, Chihuahua, Mexico",
       "Dalnegorsk, Russia"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "An iron sulfide that is usually attracted to a magnet. It is bronze-colored and occurs with nickel and copper ores, as at Sudbury.",
     "environments": [
       "igneous",
@@ -5277,6 +6054,17 @@
       "Huaron, Peru",
       "Cornwall, England"
     ],
+    "us_localities": [
+      {
+        "state": "MT",
+        "place": "Butte"
+      },
+      {
+        "state": "UT",
+        "place": "Bingham Canyon"
+      }
+    ],
+    "us_states_common": [],
     "description": "The most important copper ore. It is deeper yellow than pyrite and often tarnishes to iridescent colors.",
     "environments": [
       "hydrothermal",
@@ -5338,6 +6126,13 @@
       "Dzhezkazgan, Kazakhstan",
       "Cornwall, England"
     ],
+    "us_localities": [
+      {
+        "state": "MT",
+        "place": "Butte"
+      }
+    ],
+    "us_states_common": [],
     "description": "A copper-iron sulfide whose copper-red fresh surface tarnishes quickly to purple and blue iridescence. Much 'peacock ore' sold to collectors is acid-treated chalcopyrite.",
     "environments": [
       "hydrothermal",
@@ -5398,6 +6193,21 @@
       "Cornwall, England",
       "Butte, Montana, USA"
     ],
+    "us_localities": [
+      {
+        "state": "MT",
+        "place": "Butte"
+      },
+      {
+        "state": "AZ",
+        "place": "Morenci"
+      },
+      {
+        "state": "CT",
+        "place": "Bristol"
+      }
+    ],
+    "us_states_common": [],
     "description": "A copper sulfide and a rich copper ore, often formed in the enriched zone of copper deposits. It is dark gray and soft enough to be cut with a knife.",
     "environments": [
       "weathering",
@@ -5455,6 +6265,13 @@
       "Calabona, Sardinia, Italy",
       "Mount Vesuvius, Italy (type locality)"
     ],
+    "us_localities": [
+      {
+        "state": "MT",
+        "place": "Butte (Leonard mine)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A copper sulfide with a striking indigo blue color, formed in the secondary enrichment zone of copper deposits.",
     "environments": [
       "weathering",
@@ -5511,6 +6328,33 @@
       "Dalnegorsk, Russia",
       "Yeonhwa mine, Bonghwa, South Korea"
     ],
+    "us_localities": [
+      {
+        "state": "MO",
+        "place": "Viburnum Trend & Joplin"
+      },
+      {
+        "state": "KS",
+        "place": "Tri-State district"
+      },
+      {
+        "state": "OK",
+        "place": "Tri-State district"
+      },
+      {
+        "state": "ID",
+        "place": "Coeur d'Alene district"
+      },
+      {
+        "state": "IL",
+        "place": "Galena (Upper Mississippi Valley)"
+      },
+      {
+        "state": "CO",
+        "place": "Leadville"
+      }
+    ],
+    "us_states_common": [],
     "description": "A lead sulfide and the main ore of lead, often silver-bearing. It is very heavy and breaks into cubic fragments.",
     "environments": [
       "hydrothermal"
@@ -5570,6 +6414,29 @@
       "Tri-State district, USA",
       "Yeonhwa mine, Bonghwa, South Korea"
     ],
+    "us_localities": [
+      {
+        "state": "MO",
+        "place": "Tri-State district"
+      },
+      {
+        "state": "KS",
+        "place": "Tri-State district"
+      },
+      {
+        "state": "OK",
+        "place": "Tri-State district"
+      },
+      {
+        "state": "TN",
+        "place": "Elmwood mine"
+      },
+      {
+        "state": "NJ",
+        "place": "Franklin & Sterling Hill"
+      }
+    ],
+    "us_states_common": [],
     "description": "Zinc sulfide and the main ore of zinc. Iron content darkens it from yellow to black, but its streak is always pale.",
     "environments": [
       "hydrothermal"
@@ -5616,6 +6483,17 @@
       "Guizhou and Hunan, China",
       "New Almaden, California, USA"
     ],
+    "us_localities": [
+      {
+        "state": "CA",
+        "place": "New Almaden"
+      },
+      {
+        "state": "TX",
+        "place": "Terlingua"
+      }
+    ],
+    "us_states_common": [],
     "description": "Mercury sulfide and the main ore of mercury. Its bright red color was historically used as the pigment vermilion.",
     "environments": [
       "hydrothermal"
@@ -5672,6 +6550,13 @@
       "Ichinokawa mine, Ehime, Japan",
       "Baia Sprie, Romania"
     ],
+    "us_localities": [
+      {
+        "state": "ID",
+        "place": "Stibnite (Yellow Pine)"
+      }
+    ],
+    "us_states_common": [],
     "description": "Antimony sulfide, forming long, lead-gray, sword-like crystals. It is soft and may bend.",
     "environments": [
       "hydrothermal"
@@ -5725,6 +6610,17 @@
       "Questa, New Mexico, USA",
       "Kingsgate, New South Wales, Australia"
     ],
+    "us_localities": [
+      {
+        "state": "CO",
+        "place": "Climax & Henderson"
+      },
+      {
+        "state": "NM",
+        "place": "Questa"
+      }
+    ],
+    "us_states_common": [],
     "description": "Molybdenum sulfide and the main ore of molybdenum, forming soft, hexagonal metallic plates. It resembles graphite.",
     "environments": [
       "hydrothermal",
@@ -5782,6 +6678,8 @@
       "Freiberg, Saxony, Germany",
       "Hunan, China"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "An iron arsenic sulfide, the most common arsenic mineral. It is silver-white and forms wedge- or diamond-shaped crystals.",
     "environments": [
       "hydrothermal",
@@ -5841,6 +6739,8 @@
       "Norilsk, Russia",
       "Kambalda, Western Australia"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "An iron-nickel sulfide and the most important nickel ore mineral. It is almost always intergrown with pyrrhotite.",
     "environments": [
       "igneous"
@@ -5887,6 +6787,13 @@
       "Tunaberg, Sweden",
       "Skutterud, Norway"
     ],
+    "us_localities": [
+      {
+        "state": "ID",
+        "place": "Blackbird mine"
+      }
+    ],
+    "us_states_common": [],
     "description": "A cobalt arsenic sulfide that forms pinkish silver-white, cube-like crystals. It is an ore of cobalt.",
     "environments": [
       "hydrothermal",
@@ -5947,6 +6854,13 @@
       "Getchell mine, Nevada, USA",
       "Allchar, North Macedonia"
     ],
+    "us_localities": [
+      {
+        "state": "NV",
+        "place": "Getchell mine"
+      }
+    ],
+    "us_states_common": [],
     "description": "An arsenic sulfide with a red to orange color, often found with orpiment.",
     "environments": [
       "hydrothermal"
@@ -6003,6 +6917,13 @@
       "Twin Creeks mine, Nevada, USA",
       "Allchar, North Macedonia"
     ],
+    "us_localities": [
+      {
+        "state": "NV",
+        "place": "Getchell mine"
+      }
+    ],
+    "us_states_common": [],
     "description": "A golden-yellow arsenic sulfide often found with realgar. It was historically used as a yellow pigment.",
     "environments": [
       "hydrothermal",
@@ -6059,6 +6980,13 @@
       "Huaron, Peru",
       "Bingham, Utah, USA"
     ],
+    "us_localities": [
+      {
+        "state": "ID",
+        "place": "Coeur d'Alene (Sunshine mine)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A copper antimony sulfosalt that forms tetrahedral crystals and is often rich in silver.",
     "environments": [
       "hydrothermal"
@@ -6119,6 +7047,13 @@
       "Guanajuato, Mexico",
       "Comstock Lode, Nevada, USA"
     ],
+    "us_localities": [
+      {
+        "state": "NV",
+        "place": "Comstock Lode"
+      }
+    ],
+    "us_states_common": [],
     "description": "Silver sulfide and the main ore of silver. It is so soft and sectile that it can be cut like lead.",
     "environments": [
       "hydrothermal",
@@ -6177,6 +7112,33 @@
       "Mother Lode, California, USA",
       "Unsan, North Pyongan, North Korea"
     ],
+    "us_localities": [
+      {
+        "state": "CA",
+        "place": "Mother Lode"
+      },
+      {
+        "state": "AK",
+        "place": "Fairbanks & Nome"
+      },
+      {
+        "state": "SD",
+        "place": "Homestake (Lead)"
+      },
+      {
+        "state": "NV",
+        "place": "Carlin trend"
+      },
+      {
+        "state": "CO",
+        "place": "Cripple Creek"
+      },
+      {
+        "state": "GA",
+        "place": "Dahlonega"
+      }
+    ],
+    "us_states_common": [],
     "description": "Native gold, a soft and very heavy precious metal that does not tarnish. It occurs in quartz veins and in placer deposits as flakes and nuggets.",
     "environments": [
       "hydrothermal",
@@ -6230,6 +7192,17 @@
       "Freiberg, Saxony, Germany",
       "Cobalt, Ontario, Canada"
     ],
+    "us_localities": [
+      {
+        "state": "MI",
+        "place": "Keweenaw Peninsula"
+      },
+      {
+        "state": "CO",
+        "place": "Aspen (Smuggler mine)"
+      }
+    ],
+    "us_states_common": [],
     "description": "Native silver, often found as wire-like or tree-like masses. It tarnishes black on the surface.",
     "environments": [
       "hydrothermal",
@@ -6283,6 +7256,17 @@
       "Ray mine, Arizona, USA",
       "Dzhezkazgan, Kazakhstan"
     ],
+    "us_localities": [
+      {
+        "state": "MI",
+        "place": "Keweenaw Peninsula"
+      },
+      {
+        "state": "AZ",
+        "place": "Ray mine"
+      }
+    ],
+    "us_states_common": [],
     "description": "Native copper, occurring as tree-like or sheet-like masses. Its surface weathers to green or black coatings.",
     "environments": [
       "hydrothermal",
@@ -6336,6 +7320,17 @@
       "Tarnobrzeg, Poland",
       "Kawah Ijen, Java, Indonesia"
     ],
+    "us_localities": [
+      {
+        "state": "LA",
+        "place": "Gulf Coast salt domes"
+      },
+      {
+        "state": "TX",
+        "place": "Gulf Coast salt domes"
+      }
+    ],
+    "us_states_common": [],
     "description": "Native sulfur, forming bright yellow crystals around volcanic vents and in sedimentary deposits.",
     "environments": [
       "hydrothermal",
@@ -6390,6 +7385,17 @@
       "Ticonderoga, New York, USA",
       "Sri Lanka (vein graphite)"
     ],
+    "us_localities": [
+      {
+        "state": "NY",
+        "place": "Ticonderoga"
+      },
+      {
+        "state": "AL",
+        "place": "Coosa County graphite belt"
+      }
+    ],
+    "us_states_common": [],
     "description": "A soft form of native carbon found in metamorphic rocks. It marks paper and feels greasy, which is why it is used in pencils.",
     "environments": [
       "metamorphic",
@@ -6442,6 +7448,17 @@
       "Mir pipe, Yakutia, Russia",
       "Argyle, Western Australia"
     ],
+    "us_localities": [
+      {
+        "state": "AR",
+        "place": "Crater of Diamonds State Park"
+      },
+      {
+        "state": "CO",
+        "place": "Kelsey Lake (State Line)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A form of carbon created at high pressure in the mantle and the hardest mineral (Mohs 10). It is found in kimberlite and placer deposits.",
     "environments": [
       "igneous"
@@ -6497,6 +7514,23 @@
       "Eskifjörður, Iceland (Iceland spar)",
       "Elmwood mine, Tennessee, USA",
       "Danyang, Chungcheongbuk-do, South Korea (limestone)"
+    ],
+    "us_localities": [
+      {
+        "state": "TN",
+        "place": "Elmwood mine"
+      },
+      {
+        "state": "MO",
+        "place": "Joplin (Tri-State district)"
+      },
+      {
+        "state": "NJ",
+        "place": "Franklin (fluorescent)"
+      }
+    ],
+    "us_states_common": [
+      "*"
     ],
     "description": "The main mineral of limestone and marble, found almost everywhere. It forms rhombohedral cleavage fragments and fizzes vigorously in acid.",
     "environments": [
@@ -6563,6 +7597,8 @@
       "Erzberg, Styria, Austria (flos ferri)",
       "Tazouta, Morocco"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "An orthorhombic polymorph of calcite. It forms needles, columns and coral-like masses (flos ferri) and is the material of many shells and pearls.",
     "environments": [
       "biogenic",
@@ -6626,6 +7662,22 @@
       "Eugui, Navarra, Spain",
       "Binntal, Switzerland",
       "The Dolomites, Italy"
+    ],
+    "us_localities": [],
+    "us_states_common": [
+      "IL",
+      "IN",
+      "OH",
+      "WI",
+      "IA",
+      "MN",
+      "MI",
+      "MO",
+      "KY",
+      "TN",
+      "PA",
+      "NY",
+      "VA"
     ],
     "description": "A calcium magnesium carbonate and the main mineral of dolostone. It often forms saddle-shaped curved rhombohedra.",
     "environments": [
@@ -6691,6 +7743,13 @@
       "Tanchon, South Hamgyong, North Korea",
       "Satka, Ural Mountains, Russia"
     ],
+    "us_localities": [
+      {
+        "state": "NV",
+        "place": "Gabbs"
+      }
+    ],
+    "us_states_common": [],
     "description": "A magnesium carbonate formed by alteration of serpentinite or dolomite. Massive specimens look like white porcelain.",
     "environments": [
       "metamorphic",
@@ -6754,6 +7813,13 @@
       "Panasqueira, Portugal",
       "Morro Velho, Minas Gerais, Brazil"
     ],
+    "us_localities": [
+      {
+        "state": "IL",
+        "place": "Mazon Creek (concretions)"
+      }
+    ],
+    "us_states_common": [],
     "description": "An iron carbonate that forms brown curved rhombohedra. It is sometimes mined as an iron ore.",
     "environments": [
       "sedimentary",
@@ -6816,6 +7882,17 @@
       "Capillitas, Catamarca, Argentina",
       "N'Chwaning, Kalahari, South Africa"
     ],
+    "us_localities": [
+      {
+        "state": "CO",
+        "place": "Sweet Home mine (Alma)"
+      },
+      {
+        "state": "MT",
+        "place": "Butte"
+      }
+    ],
+    "us_states_common": [],
     "description": "A pink manganese carbonate. Banded stalactitic material from Argentina is an ornamental stone and gem crystals come from Colorado.",
     "environments": [
       "hydrothermal",
@@ -6880,6 +7957,17 @@
       "Tsumeb, Namibia",
       "Lavrion, Greece"
     ],
+    "us_localities": [
+      {
+        "state": "NM",
+        "place": "Kelly mine (Magdalena)"
+      },
+      {
+        "state": "AR",
+        "place": "Rush (Marion County)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A zinc carbonate formed in the oxidized zones of zinc deposits. It occurs as pearly botryoidal crusts.",
     "environments": [
       "weathering"
@@ -6940,6 +8028,17 @@
       "Mibladen, Morocco",
       "Broken Hill, New South Wales, Australia"
     ],
+    "us_localities": [
+      {
+        "state": "ID",
+        "place": "Coeur d'Alene (Bunker Hill)"
+      },
+      {
+        "state": "CO",
+        "place": "Leadville"
+      }
+    ],
+    "us_states_common": [],
     "description": "A lead carbonate formed in the oxidized zone of lead deposits. Its very bright luster and heaviness stand out, and it forms star-shaped twins.",
     "environments": [
       "weathering"
@@ -6998,6 +8097,17 @@
       "Ural Mountains, Russia",
       "Bisbee, Arizona, USA"
     ],
+    "us_localities": [
+      {
+        "state": "AZ",
+        "place": "Bisbee"
+      },
+      {
+        "state": "AZ",
+        "place": "Morenci"
+      }
+    ],
+    "us_states_common": [],
     "description": "A green copper carbonate common in the oxidized zones of copper deposits. Polished pieces show concentric light and dark green bands.",
     "environments": [
       "weathering"
@@ -7062,6 +8172,17 @@
       "Bisbee, Arizona, USA",
       "Tsumeb, Namibia"
     ],
+    "us_localities": [
+      {
+        "state": "AZ",
+        "place": "Bisbee"
+      },
+      {
+        "state": "AZ",
+        "place": "Morenci"
+      }
+    ],
+    "us_states_common": [],
     "description": "A deep blue copper carbonate found with malachite and often altering to it over time.",
     "environments": [
       "weathering"
@@ -7130,6 +8251,29 @@
       "Fuentes de Ebro, Spain",
       "Red River Floodway, Manitoba, Canada"
     ],
+    "us_localities": [
+      {
+        "state": "OK",
+        "place": "Great Salt Plains (selenite)"
+      },
+      {
+        "state": "NM",
+        "place": "White Sands (no collecting)"
+      }
+    ],
+    "us_states_common": [
+      "OK",
+      "TX",
+      "NM",
+      "KS",
+      "UT",
+      "NV",
+      "CA",
+      "IA",
+      "MI",
+      "OH",
+      "NY"
+    ],
     "description": "A hydrated calcium sulfate formed by evaporation of seawater or lakes. Clear crystals are called selenite, fibrous ones satin spar, and fine-grained massive material alabaster.",
     "environments": [
       "evaporite",
@@ -7197,6 +8341,8 @@
       "Bex, Vaud, Switzerland",
       "Simplon Tunnel, Switzerland"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "Anhydrous calcium sulfate found in evaporite deposits with gypsum. It turns into gypsum when it absorbs water.",
     "environments": [
       "evaporite",
@@ -7262,6 +8408,25 @@
       "Elk Creek, South Dakota, USA",
       "Norman, Oklahoma, USA (barite roses)"
     ],
+    "us_localities": [
+      {
+        "state": "OK",
+        "place": "Norman (barite roses)"
+      },
+      {
+        "state": "MO",
+        "place": "Washington County"
+      },
+      {
+        "state": "CO",
+        "place": "Stoneham"
+      },
+      {
+        "state": "SD",
+        "place": "Elk Creek"
+      }
+    ],
+    "us_states_common": [],
     "description": "Barium sulfate, notably heavy for a light-colored mineral. It forms tabular crystals and rose-shaped concretions and is used in drilling mud.",
     "environments": [
       "hydrothermal",
@@ -7323,6 +8488,13 @@
       "Sicily, Italy (with sulfur)",
       "Clay Center, Ohio, USA"
     ],
+    "us_localities": [
+      {
+        "state": "OH",
+        "place": "Put-in-Bay (Crystal Cave)"
+      }
+    ],
+    "us_states_common": [],
     "description": "Strontium sulfate known for pale sky-blue crystals in geodes. It resembles barite but is lighter.",
     "environments": [
       "sedimentary",
@@ -7384,6 +8556,8 @@
       "Parys Mountain, Anglesey, Wales",
       "Monteponi, Sardinia, Italy"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A lead sulfate formed by oxidation of galena. It often surrounds a galena core.",
     "environments": [
       "weathering"
@@ -7444,6 +8618,13 @@
       "Marysvale, Utah, USA",
       "Okmaesan, Haenam, South Korea"
     ],
+    "us_localities": [
+      {
+        "state": "UT",
+        "place": "Marysvale"
+      }
+    ],
+    "us_states_common": [],
     "description": "A potassium aluminum sulfate formed by acidic hydrothermal alteration of volcanic rocks. It is used to make alum.",
     "environments": [
       "hydrothermal",
@@ -7514,6 +8695,8 @@
       "Rio Tinto, Spain",
       "Bisbee, Arizona, USA"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A water-soluble copper sulfate that forms bright blue crusts in mines. Many sharp crystals on the market are lab-grown.",
     "environments": [
       "weathering"
@@ -7576,6 +8759,8 @@
       "Rio Tinto, Spain",
       "Arizona, USA"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A potassium iron sulfate formed where sulfides weather under acidic conditions. It was also detected on Mars.",
     "environments": [
       "weathering",
@@ -7647,6 +8832,29 @@
       "Stassfurt, Germany",
       "Searles Lake, California, USA"
     ],
+    "us_localities": [
+      {
+        "state": "UT",
+        "place": "Great Salt Lake & Bonneville"
+      },
+      {
+        "state": "LA",
+        "place": "Avery Island salt dome"
+      },
+      {
+        "state": "KS",
+        "place": "Hutchinson salt mine"
+      },
+      {
+        "state": "NY",
+        "place": "Retsof salt mine"
+      },
+      {
+        "state": "MI",
+        "place": "Detroit salt mine"
+      }
+    ],
+    "us_states_common": [],
     "description": "Sodium chloride, or rock salt, found in evaporite deposits. It forms cubic crystals and dissolves easily in water.",
     "environments": [
       "evaporite"
@@ -7704,6 +8912,13 @@
       "Saskatchewan, Canada",
       "Carlsbad, New Mexico, USA"
     ],
+    "us_localities": [
+      {
+        "state": "NM",
+        "place": "Carlsbad potash district"
+      }
+    ],
+    "us_states_common": [],
     "description": "Potassium chloride and the main ore of potash fertilizer, occurring with halite in evaporites.",
     "environments": [
       "evaporite"
@@ -7763,6 +8978,25 @@
       "Castleton, Derbyshire, England (Blue John)",
       "Xianghualing, Hunan, China"
     ],
+    "us_localities": [
+      {
+        "state": "IL",
+        "place": "Cave-in-Rock district"
+      },
+      {
+        "state": "KY",
+        "place": "Illinois-Kentucky district"
+      },
+      {
+        "state": "TN",
+        "place": "Elmwood mine"
+      },
+      {
+        "state": "NM",
+        "place": "Blanchard mine (Bingham)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A calcium fluoride mineral that occurs in many colors and the namesake of fluorescence. It forms cubic crystals and defines hardness 4 on the Mohs scale.",
     "environments": [
       "hydrothermal",
@@ -7824,6 +9058,17 @@
       "Panasqueira, Portugal",
       "Khibiny Massif, Kola Peninsula, Russia"
     ],
+    "us_localities": [
+      {
+        "state": "ME",
+        "place": "Mount Apatite (Auburn)"
+      },
+      {
+        "state": "FL",
+        "place": "Bone Valley (phosphate)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A calcium phosphate that is the main mineral of phosphate rock and also forms tooth and bone. It defines hardness 5 on the Mohs scale.",
     "environments": [
       "igneous",
@@ -7872,6 +9117,25 @@
       "Sleeping Beauty mine, Arizona, USA",
       "Hubei, China"
     ],
+    "us_localities": [
+      {
+        "state": "AZ",
+        "place": "Sleeping Beauty mine (Globe)"
+      },
+      {
+        "state": "NV",
+        "place": "Battle Mountain area"
+      },
+      {
+        "state": "NM",
+        "place": "Cerrillos"
+      },
+      {
+        "state": "CO",
+        "place": "Manassa"
+      }
+    ],
+    "us_states_common": [],
     "description": "A blue-green copper aluminum phosphate formed in dry regions. It is usually crossed by brown or black matrix veins.",
     "environments": [
       "weathering"
@@ -7941,6 +9205,17 @@
       "Daoping, Guangxi, China",
       "Les Farges, Corrèze, France"
     ],
+    "us_localities": [
+      {
+        "state": "ID",
+        "place": "Bunker Hill mine (Kellogg)"
+      },
+      {
+        "state": "PA",
+        "place": "Phoenixville"
+      }
+    ],
+    "us_states_common": [],
     "description": "A lead phosphate chloride formed in the oxidized zones of lead deposits. It forms green to yellow barrel-shaped six-sided prisms.",
     "environments": [
       "weathering"
@@ -8005,6 +9280,13 @@
       "Kerch Peninsula, Crimea",
       "Anloua, Cameroon"
     ],
+    "us_localities": [
+      {
+        "state": "NJ",
+        "place": "Mullica Hill"
+      }
+    ],
+    "us_states_common": [],
     "description": "A hydrated iron phosphate formed in clays, bogs and around fossils and bones. It darkens to blue in light and air.",
     "environments": [
       "sedimentary",
@@ -8069,6 +9351,13 @@
       "Daybreak mine, Washington, USA",
       "Margabal, Aveyron, France"
     ],
+    "us_localities": [
+      {
+        "state": "WA",
+        "place": "Daybreak mine (Mount Spokane)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A uranium phosphate formed by oxidation of uraninite. It forms square yellow-green flakes that glow intensely under UV light.",
     "environments": [
       "weathering"
@@ -8115,6 +9404,8 @@
       "Gunnislake, Cornwall, England",
       "Margabal, Aveyron, France"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A copper uranyl phosphate that forms emerald-green square plates. Unlike autunite, it usually does not fluoresce because copper quenches it.",
     "environments": [
       "weathering"
@@ -8162,6 +9453,13 @@
       "Iveland, Norway",
       "Minas Gerais, Brazil"
     ],
+    "us_localities": [
+      {
+        "state": "NC",
+        "place": "Shelby area placers"
+      }
+    ],
+    "us_states_common": [],
     "description": "A rare-earth phosphate occurring as small grains in granite and as heavy beach sands. It is a source of rare-earth elements and thorium.",
     "environments": [
       "igneous",
@@ -8213,6 +9511,13 @@
       "Bayan Obo, Inner Mongolia, China",
       "Bastnäs, Sweden"
     ],
+    "us_localities": [
+      {
+        "state": "CA",
+        "place": "Mountain Pass"
+      }
+    ],
+    "us_states_common": [],
     "description": "A rare-earth carbonate-fluoride and the world's main ore of light rare-earth elements such as cerium, lanthanum and neodymium.",
     "environments": [
       "igneous",
@@ -8261,6 +9566,8 @@
       "Tin placer tailings, Malaysia",
       "Pegmatites of southern Norway"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A yttrium phosphate and an important source of heavy rare-earth elements such as dysprosium and terbium.",
     "environments": [
       "igneous",
@@ -8322,6 +9629,17 @@
       "Mill City, Nevada, USA",
       "Xuebaoding, Sichuan, China"
     ],
+    "us_localities": [
+      {
+        "state": "CA",
+        "place": "Pine Creek mine (Bishop)"
+      },
+      {
+        "state": "CA",
+        "place": "Atolia"
+      }
+    ],
+    "us_states_common": [],
     "description": "A calcium tungstate and an important tungsten ore. Prospectors use its bright blue-white glow under shortwave UV to find it at night.",
     "environments": [
       "hydrothermal",
@@ -8384,6 +9702,17 @@
       "Los Lamentos, Chihuahua, Mexico",
       "Mežica, Slovenia"
     ],
+    "us_localities": [
+      {
+        "state": "AZ",
+        "place": "Red Cloud mine"
+      },
+      {
+        "state": "AZ",
+        "place": "Glove mine"
+      }
+    ],
+    "us_states_common": [],
     "description": "A lead molybdate that forms thin, square, orange to yellow tabular crystals in the oxidized zones of lead deposits.",
     "environments": [
       "weathering"
@@ -8442,6 +9771,13 @@
       "Apache mine, Arizona, USA",
       "Old Yuma mine, Arizona, USA"
     ],
+    "us_localities": [
+      {
+        "state": "AZ",
+        "place": "Apache & Old Yuma mines"
+      }
+    ],
+    "us_states_common": [],
     "description": "A lead vanadate chloride that forms bright red six-sided prisms in the oxidized zones of lead deposits.",
     "environments": [
       "weathering"
@@ -8504,6 +9840,8 @@
       "Berezovsk, Ural Mountains, Russia",
       "Callenberg, Saxony, Germany"
     ],
+    "us_localities": [],
+    "us_states_common": [],
     "description": "A lead chromate that forms vivid orange-red slender prisms; Dundas, Tasmania, is the classic locality.",
     "environments": [
       "weathering"
@@ -8564,6 +9902,17 @@
       "Searles Lake, California, USA",
       "Tibet, China"
     ],
+    "us_localities": [
+      {
+        "state": "CA",
+        "place": "Boron (Kramer deposit)"
+      },
+      {
+        "state": "CA",
+        "place": "Searles Lake"
+      }
+    ],
+    "us_states_common": [],
     "description": "A sodium borate formed in dry lake beds, used in cleaning products and glass. It slowly loses water in dry air and turns white.",
     "environments": [
       "evaporite"
@@ -8629,6 +9978,13 @@
       "Searles Lake, California, USA",
       "Atacama, Chile"
     ],
+    "us_localities": [
+      {
+        "state": "CA",
+        "place": "Boron (Kramer deposit)"
+      }
+    ],
+    "us_states_common": [],
     "description": "A sodium calcium borate. Its parallel fibers carry light like optical fibers, so text beneath a polished piece appears on its top surface.",
     "environments": [
       "evaporite"

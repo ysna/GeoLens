@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
+import { NearEntry } from '@/components/near-ui';
 import { T } from '@/components/ui';
 import { UsesEntry } from '@/components/uses-ui';
 import { Radius, Spacing } from '@/constants/theme';
@@ -36,6 +37,7 @@ export default function EncyclopediaScreen() {
         <View style={{ paddingHorizontal: Spacing.lg, paddingBottom: Spacing.sm, gap: Spacing.sm }}>
           <MysteryEntry />
           <UsesEntry />
+          <NearEntry />
         </View>
       )}
       <T variant="small" muted style={{ paddingHorizontal: Spacing.lg }}>

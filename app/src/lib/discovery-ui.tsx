@@ -176,7 +176,7 @@ export function ReasonInput({ value, onChange }: { value: string; onChange: (v: 
   );
 }
 
-function EntryRow({ title, sub, icon, onPress }: { title: string; sub: string; icon: keyof typeof Ionicons.glyphMap; onPress: () => void }) {
+export function EntryRow({ title, sub, icon, onPress }: { title: string; sub: string; icon: keyof typeof Ionicons.glyphMap; onPress: () => void }) {
   const { colors } = useTheme();
   return (
     <Pressable

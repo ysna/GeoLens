@@ -91,3 +91,10 @@ Candidate `probability` keeps its name on the wire, but it is a **candidate scor
 data/lookalikes.json (new, validated by data/validate-lookalikes.mjs, copied into the app by `npm run sync-data`): `{ "version": 1, "sets": [{ id, minerals[2-4], title, lesson, polymorph?, properties[2-4]: { key, decisive?, values?: { <mineral id>: short text } }, best_test: { test: streak|hardness|acid|magnet|heft|uv|visual, text }, tell_apart }] }`. Values may be omitted for keys the app derives from minerals.json (hardness, streak, density, acid, magnetic, cleavage, crystal_system, luster, fluorescence, formula); `tenacity`, `color`, `optics` need values. Sets with a hazardous mineral must use a non-destructive best test (magnet, heft, uv, visual).
 
 App-only (never sent to server): Study mode records, locality text and optional coordinates in the field notebook.
+
+## US localities (2026-12-19)
+data/minerals.json entries gain (checked by data/validate.mjs; caveats in data/US_LOCALITIES_NOTES.md):
+- `us_localities`: array (0-6) of `{ "state": "AZ", "place": "Bisbee" }` — USPS code (50 states + DC) and a short name of a well-known US locality/district for that mineral. `[]` when none is clearly notable.
+- `us_states_common`: USPS codes where the mineral is common in ordinary rocks, or `["*"]` = widespread nationwide; `[]` if neither.
+
+App-only: "Minerals near you" finds the state on the device (bundled outlines, app/assets/us-states.json); location is never sent to the server. "Show local geology" (user tap) calls Macrostrat's public API directly with coordinates rounded to 0.01°.

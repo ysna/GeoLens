@@ -49,6 +49,7 @@ src/app/lookalikes/index.tsx     Look-alike sets (pairs of illustrated tiles)
 src/app/uses/index.tsx           Everyday minerals hub (phone, EVs, wind & solar, buildings, kitchen, medicine, jewelry & art)
 src/app/uses/[id].tsx            One theme: material → what it does → source-mineral chips, discussion questions
 src/app/uses/critical.tsx        Critical minerals & rare earths (collapsible cards, discussion questions)
+src/app/near.tsx                 Minerals near you: state from location (offline) or picker, notable finds, common minerals, optional bedrock
 src/app/lookalikes/[id].tsx      One set: comparison table (decisive rows marked), how to tell them apart, best home test
 src/app/(tabs)/settings.tsx      About: developer, MIT/GitHub, privacy link, accuracy + Study mode toggles, Appearance (Light default / Dark / System)
 src/app/(tabs)/study.tsx         Study hub (tab shown only when Study mode is on): specimens, trials, model note
@@ -76,10 +77,14 @@ src/lib/study-stats.ts   Wilson CI, exact McNemar, calibration, confusion, CSV, 
 src/components/ui.tsx    Theme-aware building blocks (BrandTitle header logo, CoralGradient, Expandable, chips)
 src/constants/theme.ts   Coral/navy/teal palette (light default + dark), contrast notes
 src/lib/geo.ts           Field-notebook coordinates + Macrostrat map link (pure, unit-tested)
+src/lib/us-states.ts     Offline US state lookup from bundled outlines (point-in-polygon, ~20 km coast slack) (pure, unit-tested)
+src/lib/near-me.ts       "Notable finds in <state>" / "Common in rocks around you" lists (pure, unit-tested)
+src/lib/macrostrat.ts    "Show local geology": Macrostrat geologic_units/map lookup, 8 s timeout, parser (unit-tested)
 src/lib/share.ts         Share a text file via the OS share sheet; clipboard / download fallback
 assets/minerals.json     Bundled encyclopedia (refresh with `npm run sync-data`)
 assets/lookalikes.json   Bundled look-alike sets (copied from ../data/lookalikes.json by `npm run sync-data`)
 assets/uses.json         Everyday uses + critical minerals (from ../data/uses.json, checked by ../data/validate-uses.mjs)
+assets/us-states.json    Simplified state outlines (50 + DC, ~112 KB) built by `node scripts/build-us-states.js` from us-atlas (Census, public domain)
 app.config.ts            App name, bundle id, permission strings
 eas.json                 EAS build/submit profiles
 ```
@@ -154,12 +159,18 @@ observation strings are translated, and tests/verdict start empty. Unreadable en
   "Add current location" (foreground permission, asked only when you tap it) are stored **only on the device**.
   They are never sent with an identification or with accuracy feedback. "Open geologic map" opens
   macrostrat.org in your browser with those coordinates — only when you tap it.
+- **Minerals near you:** "Use my location" reads the position once (foreground permission) and finds the US
+  state **on the phone** from bundled outlines; nothing is stored or sent. Only "Show local geology" sends the
+  coordinates, rounded to 0.01° (~1 km), straight to Macrostrat's public API (University of Wisconsin–Madison).
+  Location never goes to the GeoLens server.
 - **Study mode:** specimens, true labels, notes and trials stay on the device. During a trial only the photos go
   to `/identify` (no observations, notes, specimen code or true label). Study data is never sent to `/feedback`;
   it leaves the device only when you export it yourself (CSV, summary, JSON backup).
 - Store questionnaires — location: Google Play's data-safety form does not require declaring data that is
   processed only on the device and never sent off it; check the current wording when you fill it in. Apple's
-  App Privacy answers likewise cover only data sent off the device.
+  App Privacy answers likewise cover only data sent off the device. **Check:** "Show local geology" sends
+  approximate location to Macrostrat on the user's tap — review whether the forms need "Approximate location",
+  optional, not linked to identity, shared with a third party for app functionality.
 - Store questionnaires: declare "Photos" collected for app functionality, not linked to identity, not used
   for tracking; and (if the toggle exists) "Other usage data", optional, not linked to identity.
 

@@ -17,6 +17,10 @@ const ENVIRONMENTS = ["igneous", "metamorphic", "sedimentary", "hydrothermal", "
 const isCompEntry = (e) => e && typeof e === "object" && isStr(e.element) && /^[A-Z][a-z]?$/.test(e.element) && isNum(e.wt_pct) && e.wt_pct > 0 && e.wt_pct <= 100 && Object.keys(e).length === 2;
 const HANGUL = /[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]/;
 const nonEmpty = (v) => isStr(v) && v.trim().length > 0;
+// USPS codes: 50 states + DC.
+const US_STATES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+const isUsLocality = (e) =>
+  e && typeof e === "object" && Object.keys(e).length === 2 && US_STATES.has(e.state) && nonEmpty(e.place) && e.place.length <= 48 && e.place === e.place.trim();
 const schema = {
   id: (v) => isStr(v) && /^[a-z][a-z0-9_-]*$/.test(v),
   name: nonEmpty,
@@ -41,6 +45,10 @@ const schema = {
   hazard: (v) => HAZARDS.includes(v),
   safety_note: isStr,
   localities: isStrArr,
+  // Notable US localities (0-6) and states where it is common in ordinary rocks (["*"] = widespread nationwide).
+  us_localities: (v) => Array.isArray(v) && v.length <= 6 && v.every(isUsLocality),
+  us_states_common: (v) =>
+    isStrArr(v) && new Set(v).size === v.length && ((v.length === 1 && v[0] === "*") || v.every((s) => US_STATES.has(s))),
   description: nonEmpty,
   tests: (v) => isStrArr(v) && v.length > 0,
   // v3
@@ -87,6 +95,10 @@ const names = new Set();
     } else if (!nonEmpty(m.composition_note)) {
       errors.push(`${tag}: empty composition needs a composition_note`);
     }
+  }
+  if (Array.isArray(m.us_localities)) {
+    const keys = m.us_localities.map((e) => `${e?.state}|${e?.place}`);
+    if (new Set(keys).size !== keys.length) errors.push(`${tag}: duplicate us_localities entry`);
   }
   if (ids.has(m.id)) errors.push(`${tag}: duplicate id`);
   ids.add(m.id);

@@ -1,5 +1,5 @@
 import raw from '../../assets/minerals.json';
-import type { CompositionPart, Hazard, MagneticLevel, Mineral } from './types';
+import type { CompositionPart, Hazard, MagneticLevel, Mineral, UsLocality } from './types';
 
 /**
  * Bundled offline encyclopedia. Refresh from ../data/minerals.json with `npm run sync-data`.
@@ -45,6 +45,8 @@ export function toMineral(input: unknown): Mineral | null {
     hazard: hazardOf(m),
     safety_note: s(m.safety_note),
     localities: list(m.localities),
+    us_localities: usLocalities(m.us_localities),
+    us_states_common: list(m.us_states_common).map((x) => (x === '*' ? x : x.trim().toUpperCase())).filter((x) => x === '*' || /^[A-Z]{2}$/.test(x)),
     description: s(m.description),
     tests: list(m.tests),
     environments: list(m.environments).map((e) => e.trim().toLowerCase()).filter(Boolean),
@@ -52,6 +54,19 @@ export function toMineral(input: unknown): Mineral | null {
     composition: composition(m.composition),
     composition_note: s(m.composition_note),
   };
+}
+
+function usLocalities(v: unknown): UsLocality[] {
+  if (!Array.isArray(v)) return [];
+  const out: UsLocality[] = [];
+  for (const x of v) {
+    if (!x || typeof x !== 'object') continue;
+    const r = x as Record<string, unknown>;
+    const state = s(r.state).trim().toUpperCase();
+    const place = s(r.place).trim();
+    if (/^[A-Z]{2}$/.test(state) && place) out.push({ state, place });
+  }
+  return out;
 }
 
 const HAZARDS: Hazard[] = ['none', 'asbestos', 'radioactive', 'toxic'];

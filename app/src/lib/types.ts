@@ -108,6 +108,10 @@ export type Mineral = {
   hazard: Hazard;
   safety_note: string;
   localities: string[];
+  /** Notable US localities ([] when none listed). */
+  us_localities: UsLocality[];
+  /** USPS codes where it is common in ordinary rocks; ["*"] = widespread nationwide. */
+  us_states_common: string[];
   description: string;
   tests: string[];
   /** v3 (optional in the data; [] / "" when missing). */
@@ -116,5 +120,7 @@ export type Mineral = {
   composition: CompositionPart[];
   composition_note: string;
 };
+
+export type UsLocality = { state: string; place: string };
 
 export type CompositionPart = { element: string; wt_pct: number };

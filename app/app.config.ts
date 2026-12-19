@@ -20,7 +20,7 @@ const VERSION = '1.0.0';
 const BUILD_NUMBER = 1;
 
 const CAMERA_USAGE = `${APP_NAME} uses the camera to photograph rock and mineral specimens so it can identify them.`;
-const LOCATION_USAGE = `${APP_NAME} records where you found a specimen in your on-device field notebook, only when you tap "Add current location". It is never sent anywhere.`;
+const LOCATION_USAGE = `${APP_NAME} uses your location only when you tap a location button: to save where you found a specimen in your on-device notebook, or to find your US state for "Minerals near you". It stays on your phone unless you tap "Show local geology".`;
 const PHOTOS_USAGE = `${APP_NAME} lets you choose existing photos of a specimen to identify it.`;
 
 export default ({ config }: ConfigContext): ExpoConfig => ({

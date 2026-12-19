@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { HazardCard, openSafetyGuide } from '@/components/hazard-card';
 import { CrystalHero, FactGrid, keyFacts, TitleBlock } from '@/components/mineral-hero';
+import { FoundInUsaRow } from '@/components/near-ui';
 import { UsedInRow } from '@/components/uses-ui';
 import { BulletList, Expandable, GuideLink, LinkRow, PropertyGrid, T, Tag } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
@@ -109,6 +110,8 @@ export default function MineralScreen() {
             )}
           </Expandable>
         )}
+
+        <FoundInUsaRow mineral={m} />
 
         <UsedInRow mineralId={m.id} />
 

@@ -6,6 +6,7 @@ import { router, useIsFocused } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { NearEntry } from '@/components/near-ui';
 import { Button, Card, T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { DiscoveryEntry } from '@/lib/discovery-ui';
@@ -163,6 +164,7 @@ export default function CaptureScreen() {
         Up to {MAX_PHOTOS} angles of one specimen
       </T>
       <DiscoveryEntry />
+      <NearEntry />
     </ScrollView>
   );
 }

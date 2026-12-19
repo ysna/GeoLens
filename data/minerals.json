@@ -4286,6 +4286,55 @@
     ]
   },
   {
+    "id": "columbite-tantalite",
+    "name": "Columbite-tantalite",
+    "aliases": [
+      "coltan",
+      "columbite",
+      "tantalite"
+    ],
+    "formula": "(Fe,Mn)(Nb,Ta)2O6",
+    "class": "oxide",
+    "mohs_min": 6,
+    "mohs_max": 6.5,
+    "streak": "dark red-brown to black",
+    "luster": "submetallic",
+    "colors": [
+      "black",
+      "brownish black"
+    ],
+    "crystal_system": "orthorhombic",
+    "density_min": 5.2,
+    "density_max": 8,
+    "cleavage": "distinct in one direction",
+    "magnetic": "weak",
+    "acid_reaction": "none",
+    "fluorescence": "",
+    "toxic": false,
+    "radioactive": false,
+    "hazard": "none",
+    "safety_note": "",
+    "localities": [
+      "Kivu region, DR Congo",
+      "Greenbushes, Western Australia",
+      "Tanco mine, Manitoba, Canada"
+    ],
+    "description": "A series of black niobium-tantalum oxides, sold as \"coltan\". It is the main ore of tantalum and an ore of niobium.",
+    "environments": [
+      "pegmatite",
+      "sedimentary"
+    ],
+    "formation": "Forms in granite pegmatites, often with lithium and tin minerals; weathers out into river gravels and placers. Associated with cassiterite, spodumene, lepidolite, albite and beryl.",
+    "composition": [],
+    "composition_note": "Solid solution: niobium-rich columbite (density about 5.3) to tantalum-rich tantalite (about 8). Heavier means more tantalum.",
+    "tests": [
+      "Black with a dark brown streak",
+      "Heavier than it looks; tantalum-rich pieces very heavy",
+      "Flat, rectangular crystals in pegmatite",
+      "Harder than a steel knife"
+    ]
+  },
+  {
     "id": "corundum",
     "name": "Corundum",
     "aliases": [
@@ -4531,6 +4580,62 @@
       "Radiating fibrous inner structure",
       "Not attracted to a magnet",
       "Botryoidal surface"
+    ]
+  },
+  {
+    "id": "heterogenite",
+    "name": "Heterogenite",
+    "aliases": [],
+    "formula": "CoO(OH)",
+    "class": "hydroxide",
+    "mohs_min": 3,
+    "mohs_max": 5,
+    "streak": "dark brown to black",
+    "luster": "submetallic to dull",
+    "colors": [
+      "black",
+      "steel gray",
+      "dark brown"
+    ],
+    "crystal_system": "hexagonal",
+    "density_min": 4.1,
+    "density_max": 4.5,
+    "cleavage": "perfect in one direction",
+    "magnetic": "none",
+    "acid_reaction": "none",
+    "fluorescence": "",
+    "toxic": false,
+    "radioactive": false,
+    "hazard": "none",
+    "safety_note": "Avoid breathing its dust.",
+    "localities": [
+      "Katanga Copperbelt, DR Congo"
+    ],
+    "description": "A black cobalt oxyhydroxide that forms where cobalt-bearing ores weather. It is a major cobalt ore of the Central African Copperbelt.",
+    "environments": [
+      "weathering"
+    ],
+    "formation": "Forms in the oxidized upper parts of copper-cobalt deposits, as crusts and earthy masses. Associated with malachite, chrysocolla and other copper minerals.",
+    "composition": [
+      {
+        "element": "Co",
+        "wt_pct": 64.1
+      },
+      {
+        "element": "O",
+        "wt_pct": 34.8
+      },
+      {
+        "element": "H",
+        "wt_pct": 1.1
+      }
+    ],
+    "composition_note": "",
+    "tests": [
+      "Black earthy crusts or botryoidal masses",
+      "Found with green copper minerals",
+      "Dark brown streak",
+      "Soft to moderately hard"
     ]
   },
   {
@@ -5704,6 +5809,110 @@
       "Diamond-shaped cross sections",
       "Hardness 5.5-6, harder than galena",
       "Often with gold-bearing quartz veins"
+    ]
+  },
+  {
+    "id": "pentlandite",
+    "name": "Pentlandite",
+    "aliases": [],
+    "formula": "(Fe,Ni)9S8",
+    "class": "sulfide",
+    "mohs_min": 3.5,
+    "mohs_max": 4,
+    "streak": "light bronze-brown",
+    "luster": "metallic",
+    "colors": [
+      "bronze yellow",
+      "brassy yellow"
+    ],
+    "crystal_system": "cubic",
+    "density_min": 4.6,
+    "density_max": 5,
+    "cleavage": "none (parting)",
+    "magnetic": "none",
+    "acid_reaction": "none",
+    "fluorescence": "",
+    "toxic": false,
+    "radioactive": false,
+    "hazard": "none",
+    "safety_note": "",
+    "localities": [
+      "Sudbury, Ontario, Canada",
+      "Norilsk, Russia",
+      "Kambalda, Western Australia"
+    ],
+    "description": "An iron-nickel sulfide and the most important nickel ore mineral. It is almost always intergrown with pyrrhotite.",
+    "environments": [
+      "igneous"
+    ],
+    "formation": "Crystallizes from sulfide liquids that separate from cooling mafic and ultramafic magmas. Associated with pyrrhotite, chalcopyrite and magnetite.",
+    "composition": [],
+    "composition_note": "Iron and nickel in roughly equal amounts; the Fe:Ni ratio varies.",
+    "tests": [
+      "Bronze-yellow, metallic",
+      "Not magnetic, unlike the pyrrhotite it grows with",
+      "Breaks along parting planes",
+      "Softer than pyrite"
+    ]
+  },
+  {
+    "id": "cobaltite",
+    "name": "Cobaltite",
+    "aliases": [
+      "cobalt glance"
+    ],
+    "formula": "CoAsS",
+    "class": "sulfide",
+    "mohs_min": 5.5,
+    "mohs_max": 5.5,
+    "streak": "grayish black",
+    "luster": "metallic",
+    "colors": [
+      "silver white with a pink tint",
+      "steel gray"
+    ],
+    "crystal_system": "orthorhombic",
+    "density_min": 6,
+    "density_max": 6.3,
+    "cleavage": "perfect in one direction",
+    "magnetic": "none",
+    "acid_reaction": "none",
+    "fluorescence": "",
+    "toxic": true,
+    "radioactive": false,
+    "hazard": "toxic",
+    "safety_note": "Contains arsenic and is toxic. Do not powder or heat it, and wash hands after handling.",
+    "localities": [
+      "Cobalt, Ontario, Canada",
+      "Tunaberg, Sweden",
+      "Skutterud, Norway"
+    ],
+    "description": "A cobalt arsenic sulfide that forms pinkish silver-white, cube-like crystals. It is an ore of cobalt.",
+    "environments": [
+      "hydrothermal",
+      "metamorphic"
+    ],
+    "formation": "Forms in high-temperature hydrothermal veins and in metamorphosed sulfide deposits. Weathers to pink erythrite. Associated with arsenopyrite, chalcopyrite, silver and magnetite.",
+    "composition": [
+      {
+        "element": "Co",
+        "wt_pct": 35.52
+      },
+      {
+        "element": "As",
+        "wt_pct": 45.16
+      },
+      {
+        "element": "S",
+        "wt_pct": 19.32
+      }
+    ],
+    "composition_note": "",
+    "tests": [
+      "Silver-white with a pinkish tint",
+      "Cube- or pyritohedron-like crystals",
+      "Pink crusts (erythrite) on weathered pieces",
+      "Harder than a copper coin"
     ]
   },
   {
@@ -7968,6 +8177,117 @@
       "Responds to a radiation meter",
       "Resinous luster",
       "Heavy (about 5)"
+    ]
+  },
+  {
+    "id": "bastnasite",
+    "name": "Bastnäsite",
+    "aliases": [
+      "bastnaesite",
+      "bastnäsite-(Ce)"
+    ],
+    "formula": "(Ce,La)CO3F",
+    "class": "carbonate",
+    "mohs_min": 4,
+    "mohs_max": 5,
+    "streak": "white",
+    "luster": "vitreous to greasy",
+    "colors": [
+      "honey yellow",
+      "reddish brown",
+      "yellow"
+    ],
+    "crystal_system": "hexagonal",
+    "density_min": 4.9,
+    "density_max": 5.2,
+    "cleavage": "imperfect in one direction",
+    "magnetic": "none",
+    "acid_reaction": "dissolves slowly in strong acid",
+    "fluorescence": "",
+    "toxic": false,
+    "radioactive": false,
+    "hazard": "none",
+    "safety_note": "",
+    "localities": [
+      "Mountain Pass, California, USA",
+      "Bayan Obo, Inner Mongolia, China",
+      "Bastnäs, Sweden"
+    ],
+    "description": "A rare-earth carbonate-fluoride and the world's main ore of light rare-earth elements such as cerium, lanthanum and neodymium.",
+    "environments": [
+      "igneous",
+      "hydrothermal"
+    ],
+    "formation": "Forms in carbonatites and other alkaline igneous rocks, and in related hydrothermal veins and replacement bodies. Associated with barite, calcite, dolomite, fluorite and monazite.",
+    "composition": [],
+    "composition_note": "Ce and La (with Nd and Pr) substitute for each other; bastnäsite-(Ce) CeCO3F ~ Ce 63.94%, C 5.48%, O 21.90%, F 8.67%",
+    "tests": [
+      "Honey-yellow to reddish-brown grains",
+      "Greasy luster",
+      "Heavy (about 5)",
+      "Found in carbonatite with barite and fluorite"
+    ]
+  },
+  {
+    "id": "xenotime",
+    "name": "Xenotime",
+    "aliases": [
+      "xenotime-(Y)"
+    ],
+    "formula": "YPO4",
+    "class": "phosphate",
+    "mohs_min": 4,
+    "mohs_max": 5,
+    "streak": "pale brown to white",
+    "luster": "vitreous to resinous",
+    "colors": [
+      "yellowish brown",
+      "reddish brown",
+      "gray"
+    ],
+    "crystal_system": "tetragonal",
+    "density_min": 4.4,
+    "density_max": 5.1,
+    "cleavage": "good in two directions",
+    "magnetic": "none",
+    "acid_reaction": "none",
+    "fluorescence": "",
+    "toxic": false,
+    "radioactive": true,
+    "hazard": "radioactive",
+    "safety_note": "Often holds some uranium and thorium, so many specimens are radioactive. Store away from living areas and wash hands after handling.",
+    "localities": [
+      "Browns Range, Western Australia",
+      "Tin placer tailings, Malaysia",
+      "Pegmatites of southern Norway"
+    ],
+    "description": "A yttrium phosphate and an important source of heavy rare-earth elements such as dysprosium and terbium.",
+    "environments": [
+      "igneous",
+      "pegmatite",
+      "sedimentary"
+    ],
+    "formation": "Accessory mineral in granites and pegmatites; heavy and durable, so it collects in placer sands with monazite and zircon. Looks like zircon but is softer.",
+    "composition": [
+      {
+        "element": "Y",
+        "wt_pct": 48.35
+      },
+      {
+        "element": "P",
+        "wt_pct": 16.85
+      },
+      {
+        "element": "O",
+        "wt_pct": 34.8
+      }
+    ],
+    "composition_note": "Heavy rare earths (Dy, Er, Yb and others) partly replace Y; ideal YPO4 shown.",
+    "tests": [
+      "Looks like zircon but softer",
+      "Heavy (4.4-5.1)",
+      "Responds to a radiation meter",
+      "Square prisms with pyramid tips"
     ]
   },
   {

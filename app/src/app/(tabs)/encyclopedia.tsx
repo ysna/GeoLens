@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { T } from '@/components/ui';
+import { UsesEntry } from '@/components/uses-ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { MysteryEntry } from '@/lib/discovery-ui';
 import { formatFormula } from '@/lib/formula';
@@ -32,8 +33,9 @@ export default function EncyclopediaScreen() {
         />
       </View>
       {!q && (
-        <View style={{ paddingHorizontal: Spacing.lg, paddingBottom: Spacing.sm }}>
+        <View style={{ paddingHorizontal: Spacing.lg, paddingBottom: Spacing.sm, gap: Spacing.sm }}>
           <MysteryEntry />
+          <UsesEntry />
         </View>
       )}
       <T variant="small" muted style={{ paddingHorizontal: Spacing.lg }}>

@@ -46,6 +46,9 @@ src/app/mineral/[id].tsx         Encyclopedia entry (illustrated hero, 2×2 key 
 src/app/quiz.tsx                 Mineral quiz: 10 offline questions, instant feedback, best score
 src/app/safety.tsx               Safety guide (from About and every Safety row/card)
 src/app/lookalikes/index.tsx     Look-alike sets (pairs of illustrated tiles)
+src/app/uses/index.tsx           Everyday minerals hub (phone, EVs, wind & solar, buildings, kitchen, medicine, jewelry & art)
+src/app/uses/[id].tsx            One theme: material → what it does → source-mineral chips, discussion questions
+src/app/uses/critical.tsx        Critical minerals & rare earths (collapsible cards, discussion questions)
 src/app/lookalikes/[id].tsx      One set: comparison table (decisive rows marked), how to tell them apart, best home test
 src/app/(tabs)/settings.tsx      About: developer, MIT/GitHub, privacy link, accuracy + Study mode toggles, Appearance (Light default / Dark / System)
 src/app/(tabs)/study.tsx         Study hub (tab shown only when Study mode is on): specimens, trials, model note
@@ -67,6 +70,7 @@ src/lib/formula.ts      Formula subscripts (SiO₂), Mohs "7 / 10", first senten
 src/lib/compare.ts       Candidate comparison table + next-test → property mapping (pure, unit-tested)
 src/lib/safety.ts        Hazard labels, "no destructive test near asbestos/radioactive" rule, Safety guide text (pure, unit-tested)
 src/lib/lookalikes.ts    Look-alike sets loader, table rows, set lookup for a mineral / top-2 candidates (pure, unit-tested)
+src/lib/uses.ts          Everyday uses loader + "Used in" lookup for mineral pages (pure, unit-tested)
 src/lib/study-core.ts    Study specimens/trials: versioned schema, migration, store, backup (pure, unit-tested)
 src/lib/study-stats.ts   Wilson CI, exact McNemar, calibration, confusion, CSV, summary (pure, unit-tested)
 src/components/ui.tsx    Theme-aware building blocks (BrandTitle header logo, CoralGradient, Expandable, chips)
@@ -75,6 +79,7 @@ src/lib/geo.ts           Field-notebook coordinates + Macrostrat map link (pure,
 src/lib/share.ts         Share a text file via the OS share sheet; clipboard / download fallback
 assets/minerals.json     Bundled encyclopedia (refresh with `npm run sync-data`)
 assets/lookalikes.json   Bundled look-alike sets (copied from ../data/lookalikes.json by `npm run sync-data`)
+assets/uses.json         Everyday uses + critical minerals (from ../data/uses.json, checked by ../data/validate-uses.mjs)
 app.config.ts            App name, bundle id, permission strings
 eas.json                 EAS build/submit profiles
 ```

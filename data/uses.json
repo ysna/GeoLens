@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "id": "smartphone",
+      "title": "Your smartphone",
+      "short": "Smartphone",
+      "icon": "phone-portrait-outline",
+      "hook": "A phone in your pocket holds metals from mines on every continent.",
+      "critical": true,
+      "items": [
+        { "material": "Silicon", "does": "Computer chips and processors", "minerals": ["quartz"], "note": "Ultra-pure silicon is made from high-purity quartz." },
+        { "material": "Tin", "does": "Solder that joins parts to the circuit board", "minerals": ["cassiterite"] },
+        { "material": "Gold", "does": "Contacts and fine wires that never corrode", "minerals": ["gold"] },
+        { "material": "Copper", "does": "Wiring and circuit-board tracks", "minerals": ["chalcopyrite", "chalcocite"] },
+        { "material": "Nd & Pr (rare earths)", "does": "Tiny strong magnets in speakers and the vibration motor", "minerals": ["bastnasite", "monazite"], "note": "Neodymium-iron-boron (NdFeB) magnets, the strongest permanent magnets made." },
+        { "material": "Tantalum", "does": "Small, reliable capacitors that store charge", "minerals": ["columbite-tantalite"], "note": "Sold as \"coltan\". Some is mined in conflict areas." },
+        { "material": "Tungsten", "does": "Heavy weights that make the phone vibrate", "minerals": ["wolframite", "scheelite"] },
+        { "material": "Indium", "does": "Clear conductive layer in the touchscreen", "minerals": ["sphalerite"], "note": "Indium tin oxide. Indium is a by-product of zinc refining." },
+        { "material": "Lithium", "does": "Moves charge inside the rechargeable battery", "minerals": ["spodumene", "lepidolite"], "other": "Salt-lake brines" },
+        { "material": "Cobalt", "does": "Battery cathode (lithium cobalt oxide)", "minerals": ["heterogenite", "cobaltite"], "note": "Most cobalt is a by-product of copper and nickel mining." },
+        { "material": "Graphite", "does": "Battery anode that stores lithium", "minerals": ["graphite"], "note": "Natural graphite or synthetic graphite made from petroleum coke." },
+        { "material": "Aluminum", "does": "Light, strong frame in many phones", "minerals": ["gibbsite"], "note": "From bauxite, a weathered rock rich in gibbsite." }
+      ],
+      "questions": [
+        "Which elements in your phone would be hardest to replace, and why?",
+        "Tin, tantalum, tungsten and gold are called \"conflict minerals\". How could a phone maker check where they came from?",
+        "Why is gold easier to recover from old phones than rare earths?",
+        "How long do you keep a phone? How would keeping it longer change mining?"
+      ]
+    },
+    {
+      "id": "ev",
+      "title": "Electric vehicles & batteries",
+      "short": "EVs & batteries",
+      "icon": "car-sport-outline",
+      "hook": "An EV swaps a fuel tank for a battery and motor built from minerals.",
+      "critical": true,
+      "items": [
+        { "material": "Lithium", "does": "Carries charge between the electrodes", "minerals": ["spodumene", "lepidolite"], "other": "Salt-lake brines", "note": "Most lithium comes from hard-rock spodumene or from brines." },
+        { "material": "Graphite", "does": "Anode that holds lithium when charged", "minerals": ["graphite"] },
+        { "material": "Nickel", "does": "Cathode metal that packs in more energy", "minerals": ["pentlandite"], "other": "Laterite (weathered) ores", "note": "Nickel-rich cathodes (NMC, NCA) give longer range." },
+        { "material": "Cobalt", "does": "Keeps nickel-rich cathodes stable", "minerals": ["heterogenite", "cobaltite"], "note": "Many newer batteries use less cobalt, or none." },
+        { "material": "Manganese", "does": "Cathode metal in NMC batteries", "minerals": ["pyrolusite"] },
+        { "material": "Iron & phosphate", "does": "LFP cathode: cheaper, with no nickel or cobalt", "minerals": ["hematite", "magnetite", "apatite"], "note": "LFP = lithium iron phosphate. Phosphate comes from phosphate rock (apatite)." },
+        { "material": "Copper", "does": "Motor windings, cables and battery foil", "minerals": ["chalcopyrite", "chalcocite"], "note": "An EV uses much more copper than a gasoline car." },
+        { "material": "Nd, Pr, Dy, Tb (rare earths)", "does": "Permanent magnets in most EV drive motors", "minerals": ["bastnasite", "monazite", "xenotime"], "other": "Ion-adsorption clays", "note": "Some motors avoid rare earths by using induction or wound-rotor designs." },
+        { "material": "Aluminum", "does": "Light body parts and battery casing", "minerals": ["gibbsite"] }
+      ],
+      "questions": [
+        "LFP and nickel-rich batteries need different minerals. What are the trade-offs?",
+        "Where should a new lithium mine be allowed, and who should decide?",
+        "Should EV batteries be designed to be recycled? What would change?",
+        "Is a car with a smaller battery a greener choice? What evidence would you need?"
+      ]
+    },
+    {
+      "id": "wind-solar",
+      "title": "Wind & solar energy",
+      "short": "Wind & solar",
+      "icon": "sunny-outline",
+      "hook": "Sunlight and wind are free. The machines that catch them are mined.",
+      "critical": true,
+      "items": [
+        { "material": "Silicon", "does": "Solar cells that turn light into electricity", "minerals": ["quartz"], "note": "High-purity quartz → silicon metal → polysilicon → wafers." },
+        { "material": "Silver", "does": "Thin lines that collect current on solar cells", "minerals": ["silver", "acanthite"], "note": "Much silver is a by-product of lead, zinc and copper mining." },
+        { "material": "Cadmium & tellurium", "does": "Thin-film (CdTe) solar panels", "minerals": ["sphalerite"], "other": "Copper refining residues", "note": "Both are by-products: cadmium from zinc, tellurium from copper." },
+        { "material": "Aluminum", "does": "Solar panel frames and mounts", "minerals": ["gibbsite"] },
+        { "material": "Nd, Pr, Dy (rare earths)", "does": "Magnets in direct-drive wind turbine generators", "minerals": ["bastnasite", "monazite", "xenotime"], "note": "Only some turbines use them, mostly large offshore ones. Many geared turbines use no rare-earth magnets." },
+        { "material": "Copper", "does": "Generator coils and power cables", "minerals": ["chalcopyrite", "chalcocite"] },
+        { "material": "Iron (steel)", "does": "Turbine towers and nacelles", "minerals": ["hematite", "magnetite"] },
+        { "material": "Cement", "does": "Concrete foundations that hold turbines up", "minerals": ["calcite", "gypsum"], "other": "Limestone and clay" }
+      ],
+      "questions": [
+        "Wind and solar need no fuel but more metal per unit of power than gas plants. How should we weigh that?",
+        "Why might offshore turbines favor magnet generators with no gearbox?",
+        "What should happen to old solar panels and turbine blades? Who should pay?",
+        "Silver for solar is mostly a by-product. How could that affect its supply?"
+      ]
+    },
+    {
+      "id": "buildings",
+      "title": "Buildings & roads",
+      "short": "Buildings",
+      "icon": "business-outline",
+      "hook": "Cities are built from ground-up rock — by far the most mined material.",
+      "items": [
+        { "material": "Cement & lime", "does": "Binds concrete and mortar together", "minerals": ["calcite"], "other": "Limestone and clay", "note": "Heating limestone releases CO₂, so cement is a major CO₂ source." },
+        { "material": "Gypsum", "does": "Drywall and plaster; controls how cement sets", "minerals": ["gypsum"] },
+        { "material": "Sand & gravel", "does": "The bulk of concrete and asphalt", "minerals": ["quartz"], "note": "Mined in larger amounts than any other solid material." },
+        { "material": "Crushed stone", "does": "Road base and concrete aggregate", "minerals": ["calcite", "dolomite"], "other": "Granite and basalt" },
+        { "material": "Glass", "does": "Windows", "minerals": ["quartz", "calcite"], "note": "Quartz sand melted with soda ash and limestone." },
+        { "material": "Ceramics", "does": "Bricks, tiles, sinks and toilets", "minerals": ["kaolinite", "orthoclase", "albite"], "note": "Feldspar melts during firing and glues the clay grains together." },
+        { "material": "Iron (steel)", "does": "Rebar and steel beams", "minerals": ["hematite", "magnetite"] },
+        { "material": "Copper", "does": "Electrical wiring and water pipes", "minerals": ["chalcopyrite", "chalcocite"] },
+        { "material": "Aluminum", "does": "Window frames and cladding", "minerals": ["gibbsite"] },
+        { "material": "Titanium dioxide", "does": "Bright white pigment in paint", "minerals": ["ilmenite", "rutile"] }
+      ],
+      "questions": [
+        "Cement releases CO₂ from the limestone itself, not only from fuel. How could buildings use less?",
+        "Sand seems endless. Why is desert sand poor for concrete?",
+        "Which materials in your school could be reused if it were torn down?"
+      ]
+    },
+    {
+      "id": "home",
+      "title": "Your kitchen & bathroom",
+      "short": "Kitchen & bath",
+      "icon": "restaurant-outline",
+      "hook": "Salt, mugs, glasses and the sink all started as minerals.",
+      "items": [
+        { "material": "Salt", "does": "Table salt, food and de-icing roads", "minerals": ["halite"], "note": "Mined rock salt, or evaporated from seawater." },
+        { "material": "Porcelain", "does": "Plates, mugs, sinks and toilets", "minerals": ["kaolinite", "orthoclase", "quartz"], "note": "Kaolin clay, feldspar and quartz fired at high temperature." },
+        { "material": "Glass", "does": "Drinking glasses and jars", "minerals": ["quartz", "calcite"] },
+        { "material": "Boron", "does": "Cleaning powders and heat-resistant glassware", "minerals": ["borax", "ulexite"], "note": "Borosilicate glass handles heat without cracking." },
+        { "material": "Fluoride", "does": "Fluoride in toothpaste", "minerals": ["fluorite", "apatite"], "note": "Made from fluorite; some comes as a by-product of phosphate rock." },
+        { "material": "Calcium carbonate", "does": "Gentle polishing grit in many toothpastes", "minerals": ["calcite"] },
+        { "material": "Stainless steel", "does": "Rust-resistant sinks, pots and cutlery", "minerals": ["chromite", "pentlandite", "hematite"], "note": "Iron plus chromium (from chromite), often with nickel." },
+        { "material": "Aluminum", "does": "Foil, cans and pans", "minerals": ["gibbsite"] }
+      ],
+      "questions": [
+        "Pick five objects in your kitchen. Which minerals did each start as?",
+        "Why is porcelain fired at high temperature? What happens to the minerals?",
+        "Salt was once traded over long distances. Why is it cheap today?",
+        "Which kitchen items are easy to recycle, and which are not?"
+      ]
+    },
+    {
+      "id": "medicine",
+      "title": "Medicine & health tech",
+      "short": "Medicine",
+      "icon": "medkit-outline",
+      "hook": "Scanners, implants and casts rely on some surprising minerals.",
+      "items": [
+        { "material": "Barium sulfate", "does": "Contrast drink that shows the gut on X-rays", "minerals": ["barite"], "note": "Barium blocks X-rays well, so the gut shows up white." },
+        { "material": "Tungsten", "does": "Target in X-ray tubes that makes the X-rays", "minerals": ["wolframite", "scheelite"], "note": "Tungsten has the highest melting point of any metal." },
+        { "material": "Niobium", "does": "Superconducting wire in MRI magnets", "minerals": ["columbite-tantalite"], "other": "Pyrochlore", "note": "Most niobium comes from pyrochlore, mainly in Brazil." },
+        { "material": "Gadolinium (rare earth)", "does": "Contrast agent for some MRI scans", "minerals": ["monazite", "xenotime"] },
+        { "material": "Titanium", "does": "Hip joints, bone screws and dental implants", "minerals": ["ilmenite", "rutile"], "note": "Strong, light and corrosion-resistant." },
+        { "material": "Zirconia", "does": "Tooth-colored dental crowns", "minerals": ["zircon"] },
+        { "material": "Plaster of Paris", "does": "Casts for broken bones", "minerals": ["gypsum"], "note": "Heated gypsum loses water. Add water and it sets hard again." },
+        { "material": "Hydroxylapatite", "does": "The mineral of your own bones and teeth", "minerals": ["apatite"], "note": "Your body grows it; tooth enamel is mostly this mineral." }
+      ],
+      "questions": [
+        "An X-ray machine and an MRI scanner need different minerals. Which, and what do they do?",
+        "Why do bones show up on X-rays but muscles don't?",
+        "If a critical mineral runs short, should medical uses come first?"
+      ]
+    },
+    {
+      "id": "jewelry",
+      "title": "Jewelry & art",
+      "short": "Jewelry & art",
+      "icon": "diamond-outline",
+      "hook": "Gems and old paints are minerals, chosen for color and shine.",
+      "items": [
+        { "material": "Gold", "does": "Jewelry that never tarnishes", "minerals": ["gold"] },
+        { "material": "Silver", "does": "Jewelry and silverware", "minerals": ["silver", "acanthite"], "note": "Tarnishes dark as it reacts with sulfur in the air." },
+        { "material": "Diamond", "does": "Brilliant gems, and cutting and drilling tools", "minerals": ["diamond"] },
+        { "material": "Ruby & sapphire", "does": "Red and blue gems", "minerals": ["corundum"], "note": "Both are corundum. A trace of chromium makes ruby red." },
+        { "material": "Emerald & aquamarine", "does": "Green and blue gems", "minerals": ["beryl"] },
+        { "material": "Amethyst", "does": "Purple gem", "minerals": ["quartz"] },
+        { "material": "Turquoise", "does": "Blue-green gem and carving stone", "minerals": ["turquoise"] },
+        { "material": "Ultramarine", "does": "Brilliant blue paint of the old masters", "minerals": ["lazurite"], "note": "Ground from lapis lazuli. Very costly until a synthetic version arrived in the 1800s." },
+        { "material": "Ochre", "does": "Red, yellow and brown earth paints since cave art", "minerals": ["hematite", "goethite", "limonite"] },
+        { "material": "Malachite & azurite", "does": "Old green and blue paints", "minerals": ["malachite", "azurite"] },
+        { "material": "Vermilion", "does": "Bright red paint, now replaced", "minerals": ["cinnabar"], "note": "Contains mercury and is toxic." }
+      ],
+      "questions": [
+        "Amethyst is just quartz. Why are some gems valuable when the mineral is common?",
+        "Lab-grown diamonds are real diamonds. Should they cost less?",
+        "Why did synthetic pigments replace most ground-mineral paints?",
+        "How could you tell if a jeweler sources gems responsibly?"
+      ]
+    }
+  ],
+  "critical": {
+    "id": "critical",
+    "title": "Critical minerals & rare earths",
+    "hook": "Why a few metals matter so much — and why they're hard to get.",
+    "cards": [
+      {
+        "id": "what-is-critical",
+        "title": "What makes a mineral \"critical\"?",
+        "icon": "alert-circle-outline",
+        "summary": "Important, and at risk",
+        "body": [
+          "A mineral is called critical when it is important to the economy and its supply is at risk.",
+          "Supply risk is higher when mining or processing sits in a few countries, when there are few substitutes, and when little is recycled.",
+          "The United States and the European Union both publish official critical-mineral lists and update them every few years.",
+          "Lists differ between countries, because each weighs its own industries and suppliers.",
+          "Lithium, cobalt, graphite, gallium, tungsten and the rare-earth elements appear on both lists."
+        ]
+      },
+      {
+        "id": "rare-earths",
+        "title": "Rare earth elements",
+        "icon": "magnet-outline",
+        "summary": "17 metals, near-identical",
+        "minerals": ["bastnasite", "monazite", "xenotime"],
+        "body": [
+          "17 elements: the 15 lanthanides (lanthanum to lutetium) plus scandium and yttrium.",
+          "Light rare earths (such as La, Ce, Pr, Nd) are more abundant. Heavy rare earths (such as Tb, Dy and Y) are scarcer and often costlier. Sources draw the line in slightly different places.",
+          "Main ores: bastnäsite (light rare earths), monazite (light rare earths, with thorium), xenotime (heavy rare earths and yttrium), and ion-adsorption clays in southern China and Southeast Asia (heavy rare earths).",
+          "\"Rare\" is a misnomer: cerium is roughly as common in Earth's crust as copper.",
+          "What is rare is a rich, workable deposit. And because their chemistry is so similar, rare earths occur together and are very hard to separate.",
+          "Uses: NdFeB magnets (Nd, Pr, Dy, Tb), catalysts (Ce, La), glass polishing (Ce), lasers and phosphors, MRI contrast (Gd)."
+        ]
+      },
+      {
+        "id": "separation",
+        "title": "Separation & recycling",
+        "icon": "flask-outline",
+        "summary": "Many steps from ore to metal",
+        "body": [
+          "The ore is crushed and concentrated, then cracked open with acid, alkali or heat to dissolve the rare earths.",
+          "Solvent extraction separates them. The solution passes through long chains of mixer-settler tanks — dozens to hundreds of stages — because each stage shifts the balance only slightly.",
+          "Most of the world's rare-earth separation happens in China.",
+          "Recycling: old magnets from hard drives, motors and turbines can be reprocessed. Today only a small share of rare earths is recycled, but it is growing.",
+          "Why so little? Rare earths are spread thinly through products that are hard to take apart.",
+          "Recovery from e-waste, mine tailings, coal ash and acid mine drainage is an active research field.",
+          "Environmental issues: monazite and some other ores carry radioactive thorium and uranium, so tailings must be stored safely. Processing makes large volumes of acidic or salty waste water.",
+          "Leaching ion-adsorption clays in place pumps chemicals into hillsides; where poorly managed, it has polluted soil and streams."
+        ]
+      },
+      {
+        "id": "impacts",
+        "title": "Mining impacts & responsible sourcing",
+        "icon": "earth-outline",
+        "summary": "Every mineral has a footprint",
+        "minerals": ["heterogenite", "spodumene", "columbite-tantalite"],
+        "body": [
+          "Cobalt: much of the world's supply comes from the DR Congo. Most is from large industrial mines, but some is dug by hand by artisanal miners, at times in unsafe tunnels and with child labor.",
+          "Lithium brines: in Chile, Argentina and Bolivia, salty water is pumped from under salt flats and evaporated in ponds. Local communities worry about water in one of the driest places on Earth; studies disagree on the size of the effect.",
+          "Hard-rock mines (spodumene, nickel, copper) move huge amounts of rock, use energy and water, and leave tailings that must be kept safe for a very long time.",
+          "Tools for responsible sourcing: due-diligence rules for \"conflict minerals\" (tin, tantalum, tungsten and gold) in the US and EU, OECD guidance, independent mine audits, and supply-chain tracing. The EU plans digital \"battery passports\".",
+          "Using less, keeping products longer and recycling all reduce the need for new mines — but demand for clean-energy minerals is still rising."
+        ]
+      }
+    ],
+    "questions": [
+      "Rare earths aren't rare. So why are they critical?",
+      "Pick one critical mineral. Trace its path from mine to product. Where are the weak links?",
+      "Should a country mine its own rare earths if it costs more and has local impacts?",
+      "What would make recycling old magnets worthwhile for companies?",
+      "Is an EV built with artisanally mined cobalt still a green product?"
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoLens privacy policy</title>
+<meta name="claude:search" content="Privacy policy for GeoLens, a free mineral identification app. It explains that photos are sent to the identification server and an AI service only to identify the specimen and are not stored, that the field notebook stays on the device, and that anonymous accuracy sharing is off by default. A plain, readable policy page with short sections.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14181f);--ink:light-dark(#1a2233,#e9edf3);--mute:light-dark(#566173,#a3adbd);--acc:light-dark(#d9475f,#ff7c84);--line:light-dark(#e6e9ef,#2a313d);--band:light-dark(#fff1f0,#22202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);border-bottom:1px solid var(--line)}
+.w{max-width:720px;margin:0 auto;padding:0 18px}
+header .w{padding-top:40px;padding-bottom:28px}
+h1{font-weight:800;font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0 0 10px}
+h1 span{color:var(--acc)}
+.meta{color:var(--mute);font-size:15px;margin:0}
+.sum{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.sum li{padding-left:22px;position:relative}
+.sum li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+main{padding-bottom:60px}
+h2{font-size:21px;margin:34px 0 8px}
+p,li{max-width:68ch}
+ul{padding-left:22px}
+a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.blank{background:var(--band);padding:2px 6px;border-radius:4px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Geo<span>Lens</span> privacy policy</h1>
+<p class="meta">Effective December 19, 2026 · Developer: Yeseong Na</p>
+<ul class="sum">
+<li>Your photos are used only to identify the specimen. GeoLens does not store them.</li>
+<li>Your field notebook stays on your phone.</li>
+<li>No account, no ads, no tracking, no analytics, and we never sell data.</li>
+<li>Anonymous accuracy sharing is off unless you turn it on, and it never includes photos or text.</li>
+</ul>
+</div></header>
+<main class="w">
+
+<h2>What GeoLens sends when you identify a specimen</h2>
+<p>When you tap Identify, the app sends the following over an encrypted (HTTPS) connection to the GeoLens server, which runs on Cloudflare Workers:</p>
+<ul>
+<li>1 to 3 photos of the specimen, resized and compressed on your phone;</li>
+<li>any observations you chose to add (streak color, hardness, magnet, weight, acid reaction), your optional note, and your answers to suggested tests.</li>
+</ul>
+<p>The server passes this to Anthropic's Claude API to produce the identification, returns the result to your phone, and then discards it. The GeoLens server does not save your photos, notes or results. Anthropic processes the request as our service provider under its commercial terms, which do not allow it to use API data to train its models, and keeps it only for a limited period for safety and abuse monitoring. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</p>
+<p>Do not include personal information (such as your name or address) in photos or notes.</p>
+
+<h2>What stays on your device</h2>
+<p>Your field notebook (thumbnails, results, tests you ran and your verdicts) and your settings are stored only on your phone. They are not uploaded. Deleting the app, or using "Clear field notebook" in Settings, removes them.</p>
+
+<h2>Optional: Help improve accuracy</h2>
+<p>This setting is off by default. If you turn it on, then each time you mark a result as Confirmed, Something else or Not sure, the app sends one anonymous record so we can publish how accurate GeoLens really is:</p>
+<table>
+<tr><th>Sent</th><th>Never sent</th></tr>
+<tr><td>App version; the top mineral from photos only and after tests (for example "quartz"); confidence level; names of tests used (for example "streak"); your verdict and the mineral you chose</td><td>Photos, notes, typed text, account or device identifiers, location</td></tr>
+</table>
+<p>Each record is stored with only the calendar date (no time) and no IP address. Only totals are published. You can turn this off at any time in Settings.</p>
+
+<h2>Server logs</h2>
+<p>Like any web service, Cloudflare processes your IP address to deliver requests and to limit abuse (GeoLens limits how many identifications one address can make per minute). Short-lived operational logs record errors and usage counts, not the content of your photos or notes.</p>
+
+<h2>Permissions</h2>
+<ul>
+<li><b>Camera</b>: to photograph a specimen. Photos are only taken when you press the shutter.</li>
+<li><b>Photos</b>: only the pictures you pick in the gallery picker are read.</li>
+</ul>
+<p>GeoLens does not request location, contacts, microphone or any other permission.</p>
+
+<h2>Children</h2>
+<p>GeoLens is a general-audience science tool and is not directed at children under 13. It does not knowingly collect personal information from anyone.</p>
+
+<h2>Your choices</h2>
+<p>Because GeoLens has no accounts and stores no personal data on its server, there is no profile to access or delete. You control everything on your device, and you can turn accuracy sharing off at any time.</p>
+
+<h2>Open source</h2>
+<p>GeoLens is free and open source under the MIT license, so anyone can check that the app does what this policy says.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the effective date above will change and the new version will be posted on this page. Questions: <span class="blank">contact email to be added</span>.</p>
+</main>
+</body>
+</html>

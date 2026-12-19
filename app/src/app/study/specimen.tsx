@@ -9,12 +9,16 @@ import { Radius, Spacing, TapTarget } from '@/constants/theme';
 import { newId } from '@/lib/history-core';
 import { getMineral, searchMinerals } from '@/lib/minerals';
 import {
+  DEFAULT_SPECIMEN_SET,
   nextSpecimenCode,
+  SPECIMEN_SET_LABEL,
+  SPECIMEN_SETS,
   SPECIMEN_BASES,
   SPECIMEN_BASIS_LABEL,
   study,
   useStudy,
   type SpecimenBasis,
+  type SpecimenSet,
   type StudySpecimen,
 } from '@/lib/study';
 import { useTheme } from '@/lib/use-theme';
@@ -35,6 +39,8 @@ export default function SpecimenScreen() {
   const [source, setSource] = useState('');
   const [notes, setNotes] = useState('');
   const [basis, setBasis] = useState<SpecimenBasis | null>(null);
+  /** null = unspecified (older specimens); new specimens default to Evaluation. */
+  const [studySet, setStudySet] = useState<SpecimenSet | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
@@ -47,8 +53,10 @@ export default function SpecimenScreen() {
       setSource(existing.source);
       setNotes(existing.notes);
       setBasis(existing.basis ?? null);
+      setStudySet(existing.set ?? null);
     } else {
       setCode(nextSpecimenCode(data.specimens));
+      setStudySet(DEFAULT_SPECIMEN_SET);
     }
     setLoaded(true);
   }, [data, existing, loaded]);
@@ -71,6 +79,7 @@ export default function SpecimenScreen() {
       trueId: other ? null : (picked?.id ?? null),
       trueName: name,
       basis,
+      ...(studySet ? { set: studySet } : {}),
       source: source.trim(),
       notes: notes.trim(),
       createdAt: existing?.createdAt ?? now,
@@ -194,6 +203,18 @@ export default function SpecimenScreen() {
             setBasis(SPECIMEN_BASES.find((b) => SPECIMEN_BASIS_LABEL[b] === l) ?? null);
             setErr(null);
           }}
+        />
+
+        <ChipGroup
+          label="Study set"
+          hint={
+            studySet
+              ? 'Development = used to tune the app. Evaluation = held out for the final numbers.'
+              : 'Not set yet (older specimen). Counted under “All” only.'
+          }
+          options={SPECIMEN_SETS.map((x) => SPECIMEN_SET_LABEL[x])}
+          value={studySet ? SPECIMEN_SET_LABEL[studySet] : null}
+          onChange={(l) => setStudySet(SPECIMEN_SETS.find((x) => SPECIMEN_SET_LABEL[x] === l) ?? null)}
         />
 
         <Section label="Source">

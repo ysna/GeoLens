@@ -231,6 +231,12 @@ export function analyzeStudy(data: StudyData): StudyAnalysis {
 
 export const LAB_QUESTION = 'How much do observations and simple tests improve image-based identification?';
 export const SPECIMEN_RULE = 'Each specimen counts once: its first finished trial.';
+export const FINAL_NOT_TESTS =
+  'Final accuracy over all specimens is not the effect of tests alone: untested specimens are included.';
+export const TESTS_TRUTH_NOTE =
+  "“Physical tests” as the true identity is not independent of the app's test-informed answer.";
+export const TEST_TYPE_CAVEAT =
+  'The app chose which test to suggest for each specimen, so these groups differ. Not a controlled comparison.';
 
 /** Leave out specimens whose true identity is only tentative (and their trials). */
 export function excludeTentative(data: StudyData): { data: StudyData; excluded: number } {
@@ -258,74 +264,381 @@ export function firstTrials(rows: Scored[]): Scored[] {
   return [...m.values()];
 }
 
+// ----- physical tests used in a trial -----
+
+/** Test types, in display order (the server's next-test ids). */
+export const TEST_TYPES = ['streak', 'hardness', 'magnetic', 'acid', 'weight', 'uv', 'cleavage'] as const;
+export const TEST_TYPE_LABEL: Record<string, string> = {
+  streak: 'Streak',
+  hardness: 'Hardness',
+  magnetic: 'Magnet',
+  acid: 'Vinegar / acid',
+  weight: 'Weight for size',
+  uv: 'UV light',
+  cleavage: 'Cleavage',
+};
+/** Short names for narrow tables. */
+export const TEST_TYPE_SHORT: Record<string, string> = {
+  streak: 'Streak',
+  hardness: 'Hardness',
+  magnetic: 'Magnet',
+  acid: 'Acid',
+  weight: 'Weight',
+  uv: 'UV',
+  cleavage: 'Cleavage',
+};
+const OBS_TEST_KEYS = ['streak', 'hardness', 'magnetic', 'weight', 'acid'] as const;
+
+/** Map a stored test name (server id or a synonym) to a test type. */
+export function testType(name: string): string {
+  const t = name.toLowerCase().trim();
+  if (t.includes('streak')) return 'streak';
+  if (t.includes('hard') || t.includes('scratch') || t.includes('mohs')) return 'hardness';
+  if (t.includes('magnet')) return 'magnetic';
+  if (t.includes('acid') || t.includes('vinegar') || t.includes('fizz')) return 'acid';
+  if (t.includes('weight') || t.includes('heft') || t.includes('heavy') || t.includes('density')) return 'weight';
+  if (t === 'uv' || t.includes('ultraviolet') || t.includes('fluoresc')) return 'uv';
+  if (t.includes('cleav')) return 'cleavage';
+  return t || 'other';
+}
+
+/**
+ * Distinct physical tests behind a trial's final answer: the observations the user recorded
+ * (streak, hardness, magnet, weight, acid) plus every guided-test answer. A type done twice counts once.
+ */
+export function testsUsed(trial: Trial): string[] {
+  const set = new Set<string>();
+  const obs = trial.observed?.observations;
+  if (obs) for (const k of OBS_TEST_KEYS) if (obs[k]) set.add(k);
+  for (const t of trial.final?.tests ?? []) set.add(testType(t.test));
+  const order = (x: string) => {
+    const i = (TEST_TYPES as readonly string[]).indexOf(x);
+    return i < 0 ? 99 : i;
+  };
+  return [...set].sort((a, b) => order(a) - order(b) || a.localeCompare(b));
+}
+
+// ----- filters and exclusions -----
+
+export type TruthFilter = 'all' | 'independent';
+export type SetFilter = 'all' | 'evaluation';
+export type LabOptions = { truth?: TruthFilter; set?: SetFilter };
+
+/** Truth known without the app's tests: specimen label or expert. */
+export const isIndependentTruth = (s: Pick<StudySpecimen, 'basis'>) => s.basis === 'label' || s.basis === 'expert';
+
+export type Exclusions = {
+  /** Everything recorded, before any rule. */
+  totalTrials: number;
+  totalSpecimens: number;
+  /** Rules, applied in this order. Counts are what each rule removes from what is left. */
+  tentative: { specimens: number; trials: number };
+  /** Only with "Independent truth only": physical-tests basis or basis not recorded. */
+  notIndependent: { specimens: number; trials: number } | null;
+  /** Only with "Evaluation only": development or unspecified specimens. */
+  notEvaluation: { specimens: number; trials: number } | null;
+  unfinishedTrials: number;
+  /** Specimens left with no finished trial (all their trials unfinished). */
+  noFinishedTrial: number;
+  /** Finished trials after a specimen's first, not counted. */
+  repeats: { trials: number; specimens: number };
+  /** Counted specimens whose basis was never recorded (kept in "all non-tentative"). */
+  noBasis: number;
+  /** Specimens counted (= Accuracy Lab n). */
+  counted: number;
+};
+
+const countTrials = (data: StudyData, ids: Set<string>) => data.trials.filter((t) => ids.has(t.specimenId)).length;
+
+/**
+ * Apply the lab's filters. Returns the filtered study (specimens and their trials) and the exclusion
+ * counts. Trial-level views use the same filtered data so the whole screen agrees.
+ */
+export function labData(all: StudyData, opts: LabOptions = {}): { data: StudyData; exclusions: Omit<Exclusions, 'unfinishedTrials' | 'noFinishedTrial' | 'repeats' | 'noBasis' | 'counted'> } {
+  const known = new Set(all.specimens.map((s) => s.id));
+  const trials = all.trials.filter((t) => known.has(t.specimenId));
+  let specs = all.specimens;
+  const step = (keep: (s: StudySpecimen) => boolean) => {
+    const out = specs.filter((s) => !keep(s));
+    specs = specs.filter(keep);
+    return { specimens: out.length, trials: countTrials({ ...all, trials }, new Set(out.map((s) => s.id))) };
+  };
+  const tentative = step((s) => s.basis !== 'tentative');
+  const notIndependent = opts.truth === 'independent' ? step(isIndependentTruth) : null;
+  const notEvaluation = opts.set === 'evaluation' ? step((s) => s.set === 'evaluation') : null;
+  const ids = new Set(specs.map((s) => s.id));
+  return {
+    data: { ...all, specimens: specs, trials: trials.filter((t) => ids.has(t.specimenId)) },
+    exclusions: { totalTrials: trials.length, totalSpecimens: all.specimens.length, tentative, notIndependent, notEvaluation },
+  };
+}
+
+// ----- paired comparisons -----
+
+export type Paired = {
+  n: number;
+  /** Accuracy of the first and second method on the same specimens. */
+  first: Proportion;
+  second: Proportion;
+  /** a = both right, b = first right only, c = second right only, d = both wrong. */
+  a: number;
+  b: number;
+  c: number;
+  d: number;
+  /** Exact two-sided McNemar p on b and c. */
+  p: number;
+};
+
+export function paired<R>(rows: R[], first: (r: R) => boolean, second: (r: R) => boolean): Paired {
+  let a = 0, b = 0, c = 0, d = 0;
+  for (const r of rows) {
+    const x = first(r), y = second(r);
+    if (x && y) a++;
+    else if (x) b++;
+    else if (y) c++;
+    else d++;
+  }
+  const n = rows.length;
+  return { n, first: proportion(a + b, n), second: proportion(a + c, n), a, b, c, d, p: mcnemarExact(b, c) };
+}
+
+// ----- breakdowns -----
+
+export type ConfusionRow = { trueName: string; predicted: string; photo: number; final: number };
+export type MineralRow = { trueName: string; n: number; photoCorrect: number; finalCorrect: number };
+export type TestTypeRow = { test: string; label: string; short: string; n: number; photo: Proportion; final: Proportion; fixed: number; broken: number };
+export type TestsToId = {
+  n: number;
+  mean: number | null;
+  median: number | null;
+  /** Mean number of tests among specimens right at final (null when none). */
+  meanWhenFinalCorrect: number | null;
+  nFinalCorrect: number;
+  /** Specimens with 0, 1, 2 and 3+ tests. */
+  distribution: [number, number, number, number];
+};
+
+/** Most frequent wrong top-1 answers, photo only and final, as (true → predicted) pairs. */
+export function confusionTable(rows: Scored[]): ConfusionRow[] {
+  const m = new Map<string, ConfusionRow>();
+  const add = (r: Scored, stage: 'photo' | 'final') => {
+    const top = (stage === 'photo' ? r.trial.photosOnly.top : (r.trial.final?.top ?? []))[0];
+    const predicted = top?.name ?? '(no answer)';
+    const k = `${r.specimen.trueName}\u0000${predicted}`;
+    const cur = m.get(k) ?? { trueName: r.specimen.trueName, predicted, photo: 0, final: 0 };
+    cur[stage]++;
+    m.set(k, cur);
+  };
+  for (const r of rows) {
+    if (!r.photoTop1) add(r, 'photo');
+    if (!r.finalTop1) add(r, 'final');
+  }
+  return [...m.values()].sort(
+    (x, y) => y.photo + y.final - (x.photo + x.final) || x.trueName.localeCompare(y.trueName) || x.predicted.localeCompare(y.predicted)
+  );
+}
+
+export function byMineral(rows: Scored[]): MineralRow[] {
+  const m = new Map<string, MineralRow>();
+  for (const r of rows) {
+    const k = r.specimen.trueName;
+    const cur = m.get(k) ?? { trueName: k, n: 0, photoCorrect: 0, finalCorrect: 0 };
+    cur.n++;
+    if (r.photoTop1) cur.photoCorrect++;
+    if (r.finalTop1) cur.finalCorrect++;
+    m.set(k, cur);
+  }
+  return [...m.values()].sort((x, y) => y.n - x.n || x.trueName.localeCompare(y.trueName));
+}
+
+export function byTestType(rows: Scored[]): TestTypeRow[] {
+  const groups = new Map<string, Scored[]>();
+  for (const r of rows) for (const t of testsUsed(r.trial)) groups.set(t, [...(groups.get(t) ?? []), r]);
+  const order = (x: string) => {
+    const i = (TEST_TYPES as readonly string[]).indexOf(x);
+    return i < 0 ? 99 : i;
+  };
+  return [...groups.entries()]
+    .map(([test, g]) => ({
+      test,
+      label: TEST_TYPE_LABEL[test] ?? test,
+      short: TEST_TYPE_SHORT[test] ?? test,
+      n: g.length,
+      photo: proportion(g.filter((r) => r.photoTop1).length, g.length),
+      final: proportion(g.filter((r) => r.finalTop1).length, g.length),
+      fixed: g.filter((r) => !r.photoTop1 && r.finalTop1).length,
+      broken: g.filter((r) => r.photoTop1 && !r.finalTop1).length,
+    }))
+    .sort((x, y) => order(x.test) - order(y.test) || y.n - x.n || x.test.localeCompare(y.test));
+}
+
+export function median(xs: number[]): number | null {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+
+export function testsToIdentification(rows: Scored[]): TestsToId {
+  const counts = rows.map((r) => testsUsed(r.trial).length);
+  const right = rows.filter((r) => r.finalTop1).map((r) => testsUsed(r.trial).length);
+  const dist: [number, number, number, number] = [0, 0, 0, 0];
+  for (const c of counts) dist[Math.min(3, c)]++;
+  return { n: rows.length, mean: mean(counts), median: median(counts), meanWhenFinalCorrect: mean(right), nFinalCorrect: right.length, distribution: dist };
+}
+
+// ----- the lab -----
+
 export type StageMetrics = { top1: Proportion; top3: Proportion };
 
 export type AccuracyLab = {
-  /** Specimens counted (non-tentative, with at least one finished trial). */
+  options: Required<LabOptions>;
+  /** Specimens counted (each by its first finished trial). */
   nSpecimens: number;
   /** Tentative specimens left out. */
   excludedTentative: number;
   /** Counted specimens whose basis was never recorded (saved before the field existed). */
   noBasis: number;
-  /** Counted specimens whose first trial used at least one guided test. */
+  /** Counted specimens with at least one physical test (observation or guided test). */
   withTests: number;
+  exclusions: Exclusions;
+  /** True-identity basis of the non-tentative specimens (before the independence filter). */
+  basisCounts: { label: number; expert: number; tests: number; notRecorded: number };
+  /** All counted specimens. */
   photo: StageMetrics;
-  /** Only specimens whose first trial has a photos + observations stage. */
-  observed: StageMetrics;
-  /** Final answer (photos + observations if any + guided tests). */
-  tests: StageMetrics;
-  inconclusive: { photo: Proportion; final: Proportion };
+  final: StageMetrics;
+  /** Paired top-1 on all counted specimens: photo only vs final. */
   mcnemar: { a: number; b: number; c: number; d: number; p: number };
+  /** Specimens whose first trial has a photos + observations stage: photo only vs photo + observations. */
+  observedPaired: Paired;
+  /** Top-3 for the observations stage (same subset). */
+  observedTop3: Paired;
+  /** Specimens with at least one physical test: photo only vs final. */
+  testedPaired: Paired;
+  inconclusive: { photo: Proportion; final: Proportion };
+  confusion: ConfusionRow[];
+  byMineral: MineralRow[];
+  byTestType: TestTypeRow[];
+  testsToId: TestsToId;
+  /** @deprecated kept for the summary text; same as basisCounts. */
   byBasis: { basis: string; n: number }[];
 };
 
-export function accuracyLab(all: StudyData): AccuracyLab {
-  const { data, excluded } = excludeTentative(all);
-  const rows = firstTrials(scoreStudy(data));
+export function accuracyLab(all: StudyData, opts: LabOptions = {}): AccuracyLab {
+  const options: Required<LabOptions> = { truth: opts.truth ?? 'all', set: opts.set ?? 'all' };
+  const { data, exclusions: ex } = labData(all, options);
+  // Basis counts: counted specimens with the set filter but without the independence filter.
+  const basisPool = options.truth === 'all' ? null : firstTrials(scoreStudy(labData(all, { set: options.set }).data));
+  const finished = scoreStudy(data);
+  const rows = firstTrials(finished);
   const n = rows.length;
   const count = (f: (r: Scored) => boolean) => rows.filter(f).length;
-  const obs = rows.filter((r) => r.obsTop1 !== null);
+  const firstIds = new Set(rows.map((r) => r.trial.id));
+  const repeats = finished.filter((r) => !firstIds.has(r.trial.id));
+  const withTrial = new Set(data.trials.map((t) => t.specimenId));
   const a = count((r) => r.photoTop1 && r.finalTop1);
   const b = count((r) => r.photoTop1 && !r.finalTop1);
   const c = count((r) => !r.photoTop1 && r.finalTop1);
+  const obsRows = rows.filter((r) => r.obsTop1 !== null);
+  const tested = rows.filter((r) => testsUsed(r.trial).length > 0);
+  const bc = { label: 0, expert: 0, tests: 0, notRecorded: 0 };
+  for (const { specimen: s } of basisPool ?? rows) {
+    if (s.basis === 'label' || s.basis === 'expert' || s.basis === 'tests') bc[s.basis]++;
+    else bc.notRecorded++;
+  }
+  const exclusions: Exclusions = {
+    ...ex,
+    unfinishedTrials: data.trials.filter((t) => !t.final).length,
+    noFinishedTrial: [...withTrial].filter((id) => !rows.some((r) => r.specimen.id === id)).length,
+    repeats: { trials: repeats.length, specimens: new Set(repeats.map((r) => r.specimen.id)).size },
+    noBasis: count((r) => !r.specimen.basis),
+    counted: n,
+  };
   const basisCounts = new Map<string, number>();
   for (const r of rows) {
     const k = r.specimen.basis ? SPECIMEN_BASIS_LABEL[r.specimen.basis] : 'Not recorded';
     basisCounts.set(k, (basisCounts.get(k) ?? 0) + 1);
   }
   return {
+    options,
     nSpecimens: n,
-    excludedTentative: excluded,
-    noBasis: count((r) => !r.specimen.basis),
-    withTests: count((r) => (r.trial.final?.tests.length ?? 0) > 0),
+    excludedTentative: ex.tentative.specimens,
+    noBasis: exclusions.noBasis,
+    withTests: tested.length,
+    exclusions,
+    basisCounts: bc,
     photo: { top1: proportion(count((r) => r.photoTop1), n), top3: proportion(count((r) => r.photoTop3), n) },
-    observed: {
-      top1: proportion(obs.filter((r) => r.obsTop1).length, obs.length),
-      top3: proportion(obs.filter((r) => r.obsTop3).length, obs.length),
-    },
-    tests: { top1: proportion(count((r) => r.finalTop1), n), top3: proportion(count((r) => r.finalTop3), n) },
+    final: { top1: proportion(count((r) => r.finalTop1), n), top3: proportion(count((r) => r.finalTop3), n) },
+    mcnemar: { a, b, c, d: n - a - b - c, p: mcnemarExact(b, c) },
+    observedPaired: paired(obsRows, (r) => r.photoTop1, (r) => !!r.obsTop1),
+    observedTop3: paired(obsRows, (r) => r.photoTop3, (r) => !!r.obsTop3),
+    testedPaired: paired(tested, (r) => r.photoTop1, (r) => r.finalTop1),
     inconclusive: {
       photo: proportion(count((r) => isInconclusive(r.trial.photosOnly)), n),
       final: proportion(count((r) => isInconclusive(r.trial.final)), n),
     },
-    mcnemar: { a, b, c, d: n - a - b - c, p: mcnemarExact(b, c) },
+    confusion: confusionTable(rows),
+    byMineral: byMineral(rows),
+    byTestType: byTestType(rows),
+    testsToId: testsToIdentification(rows),
     byBasis: [...basisCounts.entries()].map(([basis, k]) => ({ basis, n: k })).sort((x, y) => y.n - x.n),
   };
 }
 
+/** One line per exclusion rule, for the screen and the summary. */
+export function exclusionLines(e: Exclusions): string[] {
+  const L: string[] = [];
+  const pl = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  L.push(`Tentative basis: excluded (${pl(e.tentative.specimens, 'specimen')})`);
+  if (e.notIndependent) L.push(`Truth from physical tests or not recorded: excluded (${pl(e.notIndependent.specimens, 'specimen')})`);
+  if (e.notEvaluation) L.push(`Development or unspecified set: excluded (${pl(e.notEvaluation.specimens, 'specimen')})`);
+  L.push(`Unfinished trials: not counted (${e.unfinishedTrials})${e.noFinishedTrial ? `; ${pl(e.noFinishedTrial, 'specimen')} left with none` : ''}`);
+  L.push(`Repeat trials (not the first finished): not counted (${pl(e.repeats.trials, 'trial')} across ${pl(e.repeats.specimens, 'specimen')})`);
+  if (!e.notIndependent) L.push(`No recorded basis: counted (${e.noBasis})`);
+  return L;
+}
+
+export const countedLine = (e: Exclusions) =>
+  `${e.totalTrials} trials on ${e.totalSpecimens} specimens; each specimen counted once (first finished trial). Counted: ${e.counted}.`;
+
+const pairLine = (x: Paired) => `b=${x.b}, c=${x.c}, ${formatP(x.p)}`;
+
 export function labSummaryText(lab: AccuracyLab): string[] {
   const L: string[] = [];
   L.push(`Accuracy Lab — ${LAB_QUESTION}`);
-  L.push(`  ${SPECIMEN_RULE} Specimens: ${lab.nSpecimens}; tentative excluded: ${lab.excludedTentative}; basis not recorded: ${lab.noBasis}`);
-  L.push(`  Photo only        top-1: ${formatProportion(lab.photo.top1)}`);
-  L.push(`  Photo only        top-3: ${formatProportion(lab.photo.top3)}`);
-  L.push(`  Photo + obs.      top-1: ${formatProportion(lab.observed.top1)}`);
-  L.push(`  Photo + obs.      top-3: ${formatProportion(lab.observed.top3)}`);
-  L.push(`  Photo + tests     top-1: ${formatProportion(lab.tests.top1)}`);
-  L.push(`  Photo + tests     top-3: ${formatProportion(lab.tests.top3)}`);
+  L.push(`  Filters: truth = ${lab.options.truth === 'independent' ? 'independent only (label or expert)' : 'all non-tentative'}; set = ${lab.options.set === 'evaluation' ? 'evaluation only' : 'all'}`);
+  L.push(`  ${countedLine(lab.exclusions)}`);
+  for (const x of exclusionLines(lab.exclusions)) L.push(`    - ${x}`);
+  const bc = lab.basisCounts;
+  L.push(`  True identity from: label ${bc.label}, expert ${bc.expert}, physical tests ${bc.tests}, not recorded ${bc.notRecorded}. ${TESTS_TRUTH_NOTE}`);
+  L.push(`  Specimens: ${lab.nSpecimens}; tentative excluded: ${lab.excludedTentative}; basis not recorded: ${lab.noBasis}`);
+  L.push(`  Photo only (all specimens)               top-1: ${formatProportion(lab.photo.top1)}`);
+  L.push(`  Final identification (all specimens)     top-1: ${formatProportion(lab.final.top1)}`);
+  L.push(`  Photo only (all specimens)               top-3: ${formatProportion(lab.photo.top3)}`);
+  L.push(`  Final identification (all specimens)     top-3: ${formatProportion(lab.final.top3)}`);
+  L.push(`  ${FINAL_NOT_TESTS}`);
+  const o = lab.observedPaired;
+  L.push(`  With an observations stage (n=${o.n}), paired:`);
+  L.push(`    Photo only            top-1: ${formatProportion(o.first)}`);
+  L.push(`    Photo + observations  top-1: ${formatProportion(o.second)}`);
+  L.push(`    Exact McNemar: ${pairLine(o)}`);
+  const t = lab.testedPaired;
+  L.push(`  With at least one physical test (n=${t.n}), paired:`);
+  L.push(`    Photo only            top-1: ${formatProportion(t.first)}`);
+  L.push(`    Final                 top-1: ${formatProportion(t.second)}`);
+  L.push(`    Exact McNemar: ${pairLine(t)}`);
   L.push(`  Inconclusive (final): ${formatProportion(lab.inconclusive.final)}`);
   const m = lab.mcnemar;
-  L.push(`  Paired photo vs final (exact McNemar): b=${m.b}, c=${m.c}, ${formatP(m.p)}`);
+  L.push(`  Paired photo vs final, all specimens (exact McNemar): b=${m.b}, c=${m.c}, ${formatP(m.p)}`);
+  L.push('  By test type (n, photo top-1, final top-1, fixed, broken):');
+  for (const r of lab.byTestType) L.push(`    ${r.label}: n=${r.n}, ${pct(r.photo.p)}, ${pct(r.final.p)}, fixed ${r.fixed}, broken ${r.broken}`);
+  L.push(`    ${TEST_TYPE_CAVEAT}`);
+  const tt = lab.testsToId;
+  L.push(`  Tests per specimen: mean ${tt.mean == null ? '–' : tt.mean.toFixed(2)}, median ${tt.median ?? '–'}; right at final: mean ${tt.meanWhenFinalCorrect == null ? '–' : tt.meanWhenFinalCorrect.toFixed(2)} (n=${tt.nFinalCorrect}); 0/1/2/3+: ${tt.distribution.join('/')}`);
+  L.push('  By mineral (n, photo right, final right):');
+  for (const r of lab.byMineral) L.push(`    ${r.trueName}: ${r.n}, ${r.photoCorrect}, ${r.finalCorrect}`);
   return L;
 }
 
@@ -414,6 +727,7 @@ export const CSV_COLUMNS = [
   'finished', 'n_identify_calls', 'test_answers',
   'true_basis', 'obs_top1', 'obs_top2', 'obs_top3', 'obs_confidence', 'observations', 'obs_top1_correct', 'obs_top3_correct',
   'photo_inconclusive', 'final_inconclusive', 'first_trial_of_specimen', 'in_accuracy_lab',
+  'specimen_set', 'independent_truth', 'has_obs_stage', 'tested', 'physical_tests', 'n_physical_tests',
 ] as const;
 
 /**
@@ -443,6 +757,7 @@ export function trialsToCsv(data: StudyData): string {
     const p = t.photosOnly.top;
     const f = t.final?.top ?? [];
     const done = !!t.final;
+    const used = testsUsed(t);
     const row: (string | number | null)[] = [
       t.id,
       new Date(t.createdAt).toISOString(),
@@ -479,6 +794,12 @@ export function trialsToCsv(data: StudyData): string {
       done ? bit(isInconclusive(t.final)) : null,
       bit(firstIds.has(t.id)),
       bit(firstIds.has(t.id) && s.basis !== 'tentative'),
+      s.set ?? '',
+      bit(isIndependentTruth(s)),
+      bit(!!t.observed),
+      done ? bit(used.length > 0) : null,
+      done ? used.join(';') : '',
+      done ? used.length : null,
     ];
     lines.push(row.map((v) => csvField(v)).join(','));
   }

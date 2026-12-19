@@ -46,6 +46,8 @@ export type HistoryRecord = {
   tests: TestAnswer[];
   /** Top candidate of the first (photos-only) result. */
   photosOnlyTop: TopSnapshot | null;
+  /** Up to three photos-only candidates (added later; missing on older records). */
+  photosOnlyTop3?: TopSnapshot[];
   /** Latest result (after all tests). */
   result: IdentifyResult;
   verdict: VerdictRecord | null;
@@ -88,6 +90,12 @@ const recordKey = (id: string) => `history:rec:${id}`;
 
 export function snapshot(c: Candidate | null | undefined): TopSnapshot | null {
   return c ? { id: c.id, name: c.name, probability: c.probability } : null;
+}
+
+/** Up to three photos-only candidates of a result (none when it is not a mineral). */
+export function snapshotTop3(r: IdentifyResult | null | undefined): TopSnapshot[] {
+  if (!r || !r.is_mineral) return [];
+  return r.candidates.slice(0, 3).map((c) => ({ id: c.id, name: c.name, probability: c.probability }));
 }
 
 export function resultTitle(r: IdentifyResult): string {
@@ -154,6 +162,14 @@ export function migrateRecord(raw: unknown): HistoryRecord | null {
       observations,
       tests,
       photosOnlyTop: (r.photosOnlyTop as TopSnapshot | null) ?? snapshot(result.candidates[0]),
+      ...(Array.isArray(r.photosOnlyTop3)
+        ? {
+            photosOnlyTop3: (r.photosOnlyTop3 as TopSnapshot[])
+              .filter((t) => t && typeof t.name === 'string' && t.name)
+              .slice(0, 3)
+              .map((t) => ({ id: typeof t.id === 'string' ? t.id : null, name: t.name, probability: typeof t.probability === 'number' ? t.probability : 0 })),
+          }
+        : {}),
       result,
       verdict: migrateVerdict(r.verdict),
       feedbackSent: r.feedbackSent === true,

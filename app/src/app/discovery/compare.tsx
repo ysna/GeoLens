@@ -22,7 +22,7 @@ import {
   type Agreement,
 } from '@/lib/discovery';
 import { discoveryStyles as ds, EvidenceHeader, EvidenceRowView, FitMark, HYPOTHESIS_LINE } from '@/lib/discovery-ui';
-import { history, newId, saveThumbnail, snapshot, type HistoryRecord } from '@/lib/history';
+import { history, newId, saveThumbnail, snapshot, snapshotTop3, type HistoryRecord } from '@/lib/history';
 import { kv } from '@/lib/history-kv';
 import { makeThumbnail, prepareImage } from '@/lib/images';
 import { getMineral } from '@/lib/minerals';
@@ -82,6 +82,7 @@ export default function DiscoveryCompare() {
           observations: obs,
           tests: s.tests,
           photosOnlyTop: snapshot(topCandidate(s.photosOnly)),
+          photosOnlyTop3: snapshotTop3(s.photosOnly),
           result: s.current,
           verdict: existing?.verdict ?? null,
           feedbackSent: existing?.feedbackSent ?? false,

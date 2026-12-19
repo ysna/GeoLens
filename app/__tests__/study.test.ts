@@ -316,9 +316,10 @@ describe('Accuracy Lab (specimen level)', () => {
   it('computes stage accuracy with Wilson CIs', () => {
     expect(lab.photo.top1).toMatchObject({ k: 2, n: 4 });
     expect(lab.photo.top3).toMatchObject({ k: 3, n: 4 });
-    expect(lab.observed.top1).toMatchObject({ k: 1, n: 1 });
-    expect(lab.tests.top1).toMatchObject({ k: 2, n: 4 });
-    expect(lab.tests.top1.ci!.low).toBeCloseTo(wilson(2, 4)!.low, 10);
+    expect(lab.observedPaired.second).toMatchObject({ k: 1, n: 1 });
+    expect(lab.observedPaired.first).toMatchObject({ k: 0, n: 1 });
+    expect(lab.final.top1).toMatchObject({ k: 2, n: 4 });
+    expect(lab.final.top1.ci!.low).toBeCloseTo(wilson(2, 4)!.low, 10);
     expect(lab.withTests).toBe(1);
   });
   it('inconclusive = low confidence, not a mineral or no candidate', () => {

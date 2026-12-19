@@ -5,7 +5,7 @@ import { createHistoryStore, type HistoryRecord } from './history-core';
 import { kv } from './history-kv';
 
 export type { HistoryRecord, HistorySummary, VerdictRecord } from './history-core';
-export { newId, snapshot } from './history-core';
+export { newId, snapshot, snapshotTop3 } from './history-core';
 
 function thumbDir(): Directory {
   const dir = new Directory(Paths.document, 'history');

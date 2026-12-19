@@ -1,15 +1,26 @@
 import { describe, expect, it } from '@jest/globals';
 
 import {
+  appendLine,
   buildReport,
   DEFAULT_QUESTION,
   defaultQuestion,
+  draftKey,
   escapeHtml,
+  evidenceSummary,
+  hypothesisFromGuess,
+  limitationSuggestions,
+  loadDraft,
+  nextQuestionSuggestion,
+  parseDraft,
+  REPORT_MOTTO,
   REPORT_TITLE,
   reportDate,
   reportHtml,
+  saveDraft,
+  SECTIONS,
 } from '../src/lib/discovery-report';
-import type { HistoryRecord } from '../src/lib/history-core';
+import { memoryKV, migrateRecord, type HistoryRecord } from '../src/lib/history-core';
 import { normalizeIdentifyResult } from '../src/lib/normalize';
 import { EMPTY_OBSERVATIONS } from '../src/lib/observations';
 
@@ -39,52 +50,114 @@ function rec(patch: Partial<HistoryRecord> = {}, confidence: 'high' | 'medium' |
 }
 
 describe('discovery report', () => {
-  it('title, date and default research question', () => {
-    expect(REPORT_TITLE).toBe('My Mineral Discovery — GeoLens Field Investigation Report');
+  it('title, motto, sections, date and default research question', () => {
+    expect(REPORT_TITLE).toBe('My Mineral Discovery — GeoLens Scientific Investigation Report');
+    expect(REPORT_MOTTO).toBe('Observe. Hypothesize. Test. Discover.');
+    expect(SECTIONS).toEqual([
+      'Research Question', 'My Initial Hypothesis', 'GeoLens Prediction', 'Observations and Evidence',
+      'Revised Hypothesis', 'Claim, Evidence and Reasoning', 'Limitations', 'My Next Question',
+    ]);
     expect(reportDate(DAY)).toBe('December 19, 2026');
     expect(defaultQuestion(rec())).toBe('Is it Calcite or Quartz?');
     expect(defaultQuestion(rec({}, 'high'))).toBe(DEFAULT_QUESTION);
-    expect(buildReport(rec(), { question: '  ' }).question).toBe('Is it Calcite or Quartz?');
-    expect(buildReport(rec(), { question: 'Why does it fizz?' }).question).toBe('Why does it fizz?');
+    expect(buildReport(rec(), { draft: { question: '  ' } }).question).toBe('Is it Calcite or Quartz?');
+    expect(buildReport(rec(), { draft: { question: 'Why does it fizz?' } }).question).toBe('Why does it fizz?');
   });
 
-  it('hypothesis from the photo-only answer; observations and tests as rows', () => {
+  it('student sections are never auto-filled from the app', () => {
+    const r = buildReport(rec({ verdict: { verdict: 'confirmed', labelId: 'calcite', labelName: 'Calcite', at: 1, basis: 'tests' } }));
+    for (const k of ['hypothesis', 'revised', 'claim', 'evidence', 'reasoning', 'limitations', 'nextQuestion', 'observationNotes'] as const)
+      expect(r[k]).toBe('');
+    const html = reportHtml(r);
+    // blank writing lines for handwriting
+    expect((html.match(/class="line"/g) ?? []).length).toBeGreaterThanOrEqual(15);
+    expect(html).toContain(REPORT_MOTTO);
+    expect(html).not.toMatch(/evidence supports/);
+  });
+
+  it('GeoLens prediction: photo-only top candidates (top 3 when stored, else top 1)', () => {
+    expect(buildReport(rec()).prediction.map((c) => c.name)).toEqual(['Quartz']);
+    const three = rec({
+      photosOnlyTop3: [
+        { id: 'quartz', name: 'Quartz', probability: 60 },
+        { id: 'calcite', name: 'Calcite', probability: 25 },
+        { id: 'halite', name: 'Halite', probability: 10 },
+      ],
+    });
+    expect(buildReport(three).prediction.map((c) => c.name)).toEqual(['Quartz', 'Calcite', 'Halite']);
+    expect(reportHtml(buildReport(three))).toMatch(/<li><b>Quartz<\/b>.*<li><b>Calcite<\/b>.*<li><b>Halite<\/b>/);
+    // survives storage
+    expect(migrateRecord(JSON.parse(JSON.stringify(three)))!.photosOnlyTop3).toHaveLength(3);
+    expect(migrateRecord(JSON.parse(JSON.stringify(rec())))!.photosOnlyTop3).toBeUndefined();
+  });
+
+  it('observations and tests as rows; student text kept with line breaks', () => {
     const r = buildReport(
       rec({
         observations: { ...EMPTY_OBSERVATIONS, streak: 'white/colorless', memo: 'Found by the creek' },
         tests: [{ test: 'acid', question: 'Does it fizz?', answer: 'Fizzes strongly' }],
-      })
+      }),
+      { draft: { hypothesis: 'Quartz, because it is clear.', claim: 'Calcite', evidence: 'It fizzed.\nWhite streak.' } }
     );
-    expect(r.hypothesis).toBe('It is Quartz (from the photo alone).');
     expect(r.observations).toEqual([
       { property: 'Streak', result: 'White' },
       { property: 'Vinegar / acid (guided test)', result: 'Fizzes' },
       { property: 'Notes', result: 'Found by the creek' },
     ]);
+    const html = reportHtml(r);
+    expect(html).toContain('Quartz, because it is clear.');
+    expect(html).toContain('It fizzed.<br>White streak.');
   });
 
-  it('honest conclusion: supported with evidence, tentative without', () => {
-    const confirmed = buildReport(rec({ verdict: { verdict: 'confirmed', labelId: 'calcite', labelName: 'Calcite', at: 1, basis: 'tests' } }));
-    expect(confirmed.conclusion).toBe('The evidence supports Calcite rather than Quartz.');
-    expect(confirmed.basis).toBe('Physical tests');
-    expect(confirmed.tentative).toBe(false);
-    const guess = buildReport(rec({ verdict: { verdict: 'confirmed', labelId: 'calcite', labelName: 'Calcite', at: 1, basis: 'guess' } }));
-    expect(guess.conclusion).toBe('Tentative: the evidence supports Calcite rather than Quartz. It is not confirmed yet.');
-    expect(guess.tentative).toBe(true);
-    const none = buildReport(rec());
-    expect(none.tentative).toBe(true);
-    expect(none.basis).toBe('No answer marked yet');
-    const old = buildReport(rec({ verdict: { verdict: 'confirmed', labelId: 'calcite', labelName: 'Calcite', at: 1 } }));
-    expect(old.basis).toBe('not recorded');
-    const notMineral = buildReport(rec({ result: normalizeIdentifyResult({ is_mineral: false, candidates: [] }) }));
-    expect(notMineral.conclusion).toMatch(/^Inconclusive/);
-    expect(confirmed.further).toBeTruthy();
+  it('evidence summary is a helper only (the student inserts it)', () => {
+    const r = rec({
+      observations: { ...EMPTY_OBSERVATIONS, streak: 'white/colorless' },
+      tests: [{ test: 'acid', question: 'q', answer: 'Fizzes strongly' }],
+      verdict: { verdict: 'confirmed', labelId: 'calcite', labelName: 'Calcite', at: 1, basis: 'tests' },
+    });
+    expect(evidenceSummary(r)).toBe('Streak: White; Vinegar / acid: Fizzes. This evidence supports Calcite rather than Quartz. How I know: Physical tests.');
+    expect(evidenceSummary(rec())).toBe('This evidence supports Calcite rather than Quartz (not confirmed yet).');
+    expect(evidenceSummary(rec({ result: normalizeIdentifyResult({ is_mineral: false, candidates: [] }) }))).toMatch(/could not name/);
+    expect(appendLine('', 'A')).toBe('A');
+    expect(appendLine('A', 'B')).toBe('A\nB');
+    expect(appendLine('A\nB', 'B')).toBe('A\nB');
   });
 
-  it('place only when opted in', () => {
+  it('limitation suggestions from what was not done; next-question suggestion', () => {
+    expect(limitationSuggestions(rec())).toEqual(['Only photographed one side.', 'No acid (vinegar) test done.', 'No streak test done.']);
+    const done = rec({
+      thumbnails: ['a', 'b'],
+      observations: { ...EMPTY_OBSERVATIONS, streak: 'white/colorless', hardness: 'Scratched by copper coin (2.5–3.5)' },
+      tests: [{ test: 'acid', question: 'q', answer: 'Fizzes strongly' }],
+    });
+    expect(limitationSuggestions(done)).toEqual(['No magnet test done.', 'No weight (heft) test done.']);
+    const all = rec({ ...done, observations: { ...done.observations, magnetic: 'No reaction', weight: 'Average' } }, 'medium');
+    expect(limitationSuggestions(all)).toEqual(['GeoLens was not confident.', 'Only one specimen was examined.']);
+    expect(nextQuestionSuggestion(rec())).toMatch(/\?$/);
+  });
+
+  it('initial hypothesis comes only from the student guess', () => {
+    expect(hypothesisFromGuess(null)).toBe('');
+    expect(hypothesisFromGuess({ name: 'Calcite', reason: null })).toBe('I think it is Calcite.');
+    expect(hypothesisFromGuess({ name: 'Calcite', reason: 'because it fizzes' })).toBe('I think it is Calcite because it fizzes');
+  });
+
+  it('drafts persist per record and drop unknown fields', async () => {
+    const kv = memoryKV();
+    expect(await loadDraft(kv, 'r1')).toBeNull();
+    await saveDraft(kv, 'r1', { hypothesis: 'Quartz', includePlace: true, evil: 1 } as never);
+    expect(await loadDraft(kv, 'r1')).toEqual({ hypothesis: 'Quartz', includePlace: true });
+    expect(await loadDraft(kv, 'r2')).toBeNull();
+    expect(kv.data.has(draftKey('r1'))).toBe(true);
+    expect(parseDraft('not json')).toEqual({});
+    expect(parseDraft(JSON.stringify({ claim: 'x'.repeat(5000) })).claim).toHaveLength(1000);
+  });
+
+  it('place only when opted in (default off)', () => {
     const r = rec({ locality: 'Creek bed', coords: { lat: 37.1234, lon: -122.9876 } as HistoryRecord['coords'] });
     expect(buildReport(r).place).toBeNull();
     expect(buildReport(r, { includePlace: true }).place).toBe('Creek bed');
+    expect(buildReport(r, { draft: { includePlace: true } }).place).toBe('Creek bed');
     expect(buildReport({ ...r, locality: null }, { includePlace: true }).place).toBe('37.12, -122.99');
     expect(reportHtml(buildReport(r))).not.toContain('Creek bed');
   });
@@ -96,9 +169,13 @@ describe('discovery report', () => {
       rec({
         locality: evil,
         observations: { ...EMPTY_OBSERVATIONS, memo: evil },
-        verdict: { verdict: 'corrected', labelId: null, labelName: evil, at: 1, basis: 'expert' },
+        photosOnlyTop: { id: null, name: evil, probability: 50 },
       }),
-      { question: evil, includePlace: true, photos: ['data:image/jpeg;base64,QUJD', 'file:///x.jpg', 'javascript:alert(1)', 'data:image/png;base64,"><script>'] }
+      {
+        draft: { question: evil, hypothesis: evil, revised: evil, claim: evil, evidence: evil, reasoning: evil, limitations: evil, nextQuestion: evil, observationNotes: evil },
+        includePlace: true,
+        photos: ['data:image/jpeg;base64,QUJD', 'file:///x.jpg', 'javascript:alert(1)', 'data:image/png;base64,"><script>'],
+      }
     );
     const html = reportHtml(r);
     expect(html).not.toContain('<script>');

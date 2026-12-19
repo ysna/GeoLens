@@ -11,7 +11,7 @@ import { LocalityCard } from '@/components/locality-card';
 import { VerdictPanel } from '@/components/verdict-panel';
 import { Spacing } from '@/constants/theme';
 import { ApiError, identify } from '@/lib/api';
-import { history, newId, saveThumbnail, snapshot, type HistoryRecord } from '@/lib/history';
+import { history, newId, saveThumbnail, snapshot, snapshotTop3, type HistoryRecord } from '@/lib/history';
 import { makeThumbnail, prepareImage } from '@/lib/images';
 import { ERROR_MESSAGES } from '@/lib/normalize';
 import { cleanObservations } from '@/lib/observations';
@@ -70,6 +70,7 @@ export default function ResultScreen() {
           observations: obs,
           tests: s.tests,
           photosOnlyTop: snapshot(topCandidate(s.photosOnly)),
+          photosOnlyTop3: snapshotTop3(s.photosOnly),
           result: s.current,
           verdict: existing?.verdict ?? null,
           feedbackSent: existing?.feedbackSent ?? false,

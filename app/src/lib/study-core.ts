@@ -32,6 +32,19 @@ export const SPECIMEN_BASIS_LABEL: Record<SpecimenBasis, string> = {
   tentative: 'Tentative',
 };
 
+/**
+ * Which part of the study a specimen belongs to. "development" specimens may have been used to tune the
+ * app; "evaluation" specimens are held out for the final numbers. Missing on older specimens (unspecified).
+ */
+export const SPECIMEN_SETS = ['development', 'evaluation'] as const;
+export type SpecimenSet = (typeof SPECIMEN_SETS)[number];
+export const SPECIMEN_SET_LABEL: Record<SpecimenSet, string> = {
+  development: 'Development',
+  evaluation: 'Evaluation (held out)',
+};
+/** Default for new specimens. */
+export const DEFAULT_SPECIMEN_SET: SpecimenSet = 'evaluation';
+
 export type StudySpecimen = {
   id: string;
   /** Short code written on the specimen label, e.g. "S01". */
@@ -42,6 +55,8 @@ export type StudySpecimen = {
   trueName: string;
   /** How the true identity is known; missing on specimens saved before this field existed. */
   basis?: SpecimenBasis;
+  /** Development vs evaluation (held out); missing = unspecified (older specimens). */
+  set?: SpecimenSet;
   source: string;
   notes: string;
   createdAt: number;
@@ -188,12 +203,14 @@ export function migrateSpecimen(raw: unknown): StudySpecimen | null {
   if (!trueName) return null;
   const createdAt = num(r.createdAt);
   const basis = SPECIMEN_BASES.includes(r.basis as SpecimenBasis) ? (r.basis as SpecimenBasis) : undefined;
+  const set = SPECIMEN_SETS.includes(r.set as SpecimenSet) ? (r.set as SpecimenSet) : undefined;
   return {
     id,
     code,
     trueId,
     trueName,
     ...(basis ? { basis } : {}),
+    ...(set ? { set } : {}),
     source: str(r.source),
     notes: str(r.notes),
     createdAt,

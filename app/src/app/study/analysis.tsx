@@ -6,7 +6,7 @@ import { useMemo, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { notify } from '@/components/study-ui';
-import { Button, Card, Expandable, Section, T } from '@/components/ui';
+import { Button, Card, Chip, Expandable, Section, T } from '@/components/ui';
 import { APP_NAME, appVersion } from '@/constants/app-info';
 import { Radius, Spacing } from '@/constants/theme';
 import { copyText, shareTextFile, type ShareOutcome } from '@/lib/share';
@@ -15,15 +15,21 @@ import {
   accuracyLab,
   analyzeStudy,
   CAVEAT,
-  excludeTentative,
-  LAB_QUESTION,
-  SPECIMEN_RULE,
+  countedLine,
+  exclusionLines,
+  FINAL_NOT_TESTS,
   formatP,
+  LAB_QUESTION,
+  labData,
   pct,
   summaryText,
+  TEST_TYPE_CAVEAT,
+  TESTS_TRUTH_NOTE,
   trialsToCsv,
   type CalibrationRow,
   type GroupRow,
+  type LabOptions,
+  type Paired,
   type Proportion,
 } from '@/lib/study-stats';
 import { useTheme } from '@/lib/use-theme';
@@ -39,9 +45,11 @@ const OUTCOME_MSG: Record<ShareOutcome, string> = {
 export default function AnalysisScreen() {
   const { colors } = useTheme();
   const { data } = useStudy();
-  // Tentative specimens are left out of every number on this screen.
-  const an = useMemo(() => (data ? analyzeStudy(excludeTentative(data).data) : null), [data]);
-  const lab = useMemo(() => (data ? accuracyLab(data) : null), [data]);
+  const [truth, setTruth] = useState<NonNullable<LabOptions['truth']>>('all');
+  const [set, setSet] = useState<NonNullable<LabOptions['set']>>('all');
+  // Tentative specimens (and anything the filters remove) are left out of every number on this screen.
+  const an = useMemo(() => (data ? analyzeStudy(labData(data, { truth, set }).data) : null), [data, truth, set]);
+  const lab = useMemo(() => (data ? accuracyLab(data, { truth, set }) : null), [data, truth, set]);
   const [busy, setBusy] = useState<string | null>(null);
 
   if (!data || !an || !lab) return <View style={{ flex: 1, backgroundColor: colors.background }} />;
@@ -92,32 +100,104 @@ export default function AnalysisScreen() {
         <T variant="label">Research question</T>
         <T variant="h2">{LAB_QUESTION}</T>
         <T variant="small" muted>
-          {lab.nSpecimens} specimens · {SPECIMEN_RULE}
-          {lab.excludedTentative > 0 ? ` ${lab.excludedTentative} tentative excluded.` : ''}
-          {lab.noBasis > 0 ? ` ${lab.noBasis} without a recorded basis.` : ''}
+          {lab.nSpecimens} specimens counted · {lab.withTests} with a physical test
         </T>
       </Card>
 
+      <Card style={{ gap: Spacing.sm }}>
+        <T variant="small" style={{ fontWeight: '700' }}>
+          True identity
+        </T>
+        <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="True identity filter">
+          <Chip label="All non-tentative" selected={truth === 'all'} onPress={() => setTruth('all')} />
+          <Chip label="Independent truth only (label or expert)" selected={truth === 'independent'} onPress={() => setTruth('independent')} />
+        </View>
+        <T variant="small" style={{ fontWeight: '700' }}>
+          Specimens
+        </T>
+        <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="Specimen set filter">
+          <Chip label="All" selected={set === 'all'} onPress={() => setSet('all')} />
+          <Chip label="Evaluation only" selected={set === 'evaluation'} onPress={() => setSet('evaluation')} />
+        </View>
+      </Card>
+
       {lab.nSpecimens === 0 ? (
-        <T muted>Finish at least one trial to see results.</T>
+        <T muted>No specimens to count with these filters. Finish at least one trial.</T>
       ) : (
         <>
-          <Section label="Top-1 by stage (95% Wilson CI)">
+          <Section label="Top-1, all specimens (95% Wilson CI)">
             <Card>
               <AccRow label="Photo only" x={lab.photo.top1} />
-              <AccRow label="Photo + observations" x={lab.observed.top1} />
-              <AccRow label="Photo + tests (final)" x={lab.tests.top1} />
+              <AccRow label="Final identification (all specimens)" x={lab.final.top1} />
               <T variant="small" muted>
-                {lab.withTests} of {lab.nSpecimens} used a test. Observations: only trials that added them.
+                Paired: b = {lab.mcnemar.b}, c = {lab.mcnemar.c}, exact McNemar {formatP(lab.mcnemar.p)}.
+              </T>
+              <T variant="small" style={{ color: colors.confMedium, fontWeight: '700' }}>
+                {FINAL_NOT_TESTS}
               </T>
             </Card>
           </Section>
 
-          <Section label="Top-3 by stage">
+          <Section label={`Specimens with at least one physical test (n=${lab.testedPaired.n})`}>
+            <PairedCard x={lab.testedPaired} firstLabel="Photo only" secondLabel="Final" firstShort="Photo" secondShort="Final" />
+          </Section>
+
+          <Section label={`Specimens with an observations stage (n=${lab.observedPaired.n})`}>
+            <PairedCard
+              x={lab.observedPaired}
+              firstLabel="Photo only"
+              secondLabel="Photo + observations"
+              firstShort="Photo"
+              secondShort="Obs."
+            />
+          </Section>
+
+          <Section label="Who is counted">
+            <Card style={{ gap: 4 }}>
+              <T variant="small" style={{ fontWeight: '700' }}>
+                {countedLine(lab.exclusions)}
+              </T>
+              {exclusionLines(lab.exclusions).map((l) => (
+                <T key={l} variant="small">
+                  • {l}
+                </T>
+              ))}
+            </Card>
+          </Section>
+
+          <Section label="How the true identity is known">
+            <Card style={{ gap: 4 }}>
+              <View style={styles.table}>
+                <Cell head>Label</Cell>
+                <Cell head>Expert</Cell>
+                <Cell head>Phys. tests</Cell>
+                <Cell head>Not recorded</Cell>
+              </View>
+              <View style={styles.table}>
+                <Cell>{lab.basisCounts.label}</Cell>
+                <Cell>{lab.basisCounts.expert}</Cell>
+                <Cell>{lab.basisCounts.tests}</Cell>
+                <Cell>{lab.basisCounts.notRecorded}</Cell>
+              </View>
+              <T variant="small" muted>
+                {TESTS_TRUTH_NOTE} Use “Independent truth only” to leave those out.
+              </T>
+            </Card>
+          </Section>
+
+          <Section label="Top-3 (95% Wilson CI)">
             <Card>
               <AccRow label="Photo only" x={lab.photo.top3} />
-              {lab.observed.top3.n > 0 && <AccRow label="Photo + observations" x={lab.observed.top3} />}
-              <AccRow label="Photo + tests (final)" x={lab.tests.top3} />
+              <AccRow label="Final identification (all specimens)" x={lab.final.top3} />
+              {lab.observedTop3.n > 0 && (
+                <>
+                  <T variant="small" muted>
+                    With an observations stage (n={lab.observedTop3.n}):
+                  </T>
+                  <AccRow label="Photo only" x={lab.observedTop3.first} />
+                  <AccRow label="Photo + observations" x={lab.observedTop3.second} />
+                </>
+              )}
             </Card>
           </Section>
 
@@ -128,31 +208,108 @@ export default function AnalysisScreen() {
             </Card>
           </Section>
 
-          <Section label="Do the tests help? (paired top-1)">
-            <Card>
-              <View style={styles.table}>
-                <Cell head>{''}</Cell>
-                <Cell head>Final right</Cell>
-                <Cell head>Final wrong</Cell>
+          <Expandable title="Confusion table" icon="swap-horizontal-outline" summary={`${lab.confusion.length} pairs`}>
+            <T variant="small" muted>
+              Wrong top-1 answers: true → predicted, count per stage.
+            </T>
+            <View style={styles.table}>
+              <Cell head>True</Cell>
+              <Cell head>Predicted</Cell>
+              <Cell head narrow>Photo</Cell>
+              <Cell head narrow>Final</Cell>
+            </View>
+            {lab.confusion.length === 0 && <T muted>None</T>}
+            {lab.confusion.slice(0, 12).map((c) => (
+              <View key={`${c.trueName}-${c.predicted}`} style={styles.table}>
+                <Cell>{c.trueName}</Cell>
+                <Cell>{`→ ${c.predicted}`}</Cell>
+                <Cell narrow>{c.photo}</Cell>
+                <Cell narrow>{c.final}</Cell>
               </View>
-              <View style={styles.table}>
-                <Cell head>Photo right</Cell>
-                <Cell>{lab.mcnemar.a}</Cell>
-                <Cell>{`b = ${lab.mcnemar.b}`}</Cell>
+            ))}
+          </Expandable>
+
+          <Expandable title="Accuracy by mineral" icon="diamond-outline" summary={`${lab.byMineral.length} minerals`}>
+            <T variant="small" muted>
+              Top-1 correct, out of n specimens.
+            </T>
+            <View style={styles.table}>
+              <Cell head>True mineral</Cell>
+              <Cell head narrow>n</Cell>
+              <Cell head narrow>Photo</Cell>
+              <Cell head narrow>Final</Cell>
+            </View>
+            {lab.byMineral.map((r) => (
+              <View key={r.trueName} style={styles.table}>
+                <Cell>{r.trueName}</Cell>
+                <Cell narrow>{r.n}</Cell>
+                <Cell narrow>{r.photoCorrect}</Cell>
+                <Cell narrow>{r.finalCorrect}</Cell>
               </View>
-              <View style={styles.table}>
-                <Cell head>Photo wrong</Cell>
-                <Cell>{`c = ${lab.mcnemar.c}`}</Cell>
-                <Cell>{lab.mcnemar.d}</Cell>
+            ))}
+          </Expandable>
+
+          <Expandable title="Accuracy by test type" icon="flask-outline" summary={`${lab.byTestType.length} tests`}>
+            <T variant="small" muted>
+              Specimens whose trial used the test. Top-1; fixed = wrong → right, broken = right → wrong.
+            </T>
+            <View style={styles.table}>
+              <Cell head>Test</Cell>
+              <Cell head w={24}>n</Cell>
+              <Cell head w={44}>Photo</Cell>
+              <Cell head w={42}>Final</Cell>
+              <Cell head w={40}>Fixed</Cell>
+              <Cell head w={48}>Broken</Cell>
+            </View>
+            {lab.byTestType.length === 0 && <T muted>No tests recorded.</T>}
+            {lab.byTestType.map((r) => (
+              <View key={r.test} style={styles.table}>
+                <Cell>{r.short}</Cell>
+                <Cell w={24}>{r.n}</Cell>
+                <Cell w={44}>{pct(r.photo.p)}</Cell>
+                <Cell w={42}>{pct(r.final.p)}</Cell>
+                <Cell w={40}>{r.fixed}</Cell>
+                <Cell w={48}>{r.broken}</Cell>
               </View>
-              <T>
-                Exact McNemar, {lab.mcnemar.b + lab.mcnemar.c} discordant specimens: {formatP(lab.mcnemar.p)}.
-              </T>
-              <T variant="small" muted>
-                c = fixed by tests, b = broken by tests.
-              </T>
-            </Card>
-          </Section>
+            ))}
+            <T variant="small" style={{ color: colors.confMedium }}>
+              {TEST_TYPE_CAVEAT}
+            </T>
+          </Expandable>
+
+          <Expandable
+            title="Tests to identification"
+            icon="footsteps-outline"
+            summary={lab.testsToId.mean == null ? undefined : `mean ${lab.testsToId.mean.toFixed(1)}`}>
+            <T variant="small" muted>
+              Distinct physical tests per specimen (observations + guided tests).
+            </T>
+            <View style={styles.table}>
+              <Cell head>Mean</Cell>
+              <Cell head>Median</Cell>
+              <Cell head>Mean if right at final</Cell>
+            </View>
+            <View style={styles.table}>
+              <Cell>{lab.testsToId.mean == null ? '–' : lab.testsToId.mean.toFixed(2)}</Cell>
+              <Cell>{lab.testsToId.median == null ? '–' : String(lab.testsToId.median)}</Cell>
+              <Cell>
+                {lab.testsToId.meanWhenFinalCorrect == null
+                  ? '–'
+                  : `${lab.testsToId.meanWhenFinalCorrect.toFixed(2)} (n=${lab.testsToId.nFinalCorrect})`}
+              </Cell>
+            </View>
+            <View style={styles.table}>
+              <Cell head>0 tests</Cell>
+              <Cell head>1</Cell>
+              <Cell head>2</Cell>
+              <Cell head>3+</Cell>
+            </View>
+            <View style={styles.table}>
+              {lab.testsToId.distribution.map((k, i) => (
+                <Cell key={i}>{k}</Cell>
+              ))}
+            </View>
+          </Expandable>
         </>
       )}
 
@@ -359,6 +516,57 @@ function AccRow({ label, x }: { label: string; x: Proportion }) {
   );
 }
 
+/** Two methods on the same specimens: both accuracies, the 2×2 table and the exact McNemar test. */
+function PairedCard({
+  x,
+  firstLabel,
+  secondLabel,
+  firstShort,
+  secondShort,
+}: {
+  x: Paired;
+  firstLabel: string;
+  secondLabel: string;
+  firstShort: string;
+  secondShort: string;
+}) {
+  if (x.n === 0)
+    return (
+      <Card>
+        <T muted>No specimens yet.</T>
+      </Card>
+    );
+  return (
+    <Card>
+      <AccRow label={firstLabel} x={x.first} />
+      <AccRow label={secondLabel} x={x.second} />
+      <View>
+        <View style={styles.table}>
+          <Cell head>{''}</Cell>
+          <Cell head>{`${secondShort} right`}</Cell>
+          <Cell head>{`${secondShort} wrong`}</Cell>
+        </View>
+        <View style={styles.table}>
+          <Cell head>{`${firstShort} right`}</Cell>
+          <Cell>{x.a}</Cell>
+          <Cell>{`b = ${x.b}`}</Cell>
+        </View>
+        <View style={styles.table}>
+          <Cell head>{`${firstShort} wrong`}</Cell>
+          <Cell>{`c = ${x.c}`}</Cell>
+          <Cell>{x.d}</Cell>
+        </View>
+      </View>
+      <T>
+        Exact McNemar, {x.b + x.c} discordant: {formatP(x.p)}.
+      </T>
+      <T variant="small" muted>
+        Same {x.n} specimens. c = fixed, b = broken.
+      </T>
+    </Card>
+  );
+}
+
 /** Point estimate with its Wilson interval drawn on a 0–100% track. */
 function CiBar({ x }: { x: Proportion }) {
   const { colors } = useTheme();
@@ -391,9 +599,9 @@ function CiBar({ x }: { x: Proportion }) {
   );
 }
 
-function Cell({ children, head, narrow }: { children: string | number; head?: boolean; narrow?: boolean }) {
+function Cell({ children, head, narrow, w }: { children: string | number; head?: boolean; narrow?: boolean; w?: number }) {
   return (
-    <View style={narrow ? { width: 40 } : { flex: 1 }}>
+    <View style={w ? { width: w } : narrow ? { width: 46 } : { flex: 1 }}>
       <T variant="small" muted={head} style={head ? { fontWeight: '700' } : undefined}>
         {String(children)}
       </T>
@@ -447,5 +655,6 @@ const styles = StyleSheet.create({
   container: { padding: Spacing.lg, gap: Spacing.xl, paddingBottom: Spacing.xxl * 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   table: { flexDirection: 'row', gap: Spacing.sm, paddingVertical: 2 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
   track: { height: 10, borderRadius: Radius.sm, overflow: 'visible' },
 });

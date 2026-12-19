@@ -155,3 +155,16 @@ describe('Macrostrat bedrock', () => {
     await expect(fetchBedrock(34.75, -92.29, hang, 20)).rejects.toThrow('timeout');
   });
 });
+
+describe('parseBedrock with live-shaped Macrostrat data', () => {
+  it('skips Water and units without lithology', () => {
+    const { parseBedrock } = require('../src/lib/macrostrat');
+    const json = { success: { data: [
+      { name: 'Water', lith: '' },
+      { name: 'Coarse unit', lith: '' },
+      { name: 'Jackfork Sandstone', lith: 'Major:{sandstone}', best_int_name: 'Bashkirian' },
+    ] } };
+    expect(parseBedrock(json)?.name).toBe('Jackfork Sandstone');
+    expect(parseBedrock({ success: { data: [{ name: 'Water' }, { name: 'Coarse unit' }] } })?.name).toBe('Coarse unit');
+  });
+});

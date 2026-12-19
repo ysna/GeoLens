@@ -4,12 +4,10 @@ import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useIsFocused } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
-import { NearEntry } from '@/components/near-ui';
 import { Button, Card, T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
-import { DiscoveryEntry } from '@/lib/discovery-ui';
 import { MAX_PHOTOS, useSession } from '@/lib/session';
 import { useTheme } from '@/lib/use-theme';
 
@@ -21,6 +19,8 @@ export default function CaptureScreen() {
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
+  /** Discovery: record your own guess before GeoLens answers. */
+  const [guessFirst, setGuessFirst] = useState(false);
   const cameraRef = useRef<CameraView>(null);
   const focused = useIsFocused();
   const full = photos.length >= MAX_PHOTOS;
@@ -158,13 +158,34 @@ export default function CaptureScreen() {
       <Button
         title={photos.length ? `Next (${photos.length}/${MAX_PHOTOS})` : 'Take a photo first'}
         disabled={photos.length === 0}
-        onPress={() => router.push('/observe')}
+        onPress={() => router.push(guessFirst ? '/discovery/specimen' : '/observe')}
       />
       <T variant="small" muted style={{ textAlign: 'center' }}>
         Up to {MAX_PHOTOS} angles of one specimen
       </T>
-      <DiscoveryEntry />
-      <NearEntry />
+      <Pressable
+        accessibilityRole="switch"
+        accessibilityState={{ checked: guessFirst }}
+        accessibilityLabel="Guess first"
+        accessibilityHint="Write down your own guess before GeoLens answers"
+        onPress={() => setGuessFirst((v) => !v)}
+        style={[styles.guess, { borderColor: colors.border }]}>
+        <Ionicons name="bulb-outline" size={20} color={colors.textMuted} />
+        <View style={{ flex: 1 }}>
+          <T style={{ fontWeight: '700' }}>Guess first</T>
+          <T variant="small" muted>
+            Your hypothesis, then the evidence
+          </T>
+        </View>
+        <Switch
+          value={guessFirst}
+          onValueChange={setGuessFirst}
+          trackColor={{ true: colors.primary, false: colors.border }}
+          thumbColor={Platform.OS === 'android' ? '#ffffff' : undefined}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        />
+      </Pressable>
     </ScrollView>
   );
 }
@@ -274,6 +295,14 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(34,48,74,0.6)',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  guess: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.md,
+    minHeight: 52,
+    paddingHorizontal: Spacing.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
   },
   permission: { flex: 1, justifyContent: 'center', padding: Spacing.lg },
   camBadge: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },

@@ -1,16 +1,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BrandTitle } from '@/components/ui';
-import { useSettings } from '@/lib/use-settings';
 import { useTheme } from '@/lib/use-theme';
 
+/** Four tabs, in this order: Identify | Learn | Notebook | About. Everything else opens on top of them. */
 export default function TabsLayout() {
   const { colors } = useTheme();
-  const [settings] = useSettings();
-  const studyOn = settings?.studyMode === true;
   return (
     <Tabs
       screenOptions={{
@@ -36,59 +32,22 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="history"
+        name="learn"
         options={{
-          title: 'Notebook',
-          headerTitle: () => <BrandTitle title="Field notebook" />,
-          tabBarIcon: ({ focused, size }) => (
-            <Ionicons name={focused ? 'albums' : 'albums-outline'} color={focused ? colors.accent : colors.textMuted} size={size} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="encyclopedia"
-        options={{
-          title: 'Minerals',
-          headerTitle: () => <BrandTitle title="Encyclopedia" />,
-          headerRight: () => (
-            <View style={styles.headerBtns}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Look-alikes"
-              onPress={() => router.push('/lookalikes')}
-              style={({ pressed }) => [
-                styles.quizBtn,
-                { backgroundColor: colors.brandSoft, opacity: pressed ? 0.7 : 1, marginRight: 0, paddingHorizontal: 0 },
-              ]}>
-              <Ionicons name="git-compare-outline" size={22} color={colors.accent} />
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Mineral quiz"
-              onPress={() => router.push('/quiz')}
-              style={({ pressed }) => [
-                styles.quizBtn,
-                { backgroundColor: colors.brandSoft, opacity: pressed ? 0.7 : 1 },
-              ]}>
-              <Ionicons name="school-outline" size={20} color={colors.accent} />
-              <Text style={{ color: colors.accent, fontWeight: '800', fontSize: 16 }}>Quiz</Text>
-            </Pressable>
-            </View>
-          ),
+          title: 'Learn',
+          headerTitle: () => <BrandTitle title="Learn" />,
           tabBarIcon: ({ focused, size }) => (
             <Ionicons name={focused ? 'book' : 'book-outline'} color={focused ? colors.accent : colors.textMuted} size={size} />
           ),
         }}
       />
       <Tabs.Screen
-        name="study"
+        name="history"
         options={{
-          title: 'Study',
-          headerTitle: () => <BrandTitle title="Study" />,
-          // Hidden unless "Study mode (validation)" is on in Settings.
-          href: studyOn ? undefined : null,
+          title: 'Notebook',
+          headerTitle: () => <BrandTitle title="Notebook" />,
           tabBarIcon: ({ focused, size }) => (
-            <Ionicons name={focused ? 'flask' : 'flask-outline'} color={focused ? colors.accent : colors.textMuted} size={size} />
+            <Ionicons name={focused ? 'albums' : 'albums-outline'} color={focused ? colors.accent : colors.textMuted} size={size} />
           ),
         }}
       />
@@ -105,18 +64,3 @@ export default function TabsLayout() {
     </Tabs>
   );
 }
-
-const styles = StyleSheet.create({
-  headerBtns: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  quizBtn: {
-    minHeight: 52,
-    minWidth: 52,
-    marginRight: 12,
-    paddingHorizontal: 14,
-    borderRadius: 999,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-  },
-});

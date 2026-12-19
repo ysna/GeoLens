@@ -33,6 +33,7 @@ export default function RootLayout() {
             headerBackButtonDisplayMode: 'minimal',
           }}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false, title: APP_NAME }} />
+          <Stack.Screen name="encyclopedia" options={{ headerShown: false }} />
           <Stack.Screen name="observe" options={{ title: 'Observations' }} />
           <Stack.Screen name="result" options={{ title: 'Result', gestureEnabled: true }} />
           <Stack.Screen name="record/[id]" options={{ title: 'Specimen' }} />
@@ -43,6 +44,7 @@ export default function RootLayout() {
           <Stack.Screen name="discovery/mystery" options={{ title: 'Mystery Mineral' }} />
           <Stack.Screen name="discovery/specimen" options={{ title: 'Guess first' }} />
           <Stack.Screen name="discovery/compare" options={{ title: 'Hypothesis vs GeoLens' }} />
+          <Stack.Screen name="study/index" options={{ title: 'Validation study' }} />
           <Stack.Screen name="study/specimen" options={{ title: 'Specimen' }} />
           <Stack.Screen name="study/new-trial" options={{ title: 'New trial' }} />
           <Stack.Screen name="study/trial/[id]" options={{ title: 'Trial' }} />

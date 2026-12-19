@@ -36,14 +36,17 @@ export function parseBedrock(json: unknown): Bedrock | null {
   const root = json as { success?: { data?: unknown } } | unknown[] | null;
   const data = Array.isArray(root) ? root : (root as { success?: { data?: unknown } } | null)?.success?.data;
   if (!Array.isArray(data)) return null;
+  let fallback: Bedrock | null = null;
   for (const x of data) {
     if (!x || typeof x !== 'object') continue;
     const u = x as Record<string, unknown>;
     const name = s(u.name) || s(u.strat_name);
-    if (!name) continue;
-    return { name, lithology: cleanLithology(s(u.lith)), age: ageText(u) };
+    if (!name || /^water$/i.test(name)) continue;
+    const unit = { name, lithology: cleanLithology(s(u.lith)), age: ageText(u) };
+    if (unit.lithology) return unit; // prefer a unit with real rock types
+    fallback ??= unit;
   }
-  return null;
+  return fallback;
 }
 
 export class BedrockError extends Error {}

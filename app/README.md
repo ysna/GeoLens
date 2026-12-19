@@ -36,12 +36,14 @@ between app, server and data is [`../docs/CONTRACT.md`](../docs/CONTRACT.md) (v2
 ## Screens
 
 ```
-src/app/(tabs)/index.tsx         Identify: camera + photo library, up to 3 photos of one specimen
+src/app/(tabs)/_layout.tsx       Four tabs: Identify | Learn | Notebook | About (checked by __tests__/tabs.test.ts)
+src/app/(tabs)/index.tsx         Identify: camera + photo library, up to 3 photos of one specimen; "Guess first" switch (Discovery)
 src/app/observe.tsx              Optional observations (streak, hardness, magnet, weight, acid, notes)
 src/app/result.tsx               Result: verdict + confidence, candidates, Next best test loop, "mark the answer"
 src/app/(tabs)/history.tsx       Field notebook (list)
 src/app/record/[id].tsx          Field notebook entry (you can mark/change the answer here too)
-src/app/(tabs)/encyclopedia.tsx  Offline encyclopedia search
+src/app/(tabs)/learn.tsx         Learn: encyclopedia search, 5 topic cards (Mystery, Quiz, Look-alikes, Everyday minerals, Near you), all minerals A–Z
+src/app/encyclopedia.tsx         Redirect: old /encyclopedia address → /learn
 src/app/mineral/[id].tsx         Encyclopedia entry (illustrated hero, 2×2 key facts, collapsible rows)
 src/app/quiz.tsx                 Mineral quiz: 10 offline questions, instant feedback, best score
 src/app/safety.tsx               Safety guide (from About and every Safety row/card)
@@ -52,7 +54,7 @@ src/app/uses/critical.tsx        Critical minerals & rare earths (collapsible ca
 src/app/near.tsx                 Minerals near you: state from location (offline) or picker, notable finds, common minerals, optional bedrock
 src/app/lookalikes/[id].tsx      One set: comparison table (decisive rows marked), how to tell them apart, best home test
 src/app/(tabs)/settings.tsx      About: developer, MIT/GitHub, privacy link, accuracy + Study mode toggles, Appearance (Light default / Dark / System)
-src/app/(tabs)/study.tsx         Study hub (tab shown only when Study mode is on): specimens, trials, model note
+src/app/study/index.tsx          Validation study hub (About → "Open validation study" when Study mode is on): specimens, trials, model note
 src/app/study/specimen.tsx       Create/edit a study specimen (code, true mineral, source, notes)
 src/app/study/new-trial.tsx      Blind trial: specimen code + conditions + 1–3 photos → identify → test loop → Finish
 src/app/study/trial/[id].tsx     Trial detail (true mineral revealed, answers scored)
@@ -275,7 +277,7 @@ the internal release to closed testing in Play Console.
 
 ## 4. Study mode (validation study)
 
-Settings → **Study mode (validation)** adds a **Study** tab.
+About → **Study mode** shows an **Open validation study** button (the study is not a tab).
 
 1. **Specimens:** add each known specimen with a code (S01, S02…), its true mineral (picked from the encyclopedia,
    or "Other" + name), source and how you confirmed it.

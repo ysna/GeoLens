@@ -1,12 +1,11 @@
 /**
- * "Found in the USA" row on mineral pages, the "Minerals near you" entry rows and mineral rows.
+ * "Found in the USA" row on mineral pages and mineral rows.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Radius, Spacing, TapTarget } from '@/constants/theme';
-import { EntryRow } from '@/lib/discovery-ui';
 import { isWidespread } from '@/lib/near-me';
 import type { Mineral } from '@/lib/types';
 import { stateName } from '@/lib/us-states';
@@ -16,11 +15,6 @@ import { T, Tag } from './ui';
 
 export function openNear(state?: string) {
   router.push(state ? { pathname: '/near', params: { state } } : '/near');
-}
-
-/** Minerals tab / Identify home: one row into "Minerals near you". */
-export function NearEntry() {
-  return <EntryRow title="Minerals near you" sub="What's found in your state" icon="navigate-outline" onPress={() => openNear()} />;
 }
 
 /** Mineral page: notable US localities as state chips. Renders nothing when there is nothing to show. */

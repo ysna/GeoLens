@@ -74,7 +74,7 @@ export default function SettingsScreen() {
           disabled={!settings}
           onChange={(v) => setSettings({ studyMode: v })}
         />
-        {studyOn && <Button title="Open Study" variant="secondary" onPress={() => router.push('/study')} />}
+        {studyOn && <Button title="Open validation study" variant="secondary" onPress={() => router.push('/study')} />}
         <View style={[styles.sep, { backgroundColor: colors.border }]} />
         <View style={{ gap: Spacing.sm }}>
           <T style={{ fontWeight: '700' }}>Appearance</T>

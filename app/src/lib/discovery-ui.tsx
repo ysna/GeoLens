@@ -1,5 +1,5 @@
 /**
- * Discovery mode building blocks (shared by the src/app/discovery screens and the two entry points).
+ * Discovery mode building blocks (shared by the src/app/discovery screens).
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
@@ -9,7 +9,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Palette, Radius, Spacing, TapTarget } from '@/constants/theme';
 import { T } from '@/components/ui';
 
-import { formatMysteryNumber, mysteryNumber, type Fit } from './discovery';
+import { formatMysteryNumber, type Fit } from './discovery';
 import { colorHex, formatFormula, isDark } from './formula';
 import { searchMinerals } from './minerals';
 import type { Mineral } from './types';
@@ -176,46 +176,6 @@ export function ReasonInput({ value, onChange }: { value: string; onChange: (v: 
   );
 }
 
-export function EntryRow({ title, sub, icon, onPress }: { title: string; sub: string; icon: keyof typeof Ionicons.glyphMap; onPress: () => void }) {
-  const { colors } = useTheme();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${title}. ${sub}`}
-      onPress={onPress}
-      style={({ pressed }) => [styles.entry, { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.75 : 1 }]}>
-      <View style={[styles.entryIcon, { backgroundColor: colors.brandSoft }]}>
-        <Ionicons name={icon} size={20} color={colors.accent} />
-      </View>
-      <View style={{ flex: 1 }}>
-        <T style={{ fontWeight: '800' }}>{title}</T>
-        <T variant="small" muted numberOfLines={1}>
-          {sub}
-        </T>
-      </View>
-      <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
-    </Pressable>
-  );
-}
-
-/** Identify home entry: guess first, then check with GeoLens. */
-export function DiscoveryEntry() {
-  return <EntryRow title="Discovery: guess first" sub="Your hypothesis, then the evidence" icon="bulb-outline" onPress={() => router.push('/discovery/specimen')} />;
-}
-
-/** Minerals tab entry: today's Mystery Mineral. */
-export function MysteryEntry() {
-  const n = mysteryNumber();
-  return (
-    <EntryRow
-      title={`Mystery Mineral ${formatMysteryNumber(n)}`}
-      sub="Don't reveal the answer. Discover it."
-      icon="help-circle-outline"
-      onPress={() => router.push('/discovery')}
-    />
-  );
-}
-
 export const discoveryStyles = StyleSheet.create({
   container: { padding: Spacing.lg, gap: Spacing.md, paddingBottom: Spacing.xxl * 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
@@ -257,14 +217,4 @@ const styles = StyleSheet.create({
   optionText: { flex: 1, fontSize: 17, fontWeight: '700' },
   link: { minHeight: TapTarget, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   reason: { minHeight: TapTarget, borderWidth: 1, borderRadius: Radius.md, paddingHorizontal: Spacing.md, fontSize: 16 },
-  entry: {
-    minHeight: 64,
-    borderWidth: 1,
-    borderRadius: Radius.lg,
-    padding: Spacing.md,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.md,
-  },
-  entryIcon: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
 });

@@ -1,5 +1,5 @@
 /**
- * "Minerals in everyday life" building blocks: the Minerals-tab entry, theme icon tile,
+ * "Minerals in everyday life" building blocks: theme icon tile,
  * source-mineral chips (link to the encyclopedia) and the compact "Used in" row on mineral pages.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -19,27 +19,6 @@ export function UseIconTile({ icon, size = 44 }: { icon: UseIcon; size?: number 
     <View style={[styles.iconTile, { width: size, height: size, backgroundColor: colors.brandSoft }]}>
       <Ionicons name={icon} size={Math.round(size * 0.5)} color={colors.accent} />
     </View>
-  );
-}
-
-/** Minerals tab: one row into the hub. */
-export function UsesEntry() {
-  const { colors } = useTheme();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel="Everyday minerals. Phones, EVs, buildings and more"
-      onPress={() => router.push('/uses')}
-      style={({ pressed }) => [styles.entry, { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.75 : 1 }]}>
-      <UseIconTile icon="phone-portrait-outline" size={36} />
-      <View style={{ flex: 1 }}>
-        <T style={{ fontWeight: '800' }}>Everyday minerals</T>
-        <T variant="small" muted numberOfLines={1}>
-          Phones, EVs, buildings and more
-        </T>
-      </View>
-      <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
-    </Pressable>
   );
 }
 
@@ -130,15 +109,6 @@ const styles = StyleSheet.create({
   q: { flexDirection: 'row', gap: Spacing.md, alignItems: 'flex-start' },
   qNum: { width: 26, height: 26, borderRadius: 13, textAlign: 'center', lineHeight: 26, fontWeight: '800', fontSize: 14, overflow: 'hidden' },
   iconTile: { borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  entry: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.md,
-    borderWidth: 1,
-    borderRadius: Radius.lg,
-    paddingHorizontal: Spacing.md,
-    minHeight: 60,
-  },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
   chip: { minHeight: 40, paddingHorizontal: Spacing.md, borderRadius: 999, justifyContent: 'center' },
   chipText: { fontSize: 14, fontWeight: '700' },

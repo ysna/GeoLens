@@ -4,7 +4,7 @@ import type { KV } from './history-core';
 export type Settings = {
   /** Opt-in anonymous accuracy feedback. OFF by default. */
   shareAccuracy: boolean;
-  /** Validation-study tools (Study tab). Off by default. Study data never leaves the device. */
+  /** Validation-study tools (opened from About). Off by default. Study data never leaves the device. */
   studyMode: boolean;
   /** Appearance. Light by default. */
   theme: ThemePref;

@@ -80,4 +80,14 @@ data/minerals.json entries gain:
 - `composition`: array of {"element":"Si","wt_pct":46.74} computed from the ideal end-member formula (rounded to 2 dp, sums ~100); [] when the formula is variable/solid-solution, in which case `composition_note` explains (e.g. "Mg–Fe solid solution; Mg-rich forsterite ~ Mg 34.6%, Si 20.0%, O 45.5%")
 - `composition_note`: string ("" if none)
 
+## Safety, scores and look-alikes (2026-12-19)
+data/minerals.json entries gain:
+- `hazard`: "none" | "asbestos" | "radioactive" | "toxic" — the most serious handling hazard (asbestos > radioactive > toxic). Asbestos = chrysotile and the asbestiform amphiboles (tremolite, actinolite, riebeckite/crocidolite, grunerite/amosite). Must agree with `toxic` / `radioactive` (checked by data/validate.mjs).
+
+Rule (server normalize + app): if any top-3 candidate has hazard asbestos or radioactive, `next_test` is never a destructive test (streak, hardness/scratch, acid); such a next_test becomes null. Magnetic, weight (heft), uv and cleavage (look only) stay allowed. The prompt tells the model the same.
+
+Candidate `probability` keeps its name on the wire, but it is a **candidate score** (0–100) that ranks candidates; it is not a calibrated probability. The app shows "Score 58" / "58/100", never "58%".
+
+data/lookalikes.json (new, validated by data/validate-lookalikes.mjs, copied into the app by `npm run sync-data`): `{ "version": 1, "sets": [{ id, minerals[2-4], title, lesson, polymorph?, properties[2-4]: { key, decisive?, values?: { <mineral id>: short text } }, best_test: { test: streak|hardness|acid|magnet|heft|uv|visual, text }, tell_apart }] }`. Values may be omitted for keys the app derives from minerals.json (hardness, streak, density, acid, magnetic, cleavage, crystal_system, luster, fluorescence, formula); `tenacity`, `color`, `optics` need values. Sets with a hazardous mineral must use a non-destructive best test (magnet, heft, uv, visual).
+
 App-only (never sent to server): Study mode records, locality text and optional coordinates in the field notebook.

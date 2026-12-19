@@ -15,21 +15,39 @@ const HERO_H = 210;
  * Illustrated hero for an encyclopedia entry (no photos in the dataset): a tile tinted from the
  * mineral's first color, crossed by translucent crystal facets, with the formula set large.
  */
-export function CrystalHero({ formula, color, label }: { formula: string; color?: string; label: string }) {
+export function CrystalHero({
+  formula,
+  color,
+  label,
+  compact,
+}: {
+  formula: string;
+  color?: string;
+  label: string;
+  /** Small tile (look-alike pairs side by side). */
+  compact?: boolean;
+}) {
   const base = colorHex(color);
   const dark = isDark(base);
   const ink = dark ? '#ffffff' : Palette.light.text;
   const f = formatFormula(formula);
-  const size = f.length <= 6 ? 54 : f.length <= 10 ? 42 : f.length <= 18 ? 30 : 22;
+  const full = f.length <= 6 ? 54 : f.length <= 10 ? 42 : f.length <= 18 ? 30 : 22;
+  const size = compact ? Math.round(full * 0.55) : full;
   return (
-    <View style={[styles.hero, { backgroundColor: base }]} accessible accessibilityRole="image" accessibilityLabel={label}>
+    <View
+      style={[styles.hero, { backgroundColor: base }, compact && styles.compact]}
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={label}>
       <View style={[styles.facet, { width: 300, height: 300, right: -120, top: -150, backgroundColor: 'rgba(255,255,255,0.28)' }]} />
       <View style={[styles.facet, { width: 220, height: 220, left: -110, bottom: -130, backgroundColor: 'rgba(255,255,255,0.18)' }]} />
       <View style={[styles.facet, { width: 160, height: 160, right: 30, bottom: -110, backgroundColor: 'rgba(34,48,74,0.08)' }]} />
       <View style={[styles.facet, { width: 90, height: 90, left: 40, top: -50, backgroundColor: 'rgba(255,111,127,0.22)' }]} />
-      <View style={[styles.gem, { borderColor: dark ? 'rgba(255,255,255,0.55)' : 'rgba(34,48,74,0.18)' }]}>
-        <Ionicons name="diamond-outline" size={22} color={ink} style={{ opacity: 0.7 }} />
-      </View>
+      {!compact && (
+        <View style={[styles.gem, { borderColor: dark ? 'rgba(255,255,255,0.55)' : 'rgba(34,48,74,0.18)' }]}>
+          <Ionicons name="diamond-outline" size={22} color={ink} style={{ opacity: 0.7 }} />
+        </View>
+      )}
       <Text style={[styles.formula, { color: ink, fontSize: size, lineHeight: size * 1.2 }]} numberOfLines={2}>
         {f || '—'}
       </Text>
@@ -104,6 +122,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: Spacing.lg,
   },
+  compact: { height: 104, borderRadius: Radius.lg, padding: Spacing.sm },
   facet: { position: 'absolute', transform: [{ rotate: '45deg' }], borderRadius: 18 },
   gem: {
     position: 'absolute',

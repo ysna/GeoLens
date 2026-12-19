@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Copy ../data/minerals.json (monorepo data folder) to app/assets/minerals.json.
+ * Copy ../data/minerals.json and ../data/lookalikes.json (monorepo data folder) to app/assets/.
  * Metro does not bundle files outside the project root, so the app keeps its own copy.
  * Usage: npm run sync-data
  */
@@ -48,3 +48,20 @@ if (problems.length) fail(`minerals.json has ${problems.length} problem(s):\n  $
 
 fs.writeFileSync(dst, JSON.stringify(data, null, 2) + '\n');
 console.log(`Copied ${data.length} minerals to ${path.relative(process.cwd(), dst)}.`);
+
+// Look-alike sets: validated against minerals.json by ../data/validate-lookalikes.mjs, then copied.
+const laSrc = path.resolve(__dirname, '..', '..', 'data', 'lookalikes.json');
+const laDst = path.resolve(__dirname, '..', 'assets', 'lookalikes.json');
+if (!fs.existsSync(laSrc)) fail(`Source not found: ${laSrc}`);
+try {
+  require('child_process').execFileSync(
+    process.execPath,
+    [path.resolve(__dirname, '..', '..', 'data', 'validate-lookalikes.mjs'), laSrc, src],
+    { stdio: 'inherit' }
+  );
+} catch {
+  fail('lookalikes.json is invalid (see above).');
+}
+const sets = JSON.parse(fs.readFileSync(laSrc, 'utf8'));
+fs.writeFileSync(laDst, JSON.stringify(sets, null, 2) + '\n');
+console.log(`Copied ${sets.sets.length} look-alike sets to ${path.relative(process.cwd(), laDst)}.`);

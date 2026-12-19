@@ -163,7 +163,7 @@ export default function AnalysisScreen() {
               <CalTable rows={an.calibration.final} />
               <T variant="small" muted>
                 Well calibrated: “Confident” answers are right more often than “Likely”, and accuracy is close to
-                the mean top probability.
+                the mean top score.
               </T>
             </Card>
           </Section>
@@ -349,14 +349,14 @@ function CalTable({ rows }: { rows: CalibrationRow[] }) {
         <Cell head>Confidence</Cell>
         <Cell head>n</Cell>
         <Cell head>Accuracy</Cell>
-        <Cell head>Mean top %</Cell>
+        <Cell head>Mean top score</Cell>
       </View>
       {rows.map((r) => (
         <View key={r.level} style={styles.table}>
           <Cell>{r.level}</Cell>
           <Cell>{r.n}</Cell>
           <Cell>{pct(r.accuracy.p)}</Cell>
-          <Cell>{r.meanTopProbability == null ? '–' : `${r.meanTopProbability.toFixed(0)}%`}</Cell>
+          <Cell>{r.meanTopProbability == null ? '–' : r.meanTopProbability.toFixed(0)}</Cell>
         </View>
       ))}
     </View>

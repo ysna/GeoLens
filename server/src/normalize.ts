@@ -1,6 +1,6 @@
 import type { Candidate, Confidence, IdentifyResponse, NextTest, PhotoAgreement } from "./types";
 import type { Lookup } from "./mineralIndex";
-import { canonicalTest } from "./tests";
+import { canonicalTest, DESTRUCTIVE_TESTS } from "./tests";
 
 export const MAX_CANDIDATES = 3;
 /** "high" confidence requires at least this top-1 probability. */
@@ -125,6 +125,11 @@ export function normNextTest(raw: unknown, used: Set<string>): NextTest | null {
   return { test, question, how: s(t.how, 300), options: options.slice(0, MAX_OPTIONS) };
 }
 
+/** True when any (top-3) candidate is an asbestos or radioactive mineral. */
+export function hasDustHazard(candidates: Candidate[], dusty: Set<string>): boolean {
+  return candidates.slice(0, MAX_CANDIDATES).some((c) => c.id !== null && dusty.has(c.id));
+}
+
 /**
  * Raw model tool input (unknown) -> a response that satisfies docs/CONTRACT.md v2.
  * - coerce strings/arrays, cap lengths, strip healing/metaphysical sentences
@@ -134,6 +139,8 @@ export function normNextTest(raw: unknown, used: Set<string>): NextTest | null {
  * - safety notes added from the index's toxic/radioactive flags
  * - confidence/photo_agreement enums enforced ("single" iff one photo)
  * - next_test dropped if confidence is high, it repeats a used test, or has < 2 options
+ * - next_test dropped if it is destructive (streak / hardness / acid) and an asbestos or radioactive
+ *   mineral is among the candidates
  */
 export function normalizeResponse(raw: unknown, ctx: NormalizeContext = {}): IdentifyResponse {
   const { lookup, imageCount, usedTests = new Set<string>() } = ctx;
@@ -144,10 +151,13 @@ export function normalizeResponse(raw: unknown, ctx: NormalizeContext = {}): Ide
     .filter((c): c is Candidate => c !== null);
 
   const safetyNotes: { name: string; note: string }[] = [];
+  /** Candidate keys (id or name) whose index entry is asbestos or radioactive. */
+  const dusty = new Set<string>();
   if (lookup && lookup.size > 0) {
     candidates = candidates.map((c) => {
       const hit = lookup.resolve(c.id, c.name);
       if (!hit) return { ...c, id: null };
+      if (hit.hazard === "asbestos" || hit.hazard === "radioactive") dusty.add(hit.id);
       // Index safety notes (toxic / radioactive / asbestos-bearing varieties) are always surfaced.
       if (hit.radioactive || hit.toxic || hit.safety) {
         const note = hit.safety || (hit.radioactive ? SAFETY_DEFAULT_RADIOACTIVE : SAFETY_DEFAULT_TOXIC);
@@ -208,7 +218,9 @@ export function normalizeResponse(raw: unknown, ctx: NormalizeContext = {}): Ide
   }
   if (photo_agreement !== "mixed") agreement_note = "";
 
-  const next_test = confidence === "high" || candidates.length === 0 ? null : normNextTest(r.next_test, usedTests);
+  let next_test = confidence === "high" || candidates.length === 0 ? null : normNextTest(r.next_test, usedTests);
+  // Never ask for a scratch, streak or acid test while an asbestos / radioactive mineral is in the top 3.
+  if (next_test && hasDustHazard(candidates, dusty) && DESTRUCTIVE_TESTS.has(next_test.test)) next_test = null;
 
   return {
     is_mineral: isMineral,

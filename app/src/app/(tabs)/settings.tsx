@@ -52,6 +52,7 @@ export default function SettingsScreen() {
           text={`Free & open source (${LICENSE})`}
           onPress={REPO_URL ? () => Linking.openURL(REPO_URL) : undefined}
         />
+        <Row icon="warning-outline" text="Safety guide" internal onPress={() => router.push('/safety')} />
         {!!PRIVACY_URL && (
           <Row icon="shield-checkmark-outline" text="Privacy policy" onPress={() => Linking.openURL(PRIVACY_URL)} />
         )}
@@ -95,7 +96,18 @@ export default function SettingsScreen() {
   );
 }
 
-function Row({ icon, text, onPress }: { icon: keyof typeof Ionicons.glyphMap; text: string; onPress?: () => void }) {
+function Row({
+  icon,
+  text,
+  onPress,
+  internal,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  text: string;
+  onPress?: () => void;
+  /** Opens a screen in the app (chevron) instead of an external link. */
+  internal?: boolean;
+}) {
   const { colors } = useTheme();
   const body = (
     <>
@@ -103,13 +115,13 @@ function Row({ icon, text, onPress }: { icon: keyof typeof Ionicons.glyphMap; te
       <T style={{ flex: 1, fontWeight: onPress ? '700' : '500', color: onPress ? colors.accent : colors.text }}>
         {text}
       </T>
-      {onPress && <Ionicons name="open-outline" size={18} color={colors.textMuted} />}
+      {onPress && <Ionicons name={internal ? 'chevron-forward' : 'open-outline'} size={18} color={colors.textMuted} />}
     </>
   );
   if (!onPress) return <View style={styles.row}>{body}</View>;
   return (
     <Pressable
-      accessibilityRole="link"
+      accessibilityRole={internal ? 'button' : 'link'}
       accessibilityLabel={text}
       onPress={onPress}
       style={({ pressed }) => [styles.row, { opacity: pressed ? 0.7 : 1 }]}>

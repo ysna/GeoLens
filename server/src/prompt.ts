@@ -36,6 +36,7 @@ const BASE = `You are an experienced field mineralogist who identifies specimens
 - NEVER propose a test that is already listed in the user's observations or test results.
 - "question": a short question the user answers by tapping. "how": 1-2 safe sentences a beginner can follow. "options": 2-5 short, mutually exclusive answers a beginner can tell apart (e.g. for streak: "white/colorless", "reddish-brown", "black", "other").
 - Set "next_test" to null if confidence is "high", or if no remaining home test would meaningfully change the ranking.
+- If any plausible candidate is an asbestos mineral (chrysotile, fibrous tremolite / actinolite, riebeckite / crocidolite, grunerite / amosite) or radioactive (uraninite, autunite, torbernite, monazite, allanite, ...), NEVER suggest a destructive test: no streak, no hardness / scratch, no acid (these make dust or powder). Choose only magnetic, weight, uv or cleavage (look only, do not break it), or set "next_test" to null.
 
 ## Not a mineral, or unusable photos
 - "is_mineral" is true when the object is likely a natural mineral or a rock made of minerals.

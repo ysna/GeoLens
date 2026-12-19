@@ -266,9 +266,9 @@ export function summaryText(an: StudyAnalysis, meta: { appVersion: string; model
     ['Calibration, photos only', an.calibration.photo],
     ['Calibration, after tests', an.calibration.final],
   ] as const) {
-    L.push(`${title} (confidence: n, top-1 accuracy, mean top probability)`);
+    L.push(`${title} (confidence: n, top-1 accuracy, mean top score)`);
     for (const r of rows)
-      L.push(`  ${r.level}: n=${r.n}, ${pct(r.accuracy.p, 1)}, ${r.meanTopProbability == null ? '–' : `${r.meanTopProbability.toFixed(1)}%`}`);
+      L.push(`  ${r.level}: n=${r.n}, ${pct(r.accuracy.p, 1)}, ${r.meanTopProbability == null ? '–' : r.meanTopProbability.toFixed(1)}`);
   }
   L.push('');
   for (const [title, rows] of [

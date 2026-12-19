@@ -37,6 +37,19 @@ describe("scripts/build-mineral-index.mjs", () => {
       build([{ id: "calcite", name: "Calcite", cleavage: "perfect rhombohedral", formation: "Forms in limestone.", composition: [{ element: "Ca", wt_pct: 40.04 }] }]),
     ).toEqual([{ id: "calcite", name: "Calcite", cleavage: "perfect rhombohedral", formation: "Forms in limestone." }]);
   });
+  it("carries the hazard enum (omitted for none or junk)", () => {
+    expect(
+      build([
+        { id: "chrysotile", name: "Chrysotile", toxic: true, hazard: "asbestos", safety_note: "Asbestos." },
+        { id: "quartz", name: "Quartz", hazard: "none" },
+        { id: "x", name: "X", hazard: "spicy" },
+      ]),
+    ).toEqual([
+      { id: "chrysotile", name: "Chrysotile", toxic: true, hazard: "asbestos", safety: "Asbestos." },
+      { id: "quartz", name: "Quartz" },
+      { id: "x", name: "X" },
+    ]);
+  });
   it("falls back to v1 (name_en) and drops Korean text", () => {
     expect(
       build([{ id: "galena", name_ko: "방연석", name_en: "Galena", aliases_ko: ["방연광"], toxic: true, safety_note: "납 성분" }]),

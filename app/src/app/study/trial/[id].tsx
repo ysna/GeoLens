@@ -55,7 +55,7 @@ export default function TrialScreen() {
             <Mark ok={isMatch(s, c)} label={c.name} />
           </View>
           <T variant="small" muted>
-            {c.probability}%
+            Score {c.probability}
           </T>
         </View>
       ))}

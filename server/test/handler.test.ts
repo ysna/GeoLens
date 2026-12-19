@@ -183,6 +183,11 @@ describe("anthropic request building and prompt", () => {
     expect((b.body.system as any)[0].text).toContain("quartz|Quartz|amethyst");
     expect(b.body.tool_choice).toEqual({ type: "auto", disable_parallel_tool_use: true });
   });
+  it("system prompt forbids destructive tests when asbestos or radioactive candidates are plausible", () => {
+    const p = buildSystemPrompt([]);
+    expect(p).toMatch(/asbestos[^\n]*radioactive[^\n]*NEVER suggest a destructive test/);
+    expect(p).toContain("no streak, no hardness / scratch, no acid");
+  });
   it("system prompt is English and carries the v2 rules", () => {
     const p = buildSystemPrompt([]);
     expect(p).toMatch(/experienced field mineralogist/);

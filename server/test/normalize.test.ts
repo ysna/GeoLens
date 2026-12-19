@@ -207,3 +207,42 @@ describe("next_test", () => {
     expect(normNextTest(nt("cleavage"), new Set())?.test).toBe("cleavage");
   });
 });
+
+describe("next_test safety with asbestos / radioactive candidates", () => {
+  const lookup = buildLookup([
+    { id: "quartz", name: "Quartz" },
+    { id: "serpentine", name: "Serpentine", safety: "Fibrous varieties are asbestos." },
+    { id: "chrysotile", name: "Chrysotile", toxic: true, hazard: "asbestos", safety: "Asbestos." },
+    { id: "autunite", name: "Autunite", toxic: true, radioactive: true, hazard: "radioactive", safety: "Radioactive." },
+    { id: "galena", name: "Galena", toxic: true, hazard: "toxic", safety: "Lead." },
+  ]);
+  const run = (names: string[], test: string) =>
+    normalizeResponse(
+      { ...base, confidence: "low", candidates: names.map((n, i) => cand(n, 40 - i * 10)), next_test: nt(test) },
+      { lookup },
+    ).next_test;
+
+  it.each(["streak", "hardness", "scratch", "acid", "vinegar"])("drops destructive %s when chrysotile is a candidate", (t) => {
+    expect(run(["Serpentine", "Chrysotile"], t)).toBeNull();
+    expect(run(["Chrysotile"], t)).toBeNull();
+  });
+  it("drops destructive tests when a radioactive mineral is in the top 3", () => {
+    expect(run(["Quartz", "Galena", "Autunite"], "streak")).toBeNull();
+  });
+  it.each(["magnetic", "weight", "uv", "cleavage"])("keeps the non-destructive %s test", (t) => {
+    expect(run(["Chrysotile", "Autunite"], t)?.test).toBe(t);
+  });
+  it("leaves tests alone for toxic-only, plain or unknown candidates", () => {
+    expect(run(["Galena", "Quartz"], "streak")?.test).toBe("streak");
+    expect(run(["Serpentine"], "hardness")?.test).toBe("hardness");
+    expect(run(["Mystery rock"], "acid")?.test).toBe("acid");
+  });
+  it("a hazard candidate below the top 3 does not count", () => {
+    const r = normalizeResponse(
+      { ...base, confidence: "low", candidates: [cand("Quartz", 40), cand("Galena", 30), cand("Serpentine", 20), cand("Chrysotile", 5)], next_test: nt("streak") },
+      { lookup },
+    );
+    expect(r.candidates.map((c) => c.id)).toEqual(["quartz", "galena", "serpentine"]);
+    expect(r.next_test?.test).toBe("streak");
+  });
+});

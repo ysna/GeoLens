@@ -8,6 +8,7 @@ import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, View } fro
 
 import { Button, Card, T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
+import { DiscoveryEntry } from '@/lib/discovery-ui';
 import { MAX_PHOTOS, useSession } from '@/lib/session';
 import { useTheme } from '@/lib/use-theme';
 
@@ -161,6 +162,7 @@ export default function CaptureScreen() {
       <T variant="small" muted style={{ textAlign: 'center' }}>
         Up to {MAX_PHOTOS} angles of one specimen
       </T>
+      <DiscoveryEntry />
     </ScrollView>
   );
 }

@@ -1,12 +1,15 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { HazardCard, openSafetyGuide } from '@/components/hazard-card';
 import { CrystalHero, FactGrid, keyFacts, TitleBlock } from '@/components/mineral-hero';
-import { BulletList, Expandable, LinkRow, PropertyGrid, T, Tag } from '@/components/ui';
+import { BulletList, Expandable, GuideLink, LinkRow, PropertyGrid, T, Tag } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { capitalize, firstSentence } from '@/lib/formula';
 import { acidKind } from '@/lib/quiz';
+import { setsFor } from '@/lib/lookalikes';
 import { ENVIRONMENT_LABEL, formatRange, getMineral, MAGNETIC_LABEL } from '@/lib/minerals';
+import { isHazard, NO_DESTRUCTIVE_TESTS } from '@/lib/safety';
 import type { CompositionPart, Mineral } from '@/lib/types';
 import { useTheme } from '@/lib/use-theme';
 
@@ -29,7 +32,9 @@ export default function MineralScreen() {
     m.radioactive ? 'Radioactive: store away from living areas, wash your hands.' : '',
     m.safety_note,
   ].filter(Boolean);
-  const safetyTag = [m.radioactive && 'Radioactive', m.toxic && 'Toxic'].filter(Boolean).join(' · ') || 'Read first';
+  const safetyTag = [m.hazard === 'asbestos' && 'Asbestos', m.radioactive && 'Radioactive', m.toxic && 'Toxic'].filter(Boolean).join(' · ') || 'Read first';
+  const hazard = isHazard(m);
+  const sets = setsFor(m.id);
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container}>
@@ -38,6 +43,8 @@ export default function MineralScreen() {
       <CrystalHero formula={m.formula} color={m.colors[0]} label={`${m.name} illustration`} />
 
       <TitleBlock name={m.name} line={firstSentence(m.description)} />
+
+      {hazard && <HazardCard minerals={[m]} />}
 
       <FactGrid
         facts={keyFacts({
@@ -52,6 +59,7 @@ export default function MineralScreen() {
         {safety.length > 0 && (
           <Expandable title="Safety" icon="warning-outline" tone="danger" summary={safetyTag}>
             <BulletList items={safety} />
+            <GuideLink onPress={openSafetyGuide} />
           </Expandable>
         )}
 
@@ -74,7 +82,11 @@ export default function MineralScreen() {
         )}
 
         <Expandable title="Test it yourself" icon="flask-outline">
-          {m.tests.length > 0 && <BulletList items={m.tests} />}
+          {hazard ? (
+            <T style={{ fontWeight: '800', color: colors.danger }}>{NO_DESTRUCTIVE_TESTS}</T>
+          ) : (
+            m.tests.length > 0 && <BulletList items={m.tests} />
+          )}
           <PropertyGrid items={testProps(m)} />
         </Expandable>
 
@@ -96,6 +108,16 @@ export default function MineralScreen() {
             )}
           </Expandable>
         )}
+
+        {sets.map((s) => (
+          <LinkRow
+            key={s.id}
+            title="Look-alikes"
+            icon="git-compare-outline"
+            summary={s.minerals.filter((x) => x !== m.id).map((x) => getMineral(x)?.name ?? x).join(', ')}
+            onPress={() => router.push({ pathname: '/lookalikes/[id]', params: { id: s.id } })}
+          />
+        ))}
 
         <LinkRow
           title="Mineral quiz"

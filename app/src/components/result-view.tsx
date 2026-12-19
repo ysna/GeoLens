@@ -1,19 +1,22 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Palette, Spacing } from '@/constants/theme';
 import type { TopSnapshot } from '@/lib/history-core';
 import { AGREEMENT_LABEL, CONFIDENCE_LABEL, updatedAfter } from '@/lib/labels';
 import { firstSentence } from '@/lib/formula';
+import { setForCandidates } from '@/lib/lookalikes';
 import { formatRange, getMineral } from '@/lib/minerals';
+import { dustHazards } from '@/lib/safety';
 import { optionLabel } from '@/lib/observations';
 import type { Candidate, Confidence, IdentifyResult, Observations, PhotoAgreement, TestAnswer } from '@/lib/types';
 import { useTheme } from '@/lib/use-theme';
 
 import { CompareCard } from './compare-card';
+import { HazardCard, openSafetyGuide } from './hazard-card';
 import { CrystalHero, FactGrid, keyFacts, PhotoHero, TitleBlock } from './mineral-hero';
 import {
   BulletList,
@@ -21,8 +24,9 @@ import {
   Disclaimer,
   Expandable,
   InfoChip,
-  ProbabilityBar,
+  LinkRow,
   PropertyGrid,
+  ScoreBar,
   SafetyBanner,
   T,
   Tag,
@@ -63,10 +67,12 @@ export function ResultView({
   const obs = observations ? OBS_LABELS.filter(([k]) => observations[k]) : [];
   const hasCandidates = result.is_mineral && result.candidates.length > 0;
   const top = hasCandidates ? result.candidates[0] : null;
+  const dusty = hasCandidates ? dustHazards(result.candidates) : [];
+  const set = hasCandidates ? setForCandidates(result.candidates) : undefined;
 
   return (
     <View style={{ gap: Spacing.md }}>
-      <SafetyBanner text={result.safety} />
+      <SafetyBanner text={result.safety} onGuide={openSafetyGuide} />
 
       {top ? (
         <Hero
@@ -93,9 +99,20 @@ export function ResultView({
 
       {header}
 
+      {nextTest && dusty.length > 0 && <HazardCard minerals={dusty} />}
+
       {nextTest}
 
       {hasCandidates && <CandidateList candidates={result.candidates} />}
+
+      {set && (
+        <LinkRow
+          title="Tell them apart"
+          icon="git-compare-outline"
+          summary={set.title}
+          onPress={() => router.push({ pathname: '/lookalikes/[id]', params: { id: set.id } })}
+        />
+      )}
 
       {(obs.length > 0 || tests.length > 0) && (
         <Card style={{ gap: Spacing.sm }}>
@@ -156,7 +173,7 @@ export function ConfidenceTag({ confidence, onHero }: { confidence: Confidence; 
   );
 }
 
-/** The answer, first: specimen photo, big name, one line, key facts, confidence tag and percentage. */
+/** The answer, first: specimen photo, big name, one line, key facts, confidence tag and candidate score. */
 function Hero({
   result,
   photo,
@@ -176,8 +193,8 @@ function Hero({
   const tags = (
     <>
       <ConfidenceTag confidence={result.confidence} onHero />
-      <View style={styles.pct} accessible accessibilityLabel={`${top.probability} percent`}>
-        <T style={styles.pctText}>{top.probability}%</T>
+      <View style={styles.pct} accessible accessibilityLabel={`Candidate score ${top.probability} out of 100`}>
+        <T style={styles.pctText}>Score {top.probability}</T>
       </View>
       {agreement === 'mixed' && (
         <Tag
@@ -193,7 +210,7 @@ function Hero({
   return (
     <View
       style={{ gap: Spacing.md }}
-      accessibilityLabel={`Best match ${top.name}, ${top.probability} percent, ${CONFIDENCE_LABEL[result.confidence]}`}>
+      accessibilityLabel={`Best match ${top.name}, candidate score ${top.probability}, ${CONFIDENCE_LABEL[result.confidence]}`}>
       {photo ? (
         <PhotoHero uri={photo}>{tags}</PhotoHero>
       ) : (
@@ -222,10 +239,35 @@ function Hero({
   );
 }
 
+export const SCORE_NOTE = 'Scores rank candidates against each other. They are not percent chances.';
+
 function CandidateList({ candidates }: { candidates: Candidate[] }) {
+  const { colors } = useTheme();
+  const [info, setInfo] = useState(false);
   return (
     <Card style={{ gap: Spacing.sm }}>
-      <T variant="label">Candidates</T>
+      <View style={styles.listHead}>
+        <T variant="label" style={{ flex: 1 }}>
+          Candidates
+        </T>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="About candidate scores"
+          accessibilityState={{ expanded: info }}
+          onPress={() => setInfo((v) => !v)}
+          hitSlop={8}
+          style={({ pressed }) => [styles.infoBtn, { opacity: pressed ? 0.7 : 1 }]}>
+          <T variant="small" muted style={{ fontWeight: '700' }}>
+            Candidate score
+          </T>
+          <Ionicons name={info ? 'information-circle' : 'information-circle-outline'} size={20} color={colors.accent} />
+        </Pressable>
+      </View>
+      {info && (
+        <T variant="small" muted accessibilityLiveRegion="polite">
+          {SCORE_NOTE}
+        </T>
+      )}
       {candidates.map((c, i) => (
         <CandidateRow key={`${c.id ?? c.name}-${i}`} c={c} rank={i + 1} />
       ))}
@@ -247,17 +289,22 @@ function CandidateRow({ c, rank }: { c: Candidate; rank: number }) {
         <T style={{ flex: 1, fontWeight: rank === 1 ? '800' : '600' }} numberOfLines={1}>
           {c.name}
         </T>
-        <T style={{ fontWeight: '800', color: rank === 1 ? colors.accent : colors.textMuted }}>{c.probability}%</T>
+        <T style={{ fontWeight: '800', color: rank === 1 ? colors.accent : colors.textMuted }}>
+          {c.probability}
+          <T variant="small" muted>
+            /100
+          </T>
+        </T>
         {entry && <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />}
       </View>
-      <ProbabilityBar value={c.probability} />
+      <ScoreBar value={c.probability} />
     </>
   );
   if (!entry) return <View style={styles.cand}>{body}</View>;
   return (
     <Pressable
       accessibilityRole="link"
-      accessibilityLabel={`${c.name}, ${c.probability} percent. Open in the encyclopedia`}
+      accessibilityLabel={`${c.name}, candidate score ${c.probability} out of 100. Open in the encyclopedia`}
       onPress={() => router.push({ pathname: '/mineral/[id]', params: { id: entry.id } })}
       style={({ pressed }) => [styles.cand, { opacity: pressed ? 0.7 : 1 }]}>
       {body}
@@ -327,6 +374,8 @@ function Details({ result, top }: { result: IdentifyResult; top: Candidate }) {
 const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
   heroTags: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.sm },
+  listHead: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  infoBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 40, paddingLeft: Spacing.sm },
   pct: { backgroundColor: '#ffffff', borderRadius: 999, paddingHorizontal: Spacing.md, paddingVertical: 4 },
   pctText: { fontSize: 18, fontWeight: '800', color: Palette.light.accent },
   heroNote: { flexDirection: 'row', alignItems: 'center', gap: 6 },

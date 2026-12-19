@@ -6,6 +6,10 @@
  *  - tell-apart: "Which test best tells A from B?" — exactly one of streak / hardness / acid / magnet
  *    differs clearly between A and B, and that test is the answer.
  *
+ * Hazardous minerals (hazard != "none": asbestos, radioactive, toxic) never appear in tell-apart
+ * questions, and as identify targets they get only clues you can see without touching tools
+ * (luster, crystal system, cleavage, color) — the quiz never suggests scratching, streaking or acid on them.
+ *
  * "Clearly" is conservative: hardness must differ by ≥ 1 Mohs step, streaks share no color word,
  * acid is cold fizz vs none, cleavage is none vs good/perfect or a different number of directions.
  */
@@ -43,7 +47,33 @@ function shuffle<T>(rng: Rng, xs: readonly T[]): T[] {
 
 // ---------- properties ----------
 
-export type ClueKind = 'hardness' | 'streak' | 'acid' | 'magnet' | 'system' | 'cleavage' | 'luster' | 'density';
+export type ClueKind =
+  | 'hardness'
+  | 'streak'
+  | 'acid'
+  | 'magnet'
+  | 'system'
+  | 'cleavage'
+  | 'luster'
+  | 'density'
+  | 'color';
+
+/** Clues that need no physical test: the only ones used for hazardous minerals. */
+export const SAFE_CLUES: ClueKind[] = ['luster', 'system', 'cleavage', 'color'];
+
+export const isHazardous = (m: Mineral) => m.hazard !== 'none';
+
+const COLOR_WORDS = ['white', 'colorless', 'black', 'gray', 'red', 'brown', 'yellow', 'green', 'blue', 'orange', 'pink', 'purple', 'violet', 'gold', 'brass', 'silver'];
+
+/** Base color words of a mineral's colors ("pale green" → green; violet → purple; brass → gold). */
+export function colorSet(m: Mineral): Set<string> {
+  const out = new Set<string>();
+  for (const c of m.colors) {
+    const s = c.toLowerCase().replace(/grey/g, 'gray');
+    for (const w of COLOR_WORDS) if (s.includes(w)) out.add(w === 'violet' ? 'purple' : w === 'brass' ? 'gold' : w);
+  }
+  return out;
+}
 
 const hasHardness = (m: Mineral) => Number.isFinite(m.mohs_min) || Number.isFinite(m.mohs_max);
 const hMin = (m: Mineral) => (Number.isFinite(m.mohs_min) ? m.mohs_min : m.mohs_max);
@@ -135,6 +165,8 @@ function usable(m: Mineral, k: ClueKind): boolean {
       return lusterKind(m) !== 'mixed';
     case 'density':
       return Number.isFinite(dMin(m)) && dMin(m) >= 4;
+    case 'color':
+      return colorSet(m).size > 0 && colorSet(m).size <= 3;
   }
 }
 
@@ -180,6 +212,13 @@ export function contradicts(a: Mineral, b: Mineral, k: ClueKind): boolean {
     case 'density':
       if (!Number.isFinite(dMin(a)) || !Number.isFinite(dMin(b))) return false;
       return dMin(b) - dMax(a) >= 1 || dMin(a) - dMax(b) >= 1;
+    case 'color': {
+      const ca = colorSet(a);
+      const cb = colorSet(b);
+      if (!ca.size || !cb.size) return false;
+      for (const x of ca) if (cb.has(x)) return false;
+      return true;
+    }
   }
 }
 
@@ -214,8 +253,15 @@ export function clueText(m: Mineral, k: ClueKind): string {
       return lusterKind(m) === 'metallic' ? 'Metallic luster' : 'Non-metallic luster';
     case 'density':
       return `Heavy: density ${densityShort(m)}`;
+    case 'color':
+      return `Usually ${colorList(m)}`;
   }
 }
+
+const colorList = (m: Mineral) => {
+  const c = [...colorSet(m)];
+  return c.length <= 1 ? c.join('') : `${c.slice(0, -1).join(', ')} or ${c[c.length - 1]}`;
+};
 
 /** "Calcite fizzes in acid" — a property stated as a predicate for explanations. */
 export function describe(m: Mineral, k: ClueKind, other?: Mineral): string {
@@ -245,6 +291,8 @@ export function describe(m: Mineral, k: ClueKind, other?: Mineral): string {
       return lusterKind(m) === 'metallic' ? 'looks metallic' : lusterKind(m) === 'nonmetallic' ? "isn't metallic" : `has a ${m.luster} luster`;
     case 'density':
       return `has density ${densityShort(m)}`;
+    case 'color':
+      return `is usually ${colorList(m)}`;
   }
 }
 
@@ -291,6 +339,7 @@ function clueWeight(m: Mineral, k: ClueKind): number {
   if (k === 'density') return 1.5;
   if (k === 'luster') return lusterKind(m) === 'metallic' ? 1.5 : 0.4;
   if (k === 'cleavage') return 1.4;
+  if (k === 'color') return 0.8;
   if (k === 'streak') return streakSet(m.streak).has('white') ? 0.8 : 2;
   return 1.2;
 }
@@ -336,7 +385,8 @@ export function identifyQuestion(
   target: Mineral,
   minerals: Mineral[] = MINERALS,
 ): IdentifyQuestion | null {
-  const kinds = ALL_KINDS.filter((k) => usable(target, k));
+  // Hazardous targets: only clues that need no scratch, streak or acid test.
+  const kinds = (isHazardous(target) ? SAFE_CLUES : ALL_KINDS).filter((k) => usable(target, k));
   if (kinds.length < 3) return null;
   for (let attempt = 0; attempt < 6; attempt++) {
     const n = Math.min(kinds.length, rng() < 0.5 ? 3 : 4);
@@ -388,8 +438,10 @@ export function tellApartQuestion(
   a: Mineral,
   minerals: Mineral[] = MINERALS,
 ): TellApartQuestion | null {
+  // Never ask which physical test to run on a hazardous mineral.
+  if (isHazardous(a)) return null;
   const partners = minerals
-    .filter((b) => b.id !== a.id && b.formula !== a.formula && deciderTest(a, b) !== null && plausibility(a, b) >= 3)
+    .filter((b) => !isHazardous(b) && b.id !== a.id && b.formula !== a.formula && deciderTest(a, b) !== null && plausibility(a, b) >= 3)
     .map((b) => ({ b, s: plausibility(a, b) + rng() * 2 }))
     .sort((x, y) => y.s - x.s)
     .slice(0, 5);

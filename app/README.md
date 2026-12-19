@@ -23,9 +23,10 @@ between app, server and data is [`../docs/CONTRACT.md`](../docs/CONTRACT.md) (v2
 | | Typical rock-ID apps | GeoLens |
 | --- | --- | --- |
 | After the photo | One answer, take it or leave it | **Guided "Next best test"**: the single cheap test (streak, scratch, magnet, vinegar…) that best separates the top candidates. Tap the answer → it re-identifies with the same photos. |
-| Confidence | A big percentage | **Honest tags**: Confident / Likely / Not sure yet. Slag, glass and man-made look-alikes are valid answers. |
+| Confidence | A big percentage | **Honest tags**: Confident / Likely / Not sure yet, plus a **candidate score** (0–100) that only ranks candidates against each other — never shown as a percent chance. Slag, glass and man-made look-alikes are valid answers. |
 | Several photos | Each judged separately | **One verdict per specimen** from 1–3 photos, with a "Photos agree / disagree" tag and note. |
-| Content | Often crystal-healing claims | **Geology only**, with safety warnings (toxic, radioactive, asbestos). |
+| Content | Often crystal-healing claims | **Geology only**, with a **Safety guide** and red warning cards for asbestos, radioactive and toxic minerals; no scratch, streak or acid test is ever suggested while an asbestos or radioactive mineral is a candidate. |
+| Learning | — | **Look-alikes**: 13 classic confusion sets (gold/pyrite, quartz/calcite, calcite/aragonite polymorphs…) with a comparison table and the one best home test. |
 | Business model | Subscriptions, ads, accounts | **Free for good**, MIT licensed. |
 | History | Cloud account | **Field notebook** on the device: thumbnail, final answer, confidence, tests used, photos-only guess, your verdict. |
 | Accuracy | Marketing claims | **Open accuracy (opt-in, off by default)**: anonymous "photos-only vs after-tests vs confirmed" records so the project can publish real numbers. |
@@ -43,6 +44,9 @@ src/app/record/[id].tsx          Field notebook entry (you can mark/change the a
 src/app/(tabs)/encyclopedia.tsx  Offline encyclopedia search
 src/app/mineral/[id].tsx         Encyclopedia entry (illustrated hero, 2×2 key facts, collapsible rows)
 src/app/quiz.tsx                 Mineral quiz: 10 offline questions, instant feedback, best score
+src/app/safety.tsx               Safety guide (from About and every Safety row/card)
+src/app/lookalikes/index.tsx     Look-alike sets (pairs of illustrated tiles)
+src/app/lookalikes/[id].tsx      One set: comparison table (decisive rows marked), how to tell them apart, best home test
 src/app/(tabs)/settings.tsx      About: developer, MIT/GitHub, privacy link, accuracy + Study mode toggles, Appearance (Light default / Dark / System)
 src/app/(tabs)/study.tsx         Study hub (tab shown only when Study mode is on): specimens, trials, model note
 src/app/study/specimen.tsx       Create/edit a study specimen (code, true mineral, source, notes)
@@ -61,6 +65,8 @@ src/lib/minerals.ts      Encyclopedia loader/search (reads v2 + optional v3 fiel
 src/lib/quiz.ts         Quiz generator (seeded; never ambiguous: every distractor contradicts a clue) (pure, unit-tested)
 src/lib/formula.ts      Formula subscripts (SiO₂), Mohs "7 / 10", first sentence, hero tint (pure, unit-tested)
 src/lib/compare.ts       Candidate comparison table + next-test → property mapping (pure, unit-tested)
+src/lib/safety.ts        Hazard labels, "no destructive test near asbestos/radioactive" rule, Safety guide text (pure, unit-tested)
+src/lib/lookalikes.ts    Look-alike sets loader, table rows, set lookup for a mineral / top-2 candidates (pure, unit-tested)
 src/lib/study-core.ts    Study specimens/trials: versioned schema, migration, store, backup (pure, unit-tested)
 src/lib/study-stats.ts   Wilson CI, exact McNemar, calibration, confusion, CSV, summary (pure, unit-tested)
 src/components/ui.tsx    Theme-aware building blocks (BrandTitle header logo, CoralGradient, Expandable, chips)
@@ -68,6 +74,7 @@ src/constants/theme.ts   Coral/navy/teal palette (light default + dark), contras
 src/lib/geo.ts           Field-notebook coordinates + Macrostrat map link (pure, unit-tested)
 src/lib/share.ts         Share a text file via the OS share sheet; clipboard / download fallback
 assets/minerals.json     Bundled encyclopedia (refresh with `npm run sync-data`)
+assets/lookalikes.json   Bundled look-alike sets (copied from ../data/lookalikes.json by `npm run sync-data`)
 app.config.ts            App name, bundle id, permission strings
 eas.json                 EAS build/submit profiles
 ```
@@ -264,10 +271,15 @@ Settings → **Study mode (validation)** adds a **Study** tab.
    but not analysed until finished.
 3. **Analysis & export:** n trials / n specimens; top-1 and top-3 accuracy (photos only and after tests) with 95%
    Wilson score intervals; exact McNemar test on the paired top-1 results (b = photos right / after wrong,
-   c = photos wrong / after right); calibration by confidence (accuracy vs mean top probability); accuracy by
+   c = photos wrong / after right); calibration by confidence (accuracy vs mean top score); accuracy by
    lighting, angle and background; specimen-level accuracy (majority of a specimen's trials correct — trials of
    the same specimen are not independent); most-confused pairs and a confusion list. **Share CSV** (one row per
    trial), **Share/Copy summary**, and **JSON backup** export/import (backups have no photos; import merges by id).
+
+   **Candidate scores are not probabilities.** The 0–100 number per candidate ranks candidates against each other;
+   it is not a calibrated percent chance. The app shows it as "Score 58" / "58/100". CSV columns keep their
+   historical names (`photo_p1..p3`, `final_p1..p3`), but they hold these scores; "mean top score" in the calibration table is the
+   average of them, so compare it with accuracy only as a rough check.
 
 Correctness: an encyclopedia specimen is correct when the candidate id equals its id; an "Other" specimen when the
 candidate name matches exactly (case/spaces ignored). Data schema: `study:data` in the on-device KV store,

@@ -80,6 +80,9 @@ export type FeedbackPayload = {
 
 export type MagneticLevel = 'none' | 'weak' | 'strong';
 
+/** Most serious handling hazard of a mineral (data/minerals.json `hazard`). */
+export type Hazard = 'none' | 'asbestos' | 'radioactive' | 'toxic';
+
 /** data/minerals.json entry (v2, English). */
 export type Mineral = {
   id: string;
@@ -101,6 +104,8 @@ export type Mineral = {
   fluorescence: string;
   toxic: boolean;
   radioactive: boolean;
+  /** Derived from toxic/radioactive when an older asset has no `hazard`. */
+  hazard: Hazard;
   safety_note: string;
   localities: string[];
   description: string;

@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "sets": [
+    {
+      "id": "quartz-calcite",
+      "minerals": ["quartz", "calcite"],
+      "title": "Quartz vs calcite",
+      "lesson": "Both are often clear or white and glassy. Color alone isn't enough — hardness and acid settle it.",
+      "properties": [
+        { "key": "acid", "decisive": true, "values": { "quartz": "No reaction", "calcite": "Fizzes" } },
+        { "key": "hardness", "decisive": true },
+        { "key": "cleavage", "values": { "quartz": "None (curved, shell-like breaks)", "calcite": "Perfect, 3 directions (rhombs)" } }
+      ],
+      "best_test": { "test": "acid", "text": "Put a drop of vinegar on it. Calcite fizzes; quartz does nothing." },
+      "tell_apart": "Calcite fizzes in vinegar and a steel knife scratches it. Quartz scratches glass and never fizzes."
+    },
+    {
+      "id": "gold-pyrite",
+      "minerals": ["gold", "pyrite"],
+      "title": "Gold vs pyrite",
+      "lesson": "Pyrite is \"fool's gold\". Shine and color fool people — streak and toughness don't lie.",
+      "properties": [
+        { "key": "streak", "decisive": true },
+        { "key": "tenacity", "decisive": true, "values": { "gold": "Soft, bends and dents", "pyrite": "Brittle, shatters" } },
+        { "key": "hardness" },
+        { "key": "density" }
+      ],
+      "best_test": { "test": "streak", "text": "Rub it on the back of a white tile. Gold leaves yellow; pyrite leaves greenish-black." },
+      "tell_apart": "Gold streaks yellow and dents under a pin. Pyrite streaks greenish-black, is hard and brittle."
+    },
+    {
+      "id": "hematite-magnetite",
+      "minerals": ["hematite", "magnetite"],
+      "title": "Hematite vs magnetite",
+      "lesson": "Both are heavy, dark iron oxides. A magnet and a streak plate tell them apart in seconds.",
+      "properties": [
+        { "key": "magnetic", "decisive": true },
+        { "key": "streak", "decisive": true },
+        { "key": "crystal_system" }
+      ],
+      "best_test": { "test": "magnet", "text": "Hold a fridge magnet close. Magnetite grabs it hard; hematite barely, if at all." },
+      "tell_apart": "Magnetite is strongly magnetic with a black streak. Hematite streaks reddish-brown."
+    },
+    {
+      "id": "talc-gypsum",
+      "minerals": ["talc", "gypsum"],
+      "title": "Talc vs gypsum",
+      "lesson": "Both are soft, white and pearly. The softest minerals still differ in feel and hardness.",
+      "properties": [
+        { "key": "hardness", "decisive": true },
+        { "key": "luster", "decisive": true, "values": { "talc": "Greasy, soapy feel", "gypsum": "Glassy to pearly" } },
+        { "key": "tenacity", "values": { "talc": "Flakes, soapy", "gypsum": "Thin flexible sheets" } }
+      ],
+      "best_test": { "test": "visual", "text": "Rub it between your fingers. Talc feels soapy and smears; gypsum feels dry and glassy." },
+      "tell_apart": "Talc (Mohs 1) feels like soap and rubs off. Gypsum (Mohs 2) needs a fingernail to scratch it."
+    },
+    {
+      "id": "fluorite-amethyst",
+      "minerals": ["fluorite", "quartz"],
+      "title": "Fluorite vs amethyst",
+      "lesson": "Purple fluorite and amethyst (purple quartz) look alike. Color alone isn't enough — check hardness and shape.",
+      "properties": [
+        { "key": "hardness", "decisive": true },
+        { "key": "cleavage", "decisive": true, "values": { "fluorite": "Perfect, 4 directions", "quartz": "None" } },
+        { "key": "crystal_system", "values": { "fluorite": "Cubes, octahedra", "quartz": "Six-sided points" } },
+        { "key": "fluorescence", "values": { "fluorite": "Often glows blue", "quartz": "Usually none" } }
+      ],
+      "best_test": { "test": "hardness", "text": "Try to scratch glass. Quartz scratches it; fluorite (Mohs 4) can't." },
+      "tell_apart": "Amethyst grows as six-sided points and scratches glass. Fluorite forms cubes and is much softer."
+    },
+    {
+      "id": "quartz-orthoclase",
+      "minerals": ["quartz", "orthoclase"],
+      "title": "Quartz vs feldspar",
+      "lesson": "In granite both are pale and glassy. Look at how they break, not at their color.",
+      "properties": [
+        { "key": "cleavage", "decisive": true, "values": { "quartz": "None (curved breaks)", "orthoclase": "2 flat faces at 90°" } },
+        { "key": "hardness" },
+        { "key": "luster", "values": { "quartz": "Glassy, greasy breaks", "orthoclase": "Glassy, flat faces flash" } }
+      ],
+      "best_test": { "test": "visual", "text": "Tilt it in light. Feldspar's flat cleavage faces flash like mirrors; quartz breaks curved." },
+      "tell_apart": "Feldspar breaks along flat, shiny planes and is often pink or cream. Quartz has no flat breaks."
+    },
+    {
+      "id": "calcite-aragonite",
+      "minerals": ["calcite", "aragonite"],
+      "title": "Calcite vs aragonite",
+      "polymorph": true,
+      "lesson": "Same formula (CaCO₃), different crystal structure. That's a polymorph: same atoms, new arrangement.",
+      "properties": [
+        { "key": "crystal_system", "decisive": true },
+        { "key": "cleavage", "decisive": true, "values": { "calcite": "Perfect rhombs, 3 directions", "aragonite": "Weak, 1 direction" } },
+        { "key": "density" },
+        { "key": "formula" }
+      ],
+      "best_test": { "test": "visual", "text": "Look at broken pieces. Calcite breaks into neat rhombs; aragonite splinters or forms needles." },
+      "tell_apart": "Both fizz in acid. Calcite cleaves into rhombs; aragonite makes needles and is a bit heavier."
+    },
+    {
+      "id": "pyrite-chalcopyrite",
+      "minerals": ["pyrite", "chalcopyrite"],
+      "title": "Pyrite vs chalcopyrite",
+      "lesson": "Both are brassy and streak greenish-black. Hardness and tarnish separate them.",
+      "properties": [
+        { "key": "hardness", "decisive": true },
+        { "key": "crystal_system", "values": { "pyrite": "Cubes, striated", "chalcopyrite": "Rarely good crystals" } },
+        { "key": "color", "values": { "pyrite": "Pale brass", "chalcopyrite": "Deeper yellow, rainbow tarnish" } },
+        { "key": "streak" }
+      ],
+      "best_test": { "test": "hardness", "text": "Try a steel knife. It scratches chalcopyrite easily but not pyrite." },
+      "tell_apart": "Pyrite is hard (6–6.5) and forms cubes. Chalcopyrite is softer, deeper yellow and tarnishes in rainbow colors."
+    },
+    {
+      "id": "galena-sphalerite",
+      "minerals": ["galena", "sphalerite"],
+      "title": "Galena vs sphalerite",
+      "lesson": "They often grow together in the same ore. Luster and weight tell them apart without touching tools.",
+      "properties": [
+        { "key": "luster", "decisive": true, "values": { "galena": "Bright metallic", "sphalerite": "Resinous, not metallic" } },
+        { "key": "density", "decisive": true },
+        { "key": "cleavage", "values": { "galena": "Cubic, 3 directions", "sphalerite": "6 directions" } }
+      ],
+      "best_test": { "test": "heft", "text": "Heft it. Galena feels very heavy for its size; sphalerite much less so." },
+      "tell_apart": "Galena is metallic gray, cubic and very heavy. Sphalerite is resinous, brown to yellow and lighter."
+    },
+    {
+      "id": "halite-calcite",
+      "minerals": ["halite", "calcite"],
+      "title": "Halite vs calcite",
+      "lesson": "Both are clear, soft and break into neat blocks. Never taste a mineral to check for salt.",
+      "properties": [
+        { "key": "acid", "decisive": true, "values": { "halite": "No reaction", "calcite": "Fizzes" } },
+        { "key": "cleavage", "decisive": true, "values": { "halite": "Cubes (90° corners)", "calcite": "Rhombs (slanted)" } },
+        { "key": "hardness" }
+      ],
+      "best_test": { "test": "acid", "text": "Put a drop of vinegar on it. Calcite fizzes; halite doesn't." },
+      "tell_apart": "Halite breaks into cubes with square corners. Calcite breaks into slanted rhombs and fizzes."
+    },
+    {
+      "id": "muscovite-biotite",
+      "minerals": ["muscovite", "biotite"],
+      "title": "Muscovite vs biotite",
+      "lesson": "Both are micas that peel into thin sheets. Here color really is the clue: iron makes biotite dark.",
+      "properties": [
+        { "key": "color", "decisive": true, "values": { "muscovite": "Clear to silvery", "biotite": "Black to dark brown" } },
+        { "key": "formula" },
+        { "key": "density" },
+        { "key": "cleavage", "values": { "muscovite": "1 direction, thin sheets", "biotite": "1 direction, thin sheets" } }
+      ],
+      "best_test": { "test": "visual", "text": "Peel off a thin flake and hold it to light. Muscovite is clear; biotite stays brown." },
+      "tell_apart": "A thin muscovite flake is nearly clear. A thin biotite flake is still dark brown."
+    },
+    {
+      "id": "calcite-dolomite",
+      "minerals": ["calcite", "dolomite"],
+      "title": "Calcite vs dolomite",
+      "lesson": "Same rhomb shape, close relatives. How strongly they fizz is the giveaway.",
+      "properties": [
+        { "key": "acid", "decisive": true, "values": { "calcite": "Fizzes strongly", "dolomite": "Only when powdered" } },
+        { "key": "hardness" },
+        { "key": "formula" }
+      ],
+      "best_test": { "test": "acid", "text": "Drop vinegar on a solid piece. Calcite fizzes at once; dolomite barely reacts." },
+      "tell_apart": "Calcite fizzes on a solid piece. Dolomite fizzes only as powder or in warm acid."
+    },
+    {
+      "id": "diamond-zircon",
+      "minerals": ["diamond", "zircon"],
+      "title": "Diamond vs zircon",
+      "lesson": "Clear zircon sparkles almost like diamond. Weight and optics expose it.",
+      "properties": [
+        { "key": "hardness", "decisive": true },
+        { "key": "density", "decisive": true },
+        { "key": "optics", "decisive": true, "values": { "diamond": "Single image", "zircon": "Doubled facet edges" } },
+        { "key": "crystal_system" }
+      ],
+      "best_test": { "test": "visual", "text": "Look through the top with a loupe. Zircon shows doubled back-facet edges; diamond never does." },
+      "tell_apart": "Zircon is heavier and shows doubled facet edges. Diamond is the hardest mineral; a jeweler's tester confirms it."
+    }
+  ]
+}

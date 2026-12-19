@@ -160,13 +160,14 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
   );
 }
 
-export function ProbabilityBar({ value }: { value: number }) {
+/** Candidate score bar (0–100). Scores rank candidates; they are not percent chances. */
+export function ScoreBar({ value }: { value: number }) {
   const { colors } = useTheme();
   const v = Math.max(0, Math.min(100, value));
   return (
     <View
       accessibilityRole="progressbar"
-      accessibilityLabel={`Likelihood ${v}%`}
+      accessibilityLabel={`Candidate score ${v} out of 100`}
       accessibilityValue={{ min: 0, max: 100, now: v }}
       style={[styles.barTrack, { backgroundColor: colors.surfaceAlt }]}>
       <View style={[styles.barFill, { width: `${v}%`, backgroundColor: colors.brand }]} />
@@ -217,7 +218,7 @@ export function Section({ label, children }: { label: string; children: ReactNod
   );
 }
 
-export function SafetyBanner({ text }: { text: string }) {
+export function SafetyBanner({ text, onGuide }: { text: string; onGuide?: () => void }) {
   const { colors } = useTheme();
   if (!text) return null;
   return (
@@ -226,7 +227,24 @@ export function SafetyBanner({ text }: { text: string }) {
       style={[styles.safety, { backgroundColor: colors.dangerBg, borderColor: colors.danger }]}>
       <Text style={{ color: colors.danger, fontWeight: '800', fontSize: 16 }}>⚠ Safety</Text>
       <Text style={{ color: colors.text, fontSize: 16, lineHeight: 24 }}>{text}</Text>
+      {onGuide && <GuideLink onPress={onGuide} />}
     </View>
+  );
+}
+
+/** "Safety guide ›" link used inside safety cards. */
+export function GuideLink({ onPress }: { onPress: () => void }) {
+  const { colors } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel="Open the safety guide"
+      onPress={onPress}
+      style={({ pressed }) => [styles.guideLink, { opacity: pressed ? 0.7 : 1 }]}>
+      <Ionicons name="shield-outline" size={18} color={colors.danger} />
+      <Text style={{ color: colors.danger, fontWeight: '800', fontSize: 15 }}>Safety guide</Text>
+      <Ionicons name="chevron-forward" size={16} color={colors.danger} />
+    </Pressable>
   );
 }
 
@@ -396,6 +414,7 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   safety: { borderWidth: 2, borderRadius: Radius.md, padding: Spacing.lg, gap: Spacing.xs },
+  guideLink: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: TapTarget, alignSelf: 'flex-start' },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   logo: { width: 32, height: 32, borderRadius: 9 },
   brandText: { fontSize: 21, fontWeight: '800', letterSpacing: -0.3 },

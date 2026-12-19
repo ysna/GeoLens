@@ -12,6 +12,7 @@ const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 const isBool = (v) => typeof v === "boolean";
 const isStrArr = (v) => Array.isArray(v) && v.every(isStr);
 const MAGNETIC = ["none", "weak", "strong"];
+const HAZARDS = ["none", "asbestos", "radioactive", "toxic"];
 const ENVIRONMENTS = ["igneous", "metamorphic", "sedimentary", "hydrothermal", "weathering", "evaporite", "pegmatite", "biogenic"];
 const isCompEntry = (e) => e && typeof e === "object" && isStr(e.element) && /^[A-Z][a-z]?$/.test(e.element) && isNum(e.wt_pct) && e.wt_pct > 0 && e.wt_pct <= 100 && Object.keys(e).length === 2;
 const HANGUL = /[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]/;
@@ -36,6 +37,8 @@ const schema = {
   fluorescence: isStr,
   toxic: isBool,
   radioactive: isBool,
+  // Most serious handling hazard: asbestos > radioactive > toxic > none.
+  hazard: (v) => HAZARDS.includes(v),
   safety_note: isStr,
   localities: isStrArr,
   description: nonEmpty,
@@ -60,6 +63,13 @@ const names = new Set();
   if (isNum(m.mohs_min) && isNum(m.mohs_max) && m.mohs_min > m.mohs_max) errors.push(`${tag}: mohs_min > mohs_max`);
   if (isNum(m.density_min) && isNum(m.density_max) && m.density_min > m.density_max) errors.push(`${tag}: density_min > density_max`);
   if ((m.toxic || m.radioactive) && !m.safety_note) errors.push(`${tag}: toxic/radioactive but empty safety_note`);
+  if (HAZARDS.includes(m.hazard)) {
+    if (m.hazard !== "none" && !m.safety_note) errors.push(`${tag}: hazard ${m.hazard} but empty safety_note`);
+    if (m.hazard === "none" && (m.toxic || m.radioactive)) errors.push(`${tag}: toxic/radioactive but hazard is "none"`);
+    if (m.radioactive && m.hazard !== "radioactive" && m.hazard !== "asbestos") errors.push(`${tag}: radioactive needs hazard "radioactive"`);
+    if (m.hazard === "radioactive" && !m.radioactive) errors.push(`${tag}: hazard "radioactive" but radioactive is false`);
+    if (m.hazard === "asbestos" && !/asbestos|fibrous|fiber/i.test(m.safety_note)) errors.push(`${tag}: hazard "asbestos" but safety_note doesn't mention fibers/asbestos`);
+  }
   if (Array.isArray(m.composition) && m.composition.every(isCompEntry)) {
     if (m.composition.length > 0) {
       const sum = m.composition.reduce((a, e) => a + e.wt_pct, 0);

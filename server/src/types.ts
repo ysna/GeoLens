@@ -91,6 +91,8 @@ export interface MineralIndexEntry {
   aliases?: string[];
   toxic?: boolean;
   radioactive?: boolean;
+  /** Most serious handling hazard (absent = none). asbestos / radioactive suppress destructive next tests. */
+  hazard?: "asbestos" | "radioactive" | "toxic";
   safety?: string;
   /** Reference cleavage, used only as a fallback when the model leaves cleavage empty (not sent in the prompt). */
   cleavage?: string;

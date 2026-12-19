@@ -1,6 +1,6 @@
 // Builds src/mineral-index.json from data/minerals.json. Writes [] if the file is missing or broken.
 // Keeps only what the server needs: id, name, aliases (for the prompt and id matching) and the
-// toxic / radioactive / safety_note flags (for server-side safety warnings), plus cleavage and formation
+// toxic / radioactive / hazard / safety_note flags (for server-side safety warnings and safe next tests), plus cleavage and formation
 // (v3) as a fallback for empty candidate fields. Only id/name/aliases go into the prompt.
 // Reads the v2 English fields (name, aliases); falls back to v1 (name_en) while the data is being converted.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -37,6 +37,7 @@ try {
     if (aliases.length) e.aliases = [...new Set(aliases)].slice(0, 8);
     if (m.toxic === true) e.toxic = true;
     if (m.radioactive === true) e.radioactive = true;
+    if (m.hazard === "asbestos" || m.hazard === "radioactive" || m.hazard === "toxic") e.hazard = m.hazard;
     const note = str(m.safety_note);
     if (note && isEnglish(note)) e.safety = note;
     const cleavage = str(m.cleavage);

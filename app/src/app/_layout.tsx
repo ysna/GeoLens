@@ -38,6 +38,10 @@ export default function RootLayout() {
           <Stack.Screen name="record/[id]" options={{ title: 'Specimen' }} />
           <Stack.Screen name="mineral/[id]" options={{ title: 'Encyclopedia' }} />
           <Stack.Screen name="quiz" options={{ title: 'Mineral quiz' }} />
+          <Stack.Screen name="discovery/index" options={{ title: 'Discovery' }} />
+          <Stack.Screen name="discovery/mystery" options={{ title: 'Mystery Mineral' }} />
+          <Stack.Screen name="discovery/specimen" options={{ title: 'Guess first' }} />
+          <Stack.Screen name="discovery/compare" options={{ title: 'Hypothesis vs GeoLens' }} />
           <Stack.Screen name="study/specimen" options={{ title: 'Specimen' }} />
           <Stack.Screen name="study/new-trial" options={{ title: 'New trial' }} />
           <Stack.Screen name="study/trial/[id]" options={{ title: 'Trial' }} />

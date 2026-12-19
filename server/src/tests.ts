@@ -32,6 +32,13 @@ const ALIASES: Record<string, TestId> = {
   fracture: "cleavage",
 };
 
+/**
+ * Tests that scratch, streak or powder the specimen (acid is dripped on a scratched/powdered spot).
+ * Never suggested when an asbestos or radioactive mineral is a plausible candidate: they make dust.
+ * Still allowed then: magnetic, weight (heft), uv, cleavage (look only).
+ */
+export const DESTRUCTIVE_TESTS: ReadonlySet<string> = new Set<TestId>(["streak", "hardness", "acid"]);
+
 /** Maps a test name (any case, spaces/hyphens) to its canonical id, or null if unknown. */
 export function canonicalTest(name: unknown): TestId | null {
   if (typeof name !== "string") return null;

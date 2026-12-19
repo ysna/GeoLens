@@ -1,5 +1,5 @@
 import raw from '../../assets/minerals.json';
-import type { CompositionPart, MagneticLevel, Mineral } from './types';
+import type { CompositionPart, Hazard, MagneticLevel, Mineral } from './types';
 
 /**
  * Bundled offline encyclopedia. Refresh from ../data/minerals.json with `npm run sync-data`.
@@ -42,6 +42,7 @@ export function toMineral(input: unknown): Mineral | null {
     fluorescence: s(m.fluorescence),
     toxic: m.toxic === true,
     radioactive: m.radioactive === true,
+    hazard: hazardOf(m),
     safety_note: s(m.safety_note),
     localities: list(m.localities),
     description: s(m.description),
@@ -51,6 +52,14 @@ export function toMineral(input: unknown): Mineral | null {
     composition: composition(m.composition),
     composition_note: s(m.composition_note),
   };
+}
+
+const HAZARDS: Hazard[] = ['none', 'asbestos', 'radioactive', 'toxic'];
+
+/** `hazard` from the data, else derived from the older flags (radioactive > toxic). */
+function hazardOf(m: Record<string, unknown>): Hazard {
+  if (HAZARDS.includes(m.hazard as Hazard)) return m.hazard as Hazard;
+  return m.radioactive === true ? 'radioactive' : m.toxic === true ? 'toxic' : 'none';
 }
 
 /** v3 `composition`: [{element, wt_pct}], tolerant of a missing or malformed field. */

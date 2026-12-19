@@ -1,4 +1,5 @@
 import { errorCodeFrom, errorMessageFrom, normalizeIdentifyResult, ERROR_MESSAGES } from './normalize';
+import { safeNextTest } from './safety';
 import { buildIdentifyBody } from './specimen';
 import type { ApiErrorCode, FeedbackPayload, IdentifyResult, Observations, TestAnswer } from './types';
 
@@ -62,7 +63,9 @@ export async function identify(
     throw new ApiError(code, errorMessageFrom(code, body));
   }
   try {
-    return normalizeIdentifyResult(body, { usedTests: tests.map((t) => t.test) });
+    const result = normalizeIdentifyResult(body, { usedTests: tests.map((t) => t.test) });
+    // Same rule as the server: no scratch / streak / acid test while asbestos or radioactive is a candidate.
+    return { ...result, next_test: safeNextTest(result.next_test, result.candidates) };
   } catch {
     throw new ApiError('invalid_response');
   }

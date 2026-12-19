@@ -5,6 +5,7 @@ import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
+import { MysteryEntry } from '@/lib/discovery-ui';
 import { formatFormula } from '@/lib/formula';
 import { formatRange, MINERALS, searchMinerals } from '@/lib/minerals';
 import { useTheme } from '@/lib/use-theme';
@@ -30,6 +31,11 @@ export default function EncyclopediaScreen() {
           style={[styles.input, { color: colors.text }]}
         />
       </View>
+      {!q && (
+        <View style={{ paddingHorizontal: Spacing.lg, paddingBottom: Spacing.sm }}>
+          <MysteryEntry />
+        </View>
+      )}
       <T variant="small" muted style={{ paddingHorizontal: Spacing.lg }}>
         {q
           ? `${results.length} ${results.length === 1 ? 'result' : 'results'}`

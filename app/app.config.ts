@@ -11,7 +11,7 @@ const APP_NAME = 'GeoLens';
  *   (or provide it as the EAS_PROJECT_ID environment variable).
  */
 const BUNDLE_ID = 'com.yeseong.geolens';
-const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID ?? ''; // TODO: fill in after eas init
+const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID ?? '02e98065-5626-4caf-b45e-0974582efa44'; // TODO: fill in after eas init
 const OWNER = process.env.EAS_OWNER; // TODO (optional): Expo account name
 
 // Bump VERSION for each store release (user-visible). Build numbers are managed remotely by EAS

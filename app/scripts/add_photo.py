@@ -15,6 +15,7 @@ Then run: cd app && npm run sync-data
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -22,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "photos.json"
 MINERALS = ROOT / "data" / "minerals.json"
 ASSETS = ROOT / "app" / "assets" / "minerals"
-LICENSES = ["CC0 1.0", "CC BY 4.0", "CC BY 3.0", "CC BY 2.0", "CC BY-SA 4.0", "CC BY-SA 3.0", "CC BY-SA 2.0", "Public domain"]
+# Same rule as LICENSE_RE in data/validate-photos.mjs: CC0, public domain, any CC BY / CC BY-SA version.
+LICENSE_RE = re.compile(r"^(CC0 1\.0|Public domain|CC BY(-SA)? (1\.0|2\.0|2\.5|3\.0|4\.0)( [a-z]{2})?)$")
 OWN_CREDIT = "Photo: Yeseong Na"
 OWN_LICENSE = "CC BY 4.0"
 LONG_EDGE = 800
@@ -36,7 +38,7 @@ def main() -> int:
     ap.add_argument("--caption", default="")
     ap.add_argument("--own", action="store_true", help=f'credit "{OWN_CREDIT}", license {OWN_LICENSE}')
     ap.add_argument("--credit")
-    ap.add_argument("--license", choices=LICENSES)
+    ap.add_argument("--license", help='e.g. "CC BY-SA 3.0", "CC BY 2.0", "CC0 1.0", "Public domain"')
     ap.add_argument("--source-url", default="")
     a = ap.parse_args()
 
@@ -57,6 +59,9 @@ def main() -> int:
         return 1
     if not a.own and not a.source_url.startswith("https://"):
         print("Photos that are not your own need --source-url (the https file page).", file=sys.stderr)
+        return 1
+    if not LICENSE_RE.match(license_):
+        print("License must be CC0 1.0, Public domain, or CC BY / CC BY-SA with a version (no NC/ND).", file=sys.stderr)
         return 1
     if len(a.caption) > 80:
         print("Caption: 80 characters at most.", file=sys.stderr)

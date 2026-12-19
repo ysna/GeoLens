@@ -19,8 +19,12 @@ are two or more) instead of the illustrated formula hero. Every photo shows its 
 
 - Images: `app/assets/minerals/<id>-<n>.jpg`, at most 800 px on the long edge, JPEG quality ≈ 80
   (≤ 400 KB each). Up to 6 per mineral. Caption ≤ 80 characters (optional).
-- Licenses allowed: `CC0 1.0`, `CC BY 2.0/3.0/4.0`, `CC BY-SA 2.0/3.0/4.0`, `Public domain`.
+- Licenses allowed: `CC0 1.0`, `Public domain`, and any version of `CC BY` or `CC BY-SA`
+  (`1.0`, `2.0`, `2.5`, `3.0`, `4.0`, optionally a port such as `CC BY-SA 3.0 de`), written exactly so.
   Nothing else (no "NC", no "ND", no "all rights reserved", no images found by web search).
+- `docs/PHOTO_CREDITS.md` lists every bundled photo (file, mineral, author, license, source link);
+  `npm run sync-data` regenerates it, including the two "Try a sample" photos
+  (`app/assets/sample/credits.json`).
 - `data/validate-photos.mjs` checks all of this; `npm run sync-data` runs it, copies the file to
   `app/assets/photos.json` and regenerates `app/src/lib/photo-assets.ts` (the bundled images).
 

@@ -1,9 +1,15 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { Radius, Spacing } from '@/constants/theme';
-import { SAMPLE_LABEL, SAMPLE_PHOTO_MODULES, SAMPLE_PHOTOS_ARE_ILLUSTRATIONS } from '@/lib/sample';
+import {
+  SAMPLE_LABEL,
+  SAMPLE_PHOTO_CREDITS,
+  SAMPLE_PHOTO_MODULES,
+  SAMPLE_PHOTOS_ARE_ILLUSTRATIONS,
+  sampleCreditLine,
+} from '@/lib/sample';
 import { useTheme } from '@/lib/use-theme';
 
 import { T, Tag } from './ui';
@@ -48,6 +54,11 @@ export function TrySampleCard({ onPress, busy }: { onPress: () => void; busy?: b
         <T variant="small" muted>
           No mineral or camera needed.
         </T>
+        {!SAMPLE_PHOTOS_ARE_ILLUSTRATIONS && SAMPLE_PHOTO_CREDITS[0] && (
+          <T variant="small" muted style={styles.caption}>
+            {sampleCreditLine(SAMPLE_PHOTO_CREDITS[0])}
+          </T>
+        )}
       </View>
       <Ionicons name="chevron-forward" size={22} color={colors.accent} />
     </Pressable>
@@ -68,13 +79,24 @@ export function SampleBanner({ testsDone, hasVerdict }: { testsDone: number; has
       style={[styles.banner, { backgroundColor: colors.brandSoft, borderColor: colors.border }]}>
       <View style={styles.bannerHead}>
         <SampleBadge />
-        {SAMPLE_PHOTOS_ARE_ILLUSTRATIONS && (
-          <T variant="small" muted>
-            Offline demo · photos are illustrations
-          </T>
-        )}
+        <T variant="small" muted>
+          {SAMPLE_PHOTOS_ARE_ILLUSTRATIONS ? 'Offline demo · photos are illustrations' : 'Offline demo'}
+        </T>
       </View>
       <T style={{ fontWeight: '700' }}>{text}</T>
+      {!SAMPLE_PHOTOS_ARE_ILLUSTRATIONS &&
+        SAMPLE_PHOTO_CREDITS.map((c, i) => (
+          <Pressable
+            key={c.sourceUrl}
+            accessibilityRole="link"
+            accessibilityLabel={`Sample photo ${i + 1}: ${sampleCreditLine(c)}`}
+            onPress={() => Linking.openURL(c.sourceUrl).catch(() => undefined)}>
+            <T variant="small" muted style={styles.caption}>
+              {SAMPLE_PHOTO_CREDITS.length > 1 ? `${i + 1}. ` : ''}
+              {sampleCreditLine(c)}
+            </T>
+          </Pressable>
+        ))}
     </View>
   );
 }
@@ -89,7 +111,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   thumb: { width: 56, height: 56, borderRadius: Radius.sm },
-  caption: { fontSize: 10, lineHeight: 13, textAlign: 'center' },
+  caption: { fontSize: 11, lineHeight: 14 },
   banner: { borderRadius: Radius.lg, borderWidth: 1, padding: Spacing.md, gap: Spacing.sm },
   bannerHead: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, flexWrap: 'wrap' },
 });

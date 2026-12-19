@@ -46,7 +46,7 @@ export function MineralPhotos({ name, photos }: { name: string; photos: MineralP
                 disabled={!p.sourceUrl}
                 onPress={() => p.sourceUrl && Linking.openURL(p.sourceUrl).catch(() => undefined)}
                 style={styles.credit}>
-                <T variant="small" muted numberOfLines={1} style={{ flexShrink: 1 }}>
+                <T variant="small" muted style={{ flexShrink: 1 }}>
                   {creditLine(p)}
                 </T>
                 {!!p.sourceUrl && <Ionicons name="open-outline" size={12} color={colors.textMuted} />}
@@ -75,7 +75,7 @@ export function MineralPhotos({ name, photos }: { name: string; photos: MineralP
 }
 
 const styles = StyleSheet.create({
-  strip: { borderRadius: Radius.lg + 4 },
+  strip: {},
   img: { width: '100%', height: H, borderRadius: Radius.lg + 4 },
   meta: { paddingTop: Spacing.xs, paddingHorizontal: 2, gap: 0 },
   credit: { flexDirection: 'row', alignItems: 'center', gap: 4 },

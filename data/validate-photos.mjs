@@ -14,8 +14,10 @@ const data = JSON.parse(fs.readFileSync(file, "utf8"));
 const minerals = new Set(JSON.parse(fs.readFileSync(mineralsFile, "utf8")).map((m) => m.id));
 const errors = [];
 
-// Keep in sync with PHOTO_LICENSES in app/src/lib/photos.ts.
-export const LICENSES = ["CC0 1.0", "CC BY 4.0", "CC BY 3.0", "CC BY 2.0", "CC BY-SA 4.0", "CC BY-SA 3.0", "CC BY-SA 2.0", "Public domain"];
+// Keep in sync with PHOTO_LICENSE_RE in app/src/lib/photos.ts. CC0, public domain, and any version of
+// CC BY or CC BY-SA (optionally with a jurisdiction port, e.g. "CC BY-SA 3.0 de"). Never NC or ND.
+export const LICENSE_RE = /^(CC0 1\.0|Public domain|CC BY(-SA)? (1\.0|2\.0|2\.5|3\.0|4\.0)( [a-z]{2})?)$/;
+export const LICENSES = ["CC0 1.0", "Public domain", "CC BY <version>", "CC BY-SA <version>"];
 const isStr = (v) => typeof v === "string" && v.trim().length > 0;
 const MAX_PER_MINERAL = 6;
 const MAX_BYTES = 400_000;
@@ -45,7 +47,7 @@ for (const [id, list] of Object.entries(data.photos ?? {})) {
     }
     if (p.caption !== undefined && (typeof p.caption !== "string" || p.caption.length > 80)) errors.push(`${tag}: caption 0-80 chars`);
     if (!isStr(p.credit) || p.credit.length > 100) errors.push(`${tag}: credit 1-100 chars (e.g. "Photo: Yeseong Na")`);
-    if (!LICENSES.includes(p.license)) errors.push(`${tag}: license must be one of ${LICENSES.join(", ")}`);
+    if (typeof p.license !== "string" || !LICENSE_RE.test(p.license)) errors.push(`${tag}: license must be one of ${LICENSES.join(", ")}`);
     if (p.source_url !== undefined && p.source_url !== "" && !(isStr(p.source_url) && /^https:\/\/\S+$/.test(p.source_url))) {
       errors.push(`${tag}: source_url must be https (or "" for your own photo)`);
     }

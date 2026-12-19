@@ -1,4 +1,390 @@
 {
   "version": 1,
-  "photos": {}
+  "photos": {
+    "quartz": [
+      {
+        "file": "quartz-1.jpg",
+        "caption": "Clear rock crystal, Tibet",
+        "credit": "Photo: JJ Harrison / Wikimedia Commons",
+        "license": "CC BY-SA 2.5",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Quartz,_Tibet.jpg"
+      },
+      {
+        "file": "quartz-2.jpg",
+        "caption": "Amethyst variety, Magaliesburg, South Africa",
+        "credit": "Photo: JJ Harrison / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Amethyst._Magaliesburg,_South_Africa.jpg"
+      },
+      {
+        "file": "quartz-3.jpg",
+        "caption": "Rose quartz",
+        "credit": "Photo: James St. John / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Rose_quartz_10.jpg"
+      }
+    ],
+    "calcite": [
+      {
+        "file": "calcite-1.jpg",
+        "caption": "Calcite crystal, Santa Eulalia, Mexico",
+        "credit": "Photo: Géry PARENT / Wikimedia Commons",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Calcite_(Mexique)_.jpg"
+      },
+      {
+        "file": "calcite-2.jpg",
+        "caption": "Yellow calcite rhomb (cleavage piece), China",
+        "credit": "Photo: Parent Géry / Wikimedia Commons",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Calcite_jaune_(Chine).jpg"
+      }
+    ],
+    "fluorite": [
+      {
+        "file": "fluorite-1.jpg",
+        "caption": "Fluorite cubes, Peyrebrune mine, France",
+        "credit": "Photo: Didier Descouens / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fluorine_Peyrebrun.jpg"
+      }
+    ],
+    "pyrite": [
+      {
+        "file": "pyrite-1.jpg",
+        "caption": "Pyrite crystals, Brazil",
+        "credit": "Photo: Mauro Cateb / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2_Pyrite_crystals.JPG"
+      }
+    ],
+    "galena": [
+      {
+        "file": "galena-1.jpg",
+        "caption": "Galena crystals, Huanzala mine, Peru",
+        "credit": "Photo: James St. John / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Galena_(Huanzala_Mine,_Peru)_1.jpg"
+      },
+      {
+        "file": "galena-2.jpg",
+        "caption": "Galena and its dark gray streak",
+        "credit": "Photo: Ra'ike / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Galena_-_Streak_color.JPG"
+      }
+    ],
+    "halite": [
+      {
+        "file": "halite-1.jpg",
+        "caption": "Halite cubes, Great Salt Lake, Utah, USA",
+        "credit": "Photo: Parent Géry / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Halite_3.JPG"
+      },
+      {
+        "file": "halite-2.jpg",
+        "caption": "Pink halite crystals, Trona, California, USA",
+        "credit": "Photo: Parent Géry / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Halite_1.jpg"
+      }
+    ],
+    "gypsum": [
+      {
+        "file": "gypsum-1.jpg",
+        "caption": "Gypsum crystals",
+        "credit": "Photo: Mozzihh / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gypsum_crystals_1802-0312a.jpg"
+      },
+      {
+        "file": "gypsum-2.jpg",
+        "caption": "Single clear gypsum (selenite) crystal",
+        "credit": "Photo: W.carter / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gypsum_crystal_1.jpg"
+      }
+    ],
+    "hematite": [
+      {
+        "file": "hematite-1.jpg",
+        "caption": "Hematite (iron ore), Minas Gerais, Brazil",
+        "credit": "Photo: Eurico Zimbres / Wikimedia Commons",
+        "license": "CC BY-SA 2.0 br",
+        "source_url": "https://commons.wikimedia.org/wiki/File:HematitaEZ.jpg"
+      },
+      {
+        "file": "hematite-2.jpg",
+        "caption": "Specular hematite, Cavradi Gorge, Switzerland",
+        "credit": "Photo: James St. John / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hematite_(Cavradi_Gorge,_Switzerland)_5.jpg"
+      }
+    ],
+    "malachite": [
+      {
+        "file": "malachite-1.jpg",
+        "caption": "Banded malachite, partly ground flat",
+        "credit": "Photo: Ra'ike / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Malachite_-_partially_ground.jpg"
+      },
+      {
+        "file": "malachite-2.jpg",
+        "caption": "Malachite, DR Congo",
+        "credit": "Photo: Parent Géry / Wikimedia Commons",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Malachite_(R%C3%A9publique_D%C3%A9mocratique_du_Congo_(ex_Za%C3%AFre).jpg"
+      }
+    ],
+    "azurite": [
+      {
+        "file": "azurite-1.jpg",
+        "caption": "Azurite",
+        "credit": "Photo: Lanzi (de.wikipedia) / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Azurit.jpg"
+      }
+    ],
+    "muscovite": [
+      {
+        "file": "muscovite-1.jpg",
+        "caption": "Muscovite, Spruce Pine, North Carolina, USA",
+        "credit": "Photo: Robert M. Lavinsky / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Muscovite-235211.jpg"
+      }
+    ],
+    "labradorite": [
+      {
+        "file": "labradorite-1.jpg",
+        "caption": "Rough labradorite, Madagascar",
+        "credit": "Photo: Parent Géry / Wikimedia Commons",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Labradorite_brute_1(Madagascar).jpg"
+      }
+    ],
+    "almandine": [
+      {
+        "file": "almandine-1.jpg",
+        "caption": "Almandine garnets on schist, Austria",
+        "credit": "Photo: Didier Descouens / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Almandin.png"
+      }
+    ],
+    "chalcopyrite": [
+      {
+        "file": "chalcopyrite-1.jpg",
+        "caption": "Chalcopyrite on quartz, Cornwall, England",
+        "credit": "Photo: Didier Descouens / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chalcopyrite_angleterre.jpg"
+      }
+    ],
+    "microcline": [
+      {
+        "file": "microcline-1.jpg",
+        "caption": "Amazonite (green K-feldspar), Konso, Ethiopia",
+        "credit": "Photo: Parent Géry / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Amazonite_1.jpg"
+      }
+    ],
+    "elbaite": [
+      {
+        "file": "elbaite-1.jpg",
+        "caption": "Elbaite tourmaline, Paprok mine, Afghanistan",
+        "credit": "Photo: Géry PARENT / Wikimedia Commons",
+        "license": "CC0 1.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Elbaite_(Afghanistan).jpg"
+      }
+    ],
+    "beryl": [
+      {
+        "file": "beryl-1.jpg",
+        "caption": "Beryl crystal, Pala District, California, USA",
+        "credit": "Photo: Robert M. Lavinsky / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Beryl-0128-01a.jpg"
+      }
+    ],
+    "schorl": [
+      {
+        "file": "schorl-1.jpg",
+        "caption": "Schorl (black tourmaline) crystal",
+        "credit": "Photo: James St. John / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Schorl_tourmaline_7.jpg"
+      }
+    ],
+    "olivine": [
+      {
+        "file": "olivine-1.jpg",
+        "caption": "Forsterite olivine grains",
+        "credit": "Photo: James St. John / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Olivine_(31834223564).jpg"
+      }
+    ],
+    "biotite": [
+      {
+        "file": "biotite-1.jpg",
+        "caption": "Biotite crystal on pumice, Eifel, Germany",
+        "credit": "Photo: Ra'ike / Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Biotite_on_Pumice_-_Mendig,_Eifel,_Germany1.jpg"
+      }
+    ],
+    "magnetite": [
+      {
+        "file": "magnetite-1.jpg",
+        "caption": "Magnetite attracting iron filings",
+        "credit": "Photo: Ra'ike / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Magnetite_with_iron_shavings.jpg"
+      }
+    ],
+    "aragonite": [
+      {
+        "file": "aragonite-1.jpg",
+        "caption": "Aragonite crystal on sulfur, Racalmuto, Sicily",
+        "credit": "Photo: Ra'ike / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Aragonit_auf_Schwefel_-_Racalmuto,_Sizilien.jpg"
+      }
+    ],
+    "celestine": [
+      {
+        "file": "celestine-1.jpg",
+        "caption": "Celestine crystals, Madagascar",
+        "credit": "Photo: Ra'ike / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Celestine_from_Madagascar.jpg"
+      }
+    ],
+    "barite": [
+      {
+        "file": "barite-1.jpg",
+        "caption": "Bladed barite crystals",
+        "credit": "Photo: Lanzi (de.wikipedia) / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Baryt_barite.jpg"
+      }
+    ],
+    "copper": [
+      {
+        "file": "copper-1.jpg",
+        "caption": "Native copper, Russia",
+        "credit": "Photo: James St. John / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Copper_(Russia)_(16673591164).jpg"
+      }
+    ],
+    "sphalerite": [
+      {
+        "file": "sphalerite-1.jpg",
+        "caption": "Sphalerite crystals",
+        "credit": "Photo: James St. John / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sphalerite_2.jpg"
+      },
+      {
+        "file": "sphalerite-2.jpg",
+        "caption": "Sphalerite and its brown streak",
+        "credit": "Photo: Ra'ike / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sphalerite_-_Streak_color.JPG"
+      }
+    ],
+    "talc": [
+      {
+        "file": "talc-1.jpg",
+        "caption": "Talc lumps, Hnúšťa-Mútnik deposit, Slovakia (hammer for scale)",
+        "credit": "Photo: Pelex / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Talc_mutnikSVK01.JPG"
+      }
+    ],
+    "sulfur": [
+      {
+        "file": "sulfur-1.jpg",
+        "caption": "Sulfur crystals with celestine, Michigan, USA",
+        "credit": "Photo: James St. John / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sulfur-celestite_(Maybee,_Monroe_County,_Michigan).jpg"
+      }
+    ],
+    "orthoclase": [
+      {
+        "file": "orthoclase-1.jpg",
+        "caption": "Orthoclase crystals, St Gotthard area, Switzerland",
+        "credit": "Photo: Robert M. Lavinsky / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Orthoclase-rh02-36b.jpg"
+      }
+    ],
+    "cinnabar": [
+      {
+        "file": "cinnabar-1.jpg",
+        "caption": "Cinnabar crystal on dolomite",
+        "credit": "Photo: JJ Harrison / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Cinnabar_on_Dolomite.jpg"
+      }
+    ],
+    "goethite": [
+      {
+        "file": "goethite-1.jpg",
+        "caption": "Goethite (black needles) with calcite and quartz, Morocco",
+        "credit": "Photo: Ra'ike / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Goethit,_Calcit_und_Quarz_aus_Marokko2.jpg"
+      }
+    ],
+    "gold": [
+      {
+        "file": "gold-1.jpg",
+        "caption": "Native gold, Icabarú, Venezuela",
+        "credit": "Photo: James St. John / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gold_(Icabaru,_Venezuela)_1.jpg"
+      }
+    ],
+    "corundum": [
+      {
+        "file": "corundum-1.jpg",
+        "caption": "Hexagonal corundum crystals, South Africa",
+        "credit": "Photo: James St. John / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Corundum_(Soutpansberg_Range_area,_South_Africa)_2.jpg"
+      }
+    ],
+    "apatite": [
+      {
+        "file": "apatite-1.jpg",
+        "caption": "Fluorapatite crystal in calcite, Ontario, Canada",
+        "credit": "Photo: Didier Descouens / Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Apatite_Ontario.jpg"
+      }
+    ],
+    "topaz": [
+      {
+        "file": "topaz-1.jpg",
+        "caption": "Blue topaz, Minas Gerais, Brazil",
+        "credit": "Photo: Géry PARENT / Wikimedia Commons",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Topaz_21.jpg"
+      },
+      {
+        "file": "topaz-2.jpg",
+        "caption": "Brown topaz crystals, Zacatecas, Mexico",
+        "credit": "Photo: Géry PARENT / Wikimedia Commons",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Topaz_11.jpg"
+      }
+    ]
+  }
 }

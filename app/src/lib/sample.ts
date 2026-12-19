@@ -1,3 +1,5 @@
+import sampleCredits from '../../assets/sample/credits.json';
+
 import { normalizeIdentifyResult } from './normalize';
 import type { IdentifyResult, Observations, TestAnswer } from './types';
 
@@ -7,20 +9,30 @@ import type { IdentifyResult, Observations, TestAnswer } from './types';
  * records are kept out of opt-in feedback and the CSV export (see feedback.ts, notebook-csv.ts).
  *
  * Everything the demo shows lives in this file: the photos, the label and the canned /identify
- * responses (same JSON shape as docs/CONTRACT.md). To use real photos later, replace the two files
- * in app/assets/sample/ (or the `require`s below) and set SAMPLE_PHOTOS_ARE_ILLUSTRATIONS = false.
+ * responses (same JSON shape as docs/CONTRACT.md). The two photos are real calcite specimens from
+ * Wikimedia Commons; their credits are in SAMPLE_PHOTO_CREDITS and docs/PHOTO_CREDITS.md.
  */
 
 /** The answer printed on the sample's (imaginary) museum label. Revealed after the first test. */
 export const SAMPLE_LABEL = { id: 'calcite', name: 'Calcite' } as const;
 
-/** Two angles of the sample. Currently drawn illustrations, not photographs. */
+/** Two real photos of clear calcite (Wikimedia Commons), shown as the sample's two angles. */
 export const SAMPLE_PHOTO_MODULES: number[] = [
   require('../../assets/sample/calcite-1.jpg'),
   require('../../assets/sample/calcite-2.jpg'),
 ];
-export const SAMPLE_PHOTO_SIZE = { width: 800, height: 800 };
-export const SAMPLE_PHOTOS_ARE_ILLUSTRATIONS = true;
+/** Pixel size of each sample photo (same order), so the normal resize keeps the aspect ratio. */
+export const SAMPLE_PHOTO_SIZES = [
+  { width: 800, height: 532 },
+  { width: 800, height: 532 },
+];
+export const SAMPLE_PHOTOS_ARE_ILLUSTRATIONS = false;
+
+/** Credit for each sample photo, same order as SAMPLE_PHOTO_MODULES. */
+export const SAMPLE_PHOTO_CREDITS: { file: string; author: string; license: string; sourceUrl: string }[] = sampleCredits;
+
+/** "Photo: Jane Doe, CC BY-SA 3.0, Wikimedia Commons" */
+export const sampleCreditLine = (c: { author: string; license: string }) => `Photo: ${c.author}, ${c.license}, Wikimedia Commons`;
 
 /** Fake "thinking" time so the loading state is visible but short. */
 export const SAMPLE_DELAY_MS = 700;

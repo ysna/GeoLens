@@ -8,17 +8,14 @@ import { PHOTO_ASSETS } from './photo-assets';
  * allowed open license are dropped, so a bad entry never shows an uncredited photo.
  */
 
-/** Keep in sync with LICENSES in data/validate-photos.mjs. */
-export const PHOTO_LICENSES = [
-  'CC0 1.0',
-  'CC BY 4.0',
-  'CC BY 3.0',
-  'CC BY 2.0',
-  'CC BY-SA 4.0',
-  'CC BY-SA 3.0',
-  'CC BY-SA 2.0',
-  'Public domain',
-] as const;
+/**
+ * Allowed licenses: CC0 1.0, public domain, and any version of CC BY or CC BY-SA (optionally with a
+ * jurisdiction port such as "CC BY-SA 3.0 de"). Never NC or ND. Keep in sync with LICENSE_RE in
+ * data/validate-photos.mjs.
+ */
+export const PHOTO_LICENSE_RE = /^(CC0 1\.0|Public domain|CC BY(-SA)? (1\.0|2\.0|2\.5|3\.0|4\.0)( [a-z]{2})?)$/;
+
+export const isPhotoLicense = (l: string) => PHOTO_LICENSE_RE.test(l);
 
 export type MineralPhoto = {
   file: string;
@@ -47,7 +44,7 @@ export function loadPhotos(data: unknown, assets: Record<string, number>): Recor
       const license = str(p.license);
       const url = str(p.source_url);
       if (!file || assets[file] == null || !credit) continue;
-      if (!(PHOTO_LICENSES as readonly string[]).includes(license)) continue;
+      if (!isPhotoLicense(license)) continue;
       ok.push({
         file,
         source: assets[file],

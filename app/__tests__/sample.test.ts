@@ -4,9 +4,14 @@ import { feedbackFromRecord } from '../src/lib/feedback';
 import { isSampleRecord, migrateRecord, summarize, type HistoryRecord } from '../src/lib/history-core';
 import { notebookToCsv } from '../src/lib/notebook-csv';
 import { EMPTY_OBSERVATIONS } from '../src/lib/observations';
+import { isPhotoLicense } from '../src/lib/photos';
 import {
   SAMPLE_LABEL,
+  SAMPLE_PHOTO_CREDITS,
   SAMPLE_PHOTO_MODULES,
+  SAMPLE_PHOTO_SIZES,
+  SAMPLE_PHOTOS_ARE_ILLUSTRATIONS,
+  sampleCreditLine,
   SAMPLE_RESPONSES,
   sampleIdentify,
   sampleResult,
@@ -96,8 +101,17 @@ describe('sample canned responder', () => {
     await expect(p).rejects.toThrow('cancelled');
   });
 
-  it('ships two sample images', () => {
+  it('ships two real, credited sample photos with their sizes', () => {
     expect(SAMPLE_PHOTO_MODULES).toHaveLength(2);
+    expect(SAMPLE_PHOTO_SIZES).toHaveLength(2);
+    expect(SAMPLE_PHOTOS_ARE_ILLUSTRATIONS).toBe(false);
+    expect(SAMPLE_PHOTO_CREDITS).toHaveLength(2);
+    for (const c of SAMPLE_PHOTO_CREDITS) {
+      expect(c.author).toBeTruthy();
+      expect(isPhotoLicense(c.license)).toBe(true);
+      expect(c.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(sampleCreditLine(c)).toBe(`Photo: ${c.author}, ${c.license}, Wikimedia Commons`);
+    }
   });
 });
 

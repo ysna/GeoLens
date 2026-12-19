@@ -1,6 +1,13 @@
 # GeoLens — mobile app
 
-> **TODO(Yeseong):** confirm the bundle id (suggested `com.yeseong.geolens`) in `app.config.ts` before the first build; it cannot be changed after release.
+> **Android quick start (Yeseong):** bundle id `com.yeseong.geolens` and the server URL
+> `https://geolens-api.yeseong.workers.dev` are already set. From `app/`:
+> 1. `npm install && npm run sync-data`
+> 2. `npx eas-cli@latest login` then `npx eas-cli@latest init` — copy the printed projectId into
+>    `EAS_PROJECT_ID` in `app.config.ts` (this file is dynamic, so eas init can't write it for you).
+> 3. `npx eas-cli@latest env:create --environment production --environment preview --name EXPO_PUBLIC_APP_KEY --value <same value as the server APP_KEY> --visibility plaintext`
+> 4. Test on your phone first: `npx eas-cli@latest build -p android --profile preview` (APK).
+> 5. Store build: `npx eas-cli@latest build -p android --profile production` (AAB) and upload the first AAB by hand in Play Console.
 
 Point the camera at a rock or mineral and get an honest answer — then narrow it down with **one cheap home
 test at a time**. Free, open source (MIT), no ads, no account, no subscription.
@@ -221,8 +228,8 @@ the internal release to closed testing in Play Console.
   entries keep only thumbnails, so you can mark the answer there but not run more tests.
 - Accuracy feedback is sent once per specimen; changing the answer later is saved locally but not re-sent.
 - Observation option strings (`src/lib/observations.ts`) must stay identical to the server prompt.
-- TODO: bundle id (suggested `com.yeseong.geolens`), `REPO_URL`, `PRIVACY_URL`. Icon and splash are done (sources in `assets/icon-src/`).
+- TODO: `REPO_URL`, `PRIVACY_URL`. Bundle id, server URL, icon and splash are done (icon sources in `assets/icon-src/`).
 
 ## License
 
-MIT © 2026 Yeseong. See the license text in the repository root (TODO: add `LICENSE` file when publishing).
+MIT © 2026 Yeseong. See the license text in the repository root.

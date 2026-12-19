@@ -1,16 +1,16 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
-/** TODO(Yeseong): final app name (also APP_NAME in src/constants/app-info.ts). */
+/** App name (also APP_NAME in src/constants/app-info.ts). */
 const APP_NAME = 'GeoLens';
 
 /**
  * Store configuration.
- * TODO(Yeseong): change BUNDLE_ID to a unique id you own (e.g. com.yeseong.geolens).
- *   The iOS bundleIdentifier and Android package can never change after the first store upload.
+ * BUNDLE_ID is final (confirmed 2026-12-19). The iOS bundleIdentifier and Android package can
+ *   never change after the first store upload.
  * TODO(Yeseong): after `npx eas-cli@latest init`, put the projectId in EAS_PROJECT_ID
  *   (or provide it as the EAS_PROJECT_ID environment variable).
  */
-const BUNDLE_ID = 'com.example.geolens'; // TODO: must change before the first build
+const BUNDLE_ID = 'com.yeseong.geolens';
 const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID ?? ''; // TODO: fill in after eas init
 const OWNER = process.env.EAS_OWNER; // TODO (optional): Expo account name
 

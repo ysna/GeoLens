@@ -4,7 +4,11 @@
     "appVersionSource": "remote"
   },
   "build": {
-    "base": {},
+    "base": {
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://geolens-api.yeseong.workers.dev"
+      }
+    },
     "development": {
       "extends": "base",
       "developmentClient": true,

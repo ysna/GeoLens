@@ -3,21 +3,22 @@
   "missions": [
     {
       "id": "three-minerals",
+      "kind": "observe",
       "title": "Find three different minerals",
       "icon": "search-outline",
-      "goal": "Compare three minerals side by side.",
+      "goal": "Compare three minerals by eye, side by side.",
       "steps": [
         "Find three rocks or minerals that look different.",
-        "Compare color and luster (shiny, glassy or dull).",
-        "Test hardness: does a coin or a steel nail scratch it?",
+        "Compare color and luster (metallic, glassy or dull).",
+        "Look for crystal shapes: cubes, columns, flat sheets.",
         "Take a photo of each with a coin for scale."
       ],
       "record": [
         "Color",
         "Luster",
-        "Scratched by coin or steel?"
+        "Crystal shape"
       ],
-      "safety": "Scratch away from your body and keep fingers clear of the nail tip.",
+      "safety": "Look and photograph only; leave each one where you found it.",
       "link": {
         "label": "Identify a mineral",
         "href": "/"
@@ -25,12 +26,13 @@
     },
     {
       "id": "local-geology",
+      "kind": "guided",
       "title": "Explore your local geology",
       "icon": "map-outline",
       "goal": "Compare the bedrock map with rocks you can see.",
       "steps": [
         "Open Near you and read the bedrock under your area.",
-        "Find an outcrop, road cut or riverbank you can safely view.",
+        "With an adult, find an outcrop, road cut or riverbank you can safely view.",
         "Photograph the rock and note its color and grain size.",
         "Does it match the map? Why or why not?"
       ],
@@ -47,6 +49,7 @@
     },
     {
       "id": "weathering",
+      "kind": "observe",
       "title": "Discover evidence of weathering",
       "icon": "rainy-outline",
       "goal": "Compare a fresh rock surface with a weathered one.",
@@ -69,11 +72,12 @@
     },
     {
       "id": "buildings",
+      "kind": "guided",
       "title": "Rocks in buildings",
       "icon": "business-outline",
       "goal": "Spot granite, marble and sandstone in your town.",
       "steps": [
-        "Visit steps, walls, counters or monuments.",
+        "With a teacher or parent, visit steps, walls, counters or monuments.",
         "Granite: speckled grains. Marble: smooth, often veined. Sandstone: gritty layers.",
         "Look for mica flakes, quartz or fossils.",
         "Photograph each stone and note where it is."
@@ -91,12 +95,13 @@
     },
     {
       "id": "streak-hunt",
+      "kind": "lab",
       "title": "Streak hunt",
       "icon": "brush-outline",
       "goal": "Find a mineral whose streak differs from its color.",
       "steps": [
         "Use the back of an unglazed tile (a streak plate).",
-        "Rub a small corner of each specimen across it once.",
+        "Rub a small corner of each known specimen across it once.",
         "Compare the powder color with the specimen's color.",
         "Photograph the tile with each streak labeled."
       ],
@@ -105,21 +110,47 @@
         "Streak color",
         "Same or different?"
       ],
-      "safety": "Skip any specimen marked toxic or dusty, and wash your hands afterwards.",
+      "safety": "Skip any mineral GeoLens marks as hazardous, and wash your hands afterwards.",
+      "rule": "Use only known, safe specimens you own or a teaching kit. Don't test unknown or protected specimens.",
       "link": {
         "label": "Look up hematite",
         "href": "/mineral/hematite"
       }
     },
     {
+      "id": "hardness-ladder",
+      "kind": "lab",
+      "title": "Hardness ladder",
+      "icon": "flask-outline",
+      "goal": "Rank three known specimens from softest to hardest.",
+      "steps": [
+        "Pick three labeled specimens from your kit or collection.",
+        "Try a fingernail, then a copper coin, then a steel nail.",
+        "Note the first tool that leaves a scratch on each.",
+        "Rank them and compare with the Mohs scale."
+      ],
+      "record": [
+        "Specimen",
+        "First tool that scratched",
+        "Rank"
+      ],
+      "safety": "Scratch away from your body. Skip any mineral GeoLens marks as hazardous.",
+      "rule": "Use only known, safe specimens you own or a teaching kit. Don't test unknown or protected specimens.",
+      "link": {
+        "label": "Look up quartz",
+        "href": "/mineral/quartz"
+      }
+    },
+    {
       "id": "lookalike-challenge",
+      "kind": "lab",
       "title": "Look-alike challenge",
       "icon": "git-compare-outline",
       "goal": "Tell two look-alike minerals apart with one test.",
       "steps": [
         "Pick a look-alike set, like pyrite and gold.",
         "Read which single test tells them apart.",
-        "Try it on a specimen you can safely handle.",
+        "Try it on a labeled specimen from your kit.",
         "Photograph the result."
       ],
       "record": [
@@ -128,6 +159,7 @@
         "Result"
       ],
       "safety": "Use only safe tests: no acids stronger than vinegar, no flames.",
+      "rule": "Use only known, safe specimens you own or a teaching kit. Don't test unknown or protected specimens.",
       "link": {
         "label": "Open look-alikes",
         "href": "/lookalikes"
@@ -135,6 +167,7 @@
     },
     {
       "id": "photo-collection",
+      "kind": "observe",
       "title": "Photo collection",
       "icon": "images-outline",
       "goal": "Build a collection of five specimens, in photos only.",

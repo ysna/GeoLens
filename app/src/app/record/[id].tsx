@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -85,6 +86,12 @@ export default function RecordScreen() {
             mineralId={top?.id ?? null}
             mineralName={top?.name ?? null}
             candidates={rec.result.is_mineral ? rec.result.candidates.map((c) => c.id ?? c.name) : []}
+          />
+          <Button
+            title="Create report"
+            variant="secondary"
+            icon={<Ionicons name="document-text-outline" size={20} color={colors.text} />}
+            onPress={() => router.push({ pathname: '/report/[id]', params: { id: rec.id } })}
           />
           <View>
             <Button title="Delete entry" variant="ghost" onPress={confirmDelete} />

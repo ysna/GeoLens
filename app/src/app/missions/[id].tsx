@@ -4,11 +4,11 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button, Card, LinkRow, T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
-import { getMission, PHOTO_ONLY } from '@/lib/missions';
+import { getMission, KIND_INFO, missionRule } from '@/lib/missions';
 import { useMissionsDone } from '@/lib/use-missions';
 import { useTheme } from '@/lib/use-theme';
 
-/** One field mission: goal, 3-4 steps, what to record, safety, and the photos-only reminder. */
+/** One field mission: goal, 3-4 steps, what to record, the photo-only or lab rule, and safety. */
 export default function MissionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { colors } = useTheme();
@@ -34,6 +34,7 @@ export default function MissionScreen() {
           <Ionicons name={m.icon as keyof typeof Ionicons.glyphMap} size={28} color={colors.accent} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
+          <T variant="label">{KIND_INFO[m.kind].title}</T>
           <T variant="title">{m.title}</T>
           <T muted>{m.goal}</T>
         </View>
@@ -59,9 +60,9 @@ export default function MissionScreen() {
       </Card>
 
       <View style={[styles.line, { backgroundColor: colors.tealSoft }]}>
-        <Ionicons name="camera-outline" size={20} color={colors.teal} />
+        <Ionicons name={m.kind === 'lab' ? 'flask-outline' : 'camera-outline'} size={20} color={colors.teal} />
         <T variant="small" style={{ flex: 1, color: colors.teal, fontWeight: '700' }}>
-          {PHOTO_ONLY}
+          {missionRule(m)}
         </T>
       </View>
       {!!m.safety && (

@@ -1,4 +1,4 @@
-import type { StudyData, StudySpecimen, Trial, TrialTop } from './study-core';
+import { SPECIMEN_BASIS_LABEL, type StudyData, type StudySpecimen, type Trial, type TrialTop } from './study-core';
 import type { Confidence } from './types';
 
 /**
@@ -59,14 +59,20 @@ export type Scored = {
   photoTop3: boolean;
   finalTop1: boolean;
   finalTop3: boolean;
+  /** null when the trial has no photos + observations stage. */
+  obsTop1: boolean | null;
+  obsTop3: boolean | null;
 };
 
 export function scoreTrial(trial: Trial, specimen: StudySpecimen): Scored {
   const p = trial.photosOnly.top;
   const f = trial.final?.top ?? [];
+  const o = trial.observed?.top;
   return {
     trial,
     specimen,
+    obsTop1: o ? isMatch(specimen, o[0]) : null,
+    obsTop3: o ? o.slice(0, 3).some((x) => isMatch(specimen, x)) : null,
     photoTop1: isMatch(specimen, p[0]),
     photoTop3: p.slice(0, 3).some((x) => isMatch(specimen, x)),
     finalTop1: isMatch(specimen, f[0]),
@@ -221,6 +227,108 @@ export function analyzeStudy(data: StudyData): StudyAnalysis {
   };
 }
 
+// ---------- Accuracy Lab (specimen level) ----------
+
+export const LAB_QUESTION = 'How much do observations and simple tests improve image-based identification?';
+export const SPECIMEN_RULE = 'Each specimen counts once: its first finished trial.';
+
+/** Leave out specimens whose true identity is only tentative (and their trials). */
+export function excludeTentative(data: StudyData): { data: StudyData; excluded: number } {
+  const keep = data.specimens.filter((s) => s.basis !== 'tentative');
+  const ids = new Set(keep.map((s) => s.id));
+  return {
+    data: { ...data, specimens: keep, trials: data.trials.filter((t) => ids.has(t.specimenId)) },
+    excluded: data.specimens.length - keep.length,
+  };
+}
+
+/** "Not sure yet", not a mineral, or no candidate at all. */
+export function isInconclusive(stage: { isMineral: boolean; top: TrialTop[]; confidence: Confidence } | null | undefined): boolean {
+  return !stage || !stage.isMineral || stage.top.length === 0 || stage.confidence === 'low';
+}
+
+/** First finished trial of each specimen (by createdAt, then id). */
+export function firstTrials(rows: Scored[]): Scored[] {
+  const m = new Map<string, Scored>();
+  for (const r of rows) {
+    const cur = m.get(r.specimen.id);
+    if (!cur || r.trial.createdAt < cur.trial.createdAt || (r.trial.createdAt === cur.trial.createdAt && r.trial.id < cur.trial.id))
+      m.set(r.specimen.id, r);
+  }
+  return [...m.values()];
+}
+
+export type StageMetrics = { top1: Proportion; top3: Proportion };
+
+export type AccuracyLab = {
+  /** Specimens counted (non-tentative, with at least one finished trial). */
+  nSpecimens: number;
+  /** Tentative specimens left out. */
+  excludedTentative: number;
+  /** Counted specimens whose basis was never recorded (saved before the field existed). */
+  noBasis: number;
+  /** Counted specimens whose first trial used at least one guided test. */
+  withTests: number;
+  photo: StageMetrics;
+  /** Only specimens whose first trial has a photos + observations stage. */
+  observed: StageMetrics;
+  /** Final answer (photos + observations if any + guided tests). */
+  tests: StageMetrics;
+  inconclusive: { photo: Proportion; final: Proportion };
+  mcnemar: { a: number; b: number; c: number; d: number; p: number };
+  byBasis: { basis: string; n: number }[];
+};
+
+export function accuracyLab(all: StudyData): AccuracyLab {
+  const { data, excluded } = excludeTentative(all);
+  const rows = firstTrials(scoreStudy(data));
+  const n = rows.length;
+  const count = (f: (r: Scored) => boolean) => rows.filter(f).length;
+  const obs = rows.filter((r) => r.obsTop1 !== null);
+  const a = count((r) => r.photoTop1 && r.finalTop1);
+  const b = count((r) => r.photoTop1 && !r.finalTop1);
+  const c = count((r) => !r.photoTop1 && r.finalTop1);
+  const basisCounts = new Map<string, number>();
+  for (const r of rows) {
+    const k = r.specimen.basis ? SPECIMEN_BASIS_LABEL[r.specimen.basis] : 'Not recorded';
+    basisCounts.set(k, (basisCounts.get(k) ?? 0) + 1);
+  }
+  return {
+    nSpecimens: n,
+    excludedTentative: excluded,
+    noBasis: count((r) => !r.specimen.basis),
+    withTests: count((r) => (r.trial.final?.tests.length ?? 0) > 0),
+    photo: { top1: proportion(count((r) => r.photoTop1), n), top3: proportion(count((r) => r.photoTop3), n) },
+    observed: {
+      top1: proportion(obs.filter((r) => r.obsTop1).length, obs.length),
+      top3: proportion(obs.filter((r) => r.obsTop3).length, obs.length),
+    },
+    tests: { top1: proportion(count((r) => r.finalTop1), n), top3: proportion(count((r) => r.finalTop3), n) },
+    inconclusive: {
+      photo: proportion(count((r) => isInconclusive(r.trial.photosOnly)), n),
+      final: proportion(count((r) => isInconclusive(r.trial.final)), n),
+    },
+    mcnemar: { a, b, c, d: n - a - b - c, p: mcnemarExact(b, c) },
+    byBasis: [...basisCounts.entries()].map(([basis, k]) => ({ basis, n: k })).sort((x, y) => y.n - x.n),
+  };
+}
+
+export function labSummaryText(lab: AccuracyLab): string[] {
+  const L: string[] = [];
+  L.push(`Accuracy Lab — ${LAB_QUESTION}`);
+  L.push(`  ${SPECIMEN_RULE} Specimens: ${lab.nSpecimens}; tentative excluded: ${lab.excludedTentative}; basis not recorded: ${lab.noBasis}`);
+  L.push(`  Photo only        top-1: ${formatProportion(lab.photo.top1)}`);
+  L.push(`  Photo only        top-3: ${formatProportion(lab.photo.top3)}`);
+  L.push(`  Photo + obs.      top-1: ${formatProportion(lab.observed.top1)}`);
+  L.push(`  Photo + obs.      top-3: ${formatProportion(lab.observed.top3)}`);
+  L.push(`  Photo + tests     top-1: ${formatProportion(lab.tests.top1)}`);
+  L.push(`  Photo + tests     top-3: ${formatProportion(lab.tests.top3)}`);
+  L.push(`  Inconclusive (final): ${formatProportion(lab.inconclusive.final)}`);
+  const m = lab.mcnemar;
+  L.push(`  Paired photo vs final (exact McNemar): b=${m.b}, c=${m.c}, ${formatP(m.p)}`);
+  return L;
+}
+
 // ---------- formatting ----------
 
 export const pct = (p: number | null, digits = 0) => (p == null ? '–' : `${(p * 100).toFixed(digits)}%`);
@@ -240,10 +348,15 @@ export const CAVEAT =
   'They are not a general accuracy for all rocks and minerals: the specimens were not a random sample, several photos ' +
   'of the same specimen are not independent (see the specimen-level line), and the identification server can change.';
 
-export function summaryText(an: StudyAnalysis, meta: { appVersion: string; modelNote: string; now?: number }): string {
+export function summaryText(
+  an: StudyAnalysis,
+  meta: { appVersion: string; modelNote: string; now?: number },
+  lab?: AccuracyLab
+): string {
   const L: string[] = [];
   L.push('GeoLens validation study — summary');
   L.push(`Generated: ${new Date(meta.now ?? Date.now()).toISOString()} · app ${meta.appVersion}${meta.modelNote ? ` · run note: ${meta.modelNote}` : ''}`);
+  if (lab) L.push('', ...labSummaryText(lab), '', 'Trial level (all finished trials of non-tentative specimens)');
   L.push(`Finished trials: ${an.nTrials} on ${an.nSpecimens} specimens${an.nUnfinished ? ` (${an.nUnfinished} unfinished trials excluded)` : ''}`);
   L.push('');
   L.push('Accuracy (Wilson 95% CI)');
@@ -299,6 +412,8 @@ export const CSV_COLUMNS = [
   'tests_used', 'n_tests', 'final_top1', 'final_top2', 'final_top3', 'final_p1', 'final_p2', 'final_p3', 'final_confidence',
   'photo_top1_correct', 'photo_top3_correct', 'final_top1_correct', 'final_top3_correct', 'app_version', 'model_note',
   'finished', 'n_identify_calls', 'test_answers',
+  'true_basis', 'obs_top1', 'obs_top2', 'obs_top3', 'obs_confidence', 'observations', 'obs_top1_correct', 'obs_top3_correct',
+  'photo_inconclusive', 'final_inconclusive', 'first_trial_of_specimen', 'in_accuracy_lab',
 ] as const;
 
 /**
@@ -312,6 +427,7 @@ export function csvField(v: string | number | null | undefined, opts: { text?: b
   return /[",\r\n]|^\s|\s$/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
+const OBS_CSV_KEYS = ['streak', 'hardness', 'magnetic', 'weight', 'acid'] as const;
 const idOrName = (t: TrialTop | undefined) => (t ? (t.id ?? t.name) : '');
 const bit = (b: boolean) => (b ? 1 : 0);
 
@@ -319,6 +435,7 @@ export function trialsToCsv(data: StudyData): string {
   const specs = new Map(data.specimens.map((s) => [s.id, s]));
   const lines = [CSV_COLUMNS.join(',')];
   const trials = [...data.trials].sort((a, b) => a.createdAt - b.createdAt);
+  const firstIds = new Set(firstTrials(scoreStudy(data)).map((r) => r.trial.id));
   for (const t of trials) {
     const s = specs.get(t.specimenId);
     if (!s) continue;
@@ -352,6 +469,16 @@ export function trialsToCsv(data: StudyData): string {
       bit(done),
       done ? t.final!.identifyCalls : null,
       done ? t.final!.tests.map((x) => `${x.test}=${x.answer}`).join(';') : '',
+      s.basis ?? '',
+      idOrName(t.observed?.top[0]), idOrName(t.observed?.top[1]), idOrName(t.observed?.top[2]),
+      t.observed?.confidence ?? '',
+      t.observed ? OBS_CSV_KEYS.filter((k) => t.observed!.observations[k]).map((k) => `${k}=${t.observed!.observations[k]}`).join(';') : '',
+      sc.obsTop1 === null ? null : bit(sc.obsTop1),
+      sc.obsTop3 === null ? null : bit(sc.obsTop3),
+      bit(isInconclusive(t.photosOnly)),
+      done ? bit(isInconclusive(t.final)) : null,
+      bit(firstIds.has(t.id)),
+      bit(firstIds.has(t.id) && s.basis !== 'tentative'),
     ];
     lines.push(row.map((v) => csvField(v)).join(','));
   }

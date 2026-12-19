@@ -86,6 +86,15 @@ describe('notebook CSV export', () => {
     expect(col('observations')).toBe('streak=white/colorless');
     expect(col('user_verdict')).toBe('corrected');
     expect(col('user_name')).toBe('Smoky, quartz');
+    expect(col('verdict_basis')).toBe('not recorded');
+  });
+
+  it('exports the confirmation basis', () => {
+    const r = rec('x', 1, { verdict: { verdict: 'confirmed', labelId: 'quartz', labelName: 'Quartz', at: 2, basis: 'label' } });
+    const u = rec('y', 2, { verdict: { verdict: 'unsure', labelId: null, labelName: null, at: 2 } });
+    const rows = parseCsv(notebookToCsv([r, u]));
+    expect(rows[1][NOTEBOOK_COLUMNS.indexOf('verdict_basis')]).toBe('label');
+    expect(rows[2][NOTEBOOK_COLUMNS.indexOf('verdict_basis')]).toBe('');
   });
 
   it('neutralises spreadsheet formulas in user text', () => {

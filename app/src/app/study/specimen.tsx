@@ -3,12 +3,20 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
-import { confirmAction } from '@/components/study-ui';
+import { ChipGroup, confirmAction } from '@/components/study-ui';
 import { Button, Section, T } from '@/components/ui';
 import { Radius, Spacing, TapTarget } from '@/constants/theme';
 import { newId } from '@/lib/history-core';
 import { getMineral, searchMinerals } from '@/lib/minerals';
-import { nextSpecimenCode, study, useStudy, type StudySpecimen } from '@/lib/study';
+import {
+  nextSpecimenCode,
+  SPECIMEN_BASES,
+  SPECIMEN_BASIS_LABEL,
+  study,
+  useStudy,
+  type SpecimenBasis,
+  type StudySpecimen,
+} from '@/lib/study';
 import { useTheme } from '@/lib/use-theme';
 
 /** Create or edit a study specimen (code, true mineral, source, notes). */
@@ -26,6 +34,7 @@ export default function SpecimenScreen() {
   const [q, setQ] = useState('');
   const [source, setSource] = useState('');
   const [notes, setNotes] = useState('');
+  const [basis, setBasis] = useState<SpecimenBasis | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
@@ -37,6 +46,7 @@ export default function SpecimenScreen() {
       setOtherName(existing.trueId ? '' : existing.trueName);
       setSource(existing.source);
       setNotes(existing.notes);
+      setBasis(existing.basis ?? null);
     } else {
       setCode(nextSpecimenCode(data.specimens));
     }
@@ -53,12 +63,14 @@ export default function SpecimenScreen() {
       return setErr(`Code ${c} is already used.`);
     const name = other ? otherName.trim() : (picked?.name ?? '');
     if (!name) return setErr(other ? 'Type the mineral name.' : 'Pick the true mineral, or choose “Other”.');
+    if (!basis) return setErr('Choose how the true mineral is known.');
     const now = Date.now();
     const s: StudySpecimen = {
       id: existing?.id ?? newId(),
       code: c,
       trueId: other ? null : (picked?.id ?? null),
       trueName: name,
+      basis,
       source: source.trim(),
       notes: notes.trim(),
       createdAt: existing?.createdAt ?? now,
@@ -172,6 +184,17 @@ export default function SpecimenScreen() {
             </>
           )}
         </Section>
+
+        <ChipGroup
+          label="How is it known?"
+          hint="Tentative specimens are left out of accuracy numbers."
+          options={SPECIMEN_BASES.map((b) => SPECIMEN_BASIS_LABEL[b])}
+          value={basis ? SPECIMEN_BASIS_LABEL[basis] : null}
+          onChange={(l) => {
+            setBasis(SPECIMEN_BASES.find((b) => SPECIMEN_BASIS_LABEL[b] === l) ?? null);
+            setErr(null);
+          }}
+        />
 
         <Section label="Source">
           <TextInput

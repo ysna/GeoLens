@@ -15,7 +15,18 @@ import { ApiError, identify } from '@/lib/api';
 import { newId, snapshot } from '@/lib/history-core';
 import { makeThumbnail, prepareImage, type Photo } from '@/lib/images';
 import { ERROR_MESSAGES } from '@/lib/normalize';
-import { EMPTY_OBSERVATIONS } from '@/lib/observations';
+import {
+  ACID_OPTIONS,
+  cleanObservations,
+  EMPTY_OBSERVATIONS,
+  hasAnyObservation,
+  HARDNESS_OPTIONS,
+  MAGNETIC_OPTIONS,
+  optionLabel,
+  STREAK_OPTIONS,
+  WEIGHT_OPTIONS,
+} from '@/lib/observations';
+import type { Observations } from '@/lib/types';
 import { MAX_PHOTOS } from '@/lib/session';
 import { answerTest, applyResult, EMPTY_SPECIMEN, topCandidate, type SpecimenState } from '@/lib/specimen';
 import {
@@ -23,6 +34,7 @@ import {
   BACKGROUNDS,
   finalFrom,
   LIGHTINGS,
+  observedFrom,
   photosOnlyFrom,
   saveStudyThumbnail,
   study,
@@ -37,8 +49,9 @@ import { useTheme } from '@/lib/use-theme';
 type Phase = 'setup' | 'running' | 'result';
 
 /**
- * A blind validation trial. Only the photos go to /identify — no observations, notes, specimen
- * code or true label. The true mineral is never shown on this screen.
+ * A blind validation trial. First only the photos go to /identify; then, optionally, the user's
+ * observations (a separate "photos + observations" stage); then guided tests. Never notes, the
+ * specimen code or the true label. The true mineral is never shown on this screen.
  */
 export default function NewTrialScreen() {
   const { colors } = useTheme();
@@ -60,6 +73,10 @@ export default function NewTrialScreen() {
   const [pendingAnswer, setPendingAnswer] = useState<string | null>(null);
   const [rerunError, setRerunError] = useState<string | null>(null);
   const [finishing, setFinishing] = useState(false);
+  /** Optional "photos + observations" stage, before any guided test. */
+  const [obs, setObs] = useState<Observations>(EMPTY_OBSERVATIONS);
+  const [obsState, setObsState] = useState<'closed' | 'open' | 'busy' | 'done'>('closed');
+  const sentObs = useRef<Observations>(EMPTY_OBSERVATIONS);
 
   const trialId = useRef(newId());
   const images = useRef<string[] | null>(null);
@@ -160,7 +177,7 @@ export default function NewTrialScreen() {
     setPendingAnswer(answer);
     setRerunError(null);
     try {
-      const result = await identify(images.current, EMPTY_OBSERVATIONS, withAnswer.tests, controller.signal);
+      const result = await identify(images.current, sentObs.current, withAnswer.tests, controller.signal);
       if (controller.signal.aborted) return;
       calls.current += 1;
       setSpec(applyResult(withAnswer, result));
@@ -170,6 +187,27 @@ export default function NewTrialScreen() {
       setRerunError(e instanceof ApiError ? e.message : ERROR_MESSAGES.unknown);
     } finally {
       if (!controller.signal.aborted) setPendingAnswer(null);
+    }
+  };
+
+  const runObserved = async () => {
+    if (!images.current || !hasAnyObservation(obs) || spec.tests.length) return;
+    const controller = newController();
+    setObsState('busy');
+    setRerunError(null);
+    try {
+      const clean = cleanObservations(obs);
+      const result = await identify(images.current, clean, [], controller.signal);
+      if (controller.signal.aborted) return;
+      calls.current += 1;
+      sentObs.current = clean;
+      setSpec(applyResult(spec, result));
+      setObsState('done');
+      await study.updateTrial(trialId.current, (x) => ({ ...x, observed: observedFrom(result, clean) }));
+    } catch (e) {
+      if (controller.signal.aborted) return;
+      setObsState('open');
+      setRerunError(e instanceof ApiError ? e.message : ERROR_MESSAGES.unknown);
     }
   };
 
@@ -294,6 +332,31 @@ export default function NewTrialScreen() {
                 {spec.tests.length} {spec.tests.length === 1 ? 'test' : 'tests'} so far
               </T>
             </Card>
+            {spec.tests.length === 0 && obsState !== 'done' && (
+              <Card>
+                <T variant="label">Step 2 (optional) · Add observations</T>
+                {obsState === 'closed' ? (
+                  <Button title="Add observations" variant="secondary" onPress={() => setObsState('open')} />
+                ) : (
+                  <>
+                    <ObsChips label="Streak" options={STREAK_OPTIONS} value={obs.streak} onChange={(v) => setObs({ ...obs, streak: v })} />
+                    <ObsChips label="Hardness" options={HARDNESS_OPTIONS} value={obs.hardness} onChange={(v) => setObs({ ...obs, hardness: v })} />
+                    <ObsChips label="Magnet" options={MAGNETIC_OPTIONS} value={obs.magnetic} onChange={(v) => setObs({ ...obs, magnetic: v })} />
+                    <ObsChips label="Weight" options={WEIGHT_OPTIONS} value={obs.weight} onChange={(v) => setObs({ ...obs, weight: v })} />
+                    <ObsChips label="Acid" options={ACID_OPTIONS} value={obs.acid} onChange={(v) => setObs({ ...obs, acid: v })} />
+                    <Button
+                      title="Re-run with observations"
+                      loading={obsState === 'busy'}
+                      disabled={!hasAnyObservation(obs) || pendingAnswer !== null}
+                      onPress={runObserved}
+                    />
+                  </>
+                )}
+                <T variant="small" muted>
+                  Recorded as its own stage, before tests.
+                </T>
+              </Card>
+            )}
             <ResultView
               result={result}
               images={photos.map((p) => p.uri)}
@@ -328,6 +391,32 @@ export default function NewTrialScreen() {
         )}
       </ScrollView>
     </>
+  );
+}
+
+/** One observation as chips with short labels; the full contract string is stored. */
+function ObsChips({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: readonly string[];
+  value: string | null;
+  onChange: (v: string | null) => void;
+}) {
+  const short = options.map(optionLabel);
+  return (
+    <ChipGroup
+      label={label}
+      options={short}
+      value={value ? optionLabel(value) : null}
+      onChange={(l) => {
+        const full = options[short.indexOf(l)] ?? null;
+        onChange(full === value ? null : full);
+      }}
+    />
   );
 }
 

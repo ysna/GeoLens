@@ -4,7 +4,7 @@ import { sendFeedback } from './api';
 import { feedbackFromRecord } from './feedback';
 import { history, type HistoryRecord } from './history';
 import { settings } from './use-settings';
-import type { UserVerdict } from './types';
+import type { UserVerdict, VerdictBasis } from './types';
 
 /**
  * Save the user's verdict on a specimen. If (and only if) "Help improve accuracy" is ON, send the
@@ -12,9 +12,12 @@ import type { UserVerdict } from './types';
  */
 export async function saveVerdict(
   id: string,
-  input: { verdict: UserVerdict; labelId: string | null; labelName: string | null }
+  input: { verdict: UserVerdict; labelId: string | null; labelName: string | null; basis?: VerdictBasis }
 ): Promise<HistoryRecord | null> {
-  let rec = await history.update(id, (r) => ({ ...r, verdict: { ...input, at: Date.now() } }));
+  const { basis, ...rest } = input;
+  const verdict = { ...rest, at: Date.now(), ...(basis && input.verdict !== 'unsure' ? { basis } : {}) };
+  // The basis stays on the device: the /feedback contract has no field for it.
+  let rec = await history.update(id, (r) => ({ ...r, verdict }));
   if (!rec) return null;
   const { shareAccuracy } = await settings.get();
   if (shareAccuracy && !rec.feedbackSent) {

@@ -57,6 +57,12 @@ describe('feedback payload', () => {
     });
   });
 
+  it('never sends the confirmation basis (server contract unchanged)', () => {
+    const p = feedbackFromRecord(record({ verdict: { verdict: 'confirmed', labelId: 'calcite', labelName: 'Calcite', at: 3, basis: 'expert' } }), '1.0.0')!;
+    expect(Object.keys(p).sort()).toEqual(ALLOWED_KEYS);
+    expect(JSON.stringify(p)).not.toContain('expert');
+  });
+
   it('contains no PII: no photos, no free text, no ids', () => {
     const json = JSON.stringify(feedbackFromRecord(record(), '1.0.0'));
     for (const secret of [PRIVATE_MEMO, 'Grandma', '555', PHOTO_URI, 'base64', 'lx3k9', 'file://', 'Does vinegar', 'Fizzes', 'white/colorless']) {

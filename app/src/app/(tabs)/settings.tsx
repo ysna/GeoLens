@@ -3,8 +3,8 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
-import { Button, Card, Chip, T } from '@/components/ui';
-import { APP_NAME, appVersion, DEVELOPER, LICENSE, MOTTO, PRIVACY_URL, REPO_URL, TAGLINE } from '@/constants/app-info';
+import { Button, Card, Chip, Expandable, T } from '@/components/ui';
+import { APP_NAME, appVersion, DEVELOPER, LICENSE, MOTTO, PILLARS, PRIVACY_URL, REPO_URL, TAGLINE, WHY_GEOLENS } from '@/constants/app-info';
 import { Spacing, TapTarget } from '@/constants/theme';
 import { history } from '@/lib/history';
 import type { ThemePref } from '@/lib/settings';
@@ -46,6 +46,23 @@ export default function SettingsScreen() {
         </T>
       </View>
 
+      <Expandable title="Why GeoLens?" icon="sparkles-outline">
+        {WHY_GEOLENS.map((p) => (
+          <T key={p.slice(0, 20)}>{p}</T>
+        ))}
+        <View style={{ gap: Spacing.sm, marginTop: Spacing.xs }}>
+          {PILLARS.map((p) => (
+            <View key={p.title} style={styles.pillar}>
+              <Ionicons name={p.icon} size={20} color={colors.accent} />
+              <T style={{ flex: 1 }}>
+                <T style={{ fontWeight: '700' }}>{p.title}</T>
+                {` — ${p.text}`}
+              </T>
+            </View>
+          ))}
+        </View>
+      </Expandable>
+
       <Card style={{ gap: Spacing.xs }}>
         <Row icon="person-circle-outline" text={`Developed by ${DEVELOPER}`} />
         <Row
@@ -76,6 +93,7 @@ export default function SettingsScreen() {
           onChange={(v) => setSettings({ studyMode: v })}
         />
         {studyOn && <Button title="Open validation study" variant="secondary" onPress={() => router.push('/study')} />}
+        {studyOn && <Button title="Accuracy Lab" variant="ghost" onPress={() => router.push('/study/analysis')} />}
         <View style={[styles.sep, { backgroundColor: colors.border }]} />
         <View style={{ gap: Spacing.sm }}>
           <T style={{ fontWeight: '700' }}>Appearance</T>
@@ -174,6 +192,7 @@ function Toggle({
 }
 
 const styles = StyleSheet.create({
+  pillar: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   container: { padding: Spacing.lg, gap: Spacing.lg, paddingBottom: Spacing.xxl * 2 },
   hero: { alignItems: 'center', gap: Spacing.sm, paddingVertical: Spacing.md },
   logo: { width: 84, height: 84, borderRadius: 22 },

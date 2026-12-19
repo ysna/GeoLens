@@ -2,13 +2,27 @@ import raw from '../../assets/missions.json';
 import type { KV } from './history-core';
 
 /**
- * Field Missions (data/missions.json, validated by data/validate-missions.mjs): short outdoor tasks
- * built on observation and photos only — never collecting. Done state lives in the on-device KV store.
- * Pure (unit-tested).
+ * Field Missions (data/missions.json, validated by data/validate-missions.mjs): short tasks in three
+ * groups — observation only, hands-on lab (known, safe specimens only) and guided exploration.
+ * Never collecting. Done state lives in the on-device KV store. Pure (unit-tested).
  */
+
+export type MissionKind = 'observe' | 'lab' | 'guided';
+
+export const KIND_ORDER: MissionKind[] = ['observe', 'lab', 'guided'];
+
+export const KIND_INFO: Record<MissionKind, { title: string; sub: string; icon: string }> = {
+  observe: { title: 'Observation only', sub: 'Photos, color, crystal shape, luster.', icon: 'eye-outline' },
+  lab: { title: 'Hands-on lab', sub: 'Known, safe specimens only.', icon: 'flask-outline' },
+  guided: { title: 'Guided exploration', sub: 'With a teacher or parent.', icon: 'people-outline' },
+};
+
+/** Shown on every lab mission instead of the photo-only line. */
+export const LAB_RULE = "Use only known, safe specimens you own or a teaching kit. Don't test unknown or protected specimens.";
 
 export type Mission = {
   id: string;
+  kind: MissionKind;
   title: string;
   icon: string;
   goal: string;
@@ -18,7 +32,7 @@ export type Mission = {
   link?: { label: string; href: string };
 };
 
-/** Shown on every mission. */
+/** Shown on observation and guided missions. */
 export const PHOTO_ONLY = 'Photograph, don’t collect — leave it where you found it.';
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
@@ -37,8 +51,10 @@ export function loadMissions(data: unknown): Mission[] {
     if (!id || !title || steps.length === 0 || out.some((o) => o.id === id)) continue;
     const l = m.link && typeof m.link === 'object' ? (m.link as Record<string, unknown>) : null;
     const href = str(l?.href);
+    const kind = KIND_ORDER.includes(m.kind as MissionKind) ? (m.kind as MissionKind) : 'observe';
     out.push({
       id,
+      kind,
       title,
       icon: str(m.icon) || 'compass-outline',
       goal: str(m.goal),
@@ -52,6 +68,16 @@ export function loadMissions(data: unknown): Mission[] {
 }
 
 export const MISSIONS: Mission[] = loadMissions(raw);
+
+/** Missions grouped by kind, in KIND_ORDER; empty groups are left out. */
+export function groupMissions(list: Mission[] = MISSIONS): { kind: MissionKind; missions: Mission[] }[] {
+  return KIND_ORDER.map((kind) => ({ kind, missions: list.filter((m) => m.kind === kind) })).filter((g) => g.missions.length);
+}
+
+/** The line shown above a mission's safety note: lab rule for lab missions, photo-only otherwise. */
+export function missionRule(m: Pick<Mission, 'kind'>): string {
+  return m.kind === 'lab' ? LAB_RULE : PHOTO_ONLY;
+}
 
 export function getMission(id: string | null | undefined, list: Mission[] = MISSIONS): Mission | undefined {
   return list.find((m) => m.id === id);

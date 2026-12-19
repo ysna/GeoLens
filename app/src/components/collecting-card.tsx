@@ -51,6 +51,13 @@ export function CollectingCard() {
               {r.text}
             </T>
           )}
+          {more &&
+            r.details?.map((d) => (
+              <T key={d} variant="small" muted>
+                {'• '}
+                {d}
+              </T>
+            ))}
           {more && (!!r.cite || !!r.url) && (
             <View style={styles.row}>
               {!!r.cite && (
@@ -59,6 +66,13 @@ export function CollectingCard() {
                 </T>
               )}
               {!!r.url && <LinkText label="Official page" onPress={() => open(r.url)} />}
+            </View>
+          )}
+          {more && !!r.links?.length && (
+            <View style={[styles.row, { flexWrap: 'wrap', columnGap: Spacing.md }]}>
+              {r.links.map((l) => (
+                <LinkText key={l.url} label={l.label} onPress={() => open(l.url)} />
+              ))}
             </View>
           )}
         </View>

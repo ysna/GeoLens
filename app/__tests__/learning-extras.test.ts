@@ -8,7 +8,7 @@ import missionsRaw from '../assets/missions.json';
 import questionsRaw from '../assets/questions.json';
 import relRaw from '../assets/relationships.json';
 import { getMineral, MINERALS } from '../src/lib/minerals';
-import { createMissionStore, getMission, loadMissions, MISSIONS, parseDone, PHOTO_ONLY } from '../src/lib/missions';
+import { createMissionStore, getMission, groupMissions, LAB_RULE, loadMissions, missionRule, MISSIONS, parseDone, PHOTO_ONLY } from '../src/lib/missions';
 import { memoryKV } from '../src/lib/history-core';
 import { colorWords, CURATED, generateQuestions, loadQuestions, questionsFor, testQuestion, thinkAboutIt } from '../src/lib/questions';
 import {
@@ -160,7 +160,24 @@ describe('questions to explore', () => {
 });
 
 describe('field missions', () => {
-  it('6-8 photo-only missions with 3-4 steps, a record list and a safety line', () => {
+  it('groups missions by kind; lab missions show the lab rule, never the photo-only line', () => {
+    expect(groupMissions().map((g) => g.kind)).toEqual(['observe', 'lab', 'guided']);
+    for (const m of MISSIONS) {
+      expect(['observe', 'lab', 'guided']).toContain(m.kind);
+      if (m.kind === 'lab') {
+        expect(missionRule(m)).toBe(LAB_RULE);
+        expect((missionsRaw.missions.find((x) => x.id === m.id) as { rule?: string }).rule).toBe(LAB_RULE);
+      } else expect(missionRule(m)).toBe(PHOTO_ONLY);
+      if (m.kind === 'observe') expect([m.goal, ...m.steps].join(' ')).not.toMatch(/scratch|streak|acid|vinegar|hardness|magnet/i);
+    }
+    expect(getMission('streak-hunt')?.kind).toBe('lab');
+    expect(getMission('hardness-ladder')?.kind).toBe('lab');
+    expect(getMission('three-minerals')?.kind).toBe('observe');
+    expect(LAB_RULE).toBe("Use only known, safe specimens you own or a teaching kit. Don't test unknown or protected specimens.");
+    expect(loadMissions({ missions: [{ id: 'x', title: 'X', steps: ['a'], kind: 'weird' }] })[0].kind).toBe('observe');
+  });
+
+  it('6-8 missions with 3-4 steps, a record list and a safety line', () => {
     expect(MISSIONS.length).toBe(missionsRaw.missions.length);
     expect(MISSIONS.length).toBeGreaterThanOrEqual(6);
     expect(MISSIONS.length).toBeLessThanOrEqual(8);

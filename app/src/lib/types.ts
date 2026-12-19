@@ -67,6 +67,9 @@ export type ApiErrorCode =
 
 export type UserVerdict = 'confirmed' | 'corrected' | 'unsure';
 
+/** "How do you know?" for a confirmed or corrected answer. Stays on the device. */
+export type VerdictBasis = 'tests' | 'label' | 'expert' | 'guess';
+
 /** POST /feedback body. Deliberately has no field that can carry photos, free text or device ids. */
 export type FeedbackPayload = {
   app_version: string;

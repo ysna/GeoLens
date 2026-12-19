@@ -4,7 +4,20 @@ export const APP_NAME = 'GeoLens';
 
 /** Short description (About tab, README). */
 export const TAGLINE = 'Your Pocket Geoscience Lab';
-export const MOTTO = 'Observe. Identify. Test. Explore.';
+export const MOTTO = 'Observe. Hypothesize. Test. Discover.';
+
+/** About → "Why GeoLens?" (collapsed by default). */
+export const WHY_GEOLENS = [
+  'GeoLens makes mineralogy and geoscience accessible to everyone. A photo can suggest what a mineral might be, but scientific identification needs evidence.',
+  'GeoLens encourages you to observe, form hypotheses, run simple tests and reconsider your conclusions. By linking mineral ID with local geology, everyday materials, environmental responsibility and hands-on exploration, it turns everyday discoveries into scientific inquiry.',
+];
+
+export const PILLARS: { title: string; text: string; icon: 'camera-outline' | 'flask-outline' | 'school-outline' | 'compass-outline' }[] = [
+  { title: 'Identify', text: 'Image-based mineral identification', icon: 'camera-outline' },
+  { title: 'Investigate', text: 'Evidence-based testing', icon: 'flask-outline' },
+  { title: 'Learn', text: 'Accessible geoscience', icon: 'school-outline' },
+  { title: 'Explore', text: 'Responsible field exploration', icon: 'compass-outline' },
+];
 
 /** Public source repository. Empty = hidden in the UI. */
 export const REPO_URL = 'https://github.com/ysna/GeoLens';

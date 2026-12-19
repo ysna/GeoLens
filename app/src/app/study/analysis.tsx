@@ -6,14 +6,18 @@ import { useMemo, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { notify } from '@/components/study-ui';
-import { Button, Card, Section, T } from '@/components/ui';
+import { Button, Card, Expandable, Section, T } from '@/components/ui';
 import { APP_NAME, appVersion } from '@/constants/app-info';
 import { Radius, Spacing } from '@/constants/theme';
 import { copyText, shareTextFile, type ShareOutcome } from '@/lib/share';
 import { buildBackup, study, useStudy } from '@/lib/study';
 import {
+  accuracyLab,
   analyzeStudy,
   CAVEAT,
+  excludeTentative,
+  LAB_QUESTION,
+  SPECIMEN_RULE,
   formatP,
   pct,
   summaryText,
@@ -35,12 +39,14 @@ const OUTCOME_MSG: Record<ShareOutcome, string> = {
 export default function AnalysisScreen() {
   const { colors } = useTheme();
   const { data } = useStudy();
-  const an = useMemo(() => (data ? analyzeStudy(data) : null), [data]);
+  // Tentative specimens are left out of every number on this screen.
+  const an = useMemo(() => (data ? analyzeStudy(excludeTentative(data).data) : null), [data]);
+  const lab = useMemo(() => (data ? accuracyLab(data) : null), [data]);
   const [busy, setBusy] = useState<string | null>(null);
 
-  if (!data || !an) return <View style={{ flex: 1, backgroundColor: colors.background }} />;
+  if (!data || !an || !lab) return <View style={{ flex: 1, backgroundColor: colors.background }} />;
 
-  const summary = () => summaryText(an, { appVersion: appVersion(), modelNote: data.modelNote });
+  const summary = () => summaryText(an, { appVersion: appVersion(), modelNote: data.modelNote }, lab);
 
   const doShare = async (kind: string, fn: () => Promise<ShareOutcome>) => {
     setBusy(kind);
@@ -80,30 +86,83 @@ export default function AnalysisScreen() {
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container}>
-      <Stack.Screen options={{ title: 'Study analysis' }} />
+      <Stack.Screen options={{ title: 'Accuracy Lab' }} />
 
-      <Card>
-        <T variant="label">Data</T>
-        <T variant="h2">
-          {an.nTrials} finished trials · {an.nSpecimens} specimens
+      <Card style={{ borderColor: colors.accent }}>
+        <T variant="label">Research question</T>
+        <T variant="h2">{LAB_QUESTION}</T>
+        <T variant="small" muted>
+          {lab.nSpecimens} specimens · {SPECIMEN_RULE}
+          {lab.excludedTentative > 0 ? ` ${lab.excludedTentative} tentative excluded.` : ''}
+          {lab.noBasis > 0 ? ` ${lab.noBasis} without a recorded basis.` : ''}
         </T>
-        {an.nUnfinished > 0 && (
-          <T variant="small" muted>
-            {an.nUnfinished} unfinished {an.nUnfinished === 1 ? 'trial is' : 'trials are'} not counted.
-          </T>
-        )}
-        {an.meanTests != null && (
-          <T variant="small" muted>
-            Mean tests per trial: {an.meanTests.toFixed(2)}
-          </T>
-        )}
       </Card>
 
-      {an.nTrials === 0 ? (
-        <T muted>Finish at least one trial to see the analysis.</T>
+      {lab.nSpecimens === 0 ? (
+        <T muted>Finish at least one trial to see results.</T>
       ) : (
         <>
-          <Section label="Accuracy (95% Wilson CI)">
+          <Section label="Top-1 by stage (95% Wilson CI)">
+            <Card>
+              <AccRow label="Photo only" x={lab.photo.top1} />
+              <AccRow label="Photo + observations" x={lab.observed.top1} />
+              <AccRow label="Photo + tests (final)" x={lab.tests.top1} />
+              <T variant="small" muted>
+                {lab.withTests} of {lab.nSpecimens} used a test. Observations: only trials that added them.
+              </T>
+            </Card>
+          </Section>
+
+          <Section label="Top-3 by stage">
+            <Card>
+              <AccRow label="Photo only" x={lab.photo.top3} />
+              {lab.observed.top3.n > 0 && <AccRow label="Photo + observations" x={lab.observed.top3} />}
+              <AccRow label="Photo + tests (final)" x={lab.tests.top3} />
+            </Card>
+          </Section>
+
+          <Section label="Inconclusive (“Not sure yet” or no answer)">
+            <Card>
+              <AccRow label="Photo only" x={lab.inconclusive.photo} />
+              <AccRow label="Final" x={lab.inconclusive.final} />
+            </Card>
+          </Section>
+
+          <Section label="Do the tests help? (paired top-1)">
+            <Card>
+              <View style={styles.table}>
+                <Cell head>{''}</Cell>
+                <Cell head>Final right</Cell>
+                <Cell head>Final wrong</Cell>
+              </View>
+              <View style={styles.table}>
+                <Cell head>Photo right</Cell>
+                <Cell>{lab.mcnemar.a}</Cell>
+                <Cell>{`b = ${lab.mcnemar.b}`}</Cell>
+              </View>
+              <View style={styles.table}>
+                <Cell head>Photo wrong</Cell>
+                <Cell>{`c = ${lab.mcnemar.c}`}</Cell>
+                <Cell>{lab.mcnemar.d}</Cell>
+              </View>
+              <T>
+                Exact McNemar, {lab.mcnemar.b + lab.mcnemar.c} discordant specimens: {formatP(lab.mcnemar.p)}.
+              </T>
+              <T variant="small" muted>
+                c = fixed by tests, b = broken by tests.
+              </T>
+            </Card>
+          </Section>
+        </>
+      )}
+
+      {an.nTrials > 0 && (
+        <Expandable title="Trial-level details" icon="list-outline" summary={`${an.nTrials} trials`}>
+          <T variant="small" muted>
+            Every finished trial{an.nUnfinished ? `; ${an.nUnfinished} unfinished not counted` : ''}
+            {an.meanTests != null ? ` · mean tests ${an.meanTests.toFixed(2)}` : ''}.
+          </T>
+          <Section label="Accuracy, all trials (95% Wilson CI)">
             <Card>
               <AccRow label="Photos only · top-1" x={an.photo.top1} />
               <AccRow label="Photos only · top-3" x={an.photo.top3} />
@@ -112,7 +171,7 @@ export default function AnalysisScreen() {
             </Card>
           </Section>
 
-          <Section label="Do the tests help? (paired top-1)">
+          <Section label="Paired top-1, all trials">
             <Card>
               <View style={styles.table}>
                 <Cell head>{''}</Cell>
@@ -140,7 +199,7 @@ export default function AnalysisScreen() {
             </Card>
           </Section>
 
-          <Section label="Specimen level">
+          <Section label="Specimen majority (all trials)">
             <Card>
               <AccRow label="Photos only" x={an.specimenLevel.photo} />
               <AccRow label="After tests" x={an.specimenLevel.final} />
@@ -215,7 +274,7 @@ export default function AnalysisScreen() {
               ))}
             </Card>
           </Section>
-        </>
+        </Expandable>
       )}
 
       <Card style={{ borderColor: colors.confMedium }}>

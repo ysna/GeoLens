@@ -76,7 +76,7 @@ export default function StudyScreen() {
           onPress={() => router.push('/study/new-trial')}
         />
         <Button
-          title="Analysis & export"
+          title="Accuracy Lab & export"
           variant="secondary"
           icon={<Ionicons name="stats-chart-outline" size={20} color={colors.text} />}
           onPress={() => router.push('/study/analysis')}

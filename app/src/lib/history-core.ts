@@ -8,7 +8,9 @@ import type {
   Observations,
   TestAnswer,
   UserVerdict,
+  VerdictBasis,
 } from './types';
+import { isBasis } from './labels';
 
 /**
  * Field notebook (history) — pure logic. The storage backend (KV) is injected so it can be tested.
@@ -29,6 +31,8 @@ export type VerdictRecord = {
   /** Display name of the user's answer. Stays on the device; never sent. */
   labelName: string | null;
   at: number;
+  /** "How do you know?" (confirmed/corrected only). Missing on older records = not recorded. */
+  basis?: VerdictBasis;
 };
 
 export type HistoryRecord = {
@@ -151,7 +155,7 @@ export function migrateRecord(raw: unknown): HistoryRecord | null {
       tests,
       photosOnlyTop: (r.photosOnlyTop as TopSnapshot | null) ?? snapshot(result.candidates[0]),
       result,
-      verdict: (r.verdict as VerdictRecord | null) ?? null,
+      verdict: migrateVerdict(r.verdict),
       feedbackSent: r.feedbackSent === true,
       locality: typeof r.locality === 'string' && r.locality.trim() ? r.locality.slice(0, 200) : null,
       coords: migrateCoords(r.coords),
@@ -172,6 +176,13 @@ export function migrateRecord(raw: unknown): HistoryRecord | null {
     verdict: null,
     feedbackSent: false,
   };
+}
+
+function migrateVerdict(v: unknown): VerdictRecord | null {
+  if (!v || typeof v !== 'object') return null;
+  const x = v as VerdictRecord;
+  const { basis, ...rest } = x;
+  return isBasis(basis) && x.verdict !== 'unsure' ? { ...rest, basis } : rest;
 }
 
 /** v1 stored the Korean option strings; map them to the v2 (English) contract strings. */

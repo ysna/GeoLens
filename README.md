@@ -1,6 +1,6 @@
 # GeoLens
 
-**Your Pocket Geoscience Lab** — *Observe. Identify. Test. Explore.*
+**Your Pocket Geoscience Lab** — *Observe. Hypothesize. Test. Discover.*
 
 A free, open-source mobile app that identifies minerals from photos — and, unlike photo-only rock-ID apps, **coaches you through the hands-on tests a geologist would use** until the answer is trustworthy.
 

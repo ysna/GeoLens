@@ -21,6 +21,7 @@ export const NOTEBOOK_COLUMNS = [
   'notes',
   'user_verdict',
   'user_name',
+  'verdict_basis',
 ] as const;
 
 export const LOCATION_COLUMNS = ['locality', 'latitude', 'longitude'] as const;
@@ -53,6 +54,7 @@ export function notebookToCsv(records: HistoryRecord[], opts: { includeLocation?
       r.observations.memo ?? '',
       v?.verdict ?? '',
       v && v.verdict !== 'unsure' ? (v.labelName ?? '') : '',
+      v && v.verdict !== 'unsure' ? (v.basis ?? 'not recorded') : '',
     ];
     if (loc) {
       const c = r.coords;

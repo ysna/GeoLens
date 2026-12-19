@@ -11,6 +11,7 @@ import {
   migrateTrial,
   nextSpecimenCode,
   parseBackup,
+  migrateSpecimen,
   photosOnlyFrom,
   STUDY_SCHEMA,
   StudySchemaError,
@@ -20,7 +21,13 @@ import {
   type TrialTop,
 } from '../src/lib/study-core';
 import {
+  accuracyLab,
   analyzeStudy,
+  excludeTentative,
+  firstTrials,
+  isInconclusive,
+  scoreStudy,
+  SPECIMEN_RULE,
   csvField,
   CSV_COLUMNS,
   isMatch,
@@ -192,7 +199,8 @@ describe('CSV', () => {
     expect(row.startsWith(`${t1.id},`)).toBe(true);
     expect(row).toContain(',S01,calcite,"Calcite, ""Iceland spar""",top,daylight,plain,1,quartz,calcite,halite,60,40,20,medium,single,acid;hardness,2,calcite,,,60,,,high,0,1,1,1,1.0.0,"server, v2",1,3,');
     expect(lines[2]).toContain(',S02,other,Slag,');
-    expect(lines[2]).toMatch(/,0,0,,,1\.0\.0,,0,,$/);
+    expect(lines[2]).toContain(',0,0,,,1.0.0,,0,,');
+    expect(lines[2].split(',')).toHaveLength(CSV_COLUMNS.length);
   });
 });
 
@@ -268,5 +276,86 @@ describe('study schema / migration', () => {
   it('next specimen code', () => {
     expect(nextSpecimenCode([])).toBe('S01');
     expect(nextSpecimenCode([spec('a', null, 'x', 'S09'), spec('b', null, 'x', 'misc')])).toBe('S10');
+  });
+});
+
+describe('Accuracy Lab (specimen level)', () => {
+  const S = (id: string, trueId: string, basis?: StudySpecimen['basis']) => ({ ...spec(id, trueId, trueId), ...(basis ? { basis } : {}) });
+  const obsStage = (...ids: string[]) => ({
+    isMineral: true,
+    top: top(...ids),
+    confidence: 'medium' as const,
+    observations: { streak: 'white/colorless', hardness: null, magnetic: null, weight: null, acid: null, memo: null },
+  });
+  const specimens = [S('a', 'calcite', 'label'), S('b', 'quartz', 'expert'), S('c', 'pyrite', 'tests'), S('d', 'gold', 'tentative'), S('e', 'halite')];
+  const tests = [{ test: 'acid', question: 'q', answer: 'Fizzes strongly' }];
+  const trials = [
+    // a: first trial photo wrong, obs right, final right (c); a later trial (both wrong) is ignored
+    trial('a', ['quartz', 'calcite'], ['calcite'], { observed: obsStage('calcite'), final: { isMineral: true, top: top('calcite'), confidence: 'high', tests, identifyCalls: 3 } }),
+    trial('a', ['quartz'], ['quartz']),
+    // b: photo right, final wrong (b)
+    trial('b', ['quartz'], ['calcite']),
+    // c: both right, final low confidence (inconclusive)
+    trial('c', ['pyrite'], null, { final: { isMineral: true, top: top('pyrite'), confidence: 'low', tests: [], identifyCalls: 1 } }),
+    // d: tentative -> excluded
+    trial('d', ['gold'], ['gold']),
+    // e: no basis recorded; photo nothing, final nothing
+    trial('e', [], [], { photosOnly: { isMineral: false, top: [], confidence: 'low', photoAgreement: null } }),
+  ];
+  const data: StudyData = { schema: STUDY_SCHEMA, specimens, trials, modelNote: '' };
+  const lab = accuracyLab(data);
+
+  it('counts each specimen once (its first finished trial) and excludes tentative ones', () => {
+    expect(SPECIMEN_RULE).toMatch(/first finished trial/);
+    expect(lab.nSpecimens).toBe(4);
+    expect(lab.excludedTentative).toBe(1);
+    expect(lab.noBasis).toBe(1);
+    expect(firstTrials(scoreStudy(data)).find((r) => r.specimen.id === 'a')!.trial.id).toBe(trials[0].id);
+    expect(excludeTentative(data).data.trials.some((t) => t.specimenId === 'd')).toBe(false);
+  });
+  it('computes stage accuracy with Wilson CIs', () => {
+    expect(lab.photo.top1).toMatchObject({ k: 2, n: 4 });
+    expect(lab.photo.top3).toMatchObject({ k: 3, n: 4 });
+    expect(lab.observed.top1).toMatchObject({ k: 1, n: 1 });
+    expect(lab.tests.top1).toMatchObject({ k: 2, n: 4 });
+    expect(lab.tests.top1.ci!.low).toBeCloseTo(wilson(2, 4)!.low, 10);
+    expect(lab.withTests).toBe(1);
+  });
+  it('inconclusive = low confidence, not a mineral or no candidate', () => {
+    expect(lab.inconclusive.final).toMatchObject({ k: 2, n: 4 }); // c (low) and e (no candidate)
+    expect(lab.inconclusive.photo).toMatchObject({ k: 1, n: 4 });
+    expect(isInconclusive(null)).toBe(true);
+    expect(isInconclusive({ isMineral: true, top: top('quartz'), confidence: 'medium' })).toBe(false);
+  });
+  it('paired McNemar at specimen level', () => {
+    expect(lab.mcnemar).toMatchObject({ a: 1, b: 1, c: 1, d: 1, p: 1 });
+  });
+  it('summary and CSV carry the lab numbers and new columns', () => {
+    const txt = summaryText(analyzeStudy(excludeTentative(data).data), { appVersion: '1.0.0', modelNote: '', now: 0 }, lab);
+    expect(txt).toMatch(/Accuracy Lab — How much do observations and simple tests improve image-based identification\?/);
+    expect(txt).toMatch(/tentative excluded: 1/);
+    const csv = trialsToCsv(data).trim().split('\r\n');
+    expect(CSV_COLUMNS).toEqual(expect.arrayContaining(['true_basis', 'obs_top1', 'obs_top1_correct', 'final_inconclusive', 'first_trial_of_specimen', 'in_accuracy_lab']));
+    const col = (row: string, c: (typeof CSV_COLUMNS)[number]) => row.split(',')[CSV_COLUMNS.indexOf(c)];
+    const rowA = csv.find((l) => l.startsWith(`${trials[0].id},`))!;
+    expect(col(rowA, 'true_basis')).toBe('label');
+    expect(col(rowA, 'obs_top1')).toBe('calcite');
+    expect(col(rowA, 'obs_top1_correct')).toBe('1');
+    expect(col(rowA, 'observations')).toBe('streak=white/colorless');
+    expect(col(rowA, 'first_trial_of_specimen')).toBe('1');
+    const rowA2 = csv.find((l) => l.startsWith(`${trials[1].id},`))!;
+    expect(col(rowA2, 'first_trial_of_specimen')).toBe('0');
+    expect(col(rowA2, 'obs_top1_correct')).toBe('');
+    const rowD = csv.find((l) => l.startsWith(`${trials[4].id},`))!;
+    expect(col(rowD, 'in_accuracy_lab')).toBe('0');
+  });
+  it('keeps old data valid: basis and observed stage are optional', () => {
+    expect(migrateSpecimen({ id: 'x', code: 'S1', trueId: 'quartz', trueName: 'Quartz' })!.basis).toBeUndefined();
+    expect(migrateSpecimen({ id: 'x', code: 'S1', trueId: 'quartz', trueName: 'Quartz', basis: 'bogus' })!.basis).toBeUndefined();
+    expect(migrateSpecimen({ id: 'x', code: 'S1', trueId: 'quartz', trueName: 'Quartz', basis: 'expert' })!.basis).toBe('expert');
+    const old = migrateTrial({ v: 1, id: 't', specimenId: 's', photosOnly: { top: [] }, final: null })!;
+    expect(old.observed).toBeUndefined();
+    const withObs = migrateTrial({ v: 1, id: 't', specimenId: 's', observed: { top: [{ id: 'quartz', name: 'Quartz', probability: 50 }], confidence: 'high', observations: { streak: 'gray', hardness: 5 } } })!;
+    expect(withObs.observed).toMatchObject({ confidence: 'high', observations: { streak: 'gray', hardness: null } });
   });
 });

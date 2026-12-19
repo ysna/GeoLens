@@ -2,7 +2,7 @@
  * "Can I collect here?" — US collecting rules by land type (pure data).
  *
  * The app cannot tell which land type the user is standing on, so these are rules by land manager,
- * never a verdict for an exact spot. Every `url` was checked on the official site (Dec 2026);
+ * never a verdict for an exact spot. Every `url` / `links` entry was checked on the official site (Dec 2026);
  * see the report in the PR / commit for what each source says.
  */
 
@@ -19,6 +19,10 @@ export type CollectingRule = {
   cite: string;
   /** Official page confirmed to exist; '' when there is no single official page. */
   url: string;
+  /** Short specifics shown under "All land types & sources". */
+  details?: string[];
+  /** More official pages (blm.gov / nps.gov / ecfr.gov only, no tracking parameters). */
+  links?: { label: string; url: string }[];
 };
 
 export const COLLECTING_RULES: CollectingRule[] = [
@@ -27,17 +31,29 @@ export const COLLECTING_RULES: CollectingRule[] = [
     land: 'National Parks & NPS Monuments',
     verdict: 'no',
     text: 'Taking rocks, minerals or fossils is prohibited (a few rare, park-specific exceptions).',
+    details: ['Not even for classroom or school projects.'],
     cite: '36 CFR 2.1',
     url: 'https://www.nps.gov/articles/recreational-collection-of-rocks-and-minerals-legal-instruments.htm',
+    links: [{ label: 'NPS geology permits', url: 'https://www.nps.gov/subjects/geology/permits.htm' }],
   },
   {
     id: 'blm',
     land: 'BLM public land',
     verdict: 'limited',
     text:
-      'Reasonable amounts of rocks and minerals for personal, non-commercial use are generally allowed — not in campgrounds, picnic sites or wilderness. Petrified wood: up to 25 lb plus one piece a day, 250 lb a year.',
+      'Reasonable amounts of rocks and minerals may generally be collected for personal, non-commercial use. Restrictions apply in developed recreation sites, on active mining claims, in wilderness and other protected areas.',
     cite: '43 CFR 8365.1-5',
-    url: 'https://www.blm.gov/Learn/Can-I-Keep-This',
+    url: 'https://www.blm.gov/programs/recreation/rockhounding',
+    details: [
+      'Not in campgrounds or picnic sites, or where posted closed.',
+      "Mining claims: only with the claim holder's permission.",
+      'Wilderness: hand tools only, minimal disturbance, unless locally restricted.',
+      'Petrified wood: 25 lb plus one piece a day, 250 lb a year.',
+    ],
+    links: [
+      { label: 'Can I keep this?', url: 'https://www.blm.gov/Learn/Can-I-Keep-This' },
+      { label: 'Regulation (eCFR)', url: 'https://www.ecfr.gov/current/title-43/section-8365.1-5' },
+    ],
   },
   {
     id: 'usfs',
@@ -51,7 +67,7 @@ export const COLLECTING_RULES: CollectingRule[] = [
     id: 'claims',
     land: 'Mining claims',
     verdict: 'no',
-    text: "Don't collect on an active claim without the claim holder's permission.",
+    text: "Collecting on an active claim is prohibited without the claim holder's permission.",
     cite: '',
     url: 'https://www.blm.gov/programs/recreation/rockhounding',
   },

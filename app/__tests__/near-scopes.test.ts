@@ -124,9 +124,25 @@ describe('collecting rules data', () => {
       expect(r.text.length).toBeLessThanOrEqual(220);
       if (r.url) expect(r.url).toMatch(/^https:\/\/www\.(nps\.gov|blm\.gov|fs\.usda\.gov|usgs\.gov|ecfr\.gov)\//);
     }
+    for (const r of COLLECTING_RULES) {
+      for (const l of r.links ?? []) {
+        expect(l.url).toMatch(/^https:\/\/www\.(nps\.gov|blm\.gov|ecfr\.gov)\//);
+        expect(l.url).not.toMatch(/[?#]|utm_/);
+      }
+      if (r.url) expect(r.url).not.toMatch(/[?#]|utm_/);
+      for (const d of r.details ?? []) expect(d.length).toBeLessThanOrEqual(90);
+    }
     expect(LAND_STATUS_MAP_URL).toMatch(/^https:\/\/www\.usgs\.gov\//);
     expect(COLLECTING_RULES.find((r) => r.id === 'nps')).toMatchObject({ verdict: 'no', cite: '36 CFR 2.1' });
     expect(COLLECTING_RULES.find((r) => r.id === 'blm')).toMatchObject({ verdict: 'limited', cite: '43 CFR 8365.1-5' });
+    const blm = COLLECTING_RULES.find((r) => r.id === 'blm')!;
+    expect(blm.text).toMatch(/personal, non-commercial use/);
+    expect(blm.text).toMatch(/developed recreation sites, on active mining claims, in wilderness and other protected areas/);
+    // Wilderness is not a blanket ban (BLM: collection allowed with hand tools unless locally restricted).
+    expect(blm.text).not.toMatch(/not in .*wilderness/i);
+    expect(blm.details?.join(' ')).toMatch(/Wilderness: hand tools only/);
+    expect(blm.links?.map((l) => l.url)).toContain('https://www.ecfr.gov/current/title-43/section-8365.1-5');
+    expect(COLLECTING_RULES.find((r) => r.id === 'nps')?.links?.[0].url).toBe('https://www.nps.gov/subjects/geology/permits.htm');
     expect(COLLECTING_CAVEAT).toMatch(/Rules change and vary locally — check with the land manager before collecting/);
     expect(LEAVE_NO_TRACE).toMatch(/photograph/);
   });

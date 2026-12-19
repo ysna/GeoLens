@@ -4,17 +4,25 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { Radius, Spacing, TapTarget } from '@/constants/theme';
 import type { VerdictRecord } from '@/lib/history-core';
-import { VERDICT_LABEL } from '@/lib/labels';
+import { BASIS_LABEL, BASIS_OPTIONS, basisLabel, VERDICT_LABEL } from '@/lib/labels';
 import { matchMineralId, searchMinerals } from '@/lib/minerals';
-import type { UserVerdict } from '@/lib/types';
+import type { UserVerdict, VerdictBasis } from '@/lib/types';
 import { useTheme } from '@/lib/use-theme';
 
 import { Button, Card, T } from './ui';
 
-export type VerdictInput = { verdict: UserVerdict; labelId: string | null; labelName: string | null };
+export type VerdictInput = { verdict: UserVerdict; labelId: string | null; labelName: string | null; basis?: VerdictBasis };
+
+const BASIS_ICON: Record<VerdictBasis, keyof typeof Ionicons.glyphMap> = {
+  tests: 'flask-outline',
+  label: 'pricetag-outline',
+  expert: 'school-outline',
+  guess: 'help-circle-outline',
+};
 
 /**
  * "Done" path: the user marks the final answer — Confirmed / It's something else / Not sure.
+ * Confirmed and corrected answers then ask "How do you know?" (stored as `basis`).
  * A correction can be picked from the encyclopedia or typed; typed text maps to an id only on an
  * exact name/alias match (and the text itself never leaves the device).
  */
@@ -32,14 +40,21 @@ export function VerdictPanel({
   onSubmit: (v: VerdictInput) => void;
 }) {
   const { colors } = useTheme();
-  const [mode, setMode] = useState<'view' | 'choose' | 'pick'>(verdict ? 'view' : 'choose');
+  const [mode, setMode] = useState<'view' | 'choose' | 'pick' | 'basis'>(verdict ? 'view' : 'choose');
+  const [pending, setPending] = useState<VerdictInput | null>(null);
   const [q, setQ] = useState('');
   const matches = useMemo(() => (q.trim() ? searchMinerals(q).slice(0, 6) : []), [q]);
 
   const submit = (v: VerdictInput) => {
     onSubmit(v);
     setMode('view');
+    setPending(null);
     setQ('');
+  };
+  /** Confirmed / corrected: ask how the user knows before saving. */
+  const ask = (v: VerdictInput) => {
+    setPending(v);
+    setMode('basis');
   };
 
   if (mode === 'view' && verdict) {
@@ -59,6 +74,11 @@ export function VerdictPanel({
             {verdict.labelName && verdict.verdict !== 'unsure' ? ` — ${verdict.labelName}` : ''}
           </T>
         </View>
+        {verdict.verdict !== 'unsure' && (
+          <T variant="small" muted>
+            How you know: {basisLabel(verdict.basis)}
+          </T>
+        )}
         <Button title="Change answer" variant="ghost" onPress={() => setMode('choose')} />
       </Card>
     );
@@ -68,12 +88,41 @@ export function VerdictPanel({
     <Card>
       <T variant="label">Done? Mark the answer</T>
 
-      {mode === 'choose' ? (
+      {mode === 'basis' && pending ? (
+        <View style={{ gap: Spacing.sm }}>
+          <T variant="h2">How do you know?</T>
+          <T variant="small" muted>
+            {pending.verdict === 'confirmed' ? 'Confirmed' : 'It’s'}: {pending.labelName}
+          </T>
+          {BASIS_OPTIONS.map((b) => (
+            <Pressable
+              key={b}
+              accessibilityRole="button"
+              accessibilityLabel={BASIS_LABEL[b]}
+              onPress={() => submit({ ...pending, basis: b })}
+              style={({ pressed }) => [
+                styles.pickRow,
+                { borderColor: colors.border, backgroundColor: colors.background, opacity: pressed ? 0.8 : 1 },
+              ]}>
+              <Ionicons name={BASIS_ICON[b]} size={20} color={b === 'guess' ? colors.textMuted : colors.accent} />
+              <T style={{ flex: 1, fontWeight: '700' }}>{BASIS_LABEL[b]}</T>
+            </Pressable>
+          ))}
+          <Button
+            title="Back"
+            variant="ghost"
+            onPress={() => {
+              setMode(pending.verdict === 'corrected' ? 'pick' : 'choose');
+              setPending(null);
+            }}
+          />
+        </View>
+      ) : mode === 'choose' ? (
         <View style={{ gap: Spacing.sm }}>
           <Button
             title={`Confirmed: ${topName}`}
             icon={<Ionicons name="checkmark-circle" size={20} color={colors.accentText} />}
-            onPress={() => submit({ verdict: 'confirmed', labelId: topId, labelName: topName })}
+            onPress={() => ask({ verdict: 'confirmed', labelId: topId, labelName: topName })}
           />
           <Button
             title="It's something else"
@@ -110,7 +159,7 @@ export function VerdictPanel({
               key={m.id}
               accessibilityRole="button"
               accessibilityLabel={`It's ${m.name}`}
-              onPress={() => submit({ verdict: 'corrected', labelId: m.id, labelName: m.name })}
+              onPress={() => ask({ verdict: 'corrected', labelId: m.id, labelName: m.name })}
               style={({ pressed }) => [
                 styles.pickRow,
                 { borderColor: colors.border, backgroundColor: colors.background, opacity: pressed ? 0.8 : 1 },
@@ -126,7 +175,7 @@ export function VerdictPanel({
               title={`Use “${q.trim()}”`}
               variant="secondary"
               onPress={() =>
-                submit({ verdict: 'corrected', labelId: matchMineralId(q), labelName: q.trim() })
+                ask({ verdict: 'corrected', labelId: matchMineralId(q), labelName: q.trim() })
               }
             />
           )}

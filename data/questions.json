@@ -4,7 +4,7 @@
     "quartz": [
       { "q": "Why does quartz resist chemical weathering better than feldspar?", "hint": "Think about its strong silicon–oxygen bonds and lack of cleavage." },
       { "q": "How can one formula, SiO2, come in purple, pink, smoky and clear?", "hint": "Tiny traces of iron, titanium or natural radiation change the color." },
-      { "q": "Why is most sand on beaches made of quartz?", "hint": "Hard, no cleavage, hardly dissolves: it outlasts the other grains." }
+      { "q": "Why is quartz so abundant in many beach sands?", "hint": "Hard, no cleavage, hardly dissolves: it often outlasts other grains." }
     ],
     "orthoclase": [
       { "q": "Granite has pink feldspar and white feldspar. How could you tell them apart?", "hint": "Look for fine parallel lines (striations) on plagioclase." },
@@ -16,7 +16,7 @@
     ],
     "muscovite": [
       { "q": "Why does muscovite peel into thin, flexible sheets?", "hint": "Its atoms are arranged in layers held together weakly." },
-      { "q": "Why do schists sparkle, and what does that say about their history?", "hint": "Mica grows aligned when rocks are squeezed and heated." }
+      { "q": "Why do many schists sparkle, and what does that say about their history?", "hint": "Mica grows aligned when rocks are squeezed and heated." }
     ],
     "biotite": [
       { "q": "Biotite and muscovite are both mica. Why is one dark and one light?", "hint": "Compare iron and magnesium in their formulas." },
@@ -44,7 +44,7 @@
       { "q": "Why do some fluorites glow under UV light?", "hint": "Trace elements such as europium absorb UV and give off visible light." }
     ],
     "pyrite": [
-      { "q": "How can you tell pyrite from gold without any tools?", "hint": "Compare brittleness, streak and shape: gold bends, pyrite shatters." },
+      { "q": "How can you tell pyrite from gold without any tools?", "hint": "Compare shape and how it breaks: gold bends, pyrite shatters." },
       { "q": "Why does pyrite in some rocks leave rusty stains?", "hint": "Oxygen and water turn its iron into iron oxides." }
     ],
     "galena": [
@@ -57,10 +57,10 @@
     ],
     "hematite": [
       { "q": "Why can grey, metallic hematite leave a red streak?", "hint": "Powder shows the mineral's true color." },
-      { "q": "Why are many red rocks colored by hematite?", "hint": "Iron oxidizes in air and water; a little stains a lot." }
+      { "q": "Why are many red rocks colored by hematite?", "hint": "Iron oxidizes in air and water; a little can stain a lot." }
     ],
     "chalcopyrite": [
-      { "q": "Why are green and blue minerals a clue to buried copper ore?", "hint": "Copper sulfides oxidize near the surface to malachite and azurite." },
+      { "q": "Why can green and blue copper minerals be a clue to buried copper ore?", "hint": "Copper sulfides oxidize near the surface to malachite and azurite." },
       { "q": "Chalcopyrite and pyrite are both brassy. How do they differ?", "hint": "Chalcopyrite is softer and more yellow; it scratches with steel." }
     ],
     "malachite": [

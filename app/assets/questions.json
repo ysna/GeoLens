@@ -11,8 +11,8 @@
         "hint": "Tiny traces of iron, titanium or natural radiation change the color."
       },
       {
-        "q": "Why is most sand on beaches made of quartz?",
-        "hint": "Hard, no cleavage, hardly dissolves: it outlasts the other grains."
+        "q": "Why is quartz so abundant in many beach sands?",
+        "hint": "Hard, no cleavage, hardly dissolves: it often outlasts other grains."
       }
     ],
     "orthoclase": [
@@ -41,7 +41,7 @@
         "hint": "Its atoms are arranged in layers held together weakly."
       },
       {
-        "q": "Why do schists sparkle, and what does that say about their history?",
+        "q": "Why do many schists sparkle, and what does that say about their history?",
         "hint": "Mica grows aligned when rocks are squeezed and heated."
       }
     ],
@@ -112,7 +112,7 @@
     "pyrite": [
       {
         "q": "How can you tell pyrite from gold without any tools?",
-        "hint": "Compare brittleness, streak and shape: gold bends, pyrite shatters."
+        "hint": "Compare shape and how it breaks: gold bends, pyrite shatters."
       },
       {
         "q": "Why does pyrite in some rocks leave rusty stains?",
@@ -146,12 +146,12 @@
       },
       {
         "q": "Why are many red rocks colored by hematite?",
-        "hint": "Iron oxidizes in air and water; a little stains a lot."
+        "hint": "Iron oxidizes in air and water; a little can stain a lot."
       }
     ],
     "chalcopyrite": [
       {
-        "q": "Why are green and blue minerals a clue to buried copper ore?",
+        "q": "Why can green and blue copper minerals be a clue to buried copper ore?",
         "hint": "Copper sulfides oxidize near the surface to malachite and azurite."
       },
       {

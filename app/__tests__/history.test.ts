@@ -7,6 +7,7 @@ import {
   newId,
   type HistoryRecord,
 } from '../src/lib/history-core';
+import { basisLabel } from '../src/lib/labels';
 import { normalizeIdentifyResult } from '../src/lib/normalize';
 import { EMPTY_OBSERVATIONS, HARDNESS_OPTIONS, optionLabel, STREAK_OPTIONS } from '../src/lib/observations';
 
@@ -175,5 +176,19 @@ describe('observation display labels', () => {
     expect(optionLabel('Scratched by steel knife (3.5–5.5)')).toBe('Knife 3.5–5.5');
     expect(HARDNESS_OPTIONS[2]).toBe('Scratched by steel knife (3.5–5.5)');
     expect(optionLabel('something new')).toBe('something new');
+  });
+});
+
+describe('verdict basis', () => {
+  it('keeps a valid basis, drops an unknown one, and old records have none', () => {
+    const base = { v: 2, id: 'b1', createdAt: 1, result: { is_mineral: true, candidates: [] } };
+    const ok = migrateRecord({ ...base, verdict: { verdict: 'confirmed', labelId: 'quartz', labelName: 'Quartz', at: 1, basis: 'tests' } });
+    expect(ok?.verdict?.basis).toBe('tests');
+    const bad = migrateRecord({ ...base, verdict: { verdict: 'confirmed', labelId: 'quartz', labelName: 'Quartz', at: 1, basis: 'vibes' } });
+    expect(bad?.verdict && 'basis' in bad.verdict).toBe(false);
+    const old = migrateRecord({ ...base, verdict: { verdict: 'corrected', labelId: null, labelName: 'X', at: 1 } });
+    expect(old?.verdict?.basis).toBeUndefined();
+    expect(basisLabel(old?.verdict?.basis)).toBe('not recorded');
+    expect(basisLabel('guess')).toBe('Just my guess (tentative)');
   });
 });

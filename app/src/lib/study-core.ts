@@ -1,5 +1,5 @@
 import type { KV } from './history-core';
-import type { Confidence, IdentifyResult, PhotoAgreement, TestAnswer } from './types';
+import type { Confidence, IdentifyResult, Observations, PhotoAgreement, TestAnswer } from './types';
 
 /**
  * Study mode (validation study) — pure data layer. Stays on the device; never sent to /feedback.
@@ -8,7 +8,8 @@ import type { Confidence, IdentifyResult, PhotoAgreement, TestAnswer } from './t
  * field notebook ({ schema, specimens, trials, modelNote }). Thumbnails live in the app's document
  * folder (see study.ts); backups exclude them.
  *
- * Blind protocol: /identify gets only the photos — no true label, no specimen code, no notes.
+ * Blind protocol: /identify gets only the photos (plus, optionally, observations and test answers) — no true
+ * label, no specimen code, no notes.
  */
 
 export const STUDY_SCHEMA = 1;
@@ -21,6 +22,16 @@ export type Angle = (typeof ANGLES)[number];
 export type Lighting = (typeof LIGHTINGS)[number];
 export type Background = (typeof BACKGROUNDS)[number];
 
+/** How the true identity is known. "tentative" specimens are left out of accuracy stats. */
+export const SPECIMEN_BASES = ['label', 'expert', 'tests', 'tentative'] as const;
+export type SpecimenBasis = (typeof SPECIMEN_BASES)[number];
+export const SPECIMEN_BASIS_LABEL: Record<SpecimenBasis, string> = {
+  label: 'Specimen label',
+  expert: 'Expert',
+  tests: 'Physical tests',
+  tentative: 'Tentative',
+};
+
 export type StudySpecimen = {
   id: string;
   /** Short code written on the specimen label, e.g. "S01". */
@@ -29,6 +40,8 @@ export type StudySpecimen = {
   trueId: string | null;
   /** Display name of the true mineral (encyclopedia name, or the typed "other" text). */
   trueName: string;
+  /** How the true identity is known; missing on specimens saved before this field existed. */
+  basis?: SpecimenBasis;
   source: string;
   notes: string;
   createdAt: number;
@@ -51,6 +64,14 @@ export type TrialPhotosOnly = {
   photoAgreement: PhotoAgreement | null;
 };
 
+/** Optional middle stage: photos + the user's observations, before any guided test. */
+export type TrialObserved = {
+  isMineral: boolean;
+  top: TrialTop[];
+  confidence: Confidence;
+  observations: Observations;
+};
+
 export type TrialFinal = {
   isMineral: boolean;
   top: TrialTop[];
@@ -70,6 +91,8 @@ export type Trial = {
   conditions: TrialConditions;
   thumbnails: string[];
   photosOnly: TrialPhotosOnly;
+  /** Photos + observations result (optional; absent in older trials and when skipped). */
+  observed?: TrialObserved | null;
   final: TrialFinal | null;
   appVersion: string;
   modelNote: string;
@@ -97,6 +120,10 @@ export function photosOnlyFrom(r: IdentifyResult): TrialPhotosOnly {
     confidence: r.confidence,
     photoAgreement: r.photo_agreement,
   };
+}
+
+export function observedFrom(r: IdentifyResult, observations: Observations): TrialObserved {
+  return { isMineral: r.is_mineral, top: topFromResult(r), confidence: r.confidence, observations: { ...observations } };
 }
 
 export function finalFrom(r: IdentifyResult, tests: TestAnswer[], identifyCalls: number): TrialFinal {
@@ -142,6 +169,14 @@ function migrateTests(v: unknown): TestAnswer[] {
     .map((t) => ({ test: t.test, question: str(t.question), answer: t.answer }));
 }
 
+const OBS_KEYS = ['streak', 'hardness', 'magnetic', 'weight', 'acid', 'memo'] as const;
+function migrateObservations(v: unknown): Observations {
+  const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
+  const out = {} as Observations;
+  for (const k of OBS_KEYS) out[k] = typeof o[k] === 'string' && (o[k] as string).trim() ? (o[k] as string) : null;
+  return out;
+}
+
 export function migrateSpecimen(raw: unknown): StudySpecimen | null {
   if (!raw || typeof raw !== 'object') return null;
   const r = raw as Record<string, unknown>;
@@ -152,11 +187,13 @@ export function migrateSpecimen(raw: unknown): StudySpecimen | null {
   const trueName = str(r.trueName).trim() || trueId || '';
   if (!trueName) return null;
   const createdAt = num(r.createdAt);
+  const basis = SPECIMEN_BASES.includes(r.basis as SpecimenBasis) ? (r.basis as SpecimenBasis) : undefined;
   return {
     id,
     code,
     trueId,
     trueName,
+    ...(basis ? { basis } : {}),
     source: str(r.source),
     notes: str(r.notes),
     createdAt,
@@ -222,6 +259,16 @@ export function migrateTrial(raw: unknown): Trial | null {
     };
   }
 
+  const ob = (r.observed && typeof r.observed === 'object' ? r.observed : null) as Record<string, unknown> | null;
+  const observed: TrialObserved | null = ob
+    ? {
+        isMineral: ob.isMineral !== false,
+        top: migrateTop(ob.top),
+        confidence: oneOf(ob.confidence, CONF, 'low'),
+        observations: migrateObservations(ob.observations),
+      }
+    : null;
+
   const createdAt = num(r.createdAt);
   const finishedAt = final ? num(r.finishedAt, createdAt) : null;
   return {
@@ -233,6 +280,7 @@ export function migrateTrial(raw: unknown): Trial | null {
     conditions,
     thumbnails,
     photosOnly,
+    ...(observed ? { observed } : {}),
     final,
     appVersion: str(r.appVersion, '0.0.0'),
     modelNote: str(r.modelNote),

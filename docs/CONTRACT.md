@@ -68,3 +68,16 @@ Array, English text:
   "magnetic": "none"|"weak"|"strong", "acid_reaction": "none", "fluorescence": "", "toxic": false, "radioactive": false,
   "safety_note": "", "localities": ["notable world localities"], "description": "2-3 sentences", "tests": ["distinguishing tests"] }
 ```
+
+## v3 additions (2026-12-19) — differentiation plan
+Candidate (in /identify response) gains:
+- `cleavage`: string, e.g. "perfect rhombohedral in 3 directions" ("" if unknown)
+- `formation_environment`: string, 1-2 sentences on how/where it forms (igneous / metamorphic / sedimentary / hydrothermal / weathering etc.)
+
+data/minerals.json entries gain:
+- `environments`: array of enums from ["igneous","metamorphic","sedimentary","hydrothermal","weathering","evaporite","pegmatite","biogenic"] (1-4)
+- `formation`: string, 1-2 sentences on formation environment and typical associated minerals
+- `composition`: array of {"element":"Si","wt_pct":46.74} computed from the ideal end-member formula (rounded to 2 dp, sums ~100); [] when the formula is variable/solid-solution, in which case `composition_note` explains (e.g. "Mg–Fe solid solution; Mg-rich forsterite ~ Mg 34.6%, Si 20.0%, O 45.5%")
+- `composition_note`: string ("" if none)
+
+App-only (never sent to server): Study mode records, locality text and optional coordinates in the field notebook.

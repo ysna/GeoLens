@@ -252,7 +252,7 @@ function agreementText(a: Agreement, name: string): string {
     case 'agree':
       return 'GeoLens agrees';
     case 'listed':
-      return `GeoLens ranks ${name} #${a.rank} (${a.probability}%)`;
+      return `GeoLens ranks ${name} #${a.rank} (score ${a.probability})`;
     case 'differ':
       return 'GeoLens disagrees';
     case 'none':
@@ -287,7 +287,7 @@ function HypothesisCard({
       <View style={styles.vs}>
         <Side label="You" name={hypothesis.name} />
         <Ionicons name={same ? 'checkmark-circle' : 'git-compare-outline'} size={26} color={tone} />
-        <Side label="GeoLens" name={topC ? topC.name : '—'} sub={topC ? `${topC.probability}%` : undefined} />
+        <Side label="GeoLens" name={topC ? topC.name : '—'} sub={topC ? `Score ${topC.probability}` : undefined} />
       </View>
       <View style={[styles.agree, { backgroundColor: `${tone}1f`, borderColor: tone }]} accessibilityLiveRegion="polite">
         <T style={{ fontWeight: '800', color: tone }}>{agreementText(agreement, hypothesis.name)}</T>

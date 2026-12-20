@@ -11,6 +11,7 @@ import { Button, Card, Disclaimer, T } from '@/components/ui';
 import { LocalityCard } from '@/components/locality-card';
 import { VerdictPanel } from '@/components/verdict-panel';
 import { Spacing } from '@/constants/theme';
+import { useEnsureAiConsent } from '@/components/ai-consent';
 import { ApiError, identify } from '@/lib/api';
 import { history, newId, saveThumbnail, snapshot, snapshotTop3, type HistoryRecord } from '@/lib/history';
 import { makeThumbnail, prepareImage } from '@/lib/images';
@@ -37,6 +38,7 @@ export default function ResultScreen() {
   const { photos, observations, reset, sample } = useSession();
   /** Sample demo: canned, offline answers; never the server. */
   const identifyFn = sample ? sampleIdentify : identify;
+  const ensureConsent = useEnsureAiConsent();
   const [settingsValue] = useSettings();
   const obs = useMemo(() => cleanObservations(observations), [observations]);
 
@@ -101,6 +103,11 @@ export default function ResultScreen() {
   };
 
   const run = useCallback(async () => {
+    // Ask once before any photo leaves the phone; the offline sample never asks.
+    if (!sample && !(await ensureConsent())) {
+      router.back();
+      return;
+    }
     const controller = newController();
     try {
       setPhase({ kind: 'preparing' });
@@ -127,7 +134,7 @@ export default function ResultScreen() {
         });
       }
     }
-  }, [photos, obs, persist, sample, identifyFn]);
+  }, [photos, obs, persist, sample, identifyFn, ensureConsent]);
 
   /** Next-best-test loop: append the answer and re-run with the same images + observations. */
   const onAnswer = async (answer: string) => {

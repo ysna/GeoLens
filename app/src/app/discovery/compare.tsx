@@ -10,6 +10,7 @@ import { ScoreInfo } from '@/components/score-info';
 import { Button, Card, Disclaimer, T } from '@/components/ui';
 import { VerdictPanel } from '@/components/verdict-panel';
 import { Radius, Spacing } from '@/constants/theme';
+import { useEnsureAiConsent } from '@/components/ai-consent';
 import { ApiError, identify } from '@/lib/api';
 import {
   agreementOf,
@@ -116,7 +117,12 @@ export default function DiscoveryCompare() {
     return c;
   };
 
+  const ensureConsent = useEnsureAiConsent();
   const run = useCallback(async () => {
+    if (!(await ensureConsent())) {
+      router.back();
+      return;
+    }
     const controller = newController();
     try {
       setPhase({ kind: 'loading' });
@@ -137,7 +143,7 @@ export default function DiscoveryCompare() {
           : { kind: 'error', code: 'bad_request', message: "We couldn't prepare these photos. Please try different ones." },
       );
     }
-  }, [photos, obs, persist]);
+  }, [photos, obs, persist, ensureConsent]);
 
   const onAnswer = async (answer: string) => {
     const next = spec.current?.next_test;

@@ -94,6 +94,14 @@ export default function SettingsScreen() {
 
       <Card style={{ gap: Spacing.md }}>
         <Toggle
+          label="Photo identification"
+          hint="Sends photos to the GeoLens server and Anthropic's Claude AI. Asked before first use."
+          value={settings?.aiConsent === true}
+          disabled={!settings}
+          onChange={(v) => setSettings({ aiConsent: v })}
+        />
+        <View style={[styles.sep, { backgroundColor: colors.border }]} />
+        <Toggle
           label="Help improve accuracy"
           hint="Shares anonymous results — never photos."
           value={on}

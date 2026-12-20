@@ -11,6 +11,7 @@ import { ChipGroup, confirmAction, notify } from '@/components/study-ui';
 import { Button, Card, Section, T } from '@/components/ui';
 import { appVersion } from '@/constants/app-info';
 import { Radius, Spacing } from '@/constants/theme';
+import { useEnsureAiConsent } from '@/components/ai-consent';
 import { ApiError, identify } from '@/lib/api';
 import { newId, snapshot } from '@/lib/history-core';
 import { makeThumbnail, prepareImage, type Photo } from '@/lib/images';
@@ -125,8 +126,10 @@ export default function NewTrialScreen() {
     return c;
   };
 
+  const ensureConsent = useEnsureAiConsent();
   const run = async () => {
     if (!ready) return;
+    if (!(await ensureConsent())) return;
     const controller = newController();
     setPhase('running');
     setError(null);

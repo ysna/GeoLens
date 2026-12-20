@@ -6,6 +6,8 @@ export type Settings = {
   shareAccuracy: boolean;
   /** Validation-study tools (opened from About). Off by default. Study data never leaves the device. */
   studyMode: boolean;
+  /** Permission to send photos to the GeoLens server / Anthropic's Claude for identification. Asked once. */
+  aiConsent: boolean;
   /** Appearance. Light by default. */
   theme: ThemePref;
 };
@@ -13,7 +15,7 @@ export type Settings = {
 export type ThemePref = 'light' | 'dark' | 'system';
 const THEMES: ThemePref[] = ['light', 'dark', 'system'];
 
-export const DEFAULT_SETTINGS: Settings = { shareAccuracy: false, studyMode: false, theme: 'light' };
+export const DEFAULT_SETTINGS: Settings = { shareAccuracy: false, studyMode: false, aiConsent: false, theme: 'light' };
 const KEY = 'settings:v1';
 
 export function parseSettings(raw: string | null): Settings {
@@ -23,6 +25,7 @@ export function parseSettings(raw: string | null): Settings {
     return {
       shareAccuracy: v?.shareAccuracy === true,
       studyMode: v?.studyMode === true,
+      aiConsent: v?.aiConsent === true,
       theme: THEMES.includes(v?.theme) ? v.theme : 'light',
     };
   } catch {

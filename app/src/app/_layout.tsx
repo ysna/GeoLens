@@ -2,6 +2,7 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { APP_NAME } from '@/constants/app-info';
+import { AiConsentProvider } from '@/components/ai-consent';
 import { SessionProvider } from '@/lib/session';
 import { useTheme } from '@/lib/use-theme';
 
@@ -22,6 +23,7 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={navTheme}>
       <SessionProvider>
+        <AiConsentProvider>
         <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
         <Stack
           screenOptions={{
@@ -54,6 +56,7 @@ export default function RootLayout() {
           <Stack.Screen name="study/trial/[id]" options={{ title: 'Trial' }} />
           <Stack.Screen name="study/analysis" options={{ title: 'Accuracy Lab' }} />
         </Stack>
+        </AiConsentProvider>
       </SessionProvider>
     </ThemeProvider>
   );

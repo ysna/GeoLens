@@ -37,13 +37,23 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ios: {
     bundleIdentifier: BUNDLE_ID,
     buildNumber: String(BUILD_NUMBER),
-    supportsTablet: true,
+    // iPhone-first for v1.0: iPad runs it in iPhone mode, so no iPad screenshots are needed yet.
+    supportsTablet: false,
     infoPlist: {
       NSCameraUsageDescription: CAMERA_USAGE,
       NSPhotoLibraryUsageDescription: PHOTOS_USAGE,
       NSLocationWhenInUseUsageDescription: LOCATION_USAGE,
       ITSAppUsesNonExemptEncryption: false,
       CFBundleDevelopmentRegion: 'en',
+    },
+    // Required-reason APIs used by React Native / Expo modules (Expo guide: Apple privacy).
+    privacyManifests: {
+      NSPrivacyAccessedAPITypes: [
+        { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryUserDefaults', NSPrivacyAccessedAPITypeReasons: ['CA92.1'] },
+        { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryFileTimestamp', NSPrivacyAccessedAPITypeReasons: ['C617.1', '0A2A.1'] },
+        { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategorySystemBootTime', NSPrivacyAccessedAPITypeReasons: ['35F9.1'] },
+        { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryDiskSpace', NSPrivacyAccessedAPITypeReasons: ['E174.1', '85F4.1'] },
+      ],
     },
   },
   android: {

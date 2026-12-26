@@ -12,6 +12,7 @@ import type {
 } from './types';
 import { isBasis } from './labels';
 import type { Look } from './field-match';
+import type { PhotoHint } from './photo-hint-core';
 
 /**
  * Field notebook (history) — pure logic. The storage backend (KV) is injected so it can be tested.
@@ -80,10 +81,18 @@ export type PendingInfo = {
   look: Look;
   /** "Guess first": the user's own hypothesis, recorded before GeoLens answers. */
   hypothesis: { id: string; reason: string | null } | null;
+  /** What the on-device model made of the photos, once the user asked for it. */
+  hint?: PhotoHint;
 };
 
 export function newPending(hypothesis: PendingInfo['hypothesis'] = null): PendingInfo {
   return { attempts: 0, error: null, look: { color: null, luster: null }, hypothesis };
+}
+
+function migrateHint(v: unknown): PhotoHint | null {
+  if (!Array.isArray(v)) return null;
+  const out = v.filter((h): h is PhotoHint[number] => !!h && typeof h.id === 'string' && typeof h.p === 'number');
+  return out.length ? out.map(({ id, p }) => ({ id, p })) : null;
 }
 
 function migratePending(v: unknown): PendingInfo | null {
@@ -93,11 +102,13 @@ function migratePending(v: unknown): PendingInfo | null {
   const look = (p.look ?? {}) as Record<string, unknown>;
   const hyp = (p.hypothesis ?? {}) as Record<string, unknown>;
   const hypId = text(hyp.id);
+  const hint = migrateHint(p.hint);
   return {
     attempts: typeof p.attempts === 'number' ? p.attempts : 0,
     error: text(p.error),
     look: { color: text(look.color), luster: text(look.luster) },
     hypothesis: hypId ? { id: hypId, reason: text(hyp.reason) } : null,
+    ...(hint ? { hint } : {}),
   };
 }
 

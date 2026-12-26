@@ -233,7 +233,7 @@ function BedrockCard({ coords }: { coords: Coords }) {
         </View>
       )}
       {status === 'done' && !unit && <T muted>No mapped unit found here.</T>}
-      {status === 'error' && <T style={{ color: colors.danger }}>Couldn't reach Macrostrat. Try again later.</T>}
+      {status === 'error' && <T style={{ color: colors.danger }}>Couldn't reach Macrostrat. This part needs a connection; the lists below work without one.</T>}
       {status !== 'done' && (
         <>
           <Button

@@ -71,6 +71,22 @@ export async function identify(
   }
 }
 
+/** Is the GeoLens server reachable? A small request, so weak signal is noticed before photos are uploaded. */
+export async function serverReachable(timeoutMs = 8_000): Promise<boolean> {
+  if (!API_URL) return false;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${API_URL}/health`, { signal: controller.signal });
+    // Hotel and campground Wi-Fi sign-in pages also answer 200, but not with this JSON.
+    return res.ok && ((await res.json()) as { ok?: unknown } | null)?.ok === true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Opt-in accuracy feedback. Fire-and-forget: never throws, never retries. */
 export function sendFeedback(payload: FeedbackPayload): void {
   if (!API_URL) return;

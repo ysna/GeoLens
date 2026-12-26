@@ -7,12 +7,13 @@ import { FlatList, Platform, Pressable, StyleSheet, Switch, View } from 'react-n
 import { ConfidenceTag } from '@/components/result-view';
 import { SampleBadge } from '@/components/sample-ui';
 import { notify } from '@/components/study-ui';
-import { Button, T } from '@/components/ui';
+import { Button, T, Tag } from '@/components/ui';
 import { Radius, Spacing, TapTarget } from '@/constants/theme';
 import { formatDate, plural } from '@/lib/format';
 import { history, type HistoryRecord, type HistorySummary } from '@/lib/history';
 import { VERDICT_LABEL } from '@/lib/labels';
 import { notebookToCsv } from '@/lib/notebook-csv';
+import { pendingSync } from '@/lib/pending';
 import { shareTextFile } from '@/lib/share';
 import { useTheme } from '@/lib/use-theme';
 
@@ -23,12 +24,18 @@ export default function HistoryScreen() {
   useFocusEffect(
     useCallback(() => {
       let alive = true;
-      history
-        .list()
-        .then((l) => alive && setItems(l))
-        .catch(() => alive && setItems([]));
+      const load = () => {
+        history
+          .list()
+          .then((l) => alive && setItems(l))
+          .catch(() => alive && setItems([]));
+      };
+      load();
+      pendingSync.auto().catch(() => undefined);
+      const unsub = pendingSync.subscribe(load);
       return () => {
         alive = false;
+        unsub();
       };
     }, [])
   );
@@ -115,6 +122,7 @@ function ExportBar({ items }: { items: HistorySummary[] }) {
 
 function Row({ item }: { item: HistorySummary }) {
   const { colors } = useTheme();
+  const identifying = !!item.pending && pendingSync.activeId() === item.id;
   const meta = [formatDate(item.createdAt), item.testsUsed > 0 ? plural(item.testsUsed, 'test') : null]
     .filter(Boolean)
     .join(' · ');
@@ -150,6 +158,14 @@ function Row({ item }: { item: HistorySummary }) {
             {item.title}
           </T>
           {item.sample && <SampleBadge />}
+          {item.pending && (
+            <Tag
+              label={identifying ? 'Identifying…' : 'Waiting'}
+              color={colors.accent}
+              icon={<Ionicons name="cloud-offline-outline" size={14} color={colors.accent} />}
+              accessibilityLabel={identifying ? 'Being identified now' : 'Waiting for a connection'}
+            />
+          )}
           {item.isMineral && item.finalTop && !item.sample && <ConfidenceTag confidence={item.confidence} />}
         </View>
         {!!place && (

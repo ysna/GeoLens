@@ -1,8 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
+import { NextTestCard } from '@/components/next-test-card';
 import { ReportProblem } from '@/components/report-problem';
 import { SampleBadge } from '@/components/sample-ui';
 import { ResultView } from '@/components/result-view';
@@ -10,9 +11,15 @@ import { Button, T } from '@/components/ui';
 import { LocalityCard } from '@/components/locality-card';
 import { PhotoGallery } from '@/components/photo-gallery';
 import { VerdictPanel } from '@/components/verdict-panel';
+import { WaitingSpecimen } from '@/components/waiting-specimen';
+import { useEnsureAiConsent } from '@/components/ai-consent';
 import { Spacing } from '@/constants/theme';
 import { formatDate } from '@/lib/format';
-import { history, type HistoryRecord } from '@/lib/history';
+import { ApiError, identify } from '@/lib/api';
+import { history, readFieldPhotos, type HistoryRecord } from '@/lib/history';
+import { ERROR_MESSAGES } from '@/lib/normalize';
+import { pendingSync } from '@/lib/pending';
+import { answerTest } from '@/lib/specimen';
 import { useSettings } from '@/lib/use-settings';
 import { useTheme } from '@/lib/use-theme';
 import { saveVerdict } from '@/lib/verdict';
@@ -23,12 +30,51 @@ export default function RecordScreen() {
   const [settingsValue] = useSettings();
   const [rec, setRec] = useState<HistoryRecord | null | undefined>(undefined);
 
+  const [syncing, setSyncing] = useState(false);
+  const [pendingAnswer, setPendingAnswer] = useState<string | null>(null);
+  const [rerunError, setRerunError] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const ensureConsent = useEnsureAiConsent();
+
   useEffect(() => {
-    history
-      .get(String(id))
-      .then(setRec)
-      .catch(() => setRec(null));
+    let alive = true;
+    const load = () => {
+      setSyncing(pendingSync.activeId() === String(id));
+      history
+        .get(String(id))
+        .then((r) => alive && setRec(r))
+        .catch(() => alive && setRec(null));
+    };
+    load();
+    const unsub = pendingSync.subscribe(load);
+    return () => {
+      alive = false;
+      unsub();
+      abortRef.current?.abort();
+    };
   }, [id]);
+
+  /** Next-best-test loop for specimens saved without signal: their full-size photos are still here. */
+  const onAnswer = async (answer: string) => {
+    const next = rec?.result.next_test;
+    if (!rec || !next || pendingAnswer) return;
+    const { tests } = answerTest({ tests: rec.tests, photosOnly: null, current: rec.result }, next, answer);
+    if (tests === rec.tests || !(await ensureConsent())) return;
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setPendingAnswer(answer);
+    setRerunError(null);
+    try {
+      const result = await identify(await readFieldPhotos(rec), rec.observations, tests, controller.signal);
+      if (controller.signal.aborted) return;
+      const saved = await history.update(rec.id, (r) => ({ ...r, tests, result }));
+      if (saved) setRec(saved);
+    } catch (e) {
+      if (!controller.signal.aborted) setRerunError(e instanceof ApiError ? e.message : ERROR_MESSAGES.unknown);
+    } finally {
+      if (!controller.signal.aborted) setPendingAnswer(null);
+    }
+  };
 
   const doDelete = async () => {
     await history.remove(String(id));
@@ -67,11 +113,27 @@ export default function RecordScreen() {
           )}
           <PhotoGallery uris={rec.thumbnails} />
           <LocalityCard record={rec} onChange={setRec} />
+          {rec.pending ? (
+            <WaitingSpecimen record={rec} pending={rec.pending} busy={syncing} onChange={setRec} />
+          ) : (
+          <>
           <ResultView
             result={rec.result}
             observations={rec.observations}
             tests={rec.tests}
             photosOnlyTop={rec.photosOnlyTop}
+            nextTest={
+              top && !rec.verdict && rec.fieldPhotos?.length && rec.result.next_test ? (
+                <NextTestCard
+                  next={rec.result.next_test}
+                  confidence={rec.result.confidence}
+                  busy={pendingAnswer !== null}
+                  pendingAnswer={pendingAnswer}
+                  error={rerunError}
+                  onAnswer={onAnswer}
+                />
+              ) : null
+            }
             footer={
               <>
               {top ? (
@@ -102,6 +164,8 @@ export default function RecordScreen() {
             icon={<Ionicons name="document-text-outline" size={20} color={colors.text} />}
             onPress={() => router.push({ pathname: '/report/[id]', params: { id: rec.id } })}
           />
+          </>
+          )}
           <View>
             <Button title="Delete entry" variant="ghost" onPress={confirmDelete} />
           </View>

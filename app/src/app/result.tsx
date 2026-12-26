@@ -17,6 +17,7 @@ import { history, newId, saveThumbnail, snapshot, snapshotTop3, type HistoryReco
 import { makeThumbnail, prepareImage } from '@/lib/images';
 import { ERROR_MESSAGES } from '@/lib/normalize';
 import { cleanObservations } from '@/lib/observations';
+import { saveForLater } from '@/lib/pending';
 import { sampleIdentify } from '@/lib/sample';
 import { useSession } from '@/lib/session';
 import { answerTest, applyResult, EMPTY_SPECIMEN, topCandidate, type SpecimenState } from '@/lib/specimen';
@@ -95,6 +96,23 @@ export default function ResultScreen() {
     [photos, obs, sample]
   );
 
+  /** No signal: keep the specimen in the notebook, where it can be narrowed down and identified later. */
+  const saveLater = useCallback(async (): Promise<boolean> => {
+    if (sample || !imagesRef.current) return false;
+    abortRef.current?.abort();
+    const id = idRef.current;
+    try {
+      await saveForLater({ id, photos, images: imagesRef.current, observations: obs });
+    } catch (e) {
+      console.warn('Could not save the specimen for later', e);
+      return false;
+    }
+    reset();
+    router.dismissAll();
+    router.push({ pathname: '/record/[id]', params: { id } });
+    return true;
+  }, [photos, obs, sample, reset]);
+
   const newController = () => {
     abortRef.current?.abort();
     const c = new AbortController();
@@ -124,6 +142,7 @@ export default function ResultScreen() {
       await persist(s);
     } catch (e) {
       if (controller.signal.aborted) return;
+      if (e instanceof ApiError && (e.code === 'network' || e.code === 'timeout') && (await saveLater())) return;
       if (e instanceof ApiError) {
         setPhase({ kind: 'error', code: e.code, message: e.message });
       } else {
@@ -134,7 +153,7 @@ export default function ResultScreen() {
         });
       }
     }
-  }, [photos, obs, persist, sample, identifyFn, ensureConsent]);
+  }, [photos, obs, persist, sample, identifyFn, ensureConsent, saveLater]);
 
   /** Next-best-test loop: append the answer and re-run with the same images + observations. */
   const onAnswer = async (answer: string) => {
@@ -167,6 +186,10 @@ export default function ResultScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const onSaveLater = async () => {
+    if (!(await saveLater())) setPhase({ kind: 'error', code: 'unknown', message: "Couldn't save this specimen. Please try again." });
+  };
+
   const startOver = () => {
     reset();
     router.dismissAll();
@@ -193,6 +216,9 @@ export default function ResultScreen() {
               <T muted style={{ textAlign: 'center' }}>
                 Usually 10–30 seconds
               </T>
+            )}
+            {phase.kind === 'uploading' && !sample && (
+              <Button title="Weak signal? Save for later" variant="secondary" onPress={onSaveLater} />
             )}
             <Button title="Cancel" variant="ghost" onPress={() => router.back()} />
           </View>

@@ -29,6 +29,7 @@ import { makeThumbnail, prepareImage } from '@/lib/images';
 import { getMineral } from '@/lib/minerals';
 import { ERROR_MESSAGES } from '@/lib/normalize';
 import { cleanObservations, optionLabel } from '@/lib/observations';
+import { saveForLater } from '@/lib/pending';
 import { useSession } from '@/lib/session';
 import { answerTest, applyResult, EMPTY_SPECIMEN, topCandidate, type SpecimenState } from '@/lib/specimen';
 import type { ApiErrorCode, IdentifyResult, Mineral, Observations } from '@/lib/types';
@@ -117,6 +118,28 @@ export default function DiscoveryCompare() {
     return c;
   };
 
+  /** No signal: keep the specimen and the hypothesis; they are compared once it can be identified. */
+  const saveLater = useCallback(async (): Promise<boolean> => {
+    if (!imagesRef.current) return false;
+    const id = idRef.current;
+    try {
+      await saveForLater({
+        id,
+        photos,
+        images: imagesRef.current,
+        observations: obs,
+        hypothesis: hypothesis ? { id: hypothesis.id, reason: reason || null } : null,
+      });
+    } catch (e) {
+      console.warn('Could not save the specimen for later', e);
+      return false;
+    }
+    reset();
+    router.dismissAll();
+    router.push({ pathname: '/record/[id]', params: { id } });
+    return true;
+  }, [photos, obs, hypothesis, reason, reset]);
+
   const ensureConsent = useEnsureAiConsent();
   const run = useCallback(async () => {
     if (!(await ensureConsent())) {
@@ -137,13 +160,14 @@ export default function DiscoveryCompare() {
       await persist(s);
     } catch (e) {
       if (controller.signal.aborted) return;
+      if (e instanceof ApiError && (e.code === 'network' || e.code === 'timeout') && (await saveLater())) return;
       setPhase(
         e instanceof ApiError
           ? { kind: 'error', code: e.code, message: e.message }
           : { kind: 'error', code: 'bad_request', message: "We couldn't prepare these photos. Please try different ones." },
       );
     }
-  }, [photos, obs, persist, ensureConsent]);
+  }, [photos, obs, persist, ensureConsent, saveLater]);
 
   const onAnswer = async (answer: string) => {
     const next = spec.current?.next_test;

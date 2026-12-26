@@ -44,10 +44,10 @@ export function notebookToCsv(records: HistoryRecord[], opts: { includeLocation?
     const v = r.verdict;
     const row: (string | number | null)[] = [
       new Date(r.createdAt).toISOString(),
-      top ? top.name : r.result.is_mineral ? 'No match' : 'Not a rock or mineral',
+      top ? top.name : r.pending ? 'Not identified yet' : r.result.is_mineral ? 'No match' : 'Not a rock or mineral',
       top?.id ?? '',
       top ? top.probability : null,
-      r.result.confidence,
+      r.pending ? '' : r.result.confidence,
       r.photosOnlyTop?.name ?? '',
       r.tests.length,
       r.tests.map((t) => `${t.test}=${t.answer}`).join('; '),

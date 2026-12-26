@@ -33,18 +33,18 @@ export function PhotoHintCard({
 }) {
   const { colors } = useTheme();
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
 
   const run = async () => {
     setBusy(true);
-    setFailed(false);
+    setFailed(null);
     try {
       const found = await photoHint(record);
       const saved = await history.update(record.id, (r) => (r.pending ? { ...r, pending: { ...r.pending, hint: found } } : r));
       if (saved) onChange(saved);
     } catch (e) {
       console.warn('Photo hint failed', e);
-      setFailed(true);
+      setFailed(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
     }
@@ -97,7 +97,14 @@ export function PhotoHintCard({
           <T>A small model on your phone can guess from the photo. Before you use it:</T>
           <BulletList items={[...HINT_LIMITS]} />
           <Button title="Show the hint anyway" variant="secondary" loading={busy} disabled={disabled} onPress={run} />
-          {failed && <T style={{ color: colors.danger }}>The hint didn&apos;t work on this photo. Your tests below still do.</T>}
+          {failed && (
+            <View style={{ gap: Spacing.xs }} accessibilityLiveRegion="polite">
+              <T style={{ color: colors.danger }}>The hint didn&apos;t work on this photo. Your tests below still do.</T>
+              <T variant="small" muted selectable>
+                {failed.slice(0, 300)}
+              </T>
+            </View>
+          )}
         </>
       )}
     </Card>

@@ -3,9 +3,10 @@ import { Platform } from 'react-native';
 
 import { createHistoryStore, type HistoryRecord } from './history-core';
 import { kv } from './history-kv';
+import { stripDataPrefix } from './images';
 
 export type { HistoryRecord, HistorySummary, VerdictRecord } from './history-core';
-export { newId, snapshot, snapshotTop3 } from './history-core';
+export { newId, newPending, snapshot, snapshotTop3, WAITING_RESULT } from './history-core';
 
 function thumbDir(): Directory {
   const dir = new Directory(Paths.document, 'history');
@@ -23,11 +24,26 @@ export function saveThumbnail(id: string, index: number, base64: string): string
   return file.uri;
 }
 
-async function deleteThumbnails(rec: HistoryRecord) {
+/** Save a full-size photo that waits for a connection. Returns the name to keep in `fieldPhotos`. */
+export function saveFieldPhoto(id: string, index: number, base64: string): string {
+  const uri = saveThumbnail(`${id}_full`, index, base64);
+  return Platform.OS === 'web' ? uri : `${id}_full_${index}.jpg`;
+}
+
+const fieldPhotoFile = (name: string) => new File(thumbDir(), name);
+
+/** Base64 of the saved full-size photos, as POST /identify expects them. */
+export async function readFieldPhotos(rec: HistoryRecord): Promise<string[]> {
+  const names = rec.fieldPhotos ?? [];
+  if (!names.length) throw new Error('No saved photos');
+  return Promise.all(names.map((n) => (Platform.OS === 'web' ? stripDataPrefix(n) : fieldPhotoFile(n).base64())));
+}
+
+async function deletePhotos(rec: HistoryRecord) {
   if (Platform.OS === 'web') return;
-  for (const uri of rec.thumbnails) {
+  for (const file of [...rec.thumbnails, ...(rec.fieldPhotos ?? []).map(fieldPhotoFile)]) {
     try {
-      const f = new File(uri);
+      const f = new File(file);
       if (f.exists) f.delete();
     } catch {
       // ignore
@@ -35,4 +51,4 @@ async function deleteThumbnails(rec: HistoryRecord) {
   }
 }
 
-export const history = createHistoryStore(kv, deleteThumbnails);
+export const history = createHistoryStore(kv, deletePhotos);

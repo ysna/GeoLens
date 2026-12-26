@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 
 import { APP_NAME } from '@/constants/app-info';
 import { AiConsentProvider } from '@/components/ai-consent';
+import { PendingSync } from '@/components/pending-sync';
 import { SessionProvider } from '@/lib/session';
 import { useTheme } from '@/lib/use-theme';
 
@@ -24,6 +25,7 @@ export default function RootLayout() {
     <ThemeProvider value={navTheme}>
       <SessionProvider>
         <AiConsentProvider>
+        <PendingSync />
         <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
         <Stack
           screenOptions={{

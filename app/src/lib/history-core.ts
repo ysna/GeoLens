@@ -11,6 +11,7 @@ import type {
   VerdictBasis,
 } from './types';
 import { isBasis } from './labels';
+import type { Look } from './field-match';
 
 /**
  * Field notebook (history) — pure logic. The storage backend (KV) is injected so it can be tested.
@@ -61,7 +62,47 @@ export type HistoryRecord = {
    * left out of the CSV export, and never part of Study / Accuracy Lab data.
    */
   sample?: true;
+  /**
+   * Full-size photos of a specimen photographed without signal: file names (web: data URIs), not paths,
+   * because iOS moves the app folder on updates. Kept so tests can still re-run identification later.
+   */
+  fieldPhotos?: string[];
+  /** Set while the specimen still waits to be identified; `result` is an empty placeholder until then. */
+  pending?: PendingInfo;
 };
+
+export type PendingInfo = {
+  /** Failed tries that reached the service. Automatic retries stop after a few. */
+  attempts: number;
+  /** Message of the last failure other than "no connection". */
+  error: string | null;
+  /** What the user sees, for matching on the phone only. */
+  look: Look;
+  /** "Guess first": the user's own hypothesis, recorded before GeoLens answers. */
+  hypothesis: { id: string; reason: string | null } | null;
+};
+
+export function newPending(hypothesis: PendingInfo['hypothesis'] = null): PendingInfo {
+  return { attempts: 0, error: null, look: { color: null, luster: null }, hypothesis };
+}
+
+function migratePending(v: unknown): PendingInfo | null {
+  if (!v || typeof v !== 'object') return null;
+  const p = v as Record<string, unknown>;
+  const text = (x: unknown) => (typeof x === 'string' && x ? x : null);
+  const look = (p.look ?? {}) as Record<string, unknown>;
+  const hyp = (p.hypothesis ?? {}) as Record<string, unknown>;
+  const hypId = text(hyp.id);
+  return {
+    attempts: typeof p.attempts === 'number' ? p.attempts : 0,
+    error: text(p.error),
+    look: { color: text(look.color), luster: text(look.luster) },
+    hypothesis: hypId ? { id: hypId, reason: text(hyp.reason) } : null,
+  };
+}
+
+/** The empty result a waiting specimen carries. */
+export const WAITING_RESULT: IdentifyResult = normalizeIdentifyResult({ confidence: 'low', candidates: [] });
 
 /** True for records made by the offline sample demo. */
 export function isSampleRecord(r: HistoryRecord | HistorySummary | null | undefined): boolean {
@@ -86,6 +127,8 @@ export type HistorySummary = {
   locality?: string | null;
   hasCoords?: boolean;
   sample?: true;
+  /** Waiting for a connection to be identified. */
+  pending?: true;
 };
 
 export interface KV {
@@ -120,7 +163,7 @@ export function summarize(r: HistoryRecord): HistorySummary {
     id: r.id,
     createdAt: r.createdAt,
     thumbnail: r.thumbnails[0] ?? null,
-    title: resultTitle(r.result),
+    title: r.pending ? 'Not identified yet' : resultTitle(r.result),
     probability: top ? top.probability : null,
     isMineral: r.result.is_mineral,
     confidence: r.result.confidence,
@@ -133,6 +176,7 @@ export function summarize(r: HistoryRecord): HistorySummary {
     locality: r.locality ?? null,
     hasCoords: !!r.coords,
     ...(r.sample === true ? { sample: true as const } : {}),
+    ...(r.pending ? { pending: true as const } : {}),
   };
 }
 
@@ -162,6 +206,7 @@ export function migrateRecord(raw: unknown): HistoryRecord | null {
   const observations = { ...EMPTY_OBSERVATIONS, ...(r.observations as object | undefined) };
 
   if (r.v === 2) {
+    const pending = migratePending(r.pending);
     const tests = Array.isArray(r.tests)
       ? (r.tests as TestAnswer[]).filter((t) => t && typeof t.test === 'string' && typeof t.answer === 'string')
       : [];
@@ -188,6 +233,10 @@ export function migrateRecord(raw: unknown): HistoryRecord | null {
       locality: typeof r.locality === 'string' && r.locality.trim() ? r.locality.slice(0, 200) : null,
       coords: migrateCoords(r.coords),
       ...(r.sample === true ? { sample: true as const } : {}),
+      ...(Array.isArray(r.fieldPhotos)
+        ? { fieldPhotos: r.fieldPhotos.filter((p): p is string => typeof p === 'string') }
+        : {}),
+      ...(pending ? { pending } : {}),
     };
   }
 
@@ -250,6 +299,15 @@ function parseIndex(raw: string | null): HistorySummary[] {
 export function createHistoryStore(kv: KV, onRemove?: (r: HistoryRecord) => Promise<void> | void) {
   let migration: Promise<void> | null = null;
 
+  // Writes rewrite the whole index, and waiting specimens are identified in the background while the
+  // user saves others, so writes run one at a time.
+  let tail: Promise<unknown> = Promise.resolve();
+  function locked<T>(fn: () => Promise<T>): Promise<T> {
+    const run = tail.then(fn, fn);
+    tail = run.catch(() => undefined);
+    return run;
+  }
+
   async function readRecord(id: string): Promise<HistoryRecord | null> {
     const raw = await kv.getItem(recordKey(id));
     if (!raw) return null;
@@ -297,7 +355,7 @@ export function createHistoryStore(kv: KV, onRemove?: (r: HistoryRecord) => Prom
     return readRecord(id);
   }
 
-  async function remove(id: string): Promise<void> {
+  async function removeNow(id: string): Promise<void> {
     const rec = await get(id);
     await kv.removeItem(recordKey(id));
     const idx = (await list()).filter((s) => s.id !== id);
@@ -306,7 +364,7 @@ export function createHistoryStore(kv: KV, onRemove?: (r: HistoryRecord) => Prom
   }
 
   /** Insert or replace a record (same id = same specimen, updated after each test). */
-  async function put(rec: HistoryRecord): Promise<void> {
+  async function putNow(rec: HistoryRecord): Promise<void> {
     await ready();
     await kv.setItem(recordKey(rec.id), JSON.stringify(rec));
     const idx = [summarize(rec), ...(await list()).filter((s) => s.id !== rec.id)].sort(
@@ -323,21 +381,22 @@ export function createHistoryStore(kv: KV, onRemove?: (r: HistoryRecord) => Prom
   }
 
   /** Read-modify-write. Returns the updated record, or null if it no longer exists. */
-  async function update(
-    id: string,
-    fn: (r: HistoryRecord) => HistoryRecord
-  ): Promise<HistoryRecord | null> {
-    const rec = await get(id);
-    if (!rec) return null;
-    const next = { ...fn(rec), id: rec.id, updatedAt: Date.now() };
-    await put(next);
-    return next;
-  }
+  const update = (id: string, fn: (r: HistoryRecord) => HistoryRecord): Promise<HistoryRecord | null> =>
+    locked(async () => {
+      const rec = await get(id);
+      if (!rec) return null;
+      const next = { ...fn(rec), id: rec.id, updatedAt: Date.now() };
+      await putNow(next);
+      return next;
+    });
 
-  async function clear(): Promise<void> {
-    for (const s of await list()) await remove(s.id);
-    await kv.removeItem(INDEX_KEY);
-  }
+  const put = (rec: HistoryRecord): Promise<void> => locked(() => putNow(rec));
+  const remove = (id: string): Promise<void> => locked(() => removeNow(id));
+  const clear = (): Promise<void> =>
+    locked(async () => {
+      for (const s of await list()) await removeNow(s.id);
+      await kv.removeItem(INDEX_KEY);
+    });
 
   return { list, get, put, add: put, update, remove, clear };
 }

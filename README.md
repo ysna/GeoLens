@@ -15,6 +15,7 @@ GeoLens starts with minerals; the plan is to grow into broader field geology (ro
 | One photo, one confident-looking answer | 1–3 photos judged together, with a **photo agreement** check |
 | Always sounds sure | **Honest confidence**: Confident / Likely / *Not sure yet* |
 | Answer ends the conversation | **Next best test loop**: suggests the one cheap test (streak, scratch, magnet, vinegar, heft, UV, cleavage) that best separates the top candidates, then re-identifies with your answer |
+| Needs a signal in the field | **Works without signal**: saves the photos, narrows the minerals down on the phone from your tests, and identifies the specimen when you are back online |
 | Healing / metaphysical text, paywalls | Geology only, safety warnings for toxic, radioactive and asbestos minerals |
 | Accuracy claims you can't check | **Open accuracy**: opt-in, anonymous records (no photos, no text) let the project publish its own measured accuracy — photos-only vs. after-tests — at `GET /stats` |
 

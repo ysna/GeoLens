@@ -116,11 +116,17 @@ export function fieldHazards(m: FieldMatches): Mineral[] {
  * The unanswered test expected to leave the fewest minerals, or null when none would help. Scratch,
  * streak and acid tests are never suggested while a dust hazard is among the leading three.
  */
-export function bestFieldTest(obs: Observations, look: Look, minerals: Mineral[] = MINERALS): FieldKey | null {
+export function bestFieldTest(
+  obs: Observations,
+  look: Look,
+  minerals: Mineral[] = MINERALS,
+  /** Dust hazards suspected from elsewhere, such as the photo hint. */
+  suspected: Mineral[] = [],
+): FieldKey | null {
   const current = fieldMatches(obs, look, minerals);
   const left = current.matches.map((m) => m.mineral);
   if (left.length < 2) return null;
-  const noDust = fieldHazards(current).length > 0;
+  const noDust = suspected.some(isDustHazard) || fieldHazards(current).length > 0;
   const answered = new Set(answersOf(obs, look).map(([k]) => k));
   let best: { key: FieldKey; expected: number } | null = null;
   for (const key of FIELD_KEYS) {

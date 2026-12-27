@@ -32,6 +32,11 @@ export function saveFieldPhoto(id: string, index: number, base64: string): strin
 
 const fieldPhotoFile = (name: string) => new File(thumbDir(), name);
 
+/** Where the saved full-size photos are now, for reading them on the phone. */
+export function fieldPhotoUris(rec: HistoryRecord): string[] {
+  return (rec.fieldPhotos ?? []).map((n) => (Platform.OS === 'web' ? n : fieldPhotoFile(n).uri));
+}
+
 /** Base64 of the saved full-size photos, as POST /identify expects them. */
 export async function readFieldPhotos(rec: HistoryRecord): Promise<string[]> {
   const names = rec.fieldPhotos ?? [];

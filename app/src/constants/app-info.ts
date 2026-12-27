@@ -25,6 +25,7 @@ export const PILLARS: { title: string; text: string; icon: 'camera-outline' | 'f
 export const HOW_BUILT = [
   'Developed by Yeseong Na, a student mineral collector. Free and open source.',
   'Mineral data is compiled from standard references (see Sources).',
+  'The offline photo hint uses a small model that runs on your phone. It is based on DINOv2 (Meta AI, Apache 2.0) and learned from mineral photos by Rob Lavinsky, iRocks.com (CC BY-SA 3.0).',
 ];
 
 /** About → "How accuracy is checked" (collapsed). */

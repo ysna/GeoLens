@@ -73,6 +73,8 @@ src/lib/formula.ts      Formula subscripts (SiO₂), Mohs "7 / 10", first senten
 src/lib/compare.ts       Candidate comparison table + next-test → property mapping (pure, unit-tested)
 src/lib/field-match.ts   Offline shortlist from color, shine and tests; best next field test (pure, unit-tested)
 src/lib/pending-core.ts  Identifies specimens saved without signal, once there is a connection (pure, unit-tested)
+src/lib/photo-hint-core.ts  Offline photo hint: limits text, crop, model output → ranked minerals (pure, unit-tested)
+src/lib/photo-hint.ts    Runs assets/model/photo-hint.tflite on the saved photos (native only; .web.ts is a stub)
 src/lib/safety.ts        Hazard labels, "no destructive test near asbestos/radioactive" rule, Safety guide text (pure, unit-tested)
 src/lib/lookalikes.ts    Look-alike sets loader, table rows, set lookup for a mineral / top-2 candidates (pure, unit-tested)
 src/lib/uses.ts          Everyday uses loader + "Used in" lookup for mineral pages (pure, unit-tested)

@@ -12,6 +12,7 @@ import {
   LOOK_COLORS,
   LOOK_LUSTERS,
   type FieldMatch,
+  type FieldMatches as FieldMatchesResult,
   type Look,
 } from '@/lib/field-match';
 import { capitalize } from '@/lib/formula';
@@ -19,11 +20,14 @@ import { history, type HistoryRecord } from '@/lib/history';
 import type { PendingInfo } from '@/lib/history-core';
 import { MINERALS } from '@/lib/minerals';
 import { pendingSync } from '@/lib/pending';
+import { PHOTO_HINT_AVAILABLE } from '@/lib/photo-hint';
+import { hintedMinerals, hintHazards } from '@/lib/photo-hint-core';
 import { HAZARD_LABEL } from '@/lib/safety';
 import type { Observations } from '@/lib/types';
 import { useTheme } from '@/lib/use-theme';
 
 import { HazardCard } from './hazard-card';
+import { PhotoHintCard } from './photo-hint-card';
 import { ChipGroup, OBSERVATION_GROUPS, ObservationChips } from './observation-groups';
 import { Button, Card, T } from './ui';
 
@@ -84,7 +88,16 @@ export function WaitingSpecimen({
     if ((await pendingSync.identifyNow(record.id)) === 'offline') setOffline(true);
   };
 
-  const suggested = useMemo(() => bestFieldTest(observations, look), [observations, look]);
+  const found = useMemo(() => fieldMatches(observations, look), [observations, look]);
+  const hinted = useMemo(() => (pending.hint ? hintedMinerals(pending.hint, found) : []), [pending.hint, found]);
+  const hazards = useMemo(() => {
+    const fromTests = found.answers ? fieldHazards(found) : [];
+    return [...new Set([...hintHazards(hinted), ...fromTests])];
+  }, [found, hinted]);
+  const suggested = useMemo(
+    () => bestFieldTest(observations, look, MINERALS, hintHazards(hinted)),
+    [observations, look, hinted],
+  );
 
   return (
     <>
@@ -113,7 +126,11 @@ export function WaitingSpecimen({
         <Button title="Identify now" variant="secondary" loading={busy} onPress={identifyNow} />
       </Card>
 
-      <FieldMatches record={record} look={look} />
+      <HazardCard minerals={hazards} />
+      {(PHOTO_HINT_AVAILABLE || pending.hint) && (
+        <PhotoHintCard record={record} hint={pending.hint ?? null} minerals={hinted} disabled={busy} onChange={onChange} />
+      )}
+      <FieldMatches found={found} />
 
       <View style={{ gap: Spacing.md, opacity: busy ? 0.6 : 1 }} pointerEvents={busy ? 'none' : 'auto'}>
         <T variant="label">What do you see?</T>
@@ -151,10 +168,9 @@ export function WaitingSpecimen({
   );
 }
 
-function FieldMatches({ record, look }: { record: HistoryRecord; look: Look }) {
+function FieldMatches({ found }: { found: FieldMatchesResult }) {
   const { colors } = useTheme();
   const [all, setAll] = useState(false);
-  const found = useMemo(() => fieldMatches(record.observations, look), [record.observations, look]);
   const none = found.matches.length === 0;
   const list = none ? found.nearly : found.matches;
 
@@ -167,8 +183,6 @@ function FieldMatches({ record, look }: { record: HistoryRecord; look: Look }) {
     );
   }
   return (
-    <>
-      <HazardCard minerals={fieldHazards(found)} />
       <Card style={{ gap: Spacing.sm }}>
         <T variant="h2" accessibilityLiveRegion="polite">
           {none ? 'Nothing fits every answer' : `${found.matches.length} of ${MINERALS.length} minerals fit`}
@@ -192,7 +206,6 @@ function FieldMatches({ record, look }: { record: HistoryRecord; look: Look }) {
           </Pressable>
         )}
       </Card>
-    </>
   );
 }
 

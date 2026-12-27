@@ -1,4 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 
 import { bestFieldTest, EMPTY_LOOK, fieldMatches } from '../src/lib/field-match';
 import { migrateRecord, newPending, WAITING_RESULT } from '../src/lib/history-core';
@@ -27,6 +29,26 @@ describe('photo hint', () => {
     const known = new Set(MINERALS.map((m) => m.id));
     expect(HINT_CLASSES.filter((id) => !known.has(id))).toEqual([]);
     expect(new Set(HINT_CLASSES).size).toBe(HINT_CLASSES.length);
+  });
+
+  it('ships a model whose weights are inside the file, as Android needs', () => {
+    const b = readFileSync(join(__dirname, '../assets/model/photo-hint.tflite'));
+    expect(b.toString('latin1', 4, 8)).toBe('TFL3');
+    // Minimal flatbuffer walk: Model.buffers is field 4; Buffer.offset is field 1 (0 = data is inside).
+    const field = (table: number, n: number) => {
+      const vtable = table - b.readInt32LE(table);
+      const at = 4 + 2 * n;
+      const rel = at < b.readUInt16LE(vtable) ? b.readUInt16LE(vtable + at) : 0;
+      return rel ? table + rel : 0;
+    };
+    const at = field(b.readUInt32LE(0), 4);
+    const vector = at + b.readUInt32LE(at);
+    const outside = Array.from({ length: b.readUInt32LE(vector) }, (_, i) => {
+      const slot = vector + 4 + 4 * i;
+      const offset = field(slot + b.readUInt32LE(slot), 1);
+      return offset ? Number(b.readBigUInt64LE(offset)) : 0;
+    }).filter((o) => o > 0);
+    expect(outside).toEqual([]);
   });
 
   it('states the measured accuracy in its limits', () => {

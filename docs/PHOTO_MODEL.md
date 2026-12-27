@@ -10,8 +10,8 @@ Measured on the shipped 8-bit model file with the app's own crop and size steps,
 
 | Photos the model had not seen | Number | First guess right | Right mineral in top five |
 | --- | --- | --- | --- |
-| **Smithsonian museum photos (another source)** | 2,935 | **43%** (95% CI 41–44%) | **67%** (66–69%) |
-| Lavinsky photos held out of training (same source) | 2,174 | 68% (66–70%) | 89% (87–90%) |
+| **Smithsonian museum photos (another source)** | 2,935 | **42%** (95% CI 41–44%) | **67%** (66–69%) |
+| Lavinsky photos held out of training (same source) | 2,174 | 68% (67–70%) | 89% (88–90%) |
 
 - Averaged per mineral instead of per photo, the museum result is lower: 34% first guess, 58% top five.
   Common ore minerals such as galena make up a large part of the museum photos.
@@ -37,7 +37,12 @@ quotes. Neither set contains rough finds photographed in the field, where it wil
   (weights through [timm](https://github.com/huggingface/pytorch-image-models)).
 - Fine-tuned at 224 × 224 px on 8,531 photos, at most 350 per mineral. Photos of the same specimen stay on
   the same side of the training / test split.
-- Converted to TensorFlow Lite with 8-bit weights. Input: 1 × 224 × 224 × 3 RGB floats, 0–255. Output: one
+- Converted to TensorFlow Lite with 8-bit weights and float math ("weight only"). Two settings matter on
+  Android, where the app uses the LiteRT 1.4.0 C API without XNNPACK: the weights must be stored inside the
+  flatbuffer (buffers with an outside offset fail with "Input tensor lacks data"), and "dynamic range"
+  quantization gives wrong answers on ARM. Check a new model file against that Android library, not only
+  against desktop Python.
+  Input: 1 × 224 × 224 × 3 RGB floats, 0–255. Output: one
   score per mineral, in the order listed in `app/assets/model/photo-model.json`.
 
 ## Photos

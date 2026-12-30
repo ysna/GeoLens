@@ -34,7 +34,12 @@
   },
   "submit": {
     "production": {
-      "ios": {},
+      "ios": {
+        "appName": "GeoLens: Mineral & Rock ID",
+        "sku": "geolens-ios",
+        "language": "en-US",
+        "ascAppId": "6854014726"
+      },
       "android": {
         "track": "internal",
         "releaseStatus": "draft"

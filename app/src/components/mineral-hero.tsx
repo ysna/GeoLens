@@ -10,6 +10,8 @@ import { useTheme } from '@/lib/use-theme';
 import { T } from './ui';
 
 const HERO_H = 210;
+/** Tall enough for a whole 3:4 portrait photo, short enough to keep the mineral name on screen. */
+export const PHOTO_H = 340;
 
 /**
  * Illustrated hero for an encyclopedia entry (no photos in the dataset): a tile tinted from the
@@ -55,12 +57,12 @@ export function CrystalHero({
   );
 }
 
-/** The user's own specimen photo as the hero. */
-export function PhotoHero({ uri, children }: { uri: string; children?: ReactNode }) {
+/** The user's own specimen photo as the hero: always the whole photo, with nothing drawn over it. */
+export function PhotoHero({ uri }: { uri: string }) {
+  const { colors } = useTheme();
   return (
-    <View style={styles.hero}>
-      <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityLabel="Specimen photo" />
-      {children && <View style={styles.overlay}>{children}</View>}
+    <View style={[styles.hero, styles.photo, { backgroundColor: colors.surfaceAlt }]}>
+      <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityLabel="Specimen photo" />
     </View>
   );
 }
@@ -122,6 +124,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: Spacing.lg,
   },
+  photo: { height: PHOTO_H },
   compact: { height: 104, borderRadius: Radius.lg, padding: Spacing.sm },
   facet: { position: 'absolute', transform: [{ rotate: '45deg' }], borderRadius: 18 },
   gem: {
@@ -136,16 +139,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   formula: { fontWeight: '800', textAlign: 'center', letterSpacing: 0.5 },
-  overlay: {
-    position: 'absolute',
-    left: Spacing.md,
-    bottom: Spacing.md,
-    right: Spacing.md,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: Spacing.sm,
-    alignItems: 'center',
-  },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
   name: { flex: 1, fontSize: 32, lineHeight: 38, fontWeight: '800', letterSpacing: -0.5 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },

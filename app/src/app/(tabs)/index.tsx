@@ -14,6 +14,13 @@ import { MAX_PHOTOS, useSession } from '@/lib/session';
 import { useStartSample } from '@/lib/use-sample';
 import { useTheme } from '@/lib/use-theme';
 
+/**
+ * iOS: stay on the main lens. The default multi-lens camera hands close-ups to the ultra-wide lens, which
+ * sits beside the main one. Suspected cause of centered specimens landing low in iPhone photos (Dec 2026).
+ * The main lens can't focus closer than about 25 cm, which is why the photo tip gives a distance.
+ */
+const IOS_LENS = 'AVCaptureDeviceTypeBuiltInWideAngleCamera';
+
 export default function CaptureScreen() {
   const { colors } = useTheme();
   const { photos, addPhotos, removePhoto } = useSession();
@@ -75,6 +82,7 @@ export default function CaptureScreen() {
               ref={cameraRef}
               style={StyleSheet.absoluteFill}
               facing="back"
+              selectedLens={Platform.OS === 'ios' ? IOS_LENS : undefined}
               onCameraReady={() => setReady(true)}
               onMountError={(e) => setCameraError(e.message || "Can't open the camera.")}
             />
@@ -93,7 +101,7 @@ export default function CaptureScreen() {
             accessibilityLabel="Hide photo tips"
             onPress={() => setShowTips(false)}
             style={styles.tips}>
-            <T style={styles.tipsText}>☀️ Bright light · fill the frame · coin for scale</T>
+            <T style={styles.tipsText}>☀️ Bright light · 10 in (25 cm) away · coin for scale</T>
           </Pressable>
         )}
 
@@ -134,7 +142,7 @@ export default function CaptureScreen() {
               style={[styles.thumb, { borderColor: p ? colors.brand : colors.border, backgroundColor: colors.surface }]}>
               {p ? (
                 <>
-                  <Image source={{ uri: p.uri }} style={StyleSheet.absoluteFill} contentFit="cover" />
+                  <Image source={{ uri: p.uri }} style={StyleSheet.absoluteFill} contentFit="contain" />
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={`Remove photo ${i + 1}`}

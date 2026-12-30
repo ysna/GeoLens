@@ -242,12 +242,12 @@ function Hero({
       style={{ gap: Spacing.md }}
       accessibilityLabel={`Best match ${top.name}, candidate score ${top.probability}, ${CONFIDENCE_LABEL[result.confidence]}`}>
       {photo ? (
-        <PhotoHero uri={photo}>{tags}</PhotoHero>
+        <PhotoHero uri={photo} />
       ) : (
         <CrystalHero formula={top.formula || entry?.formula || ''} color={entry?.colors[0]} label={`${top.name} illustration`} />
       )}
       <TitleBlock name={top.name} line={line} />
-      {!photo && <View style={styles.heroTags}>{tags}</View>}
+      <View style={styles.heroTags}>{tags}</View>
       {scoreInfo && <ScoreInfoText />}
       {testsCount > 0 && (
         <View style={styles.heroNote}>

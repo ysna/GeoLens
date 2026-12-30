@@ -5,12 +5,14 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/lib/use-theme';
 
-/** Large swipeable specimen photos with page dots. */
+import { PHOTO_H } from './mineral-hero';
+
+/** Large swipeable specimen photos, each shown whole, with page dots. */
 export function PhotoGallery({ uris }: { uris: string[] }) {
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
   const w = Math.min(width, 700) - Spacing.lg * 2;
-  const h = Math.round(w * 0.75);
+  const h = Math.min(w, PHOTO_H);
   const [page, setPage] = useState(0);
   if (!uris.length) return null;
   return (
@@ -28,7 +30,7 @@ export function PhotoGallery({ uris }: { uris: string[] }) {
             key={i}
             source={{ uri }}
             style={{ width: w, height: h }}
-            contentFit="cover"
+            contentFit="contain"
             accessibilityLabel={`Specimen photo ${i + 1} of ${uris.length}`}
           />
         ))}

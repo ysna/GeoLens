@@ -23,6 +23,11 @@ export function isStateCode(code: unknown): code is string {
   return typeof code === 'string' && NAME.has(code.toUpperCase());
 }
 
+/** [west, south, east, north] of the state outline. */
+export function stateBounds(code: string): [number, number, number, number] | null {
+  return DATA.states.find((s) => s.code === code.toUpperCase())?.bbox ?? null;
+}
+
 /** Even-odd test over all rings (holes and islands included). */
 function inside(rings: number[][], lon: number, lat: number): boolean {
   let hit = false;

@@ -36,13 +36,13 @@ between app, server and data is [`../docs/CONTRACT.md`](../docs/CONTRACT.md) (v2
 ## Screens
 
 ```
-src/app/(tabs)/_layout.tsx       Four tabs: Identify | Learn | Notebook | About (checked by __tests__/tabs.test.ts)
+src/app/(tabs)/_layout.tsx       Five tabs: Identify | Near you | Learn | Notebook | About (checked by __tests__/tabs.test.ts)
 src/app/(tabs)/index.tsx         Identify: camera + photo library, up to 3 photos of one specimen; "Guess first" switch (Discovery)
 src/app/observe.tsx              Optional observations (streak, hardness, magnet, weight, acid, notes)
 src/app/result.tsx               Result: verdict + confidence, candidates, Next best test loop, "mark the answer"
 src/app/(tabs)/history.tsx       Field notebook (list)
 src/app/record/[id].tsx          Field notebook entry (you can mark/change the answer here too)
-src/app/(tabs)/learn.tsx         Learn: encyclopedia search, 5 topic cards (Mystery, Quiz, Look-alikes, Everyday minerals, Near you), all minerals A–Z
+src/app/(tabs)/learn.tsx         Learn: encyclopedia search, topic cards (Mystery, Quiz, Look-alikes, Everyday minerals, Field missions), all minerals A–Z
 src/app/encyclopedia.tsx         Redirect: old /encyclopedia address → /learn
 src/app/mineral/[id].tsx         Encyclopedia entry (illustrated hero, 2×2 key facts, collapsible rows)
 src/app/quiz.tsx                 Mineral quiz: 10 offline questions, instant feedback, best score
@@ -51,7 +51,7 @@ src/app/lookalikes/index.tsx     Look-alike sets (pairs of illustrated tiles)
 src/app/uses/index.tsx           Everyday minerals hub (phone, EVs, wind & solar, buildings, kitchen, medicine, jewelry & art)
 src/app/uses/[id].tsx            One theme: material → what it does → source-mineral chips, discussion questions
 src/app/uses/critical.tsx        Critical minerals & rare earths (collapsible cards, discussion questions)
-src/app/near.tsx                 Minerals near you: state from location (offline) or picker, notable finds, common minerals, optional bedrock
+src/app/(tabs)/near.tsx          Near you (src/components/near-view.tsx; minerals-near.tsx is the same screen opened from a mineral or lesson): Google map of notable finds, state from location (offline) or picker, notable finds, common minerals, optional bedrock
 src/app/lookalikes/[id].tsx      One set: comparison table (decisive rows marked), how to tell them apart, best home test
 src/app/(tabs)/settings.tsx      About: developer, MIT/GitHub, privacy link, accuracy + Study mode toggles, Appearance (Light default / Dark / System)
 src/app/study/index.tsx          Validation study hub (About → "Open validation study" when Study mode is on): specimens, trials, model note

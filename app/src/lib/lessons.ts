@@ -28,7 +28,7 @@ export type Lesson = {
 
 const SAMPLE: LessonLink = { label: 'Try a sample', href: 'sample' };
 const LOOKALIKES: LessonLink = { label: 'Look-alikes', href: '/lookalikes' };
-const NEAR: LessonLink = { label: 'Near you', href: '/near' };
+const NEAR: LessonLink = { label: 'Near you', href: '/minerals-near' };
 const USES: LessonLink = { label: 'Everyday minerals', href: '/uses' };
 const SAFETY: LessonLink = { label: 'Safety · Can I collect?', href: '/safety' };
 const MISSIONS: LessonLink = { label: 'Field missions', href: '/missions' };

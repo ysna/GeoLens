@@ -31,7 +31,7 @@
       ],
       "record": ["Map rock type", "What you saw", "Match: yes / no / not sure"],
       "safety": "Stay off road shoulders and away from cliff edges and fast water.",
-      "link": { "label": "Open Near you", "href": "/near" }
+      "link": { "label": "Open Near you", "href": "/minerals-near" }
     },
     {
       "id": "weathering",

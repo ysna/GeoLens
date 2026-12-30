@@ -19,6 +19,12 @@ const OWNER = process.env.EAS_OWNER; // TODO (optional): Expo account name
 const VERSION = '1.0.0';
 const BUILD_NUMBER = 1;
 
+// Google Maps keys for the "Near you" map. Set them as EAS environment variables, never in this public repo.
+// Without a key Android shows a list with Google Maps links instead of the map (the SDK crashes without one),
+// and iPhone shows Apple Maps.
+const GOOGLE_MAPS_ANDROID_KEY = process.env.GOOGLE_MAPS_ANDROID_API_KEY || undefined;
+const GOOGLE_MAPS_IOS_KEY = process.env.GOOGLE_MAPS_IOS_API_KEY || undefined;
+
 const CAMERA_USAGE = `${APP_NAME} uses the camera to photograph rock and mineral specimens so it can identify them.`;
 const LOCATION_USAGE = `${APP_NAME} uses your location only when you tap a location button: to save where you found a specimen in your on-device notebook, or to find your US state for "Minerals near you". It stays on your phone unless you tap "Show local geology".`;
 const PHOTOS_USAGE = `${APP_NAME} lets you choose existing photos of a specimen to identify it.`;
@@ -97,6 +103,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'expo-sqlite',
     [
+      'react-native-maps',
+      { androidGoogleMapsApiKey: GOOGLE_MAPS_ANDROID_KEY, iosGoogleMapsApiKey: GOOGLE_MAPS_IOS_KEY },
+    ],
+    [
       'expo-location',
       {
         // Foreground only ("while using the app"); no background location, no motion.
@@ -124,6 +134,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     reactCompiler: true,
   },
   extra: {
+    googleMaps: { android: !!GOOGLE_MAPS_ANDROID_KEY, ios: !!GOOGLE_MAPS_IOS_KEY },
     ...(EAS_PROJECT_ID ? { eas: { projectId: EAS_PROJECT_ID } } : {}),
   },
 });

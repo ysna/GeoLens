@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Copy ../data/minerals.json, lookalikes.json, uses.json, sources.json, relationships.json, questions.json and
- * missions.json and photos.json (monorepo data folder) to app/assets/.
+ * missions.json, places.json and photos.json (monorepo data folder) to app/assets/.
  * Metro does not bundle files outside the project root, so the app keeps its own copy.
  * Usage: npm run sync-data
  */
@@ -107,6 +107,7 @@ for (const [name, validator, count] of [
   ['relationships.json', 'validate-relationships.mjs', (d) => `${d.relations.length} mineral relationships`],
   ['questions.json', 'validate-questions.mjs', (d) => `questions for ${Object.keys(d.minerals).length} minerals`],
   ['missions.json', 'validate-missions.mjs', (d) => `${d.missions.length} field missions`],
+  ['places.json', 'validate-places.mjs', (d) => `${Object.keys(d.places).length} map pins`],
 ]) {
   const from = path.resolve(__dirname, '..', '..', 'data', name);
   const to = path.resolve(__dirname, '..', 'assets', name);

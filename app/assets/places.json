@@ -1,0 +1,1019 @@
+{
+  "version": 1,
+  "source": "U.S. Geological Survey, Geographic Names Information System (GNIS), public domain",
+  "places": {
+    "AK|Garnet Ledge (Wrangell)": {
+      "lat": 56.4708,
+      "lon": -132.3767,
+      "feature": "Wrangell",
+      "gnis": 1415843
+    },
+    "AK|Green Monster Mtn (Prince of Wales Is.)": {
+      "lat": 55.2456,
+      "lon": -132.533,
+      "feature": "Green Monster Mountain",
+      "gnis": 1422324
+    },
+    "AK|Lost River (Seward Peninsula)": {
+      "lat": 65.3887,
+      "lon": -167.1474,
+      "feature": "Lost River",
+      "gnis": 1405724
+    },
+    "AL|Coosa County graphite belt": {
+      "lat": 32.9362,
+      "lon": -86.2477,
+      "feature": "Coosa County",
+      "gnis": 161544
+    },
+    "AL|Red Mountain (Birmingham)": {
+      "lat": 33.668,
+      "lon": -86.6173,
+      "feature": "Red Mountain",
+      "gnis": 125491
+    },
+    "AR|Bauxite (Saline County)": {
+      "lat": 34.5556,
+      "lon": -92.5213,
+      "feature": "Bauxite",
+      "gnis": 57342
+    },
+    "AR|Crater of Diamonds State Park": {
+      "lat": 34.0623,
+      "lon": -93.6899,
+      "feature": "Murfreesboro",
+      "gnis": 77783
+    },
+    "AR|Hot Springs (Ouachita Mts.)": {
+      "lat": 34.5037,
+      "lon": -93.0552,
+      "feature": "Hot Springs",
+      "gnis": 77237
+    },
+    "AR|Magnet Cove": {
+      "lat": 34.4543,
+      "lon": -92.8446,
+      "feature": "Magnet Cove",
+      "gnis": 58114
+    },
+    "AR|Magnet Cove (lodestone)": {
+      "lat": 34.4543,
+      "lon": -92.8446,
+      "feature": "Magnet Cove",
+      "gnis": 58114
+    },
+    "AR|Rush (Marion County)": {
+      "lat": 36.1331,
+      "lon": -92.571,
+      "feature": "Rush",
+      "gnis": 57174
+    },
+    "AZ|Bisbee": {
+      "lat": 31.4482,
+      "lon": -109.9284,
+      "feature": "Bisbee",
+      "gnis": 1436
+    },
+    "AZ|Four Peaks (amethyst)": {
+      "lat": 33.6842,
+      "lon": -111.3256,
+      "feature": "Four Peaks",
+      "gnis": 29145
+    },
+    "AZ|Garnet Ridge (Navajo Nation)": {
+      "lat": 37.0029,
+      "lon": -109.7346,
+      "feature": "Garnet Ridge",
+      "gnis": 4957
+    },
+    "AZ|Globe-Miami district": {
+      "lat": 33.3992,
+      "lon": -110.8687,
+      "feature": "Miami",
+      "gnis": 31789
+    },
+    "AZ|Glove mine": {
+      "lat": 31.7079,
+      "lon": -111.0645,
+      "feature": "Amado",
+      "gnis": 25614
+    },
+    "AZ|Morenci": {
+      "lat": 33.0787,
+      "lon": -109.3654,
+      "feature": "Morenci",
+      "gnis": 32021
+    },
+    "AZ|Peridot Mesa (San Carlos)": {
+      "lat": 33.3103,
+      "lon": -110.4554,
+      "feature": "Peridot",
+      "gnis": 9325
+    },
+    "AZ|Petrified Forest": {
+      "lat": 34.8934,
+      "lon": -109.8137,
+      "feature": "First Forest",
+      "gnis": 4616
+    },
+    "AZ|Ray mine": {
+      "lat": 33.057,
+      "lon": -110.9107,
+      "feature": "Kearny",
+      "gnis": 6633
+    },
+    "AZ|Red Cloud mine": {
+      "lat": 33.0639,
+      "lon": -114.6494,
+      "feature": "Red Cloud Wash",
+      "gnis": 10039
+    },
+    "AZ|Salt River Canyon": {
+      "lat": 33.6195,
+      "lon": -110.9229,
+      "feature": "Salt River Canyon",
+      "gnis": 39768
+    },
+    "AZ|Sleeping Beauty mine (Globe)": {
+      "lat": 33.4554,
+      "lon": -110.886,
+      "feature": "Sleeping Beauty Peak",
+      "gnis": 34528
+    },
+    "CA|Atolia": {
+      "lat": 35.3147,
+      "lon": -117.6092,
+      "feature": "Atolia",
+      "gnis": 1660280
+    },
+    "CA|Boron (Kramer deposit)": {
+      "lat": 34.9994,
+      "lon": -117.6498,
+      "feature": "Boron",
+      "gnis": 1652674
+    },
+    "CA|Clear Creek (San Benito Co.)": {
+      "lat": 36.3588,
+      "lon": -120.7863,
+      "feature": "Clear Creek",
+      "gnis": 240680
+    },
+    "CA|Dallas Gem mine (San Benito Co.)": {
+      "lat": 36.3468,
+      "lon": -120.6018,
+      "feature": "Santa Rita Peak",
+      "gnis": 254219
+    },
+    "CA|Little Three mine (Ramona)": {
+      "lat": 33.0417,
+      "lon": -116.8681,
+      "feature": "Ramona",
+      "gnis": 1652781
+    },
+    "CA|Mountain Pass": {
+      "lat": 35.4703,
+      "lon": -115.545,
+      "feature": "Mountain Pass",
+      "gnis": 255648
+    },
+    "CA|New Almaden": {
+      "lat": 37.1761,
+      "lon": -121.8208,
+      "feature": "New Almaden",
+      "gnis": 1659212
+    },
+    "CA|New Idria (San Benito Co.)": {
+      "lat": 36.4169,
+      "lon": -120.6743,
+      "feature": "Idria",
+      "gnis": 1660786
+    },
+    "CA|Pala & Mesa Grande": {
+      "lat": 33.3653,
+      "lon": -117.0767,
+      "feature": "Pala",
+      "gnis": 1661174
+    },
+    "CA|Pala (kunzite)": {
+      "lat": 33.3653,
+      "lon": -117.0767,
+      "feature": "Pala",
+      "gnis": 1661174
+    },
+    "CA|Pala district": {
+      "lat": 33.3653,
+      "lon": -117.0767,
+      "feature": "Pala",
+      "gnis": 1661174
+    },
+    "CA|Pine Creek mine (Bishop)": {
+      "lat": 37.4399,
+      "lon": -118.5715,
+      "feature": "Pine Creek",
+      "gnis": 230679
+    },
+    "CA|Searles Lake": {
+      "lat": 35.7087,
+      "lon": -117.3209,
+      "feature": "Searles Lake",
+      "gnis": 1655010
+    },
+    "CO|Aspen (Smuggler mine)": {
+      "lat": 39.1911,
+      "lon": -106.8175,
+      "feature": "Aspen",
+      "gnis": 204686
+    },
+    "CO|Boulder County (ferberite)": {
+      "lat": 39.9614,
+      "lon": -105.5108,
+      "feature": "Nederland",
+      "gnis": 204702
+    },
+    "CO|Climax & Henderson": {
+      "lat": 39.3664,
+      "lon": -106.1867,
+      "feature": "Fremont Pass",
+      "gnis": 179898
+    },
+    "CO|Cripple Creek": {
+      "lat": 38.7467,
+      "lon": -105.1783,
+      "feature": "Cripple Creek",
+      "gnis": 204769
+    },
+    "CO|Crystal Peak (amazonite)": {
+      "lat": 38.9961,
+      "lon": -105.289,
+      "feature": "Crystal Peak",
+      "gnis": 191148
+    },
+    "CO|Crystal Peak (smoky quartz)": {
+      "lat": 38.9961,
+      "lon": -105.289,
+      "feature": "Crystal Peak",
+      "gnis": 191148
+    },
+    "CO|Italian Mountain": {
+      "lat": 38.9451,
+      "lon": -106.7525,
+      "feature": "Italian Mountain",
+      "gnis": 188796
+    },
+    "CO|Kelsey Lake (State Line)": {
+      "lat": 40.9921,
+      "lon": -105.5006,
+      "feature": "Kelsey Lake",
+      "gnis": 201899
+    },
+    "CO|Leadville": {
+      "lat": 39.2508,
+      "lon": -106.2925,
+      "feature": "Leadville",
+      "gnis": 204683
+    },
+    "CO|Manassa": {
+      "lat": 37.1742,
+      "lon": -105.9375,
+      "feature": "Manassa",
+      "gnis": 192989
+    },
+    "CO|Mount Antero (aquamarine)": {
+      "lat": 38.674,
+      "lon": -106.2462,
+      "feature": "Mount Antero",
+      "gnis": 189455
+    },
+    "CO|Pikes Peak area": {
+      "lat": 38.8406,
+      "lon": -105.0449,
+      "feature": "Pikes Peak",
+      "gnis": 204770
+    },
+    "CO|Stoneham": {
+      "lat": 40.6055,
+      "lon": -103.6666,
+      "feature": "Stoneham",
+      "gnis": 182781
+    },
+    "CO|Sweet Home mine (Alma)": {
+      "lat": 39.2839,
+      "lon": -106.0628,
+      "feature": "Alma",
+      "gnis": 180003
+    },
+    "CT|Bristol": {
+      "lat": 41.6718,
+      "lon": -72.9493,
+      "feature": "Bristol",
+      "gnis": 205727
+    },
+    "CT|Haddam": {
+      "lat": 41.4773,
+      "lon": -72.512,
+      "feature": "Haddam",
+      "gnis": 207580
+    },
+    "FL|Bone Valley (phosphate)": {
+      "lat": 27.8953,
+      "lon": -81.9734,
+      "feature": "Mulberry",
+      "gnis": 287439
+    },
+    "FL|Trail Ridge (mineral sands)": {
+      "lat": 30.0746,
+      "lon": -82.0383,
+      "feature": "Trail Ridge",
+      "gnis": 292397
+    },
+    "GA|Dahlonega": {
+      "lat": 34.5326,
+      "lon": -83.9849,
+      "feature": "Dahlonega",
+      "gnis": 355420
+    },
+    "GA|Fannin County": {
+      "lat": 34.8641,
+      "lon": -84.3199,
+      "feature": "Fannin County",
+      "gnis": 351094
+    },
+    "GA|Graves Mountain": {
+      "lat": 33.7424,
+      "lon": -82.5243,
+      "feature": "Graves Mountain",
+      "gnis": 331853
+    },
+    "GA|Sandersville (kaolin belt)": {
+      "lat": 32.9815,
+      "lon": -82.8101,
+      "feature": "Sandersville",
+      "gnis": 322445
+    },
+    "HI|Papakolea green sand beach": {
+      "lat": 18.9348,
+      "lon": -155.6456,
+      "feature": "Mahana Bay",
+      "gnis": 361963
+    },
+    "ID|Blackbird mine": {
+      "lat": 45.093,
+      "lon": -114.2317,
+      "feature": "Cobalt",
+      "gnis": 396139
+    },
+    "ID|Bunker Hill mine (Kellogg)": {
+      "lat": 47.5383,
+      "lon": -116.1193,
+      "feature": "Kellogg",
+      "gnis": 396733
+    },
+    "ID|Coeur d'Alene (Bunker Hill)": {
+      "lat": 47.5383,
+      "lon": -116.1193,
+      "feature": "Kellogg",
+      "gnis": 396733
+    },
+    "ID|Coeur d'Alene (Sunshine mine)": {
+      "lat": 47.2694,
+      "lon": -116.1093,
+      "feature": "Big Creek",
+      "gnis": 377473
+    },
+    "ID|Coeur d'Alene district": {
+      "lat": 47.4741,
+      "lon": -115.9279,
+      "feature": "Wallace",
+      "gnis": 392796
+    },
+    "ID|Emerald Creek (star garnet)": {
+      "lat": 47.0685,
+      "lon": -116.3249,
+      "feature": "Emerald Creek",
+      "gnis": 381446
+    },
+    "ID|Spencer": {
+      "lat": 44.3605,
+      "lon": -112.1869,
+      "feature": "Spencer",
+      "gnis": 398161
+    },
+    "ID|Stibnite (Yellow Pine)": {
+      "lat": 44.8982,
+      "lon": -115.3393,
+      "feature": "Stibnite",
+      "gnis": 398186
+    },
+    "IL|Cave-in-Rock district": {
+      "lat": 37.4692,
+      "lon": -88.1653,
+      "feature": "Cave-in-Rock",
+      "gnis": 424722
+    },
+    "IL|Galena (Upper Mississippi Valley)": {
+      "lat": 42.4167,
+      "lon": -90.429,
+      "feature": "Galena",
+      "gnis": 408846
+    },
+    "IL|Mazon Creek (concretions)": {
+      "lat": 41.3525,
+      "lon": -88.424,
+      "feature": "Mazon River",
+      "gnis": 413173
+    },
+    "IL|Sparta (pyrite suns)": {
+      "lat": 38.1231,
+      "lon": -89.7018,
+      "feature": "Sparta",
+      "gnis": 418880
+    },
+    "KS|Hutchinson salt mine": {
+      "lat": 38.0608,
+      "lon": -97.9298,
+      "feature": "Hutchinson",
+      "gnis": 477947
+    },
+    "KS|Tri-State district": {
+      "lat": 37.0759,
+      "lon": -94.6397,
+      "feature": "Galena",
+      "gnis": 469360
+    },
+    "KY|Illinois-Kentucky district": {
+      "lat": 37.3328,
+      "lon": -88.0811,
+      "feature": "Marion",
+      "gnis": 497543
+    },
+    "LA|Avery Island salt dome": {
+      "lat": 29.9035,
+      "lon": -91.9104,
+      "feature": "Avery Island",
+      "gnis": 553331
+    },
+    "MA|Plainfield": {
+      "lat": 42.5154,
+      "lon": -72.9162,
+      "feature": "Plainfield",
+      "gnis": 607941
+    },
+    "MD|Soldiers Delight": {
+      "lat": 39.4173,
+      "lon": -76.84,
+      "feature": "Soldiers Delight",
+      "gnis": 587426
+    },
+    "MD|State Line district": {
+      "lat": 39.6979,
+      "lon": -76.0627,
+      "feature": "Rising Sun",
+      "gnis": 595204
+    },
+    "ME|Litchfield": {
+      "lat": 44.1506,
+      "lon": -69.93,
+      "feature": "Litchfield Plains",
+      "gnis": 579478
+    },
+    "ME|Mount Apatite (Auburn)": {
+      "lat": 44.0915,
+      "lon": -70.2956,
+      "feature": "Mount Apatite",
+      "gnis": 581643
+    },
+    "ME|Mount Mica (Paris)": {
+      "lat": 44.2703,
+      "lon": -70.4762,
+      "feature": "Mount Mica",
+      "gnis": 571198
+    },
+    "ME|Oxford County pegmatites": {
+      "lat": 44.4998,
+      "lon": -70.7566,
+      "feature": "Oxford County",
+      "gnis": 581294
+    },
+    "MI|Detroit salt mine": {
+      "lat": 42.3314,
+      "lon": -83.0458,
+      "feature": "Detroit",
+      "gnis": 1617959
+    },
+    "MI|Keweenaw Peninsula": {
+      "lat": 47.2502,
+      "lon": -88.3334,
+      "feature": "Keweenaw Peninsula",
+      "gnis": 1616979
+    },
+    "MI|Marquette Range": {
+      "lat": 46.4885,
+      "lon": -87.6676,
+      "feature": "Ishpeming",
+      "gnis": 629103
+    },
+    "MN|Mesabi Range": {
+      "lat": 47.561,
+      "lon": -92.4429,
+      "feature": "Mesabi Range",
+      "gnis": 660495
+    },
+    "MN|Mesabi Range (taconite)": {
+      "lat": 47.561,
+      "lon": -92.4429,
+      "feature": "Mesabi Range",
+      "gnis": 660495
+    },
+    "MO|Joplin (Tri-State district)": {
+      "lat": 37.0842,
+      "lon": -94.5133,
+      "feature": "Joplin",
+      "gnis": 729911
+    },
+    "MO|Tri-State district": {
+      "lat": 37.0842,
+      "lon": -94.5133,
+      "feature": "Joplin",
+      "gnis": 729911
+    },
+    "MO|Viburnum Trend & Joplin": {
+      "lat": 37.7153,
+      "lon": -91.1351,
+      "feature": "Viburnum",
+      "gnis": 752704
+    },
+    "MO|Washington County": {
+      "lat": 37.9617,
+      "lon": -90.8774,
+      "feature": "Washington County",
+      "gnis": 758563
+    },
+    "MT|Butte": {
+      "lat": 46.0038,
+      "lon": -112.5347,
+      "feature": "Butte",
+      "gnis": 780689
+    },
+    "MT|Butte (Leonard mine)": {
+      "lat": 46.0038,
+      "lon": -112.5347,
+      "feature": "Butte",
+      "gnis": 780689
+    },
+    "MT|Dillon area": {
+      "lat": 45.2163,
+      "lon": -112.6375,
+      "feature": "Dillon",
+      "gnis": 770653
+    },
+    "MT|Libby (vermiculite mine)": {
+      "lat": 48.4355,
+      "lon": -115.4002,
+      "feature": "Vermiculite Mountain",
+      "gnis": 792692
+    },
+    "MT|Rock Creek (sapphire)": {
+      "lat": 46.2238,
+      "lon": -113.5223,
+      "feature": "West Fork Rock Creek",
+      "gnis": 793072
+    },
+    "MT|Stillwater Complex": {
+      "lat": 45.4355,
+      "lon": -109.8091,
+      "feature": "Nye",
+      "gnis": 788348
+    },
+    "MT|Yogo Gulch (sapphire)": {
+      "lat": 46.8458,
+      "lon": -110.3105,
+      "feature": "Yogo Creek",
+      "gnis": 793614
+    },
+    "NC|Corundum Hill": {
+      "lat": 35.15,
+      "lon": -83.2872,
+      "feature": "Corundum Hill",
+      "gnis": 1019795
+    },
+    "NC|Cowee Valley (ruby)": {
+      "lat": 35.2587,
+      "lon": -83.4182,
+      "feature": "Cowee Creek",
+      "gnis": 1010523
+    },
+    "NC|Hiddenite (emerald)": {
+      "lat": 35.9037,
+      "lon": -81.0906,
+      "feature": "Hiddenite",
+      "gnis": 986733
+    },
+    "NC|Kings Mountain belt": {
+      "lat": 35.2451,
+      "lon": -81.3412,
+      "feature": "Kings Mountain",
+      "gnis": 988003
+    },
+    "NC|Robbins (Moore County)": {
+      "lat": 35.434,
+      "lon": -79.587,
+      "feature": "Robbins",
+      "gnis": 993441
+    },
+    "NC|Shelby area placers": {
+      "lat": 35.2924,
+      "lon": -81.5356,
+      "feature": "Shelby",
+      "gnis": 994631
+    },
+    "NC|Spruce Pine district": {
+      "lat": 35.9154,
+      "lon": -82.0646,
+      "feature": "Spruce Pine",
+      "gnis": 1015757
+    },
+    "NC|Webster (dunite)": {
+      "lat": 35.3462,
+      "lon": -83.2193,
+      "feature": "Webster",
+      "gnis": 1023145
+    },
+    "NH|Ruggles mine (Grafton)": {
+      "lat": 43.5587,
+      "lon": -71.944,
+      "feature": "Grafton",
+      "gnis": 867164
+    },
+    "NJ|Franklin & Sterling Hill": {
+      "lat": 41.122,
+      "lon": -74.5804,
+      "feature": "Franklin",
+      "gnis": 876466
+    },
+    "NJ|Franklin (fluorescent)": {
+      "lat": 41.122,
+      "lon": -74.5804,
+      "feature": "Franklin",
+      "gnis": 876466
+    },
+    "NJ|Franklin (fowlerite)": {
+      "lat": 41.122,
+      "lon": -74.5804,
+      "feature": "Franklin",
+      "gnis": 876466
+    },
+    "NJ|Mullica Hill": {
+      "lat": 39.7393,
+      "lon": -75.2241,
+      "feature": "Mullica Hill",
+      "gnis": 878657
+    },
+    "NJ|Watchung basalts (Paterson)": {
+      "lat": 40.9168,
+      "lon": -74.1718,
+      "feature": "Paterson",
+      "gnis": 879164
+    },
+    "NM|Blanchard mine (Bingham)": {
+      "lat": 33.889,
+      "lon": -106.3725,
+      "feature": "Bingham",
+      "gnis": 898522
+    },
+    "NM|Carlsbad potash district": {
+      "lat": 32.4207,
+      "lon": -104.2288,
+      "feature": "Carlsbad",
+      "gnis": 887199
+    },
+    "NM|Cerrillos": {
+      "lat": 35.4378,
+      "lon": -106.1225,
+      "feature": "Cerrillos",
+      "gnis": 915808
+    },
+    "NM|Grants uranium district": {
+      "lat": 35.1473,
+      "lon": -107.8514,
+      "feature": "Grants",
+      "gnis": 933386
+    },
+    "NM|Kelly mine (Magdalena)": {
+      "lat": 34.0831,
+      "lon": -107.2053,
+      "feature": "Kelly",
+      "gnis": 907521
+    },
+    "NM|Questa": {
+      "lat": 36.7039,
+      "lon": -105.595,
+      "feature": "Questa",
+      "gnis": 909932
+    },
+    "NM|Taos area": {
+      "lat": 36.4072,
+      "lon": -105.5731,
+      "feature": "Taos",
+      "gnis": 911545
+    },
+    "NM|White Sands (no collecting)": {
+      "lat": 32.8926,
+      "lon": -106.2164,
+      "feature": "White Sands",
+      "gnis": 899487
+    },
+    "NV|Battle Mountain area": {
+      "lat": 40.6421,
+      "lon": -116.9343,
+      "feature": "Battle Mountain",
+      "gnis": 838652
+    },
+    "NV|Carlin trend": {
+      "lat": 40.7138,
+      "lon": -116.104,
+      "feature": "Carlin",
+      "gnis": 847272
+    },
+    "NV|Comstock Lode": {
+      "lat": 39.3096,
+      "lon": -119.6496,
+      "feature": "Virginia City",
+      "gnis": 856420
+    },
+    "NV|Gabbs": {
+      "lat": 38.8688,
+      "lon": -117.9221,
+      "feature": "Gabbs",
+      "gnis": 859778
+    },
+    "NV|Getchell mine": {
+      "lat": 40.9532,
+      "lon": -117.4893,
+      "feature": "Golconda",
+      "gnis": 856255
+    },
+    "NV|Virgin Valley": {
+      "lat": 41.8704,
+      "lon": -118.9945,
+      "feature": "Virgin Valley",
+      "gnis": 847531
+    },
+    "NY|Adirondack iron mines": {
+      "lat": 44.0928,
+      "lon": -73.5182,
+      "feature": "Mineville",
+      "gnis": 957405
+    },
+    "NY|Amity (Orange County)": {
+      "lat": 41.2682,
+      "lon": -74.4549,
+      "feature": "Amity",
+      "gnis": 942435
+    },
+    "NY|De Kalb (St. Lawrence Co.)": {
+      "lat": 44.4989,
+      "lon": -75.3427,
+      "feature": "De Kalb",
+      "gnis": 976225
+    },
+    "NY|Gore Mountain": {
+      "lat": 43.6733,
+      "lon": -74.0485,
+      "feature": "Gore Mountain",
+      "gnis": 951389
+    },
+    "NY|Gouverneur talc district": {
+      "lat": 44.3367,
+      "lon": -75.463,
+      "feature": "Gouverneur",
+      "gnis": 976353
+    },
+    "NY|Herkimer": {
+      "lat": 43.0256,
+      "lon": -74.986,
+      "feature": "Herkimer",
+      "gnis": 952621
+    },
+    "NY|Retsof salt mine": {
+      "lat": 42.8353,
+      "lon": -77.8789,
+      "feature": "Retsof",
+      "gnis": 962414
+    },
+    "NY|Tahawus (Adirondacks)": {
+      "lat": 44.0506,
+      "lon": -74.051,
+      "feature": "Tahawus",
+      "gnis": 973137
+    },
+    "NY|Ticonderoga": {
+      "lat": 43.8487,
+      "lon": -73.4235,
+      "feature": "Ticonderoga",
+      "gnis": 967510
+    },
+    "NY|Willsboro (Adirondacks)": {
+      "lat": 44.3573,
+      "lon": -73.3921,
+      "feature": "Willsboro",
+      "gnis": 971383
+    },
+    "OH|Put-in-Bay (Crystal Cave)": {
+      "lat": 41.6542,
+      "lon": -82.8207,
+      "feature": "Put-in-Bay",
+      "gnis": 1077351
+    },
+    "OK|Great Salt Plains (selenite)": {
+      "lat": 36.7486,
+      "lon": -98.1401,
+      "feature": "Great Salt Plains Lake",
+      "gnis": 1093364
+    },
+    "OK|Norman (barite roses)": {
+      "lat": 35.2226,
+      "lon": -97.4395,
+      "feature": "Norman",
+      "gnis": 1095903
+    },
+    "OK|Tri-State district": {
+      "lat": 36.987,
+      "lon": -94.8308,
+      "feature": "Picher",
+      "gnis": 1096611
+    },
+    "OR|Opal Butte": {
+      "lat": 45.0438,
+      "lon": -119.6132,
+      "feature": "Opal Butte",
+      "gnis": 1147242
+    },
+    "OR|Plush (Oregon sunstone)": {
+      "lat": 42.4115,
+      "lon": -119.9038,
+      "feature": "Plush",
+      "gnis": 1136634
+    },
+    "OR|Priday (thundereggs)": {
+      "lat": 44.6335,
+      "lon": -121.1295,
+      "feature": "Madras",
+      "gnis": 1145724
+    },
+    "PA|Phoenixville": {
+      "lat": 40.1304,
+      "lon": -75.5149,
+      "feature": "Phoenixville",
+      "gnis": 1193114
+    },
+    "PA|State Line district": {
+      "lat": 39.7484,
+      "lon": -76.0186,
+      "feature": "Nottingham",
+      "gnis": 1182702
+    },
+    "SD|Black Hills pegmatites": {
+      "lat": 43.8955,
+      "lon": -103.4182,
+      "feature": "Keystone",
+      "gnis": 1261912
+    },
+    "SD|Elk Creek": {
+      "lat": 44.2533,
+      "lon": -102.3596,
+      "feature": "Elk Creek",
+      "gnis": 1265198
+    },
+    "SD|Etta mine (Black Hills)": {
+      "lat": 43.8955,
+      "lon": -103.4182,
+      "feature": "Keystone",
+      "gnis": 1261912
+    },
+    "SD|Homestake (Lead)": {
+      "lat": 44.3522,
+      "lon": -103.7652,
+      "feature": "Lead",
+      "gnis": 1265276
+    },
+    "TN|Elmwood mine": {
+      "lat": 36.2259,
+      "lon": -85.8847,
+      "feature": "Elmwood",
+      "gnis": 1283724
+    },
+    "TX|Mason County": {
+      "lat": 30.7177,
+      "lon": -99.2261,
+      "feature": "Mason County",
+      "gnis": 1383942
+    },
+    "TX|Terlingua": {
+      "lat": 29.3216,
+      "lon": -103.616,
+      "feature": "Terlingua",
+      "gnis": 1379150
+    },
+    "UT|Bingham Canyon": {
+      "lat": 40.5601,
+      "lon": -112.0954,
+      "feature": "Bingham Canyon",
+      "gnis": 1425581
+    },
+    "UT|Great Salt Lake & Bonneville": {
+      "lat": 41.1629,
+      "lon": -112.5354,
+      "feature": "Great Salt Lake",
+      "gnis": 1441459
+    },
+    "UT|Iron Springs district": {
+      "lat": 37.7497,
+      "lon": -113.2347,
+      "feature": "Iron Springs",
+      "gnis": 1437596
+    },
+    "UT|Marysvale": {
+      "lat": 38.4494,
+      "lon": -112.2302,
+      "feature": "Marysvale",
+      "gnis": 1443220
+    },
+    "UT|Topaz Mountain (Thomas Range)": {
+      "lat": 39.7094,
+      "lon": -113.106,
+      "feature": "Topaz Mountain",
+      "gnis": 1433595
+    },
+    "UT|Wah Wah Mts. (red beryl)": {
+      "lat": 38.3541,
+      "lon": -113.5865,
+      "feature": "Wah Wah Mountains",
+      "gnis": 1437465
+    },
+    "VA|Amelia (amazonite)": {
+      "lat": 37.3429,
+      "lon": -77.9806,
+      "feature": "Amelia Court House",
+      "gnis": 1498446
+    },
+    "VA|Amelia (cleavelandite)": {
+      "lat": 37.3429,
+      "lon": -77.9806,
+      "feature": "Amelia Court House",
+      "gnis": 1498446
+    },
+    "VA|Fairy Stone State Park": {
+      "lat": 36.8,
+      "lon": -80.1057,
+      "feature": "Fairy Stone Lake",
+      "gnis": 1488924
+    },
+    "VA|Roseland district": {
+      "lat": 37.7476,
+      "lon": -78.9759,
+      "feature": "Roseland",
+      "gnis": 1486771
+    },
+    "VA|Willis Mountain": {
+      "lat": 37.4716,
+      "lon": -78.4649,
+      "feature": "Willis Mountain",
+      "gnis": 1476784
+    },
+    "VT|Belvidere Mountain": {
+      "lat": 44.773,
+      "lon": -72.5509,
+      "feature": "Belvidere Mountain",
+      "gnis": 1456387
+    },
+    "WA|Daybreak mine (Mount Spokane)": {
+      "lat": 47.9237,
+      "lon": -117.1123,
+      "feature": "Mount Spokane",
+      "gnis": 1512684
+    },
+    "WY|Clay Spur (bentonite)": {
+      "lat": 44.0225,
+      "lon": -104.4763,
+      "feature": "Clay Spur",
+      "gnis": 1586755
+    },
+    "WY|Leucite Hills": {
+      "lat": 41.7969,
+      "lon": -108.9334,
+      "feature": "Leucite Hills",
+      "gnis": 1590653
+    }
+  },
+  "regions": [
+    "AK|Fairbanks & Nome",
+    "AZ|Apache & Old Yuma mines",
+    "CA|Coast Ranges",
+    "CA|Mother Lode",
+    "LA|Gulf Coast salt domes",
+    "MI|Lake Superior shore (agate)",
+    "MN|Lake Superior shore (agate)",
+    "NY|Adirondack Mts.",
+    "TX|Gulf Coast salt domes"
+  ]
+}

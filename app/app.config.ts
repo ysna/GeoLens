@@ -103,6 +103,19 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'expo-sqlite',
     [
+      'expo-build-properties',
+      {
+        android: {
+          // react-native-maps brings in WorkManager 2.9.1 (Room 2.5.0). Release builds strip these constructors,
+          // and the app then crashes at launch: https://github.com/react-native-maps/react-native-maps/issues/6044
+          extraProguardRules: [
+            '-keep class * extends androidx.room.RoomDatabase { <init>(); }',
+            '-keep class * extends androidx.work.InputMerger { <init>(); }',
+          ].join('\n'),
+        },
+      },
+    ],
+    [
       'react-native-maps',
       { androidGoogleMapsApiKey: GOOGLE_MAPS_ANDROID_KEY, iosGoogleMapsApiKey: GOOGLE_MAPS_IOS_KEY },
     ],

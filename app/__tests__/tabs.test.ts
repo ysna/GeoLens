@@ -16,17 +16,17 @@ function walk(dir: string): string[] {
 describe('navigation', () => {
   const layout = read('(tabs)/_layout.tsx');
 
-  it('declares exactly four tabs: Identify | Learn | Notebook | About', () => {
+  it('declares exactly five tabs: Identify | Near you | Learn | Notebook | About', () => {
     const names = [...layout.matchAll(/<Tabs\.Screen\s+name="([^"]+)"/g)].map((m) => m[1]);
-    expect(names).toEqual(['index', 'learn', 'history', 'settings']);
+    expect(names).toEqual(['index', 'near', 'learn', 'history', 'settings']);
     const titles = [...layout.matchAll(/^\s+title: '([^']+)'/gm)].map((m) => m[1]);
-    expect(titles).toEqual(['Identify', 'Learn', 'Notebook', 'About']);
+    expect(titles).toEqual(['Identify', 'Near you', 'Learn', 'Notebook', 'About']);
     expect(layout).not.toMatch(/headerRight/);
   });
 
   it('has no other screen files inside the tab group', () => {
     const files = fs.readdirSync(path.join(APP, '(tabs)')).sort();
-    expect(files).toEqual(['_layout.tsx', 'history.tsx', 'index.tsx', 'learn.tsx', 'settings.tsx']);
+    expect(files).toEqual(['_layout.tsx', 'history.tsx', 'index.tsx', 'learn.tsx', 'near.tsx', 'settings.tsx']);
   });
 
   it('every literal router path points at a screen', () => {

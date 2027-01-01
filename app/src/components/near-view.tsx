@@ -1,11 +1,11 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { CollectingCard } from '@/components/collecting-card';
 import { GeoTimeline } from '@/components/geo-timeline';
 import { StateMineralRow } from '@/components/near-ui';
+import { PlaceLinks, PlacesSection } from '@/components/places-section';
 import { MineralChips } from '@/components/uses-ui';
 import { Button, Card, T } from '@/components/ui';
 import { Radius, Spacing, TapTarget } from '@/constants/theme';
@@ -18,12 +18,11 @@ import { useTheme } from '@/lib/use-theme';
 
 /**
  * Minerals near you. The state is worked out on the phone from bundled outlines; the location is
- * never sent to the GeoLens server. Only "Show local geology" sends rounded coordinates to Macrostrat.
+ * never sent to the GeoLens server or to the map: the map shows the whole state. Only "Show local geology" sends rounded coordinates to Macrostrat.
  */
-export default function NearScreen() {
-  const params = useLocalSearchParams<{ state?: string }>();
+export function NearView({ initialState }: { initialState?: string }) {
   const { colors } = useTheme();
-  const initial = isStateCode(params.state) ? params.state.toUpperCase() : null;
+  const initial = isStateCode(initialState) ? initialState.toUpperCase() : null;
   const [state, setState] = useState<string | null>(initial);
   const [coords, setCoords] = useState<Coords | null>(null);
   const [picking, setPicking] = useState(false);
@@ -65,7 +64,7 @@ export default function NearScreen() {
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container}>
-      <Stack.Screen options={{ title: 'Minerals near you' }} />
+      <PlacesSection state={state} coords={coords} onState={pick} />
 
       {!state || picking ? (
         <Card>
@@ -110,6 +109,8 @@ export default function NearScreen() {
       {state && !picking && coords && <BedrockCard coords={coords} />}
 
       {state && !picking && <StateLists code={state} name={name ?? state} />}
+
+      {state && !picking && <PlaceLinks state={state} />}
 
       <CollectingCard />
     </ScrollView>

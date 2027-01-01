@@ -214,12 +214,12 @@ describe('field missions', () => {
         { id: 'a', title: 'A', steps: ['x'], link: { label: 'Web', href: 'https://example.com' } },
         { id: 'a', title: 'dup', steps: ['x'] },
         { id: 'b', title: 'B', steps: [] },
-        { id: 'c', title: 'C', steps: ['x'], link: { label: 'Near', href: '/near' } },
+        { id: 'c', title: 'C', steps: ['x'], link: { label: 'Near', href: '/minerals-near' } },
       ],
     });
     expect(ms.map((m) => [m.id, m.link?.href])).toEqual([
       ['a', undefined],
-      ['c', '/near'],
+      ['c', '/minerals-near'],
     ]);
   });
 

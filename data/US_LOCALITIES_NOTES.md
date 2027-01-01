@@ -36,6 +36,15 @@ Status: 104 of 146 minerals have at least one locality; 32 have `us_states_commo
   lazurite, Clear Creek (CA) jadeite, Shelby-area (NC) monazite placers, Dillon area (MT) talc,
   Coosa County (AL) graphite belt, Amity (NY) spinel.
 
+## Map pins (`places.json`)
+
+The Near you map uses `data/places.json`: one entry per `ST|place`, with coordinates copied from a named
+feature in the USGS Geographic Names Information System (GNIS, public domain, December 2026 files). GNIS
+no longer lists mines, so a mine is pinned at the nearest listed town, mountain or stream; `feature` says which one
+and the app shows it ("Approximate: the pin marks ..."). The choice of feature was made by hand and is
+worth a second look. Areas too large for one honest pin (Coast Ranges, Mother Lode, Gulf Coast salt domes...)
+are listed under `regions` and get no pin. Checked by `node data/validate-places.mjs`.
+
 ## State outlines
 
 `app/assets/us-states.json` (≈112 KB) is built by `app/scripts/build-us-states.js` from the `us-atlas`

@@ -14,7 +14,7 @@ const minerals = new Set(JSON.parse(fs.readFileSync(mineralsFile, "utf8")).map((
 const errors = [];
 
 /** In-app screens a mission may open. "/mineral/<id>" is also allowed for known ids. */
-export const LINKS = ["/", "/near", "/lookalikes", "/uses", "/history", "/quiz"];
+export const LINKS = ["/", "/minerals-near", "/lookalikes", "/uses", "/history", "/quiz"];
 export const ICONS = [
   "search-outline", "map-outline", "rainy-outline", "business-outline", "brush-outline",
   "git-compare-outline", "images-outline", "camera-outline", "compass-outline", "flask-outline",

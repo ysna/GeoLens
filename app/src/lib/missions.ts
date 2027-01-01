@@ -38,7 +38,7 @@ export const PHOTO_ONLY = 'Photograph, don’t collect — leave it where you fo
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 const strs = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean) : []);
 /** In-app screens a mission may open. */
-const LINK = /^\/(near|lookalikes|uses|history|quiz|mineral\/[a-z0-9][a-z0-9_-]*)?$/;
+const LINK = /^\/(minerals-near|lookalikes|uses|history|quiz|mineral\/[a-z0-9][a-z0-9_-]*)?$/;
 
 export function loadMissions(data: unknown): Mission[] {
   const d = data && typeof data === 'object' ? (data as Record<string, unknown>) : {};

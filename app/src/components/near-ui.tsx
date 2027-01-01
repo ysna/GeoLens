@@ -16,7 +16,7 @@ import { whyHere } from '@/lib/why-here';
 import { T, Tag } from './ui';
 
 export function openNear(state?: string) {
-  router.push(state ? { pathname: '/near', params: { state } } : '/near');
+  router.push(state ? { pathname: '/minerals-near', params: { state } } : '/minerals-near');
 }
 
 /** Mineral page: notable US localities as state chips. Renders nothing when there is nothing to show. */

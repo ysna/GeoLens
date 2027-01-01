@@ -4,7 +4,7 @@ import { Tabs } from 'expo-router/js-tabs';
 import { BrandTitle } from '@/components/ui';
 import { useTheme } from '@/lib/use-theme';
 
-/** Four tabs, in this order: Identify | Learn | Notebook | About. Everything else opens on top of them. */
+/** Five tabs, in this order: Identify | Near you | Learn | Notebook | About. Everything else opens on top of them. */
 export default function TabsLayout() {
   const { colors } = useTheme();
   return (
@@ -18,7 +18,7 @@ export default function TabsLayout() {
         tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border, minHeight: 60 },
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textMuted,
-        tabBarLabelStyle: { fontSize: 13, fontWeight: '600' },
+        tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
         sceneStyle: { backgroundColor: colors.background },
       }}>
       <Tabs.Screen
@@ -28,6 +28,16 @@ export default function TabsLayout() {
           headerTitle: () => <BrandTitle />,
           tabBarIcon: ({ focused, size }) => (
             <Ionicons name={focused ? 'camera' : 'camera-outline'} color={focused ? colors.accent : colors.textMuted} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="near"
+        options={{
+          title: 'Near you',
+          headerTitle: () => <BrandTitle title="Near you" />,
+          tabBarIcon: ({ focused, size }) => (
+            <Ionicons name={focused ? 'map' : 'map-outline'} color={focused ? colors.accent : colors.textMuted} size={size} />
           ),
         }}
       />

@@ -34,7 +34,6 @@ function topics(): Topic[] {
       href: '/lookalikes',
     },
     { key: 'uses', title: 'Everyday minerals', sub: 'Phones, EVs, rare earths', icon: 'phone-portrait-outline', href: '/uses' },
-    { key: 'near', title: 'Near you', sub: 'Minerals in your state', icon: 'navigate-outline', href: '/near' },
   ];
 }
 
@@ -46,7 +45,7 @@ const LESSONS_TOPIC: Topic = {
   href: '/lessons',
 };
 
-/** Learn tab: search the encyclopedia, topic cards (Mystery, 2x2 grid, Field missions), then every mineral A–Z. */
+/** Learn tab: search the encyclopedia, topic cards (Mystery, Quiz + Look-alikes, then full-width cards), then every mineral A–Z. */
 export default function LearnScreen() {
   const { colors } = useTheme();
   const [q, setQ] = useState('');
@@ -70,10 +69,11 @@ export default function LearnScreen() {
     <View style={{ gap: Spacing.md, paddingBottom: Spacing.xs }}>
       <TopicCard topic={cards[0]} wide />
       <View style={styles.grid}>
-        {cards.slice(1).map((c) => (
+        {cards.slice(1, 3).map((c) => (
           <TopicCard key={c.key} topic={c} />
         ))}
       </View>
+      <TopicCard topic={cards[3]} wide />
       <TopicCard topic={missions} wide />
       <TopicCard topic={LESSONS_TOPIC} wide />
       <View style={styles.allHead}>

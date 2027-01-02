@@ -16,7 +16,7 @@ const OWNER = process.env.EAS_OWNER; // TODO (optional): Expo account name
 
 // Bump VERSION for each store release (user-visible). Build numbers are managed remotely by EAS
 // (eas.json: appVersionSource "remote" + autoIncrement), so BUILD_NUMBER is only the initial value.
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const BUILD_NUMBER = 1;
 
 // Google Maps keys for the "Near you" map. Set them as EAS environment variables, never in this public repo.
